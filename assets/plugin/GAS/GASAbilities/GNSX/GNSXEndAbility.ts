@@ -1,5 +1,7 @@
 import UnitFactory from "../../../Fighting/UnitFactory"
+import UnitBullet from "../../../Fighting/Units/UnitBullet"
 import { ColliderMgr } from "../../../FightMgr/ColliderMgr/ColliderMgr"
+import { FightEventList } from "../../../FightMgr/FightEventMgr/FightEventList"
 import FightEventMgr from "../../../FightMgr/FightEventMgr/FightEventMgr"
 import { MonsterMgr } from "../../../FightMgr/MonsterMgr/MonsterMgr"
 import { getSpeed, UnitParams, UnitType } from "../../../FightUtils"
@@ -46,7 +48,7 @@ class GNSXEndAbilitySpec extends AbilitySpec {
                 const unitInfo = UnitLists[unitId];
                 const velocity = getSpeed(angle);
                 const speed = unitInfo.moveParams[0];
-                const size = { width: unitInfo.colliderParams[0], height: unitInfo.colliderParams[1] };
+                const size = { width: 0, height: 0 };
                 const params: UnitParams = {
                     id: unitId,
                     name: unitInfo.desc,
@@ -59,8 +61,9 @@ class GNSXEndAbilitySpec extends AbilitySpec {
                     penetrateCount: Number.MAX_SAFE_INTEGER,
                     reboundCount: Number.MAX_SAFE_INTEGER,
                 }
-                const bullet = UnitFactory.createBullet(this.Owner, params, { duration: 0.5, period: Number.MAX_SAFE_INTEGER, delate: 0 }, false);
-                this.boom(bullet);
+                const bullet = UnitFactory.createBullet(this.Owner, params, { duration: triggerGeData.unitParams[0] / 1000, period: triggerGeData.unitParams[1] ? triggerGeData.unitParams[1] / 1000 : Number.MAX_SAFE_INTEGER, delate: 0 }, false);
+                // this.boom(bullet);
+                this.transition(bullet);
             });
         });
         // 后续监听
@@ -72,17 +75,41 @@ class GNSXEndAbilitySpec extends AbilitySpec {
                 this.Owner.ApplyGameplayEffectTo(arg.params[0] ? target.asc : this.Owner, GEffectLib.GameplayEffectMap[arg.geId].SharedInstance, undefined, { unit: self });
             }, this);
         });
+
+        FightEventMgr.Instance.Listen([`${FightEventList.TRIGGER_PERIOD}-${unitId}`], (key, msgdata: any) => {
+            const self: UnitBullet = msgdata.self;
+            const target: UnitType = msgdata.target;
+            if (self.asc !== this.Owner) return;
+            MonsterMgr.Instance.monsterList.forEach(monster => {
+                if (ColliderMgr.Instance.isColliding(self.colliderComponent.collider, monster.colliderComponent.collider)) {
+                    self.colliderComponent.onTriggerEnter(monster);
+                }
+            });
+        }, this);
     }
 
-    // 爆炸效果
-    private boom(boom: UnitType) {
-        MonsterMgr.Instance.monsterList.forEach(monster => {
-            if (ColliderMgr.Instance.isColliding(boom.colliderComponent.collider, monster.colliderComponent.collider)) {
-                boom.colliderComponent.onTriggerEnter(monster);
-                monster.colliderComponent.onTriggerEnter(boom);
-            }
-        });
+    transition(bullet: UnitBullet) {
+        const triggerGeData = TriggerGeList[this.Ability.CumsomParams[0][1]];
+        const unitId = this.Ability.CumsomParams[0][0];
+        const unitInfo = UnitLists[unitId];
+        let timer = 0;
+        let time = triggerGeData.unitParams[2] / 1000;
+        bullet.moveComponent.addMoveCallBack((dt: number) => {
+            if (timer >= time) return;
+            timer += dt;
+            bullet.size = { width: timer / time * unitInfo.colliderParams[0], height: timer / time * unitInfo.colliderParams[1] }
+        })
     }
+
+    // // 爆炸效果
+    // private boom(boom: UnitType) {
+    //     MonsterMgr.Instance.monsterList.forEach(monster => {
+    //         if (ColliderMgr.Instance.isColliding(boom.colliderComponent.collider, monster.colliderComponent.collider)) {
+    //             boom.colliderComponent.onTriggerEnter(monster);
+    //             monster.colliderComponent.onTriggerEnter(boom);
+    //         }
+    //     });
+    // }
     public ActivateAbility(): void {
     }
     public CancelAbility(): void {

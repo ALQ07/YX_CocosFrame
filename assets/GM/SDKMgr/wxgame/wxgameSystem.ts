@@ -84,7 +84,9 @@ export class wxgameSystem implements ISystem {
             console.log(ret);
         })
     }
-
+    GetNotchHeight(): number {
+        return 0;
+    }
     CheckUpdate(cb: (ret: eCheckUpdateResult) => void) {
         const updateManager = wx["getUpdateManager"]();
 

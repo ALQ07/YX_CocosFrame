@@ -19,11 +19,10 @@ import { GBDNormalAbility } from "../GASAbilities/GBD/GBDNormalAbility";
 import { GBDSplitAbility } from "../GASAbilities/GBD/GBDSplitAbility";
 import { JHDBDNormalAbility } from "../GASAbilities/GBD/JHDBDNormalAbility";
 import { JHDBDSplitAbility } from "../GASAbilities/GBD/JHDBDSplitAbility";
+import { StayAbility } from "../GASAbilities/Common/StayAbility";
 import { DCCCNormalAbility } from "../GASAbilities/DCCC/DCCCNormalAbility";
 import { AreaSelectAbility } from "../GASAbilities/Common/AreaSelectAbility";
-import { StayAbility } from "../GASAbilities/Common/StayAbility";
 import { DCCCSplitAbility } from "../GASAbilities/DCCC/DCCCSplitAbility";
-import { TargetShootAbility } from "../GASAbilities/Common/TargetShootAbility";
 import { CDReductionAbility } from "../GASAbilities/Common/CDReductionAbility";
 import { ZJCNormalAbility } from "../GASAbilities/ZJC/ZJCNormalAbility";
 import { FullTankAbility } from "../GASAbilities/ZJC/FullTankAbility";
@@ -53,6 +52,7 @@ import { RYDSplitAfterDeadAbility } from "../GASAbilities/RYD/RYDSplitAfterDeadA
 import { WRJNormalAbility } from "../GASAbilities/WRJ/WRJNormalAbility";
 import { XZLRNormalAbility } from "../GASAbilities/WRJ/XZLRNormalAbility";
 import { QRNormalAbility } from "../GASAbilities/WRJ/QRNormalAbility";
+import { TargetShootAbility } from "../GASAbilities/Common/TargetShootAbility";
 import { DCCCExtraAbility } from "../GASAbilities/DCCC/DCCCExtraAbility";
 import { DCCCYQDZAfterHitAbility } from "../GASAbilities/DCCC/DCCCYQDZAfterHitAbility";
 import { ZJCShootListenerAbility } from "../GASAbilities/ZJC/ZJCShootListenerAbility";
@@ -67,12 +67,21 @@ import { EmptyAbility } from "../GASAbilities/Common/EmptyAbility";
 import { ZDeflectBulletAbility } from "../GASAbilities/Zombie/ZDeflectBulletAbility";
 import { ZMechanicalAttackAbility } from "../GASAbilities/Zombie/ZMechanicalAttackAbility";
 import { ZLongAttackAbility } from "../GASAbilities/Zombie/ZLongAttackAbility";
+import { ZombieGrantedAbility } from "../GASAbilities/Common/ZombieGrantedAbility";
+import { ZHpRaisedAbility } from "../GASAbilities/Zombie/ZHpRaisedAbility";
 import { SoldierAbility } from "../GASAbilities/Soldier/SoldierAbility";
 import { SwordmanAttackAbility } from "../GASAbilities/Soldier/SwordmanAttackAbility";
 import { ArcherAttackAbility } from "../GASAbilities/Soldier/ArcherAttackAbility";
 import { PriestAttackAbility } from "../GASAbilities/Soldier/PriestAttackAbility";
 import { SoldierAttrIncreasedAbility } from "../GASAbilities/Soldier/SoldierAttrIncreasedAbility";
 import { SoldierComeBackAbility } from "../GASAbilities/Soldier/SoldierComeBackAbility";
+import { GlobeAbility1 } from "../GASAbilities/Globe/GlobeAbility1";
+import { GlobeAbility2 } from "../GASAbilities/Globe/GlobeAbility2";
+import { GlobeAbility3 } from "../GASAbilities/Globe/GlobeAbility3";
+import { CharacterAbility1 } from "../GASAbilities/Character/CharacterAbility1";
+import { CharacterAbility2 } from "../GASAbilities/Character/CharacterAbility2";
+import { CharacterAbility3 } from "../GASAbilities/Character/CharacterAbility3";
+import { CharacterAbility4 } from "../GASAbilities/Character/CharacterAbility4";
 
 type AbilityClassType = Function;
 
@@ -164,12 +173,12 @@ export class GAbilityLib {
         },
         AbilityClassType: GunShootAbility
     };
-    public static GunAfterHitBoomAbility: AbilityInfo = {
-        Name: "GunAfterHitBoomAbility",
+    public static BulletBoomAbility: AbilityInfo = {
+        Name: "BulletBoomAbility",
         Asset: {
             Description: `子弹命中爆炸`,
             AbilityPath: "GASAbilities/Common/BoomAbility",
-            UniqueName: "GunAfterHitBoomAbility",
+            UniqueName: "BulletBoomAbility",
             Cost: undefined,
             Cooldown: undefined,
             CooldownTime: 0,
@@ -184,12 +193,12 @@ export class GAbilityLib {
         },
         AbilityClassType: BoomAbility
     };
-    public static GunAfterHitSplitAbility: AbilityInfo = {
-        Name: "GunAfterHitSplitAbility",
+    public static BulletTwoSplitAbility: AbilityInfo = {
+        Name: "BulletTwoSplitAbility",
         Asset: {
-            Description: `子弹分裂`,
+            Description: `子弹2分裂`,
             AbilityPath: "GASAbilities/GunShoot/BulletSplitAbility",
-            UniqueName: "GunAfterHitSplitAbility",
+            UniqueName: "BulletTwoSplitAbility",
             Cost: undefined,
             Cooldown: undefined,
             CooldownTime: 0,
@@ -243,6 +252,86 @@ export class GAbilityLib {
             AbilityType: () => BulletSplitAbility,
         },
         AbilityClassType: BulletSplitAbility
+    };
+    public static BulletFourSplitAbility: AbilityInfo = {
+        Name: "BulletFourSplitAbility",
+        Asset: {
+            Description: `子弹4分裂`,
+            AbilityPath: "GASAbilities/GunShoot/BulletSplitAbility",
+            UniqueName: "BulletFourSplitAbility",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [ GTagLib.TagMapById[32] ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[29,27,0]],
+            AbilityType: () => BulletSplitAbility,
+        },
+        AbilityClassType: BulletSplitAbility
+    };
+    public static GunShootIceAbility: AbilityInfo = {
+        Name: "GunShootIceAbility",
+        Asset: {
+            Description: `射击冰冻子弹能力`,
+            AbilityPath: "GASAbilities/GunShoot/GunShootAbility",
+            UniqueName: "GunShootIceAbility",
+            Cost: 200001,
+            Cooldown: 100001,
+            CooldownTime: -1,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[24,29,0]],
+            AbilityType: () => GunShootAbility,
+        },
+        AbilityClassType: GunShootAbility
+    };
+    public static GunShootFlameAbility: AbilityInfo = {
+        Name: "GunShootFlameAbility",
+        Asset: {
+            Description: `射击火焰子弹能力`,
+            AbilityPath: "GASAbilities/GunShoot/GunShootAbility",
+            UniqueName: "GunShootFlameAbility",
+            Cost: 200001,
+            Cooldown: 100001,
+            CooldownTime: -1,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[25,30,0]],
+            AbilityType: () => GunShootAbility,
+        },
+        AbilityClassType: GunShootAbility
+    };
+    public static GunShootEmAbility: AbilityInfo = {
+        Name: "GunShootEmAbility",
+        Asset: {
+            Description: `射击电磁子弹能力`,
+            AbilityPath: "GASAbilities/GunShoot/GunShootAbility",
+            UniqueName: "GunShootEmAbility",
+            Cost: 200001,
+            Cooldown: 100001,
+            CooldownTime: -1,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[26,31,0]],
+            AbilityType: () => GunShootAbility,
+        },
+        AbilityClassType: GunShootAbility
     };
     public static WYD_NormalAbility: AbilityInfo = {
         Name: "WYD_NormalAbility",
@@ -679,7 +768,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[2001,2009,0]],
+            CumsomParams: [[2004,2009,0]],
             AbilityType: () => JHDBDSplitAbility,
         },
         AbilityClassType: JHDBDSplitAbility
@@ -768,7 +857,7 @@ export class GAbilityLib {
         Name: "GBD_SJAbility4",
         Asset: {
             Description: `干冰弹首次命中怪物时，释放1个无强化的【冰暴发生器】`,
-            AbilityPath: "GASAbilities/Common/EventAbility",
+            AbilityPath: "GASAbilities/Common/StayAbility",
             UniqueName: "GBD_SJAbility4",
             Cost: undefined,
             Cooldown: undefined,
@@ -780,9 +869,9 @@ export class GAbilityLib {
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
             CumsomParams: [[7001,2017,0]],
-            AbilityType: () => EventAbility,
+            AbilityType: () => StayAbility,
         },
-        AbilityClassType: EventAbility
+        AbilityClassType: StayAbility
     };
     public static GBD_SJAbility5: AbilityInfo = {
         Name: "GBD_SJAbility5",
@@ -859,7 +948,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[3002,3002,0]],
+            CumsomParams: [[3002,3002,0,0,1]],
             AbilityType: () => BoomAbility,
         },
         AbilityClassType: BoomAbility
@@ -867,7 +956,7 @@ export class GAbilityLib {
     public static DCCC_AfterHitBoomAbility2: AbilityInfo = {
         Name: "DCCC_AfterHitBoomAbility2",
         Asset: {
-            Description: `电磁穿刺溅射能力（大范围）`,
+            Description: `电磁穿刺爆炸`,
             AbilityPath: "GASAbilities/Common/BoomAbility",
             UniqueName: "DCCC_AfterHitBoomAbility2",
             Cost: undefined,
@@ -879,7 +968,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[3003,3003,0]],
+            CumsomParams: [[3003,3003,0,0,1]],
             AbilityType: () => BoomAbility,
         },
         AbilityClassType: BoomAbility
@@ -907,7 +996,7 @@ export class GAbilityLib {
     public static DCCC_AfterKillZCSFAbility: AbilityInfo = {
         Name: "DCCC_AfterKillZCSFAbility",
         Asset: {
-            Description: `杀死怪物时在小范围内再释放1次单体电磁穿刺`,
+            Description: `电磁追捕直击`,
             AbilityPath: "GASAbilities/Common/AreaSelectAbility",
             UniqueName: "DCCC_AfterKillZCSFAbility",
             Cost: undefined,
@@ -1008,7 +1097,7 @@ export class GAbilityLib {
         Name: "DCCC_SJ2",
         Asset: {
             Description: `[电磁爆冰]电磁穿刺命中冰冻敌人，会打破冰冻井散发4颗冰冻子弹`,
-            AbilityPath: "GASAbilities/Common/TargetShootAbility",
+            AbilityPath: "GASAbilities/DCCC/DCCCSplitAbility",
             UniqueName: "DCCC_SJ2",
             Cost: undefined,
             Cooldown: undefined,
@@ -1020,14 +1109,14 @@ export class GAbilityLib {
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
             CumsomParams: [[24,3009,0]],
-            AbilityType: () => TargetShootAbility,
+            AbilityType: () => DCCCSplitAbility,
         },
-        AbilityClassType: TargetShootAbility
+        AbilityClassType: DCCCSplitAbility
     };
     public static DCCC_SJ3: AbilityInfo = {
         Name: "DCCC_SJ3",
         Asset: {
-            Description: `电磁穿刺伤害额外触发一次`,
+            Description: `电磁穿刺溅射伤害额外触发一次`,
             AbilityPath: "GASAbilities/Common/EventAbility",
             UniqueName: "DCCC_SJ3",
             Cost: undefined,
@@ -1063,6 +1152,26 @@ export class GAbilityLib {
             AbilityType: () => CDReductionAbility,
         },
         AbilityClassType: CDReductionAbility
+    };
+    public static DCCC_AfterKillZCSFAbility2: AbilityInfo = {
+        Name: "DCCC_AfterKillZCSFAbility2",
+        Asset: {
+            Description: `电磁追捕溅射`,
+            AbilityPath: "GASAbilities/Common/BoomAbility",
+            UniqueName: "DCCC_AfterKillZCSFAbility2",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[3010,3013,0,0,1]],
+            AbilityType: () => BoomAbility,
+        },
+        AbilityClassType: BoomAbility
     };
     public static ZJC_NormalAbility: AbilityInfo = {
         Name: "ZJC_NormalAbility",
@@ -1299,7 +1408,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[4005,4005,0]],
+            CumsomParams: [[4009,4005,0]],
             AbilityType: () => FullTankAbility,
         },
         AbilityClassType: FullTankAbility
@@ -1639,7 +1748,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[5005,5001,0]],
+            CumsomParams: [[5005,5001,0,1]],
             AbilityType: () => GNSXNormalAbility,
         },
         AbilityClassType: GNSXNormalAbility
@@ -1659,7 +1768,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[5006,5005,0]],
+            CumsomParams: [[5006,5005,0,1]],
             AbilityType: () => GNSXNormalAbility,
         },
         AbilityClassType: GNSXNormalAbility
@@ -1888,7 +1997,7 @@ export class GAbilityLib {
         Name: "ZDJG_ZBSXAbility",
         Asset: {
             Description: `制导激光结束时在结束位置追加嗞嘣射线，造成一次伤害`,
-            AbilityPath: "GASAbilities/Common/EventAbility",
+            AbilityPath: "GASAbilities/GNSX/GNSXEndAbility",
             UniqueName: "ZDJG_ZBSXAbility",
             Cost: undefined,
             Cooldown: undefined,
@@ -1900,9 +2009,9 @@ export class GAbilityLib {
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
             CumsomParams: [[6006,6010,0]],
-            AbilityType: () => EventAbility,
+            AbilityType: () => GNSXEndAbility,
         },
-        AbilityClassType: EventAbility
+        AbilityClassType: GNSXEndAbility
     };
     public static BBFSQ_NormalAbility2: AbilityInfo = {
         Name: "BBFSQ_NormalAbility2",
@@ -2264,6 +2373,26 @@ export class GAbilityLib {
         },
         AbilityClassType: EventAbility
     };
+    public static YQDZ_AfterHitAbility3: AbilityInfo = {
+        Name: "YQDZ_AfterHitAbility3",
+        Asset: {
+            Description: `宝石-跃迁电子在命中怪物时有10%的概率从怪物位置释放一条无强化的跃迁电子`,
+            AbilityPath: "GASAbilities/YQDZ/YQDZSplitAbility",
+            UniqueName: "YQDZ_AfterHitAbility3",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[8006,8014,0]],
+            AbilityType: () => YQDZSplitAbility,
+        },
+        AbilityClassType: YQDZSplitAbility
+    };
     public static XFJN_NormalAbility: AbilityInfo = {
         Name: "XFJN_NormalAbility",
         Asset: {
@@ -2338,7 +2467,7 @@ export class GAbilityLib {
             BlockAbilityTags: [  ],
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
-            ActivationBlockedTags: [  ],
+            ActivationBlockedTags: [ GTagLib.TagMapById[506] ],
             CumsomParams: [[0,9004,0]],
             AbilityType: () => BackAbility,
         },
@@ -2397,7 +2526,7 @@ export class GAbilityLib {
             CancelAbilityTags: [  ],
             BlockAbilityTags: [  ],
             ActivationOwnedTags: [  ],
-            ActivationRequiredTags: [  ],
+            ActivationRequiredTags: [ GTagLib.TagMapById[506] ],
             ActivationBlockedTags: [  ],
             CumsomParams: [[0,9006,0]],
             AbilityType: () => BackAbility,
@@ -2699,7 +2828,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[10002,10014,0,0,1]],
+            CumsomParams: [[10006,10014,0,0,1]],
             AbilityType: () => EventAbility,
         },
         AbilityClassType: EventAbility
@@ -2879,7 +3008,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[0,11013,0]],
+            CumsomParams: [[0,11006,0]],
             AbilityType: () => EventAbility,
         },
         AbilityClassType: EventAbility
@@ -2947,7 +3076,7 @@ export class GAbilityLib {
     public static YSQR_BoomBackAbility3: AbilityInfo = {
         Name: "YSQR_BoomBackAbility3",
         Asset: {
-            Description: `YSQR_旋风牵引`,
+            Description: `YSQR_小牵引`,
             AbilityPath: "GASAbilities/Common/BackAbility",
             UniqueName: "YSQR_BoomBackAbility3",
             Cost: undefined,
@@ -4109,7 +4238,7 @@ export class GAbilityLib {
         Name: "BS_ZJCAbility6",
         Asset: {
             Description: `装甲车每击杀1只怪冷却缩减2%，冷却缩减上限10%`,
-            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            AbilityPath: "GASAbilities/Common/EventAbility",
             UniqueName: "BS_ZJCAbility6",
             Cost: undefined,
             Cooldown: undefined,
@@ -4121,9 +4250,9 @@ export class GAbilityLib {
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
             CumsomParams: [[0,23001,0]],
-            AbilityType: () => CDReductionAbility,
+            AbilityType: () => EventAbility,
         },
-        AbilityClassType: CDReductionAbility
+        AbilityClassType: EventAbility
     };
     public static BS_KTHZAbility1: AbilityInfo = {
         Name: "BS_KTHZAbility1",
@@ -5160,7 +5289,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[1091005,30001,0]],
+            CumsomParams: [[70102,30001,0]],
             AbilityType: () => ZCallZombieAbility,
         },
         AbilityClassType: ZCallZombieAbility
@@ -5240,7 +5369,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[1091005,30005,0]],
+            CumsomParams: [[70201,30005,0]],
             AbilityType: () => ZCallZombieAbility,
         },
         AbilityClassType: ZCallZombieAbility
@@ -5280,7 +5409,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[1091006,30007,0]],
+            CumsomParams: [[70201,30007,0]],
             AbilityType: () => ZCallZombieAbility,
         },
         AbilityClassType: ZCallZombieAbility
@@ -5300,7 +5429,7 @@ export class GAbilityLib {
             ActivationOwnedTags: [  ],
             ActivationRequiredTags: [  ],
             ActivationBlockedTags: [  ],
-            CumsomParams: [[1091006,30008,0]],
+            CumsomParams: [[70201,30008,0]],
             AbilityType: () => ZCallZombieAbility,
         },
         AbilityClassType: ZCallZombieAbility
@@ -5308,7 +5437,7 @@ export class GAbilityLib {
     public static Monster_Ability9: AbilityInfo = {
         Name: "Monster_Ability9",
         Asset: {
-            Description: `生命低于10%时将获得3秒[无敌]与[爆发移速]效果`,
+            Description: `生命低于20%时将获得6秒[无敌]与[爆发移速]效果`,
             AbilityPath: "GASAbilities/Common/EventAbility",
             UniqueName: "Monster_Ability9",
             Cost: undefined,
@@ -5505,6 +5634,46 @@ export class GAbilityLib {
         },
         AbilityClassType: EmptyAbility
     };
+    public static Monster_Ability17: AbilityInfo = {
+        Name: "Monster_Ability17",
+        Asset: {
+            Description: `受击回血间隔`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "Monster_Ability17",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30020,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static Monster_Ability18: AbilityInfo = {
+        Name: "Monster_Ability18",
+        Asset: {
+            Description: `生命低于50%时将获得6秒[无敌]与[爆发移速]效果`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "Monster_Ability18",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30021,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
     public static Monster_Ability101: AbilityInfo = {
         Name: "Monster_Ability101",
         Asset: {
@@ -5624,6 +5793,446 @@ export class GAbilityLib {
             AbilityType: () => ZLongAttackAbility,
         },
         AbilityClassType: ZLongAttackAbility
+    };
+    public static AbyssMonster_Ability201: AbilityInfo = {
+        Name: "AbyssMonster_Ability201",
+        Asset: {
+            Description: `生命值首次低于30%后，提高20%移动速度`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability201",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30201,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability202: AbilityInfo = {
+        Name: "AbyssMonster_Ability202",
+        Asset: {
+            Description: `生命值首次低于30%后，提高30%移动速度`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability202",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30202,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability203: AbilityInfo = {
+        Name: "AbyssMonster_Ability203",
+        Asset: {
+            Description: `生命值首次低于30%后，提高40%移动速度`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability203",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30203,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability204: AbilityInfo = {
+        Name: "AbyssMonster_Ability204",
+        Asset: {
+            Description: `生命值首次低于30%时会进入深度冻结状态3秒，持续时间内免疫伤害`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability204",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30204,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability205: AbilityInfo = {
+        Name: "AbyssMonster_Ability205",
+        Asset: {
+            Description: `生命值首次低于50%时会进入深度冻结状态6秒，持续时间内免疫伤害`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability205",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30205,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability206: AbilityInfo = {
+        Name: "AbyssMonster_Ability206",
+        Asset: {
+            Description: `生命值首次低于70%时会进入深度冻结状态9秒，持续时间内免疫伤害`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability206",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30206,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability207: AbilityInfo = {
+        Name: "AbyssMonster_Ability207",
+        Asset: {
+            Description: `死亡后有20%概率为周围鬼怪生成1层护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "AbyssMonster_Ability207",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30207,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static AbyssMonster_Ability208: AbilityInfo = {
+        Name: "AbyssMonster_Ability208",
+        Asset: {
+            Description: `死亡后有30%概率为周围鬼怪生成1层护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "AbyssMonster_Ability208",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30208,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static AbyssMonster_Ability209: AbilityInfo = {
+        Name: "AbyssMonster_Ability209",
+        Asset: {
+            Description: `死亡后有40%概率为周围鬼怪生成1层护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "AbyssMonster_Ability209",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30209,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static AbyssMonster_Ability210: AbilityInfo = {
+        Name: "AbyssMonster_Ability210",
+        Asset: {
+            Description: `死亡后分裂出1个普通僵尸，僵尸继承单位20%血量`,
+            AbilityPath: "GASAbilities/Zombie/ZCallZombieAbility",
+            UniqueName: "AbyssMonster_Ability210",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70102,30210,0]],
+            AbilityType: () => ZCallZombieAbility,
+        },
+        AbilityClassType: ZCallZombieAbility
+    };
+    public static AbyssMonster_Ability211: AbilityInfo = {
+        Name: "AbyssMonster_Ability211",
+        Asset: {
+            Description: `死亡后分裂出1个普通僵尸，僵尸继承单位40%血量`,
+            AbilityPath: "GASAbilities/Zombie/ZCallZombieAbility",
+            UniqueName: "AbyssMonster_Ability211",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70102,30211,0]],
+            AbilityType: () => ZCallZombieAbility,
+        },
+        AbilityClassType: ZCallZombieAbility
+    };
+    public static AbyssMonster_Ability212: AbilityInfo = {
+        Name: "AbyssMonster_Ability212",
+        Asset: {
+            Description: `死亡后分裂出1个普通僵尸，僵尸继承单位60%血量`,
+            AbilityPath: "GASAbilities/Zombie/ZCallZombieAbility",
+            UniqueName: "AbyssMonster_Ability212",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70102,30212,0]],
+            AbilityType: () => ZCallZombieAbility,
+        },
+        AbilityClassType: ZCallZombieAbility
+    };
+    public static AbyssMonster_Ability213: AbilityInfo = {
+        Name: "AbyssMonster_Ability213",
+        Asset: {
+            Description: `生命值首次低于30%时会开始持续恢复生命值，每秒恢复最大生命值2%的血量`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability213",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30213,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability214: AbilityInfo = {
+        Name: "AbyssMonster_Ability214",
+        Asset: {
+            Description: `生命值首次低于50%时会开始持续恢复生命值，每秒恢复最大生命值4%的血量`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability214",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30214,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static AbyssMonster_Ability215: AbilityInfo = {
+        Name: "AbyssMonster_Ability215",
+        Asset: {
+            Description: `生命值首次低于70%时会开始持续恢复生命值，每秒恢复最大生命值6%的血量`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "AbyssMonster_Ability215",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30215,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static GlobalMonster_Ability301: AbilityInfo = {
+        Name: "GlobalMonster_Ability301",
+        Asset: {
+            Description: `每次受到伤害后，在5秒内受到伤害降低5%，可叠加10次`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "GlobalMonster_Ability301",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30216,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static GlobalMonster_Ability302: AbilityInfo = {
+        Name: "GlobalMonster_Ability302",
+        Asset: {
+            Description: `生命值首次低于50%后，提高50%移动速度`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "GlobalMonster_Ability302",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30217,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static GlobalMonster_Ability303: AbilityInfo = {
+        Name: "GlobalMonster_Ability303",
+        Asset: {
+            Description: `死亡后有为周围鬼怪生成6层护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "GlobalMonster_Ability303",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30218,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static GlobalMonster_Ability304: AbilityInfo = {
+        Name: "GlobalMonster_Ability304",
+        Asset: {
+            Description: `死亡生成一个墓碑`,
+            AbilityPath: "GASAbilities/Zombie/ZCallZombieAbility",
+            UniqueName: "GlobalMonster_Ability304",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70271,30219,0]],
+            AbilityType: () => ZCallZombieAbility,
+        },
+        AbilityClassType: ZCallZombieAbility
+    };
+    public static GlobalMonster_Ability305: AbilityInfo = {
+        Name: "GlobalMonster_Ability305",
+        Asset: {
+            Description: `本局怪物每1秒增加自身生命上限1%的生命值`,
+            AbilityPath: "GASAbilities/Zombie/ZHpRaisedAbility",
+            UniqueName: "GlobalMonster_Ability305",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30220,0]],
+            AbilityType: () => ZHpRaisedAbility,
+        },
+        AbilityClassType: ZHpRaisedAbility
+    };
+    public static GlobalMonster_Ability306: AbilityInfo = {
+        Name: "GlobalMonster_Ability306",
+        Asset: {
+            Description: `本局怪物死亡后可以复活1次，并恢复100%的生命值`,
+            AbilityPath: "GASAbilities/Zombie/ZCallZombieAbility",
+            UniqueName: "GlobalMonster_Ability306",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30221,0]],
+            AbilityType: () => ZCallZombieAbility,
+        },
+        AbilityClassType: ZCallZombieAbility
+    };
+    public static GlobalMonster_Ability307: AbilityInfo = {
+        Name: "GlobalMonster_Ability307",
+        Asset: {
+            Description: `本局怪物生命值首次低于20%时会进入[无敌]状态，持续3秒`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "GlobalMonster_Ability307",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,30222,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
     };
     public static Soldier_Create: AbilityInfo = {
         Name: "Soldier_Create",
@@ -6065,16 +6674,2080 @@ export class GAbilityLib {
         },
         AbilityClassType: EventAbility
     };
+    public static Wall_Ability12: AbilityInfo = {
+        Name: "Wall_Ability12",
+        Asset: {
+            Description: `每受到BossN次伤害将当前血量上限更新为当前血量`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "Wall_Ability12",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,40012,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static Abyss_Ability1: AbilityInfo = {
+        Name: "Abyss_Ability1",
+        Asset: {
+            Description: `本层鬼怪受到麻痹状态的持续时间降低50%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability1",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50000,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability2: AbilityInfo = {
+        Name: "Abyss_Ability2",
+        Asset: {
+            Description: `本层鬼怪受到麻痹状态的持续时间降低75%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability2",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50001,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability3: AbilityInfo = {
+        Name: "Abyss_Ability3",
+        Asset: {
+            Description: `本层鬼怪受到麻痹状态的持续时间降低100%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability3",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50002,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability4: AbilityInfo = {
+        Name: "Abyss_Ability4",
+        Asset: {
+            Description: `本层鬼怪受到燃烧状态的持续时间降低50%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability4",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50003,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability5: AbilityInfo = {
+        Name: "Abyss_Ability5",
+        Asset: {
+            Description: `本层鬼怪受到燃烧状态的持续时间降低75%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability5",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50004,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability6: AbilityInfo = {
+        Name: "Abyss_Ability6",
+        Asset: {
+            Description: `本层鬼怪受到燃烧状态的持续时间降低100%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability6",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50005,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability7: AbilityInfo = {
+        Name: "Abyss_Ability7",
+        Asset: {
+            Description: `本层鬼怪受到冰冻状态的持续时间降低50%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability7",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50006,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability8: AbilityInfo = {
+        Name: "Abyss_Ability8",
+        Asset: {
+            Description: `本层鬼怪受到冰冻状态的持续时间降低75%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability8",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50007,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability9: AbilityInfo = {
+        Name: "Abyss_Ability9",
+        Asset: {
+            Description: `本层鬼怪受到冰冻状态的持续时间降低100%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability9",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50008,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability10: AbilityInfo = {
+        Name: "Abyss_Ability10",
+        Asset: {
+            Description: `本层鬼怪受到眩晕状态的持续时间降低50%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability10",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50009,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability11: AbilityInfo = {
+        Name: "Abyss_Ability11",
+        Asset: {
+            Description: `本层鬼怪受到眩晕状态的持续时间降低75%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability11",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50010,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability12: AbilityInfo = {
+        Name: "Abyss_Ability12",
+        Asset: {
+            Description: `本层鬼怪受到眩晕状态的持续时间降低100%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability12",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50011,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability13: AbilityInfo = {
+        Name: "Abyss_Ability13",
+        Asset: {
+            Description: `本层鬼怪受到减速状态的持续时间降低50%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability13",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50012,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability14: AbilityInfo = {
+        Name: "Abyss_Ability14",
+        Asset: {
+            Description: `本层鬼怪受到减速状态的持续时间降低75%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability14",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50013,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability15: AbilityInfo = {
+        Name: "Abyss_Ability15",
+        Asset: {
+            Description: `本层鬼怪受到减速状态的持续时间降低100%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability15",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50014,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability16: AbilityInfo = {
+        Name: "Abyss_Ability16",
+        Asset: {
+            Description: `本层鬼怪难以击退`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability16",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50015,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability17: AbilityInfo = {
+        Name: "Abyss_Ability17",
+        Asset: {
+            Description: `本层鬼怪更难被击退`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability17",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50016,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability18: AbilityInfo = {
+        Name: "Abyss_Ability18",
+        Asset: {
+            Description: `本层鬼怪几乎无法击退`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability18",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50017,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability19: AbilityInfo = {
+        Name: "Abyss_Ability19",
+        Asset: {
+            Description: `本层鬼怪受到冰法术法伤害降低30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability19",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50018,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability20: AbilityInfo = {
+        Name: "Abyss_Ability20",
+        Asset: {
+            Description: `本层鬼怪受到冰法术法伤害降低60%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability20",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50019,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability21: AbilityInfo = {
+        Name: "Abyss_Ability21",
+        Asset: {
+            Description: `本层鬼怪受到冰法术法伤害降低90%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability21",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50020,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability22: AbilityInfo = {
+        Name: "Abyss_Ability22",
+        Asset: {
+            Description: `本层鬼怪受到火法术法伤害降低30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability22",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50021,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability23: AbilityInfo = {
+        Name: "Abyss_Ability23",
+        Asset: {
+            Description: `本层鬼怪受到火法术法伤害降低60%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability23",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50022,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability24: AbilityInfo = {
+        Name: "Abyss_Ability24",
+        Asset: {
+            Description: `本层鬼怪受到火法术法伤害降低90%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability24",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50023,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability25: AbilityInfo = {
+        Name: "Abyss_Ability25",
+        Asset: {
+            Description: `本层鬼怪受到风法术法伤害降低30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability25",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50024,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability26: AbilityInfo = {
+        Name: "Abyss_Ability26",
+        Asset: {
+            Description: `本层鬼怪受到风法术法伤害降低60%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability26",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50025,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability27: AbilityInfo = {
+        Name: "Abyss_Ability27",
+        Asset: {
+            Description: `本层鬼怪受到风法术法伤害降低90%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability27",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50026,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability28: AbilityInfo = {
+        Name: "Abyss_Ability28",
+        Asset: {
+            Description: `本层鬼怪受到物理术法伤害降低30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability28",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50027,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability29: AbilityInfo = {
+        Name: "Abyss_Ability29",
+        Asset: {
+            Description: `本层鬼怪受到物理术法伤害降低60%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability29",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50028,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability30: AbilityInfo = {
+        Name: "Abyss_Ability30",
+        Asset: {
+            Description: `本层鬼怪受到物理术法伤害降低90%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability30",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50029,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability31: AbilityInfo = {
+        Name: "Abyss_Ability31",
+        Asset: {
+            Description: `本层鬼怪受到能量术法伤害降低30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability31",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50030,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability32: AbilityInfo = {
+        Name: "Abyss_Ability32",
+        Asset: {
+            Description: `本层鬼怪受到能量术法伤害降低60%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability32",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50031,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability33: AbilityInfo = {
+        Name: "Abyss_Ability33",
+        Asset: {
+            Description: `本层鬼怪受到能量术法伤害降低90%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability33",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50032,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability34: AbilityInfo = {
+        Name: "Abyss_Ability34",
+        Asset: {
+            Description: `本层鬼怪获得10%闪避率`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability34",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50033,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability35: AbilityInfo = {
+        Name: "Abyss_Ability35",
+        Asset: {
+            Description: `本层鬼怪获得20%闪避率`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability35",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50034,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability36: AbilityInfo = {
+        Name: "Abyss_Ability36",
+        Asset: {
+            Description: `本层鬼怪获得30%闪避率`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability36",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50035,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability37: AbilityInfo = {
+        Name: "Abyss_Ability37",
+        Asset: {
+            Description: `本层鬼怪生命值首次低于30%后，提高20%移动速度`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability37",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50036,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability38: AbilityInfo = {
+        Name: "Abyss_Ability38",
+        Asset: {
+            Description: `本层鬼怪生命值首次低于30%后，提高30%移动速度`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability38",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50037,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability39: AbilityInfo = {
+        Name: "Abyss_Ability39",
+        Asset: {
+            Description: `本层鬼怪生命值首次低于30%后，提高40%移动速度`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability39",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50038,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability40: AbilityInfo = {
+        Name: "Abyss_Ability40",
+        Asset: {
+            Description: `本层鬼怪生命值首次低于30%时会进入深度冻结状态3秒，持续时间内免疫伤害`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability40",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50039,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability41: AbilityInfo = {
+        Name: "Abyss_Ability41",
+        Asset: {
+            Description: `本层鬼怪生命值首次低于50%时会进入深度冻结状态6秒，持续时间内免疫伤害`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability41",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50040,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability42: AbilityInfo = {
+        Name: "Abyss_Ability42",
+        Asset: {
+            Description: `本层鬼怪生命值首次低于70%时会进入深度冻结状态9秒，持续时间内免疫伤害`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability42",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50041,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability43: AbilityInfo = {
+        Name: "Abyss_Ability43",
+        Asset: {
+            Description: `本层鬼怪死亡后有20%概率为周围鬼怪生成1层护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability43",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50042,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability44: AbilityInfo = {
+        Name: "Abyss_Ability44",
+        Asset: {
+            Description: `本层鬼怪死亡后有30%概率为周围鬼怪生成1层护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability44",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50043,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability45: AbilityInfo = {
+        Name: "Abyss_Ability45",
+        Asset: {
+            Description: `本层鬼怪死亡后有40%概率为周围鬼怪生成1层护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability45",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50044,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability46: AbilityInfo = {
+        Name: "Abyss_Ability46",
+        Asset: {
+            Description: `本层鬼怪死亡后分裂出1个普通僵尸，僵尸继承单位20%血量`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability46",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50045,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability47: AbilityInfo = {
+        Name: "Abyss_Ability47",
+        Asset: {
+            Description: `本层鬼怪死亡后分裂出1个普通僵尸，僵尸继承单位40%血量`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability47",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50046,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability48: AbilityInfo = {
+        Name: "Abyss_Ability48",
+        Asset: {
+            Description: `本层鬼怪死亡后分裂出1个普通僵尸，僵尸继承单位60%血量`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability48",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50047,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability49: AbilityInfo = {
+        Name: "Abyss_Ability49",
+        Asset: {
+            Description: `本层怪物生命值首次低于30%时会开始持续恢复生命值，每秒恢复最大生命值2%的血量`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability49",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50048,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability50: AbilityInfo = {
+        Name: "Abyss_Ability50",
+        Asset: {
+            Description: `本层怪物生命值首次低于50%时会开始持续恢复生命值，每秒恢复最大生命值4%的血量`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability50",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50049,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Abyss_Ability51: AbilityInfo = {
+        Name: "Abyss_Ability51",
+        Asset: {
+            Description: `本层怪物生命值首次低于70%时会开始持续恢复生命值，每秒恢复最大生命值6%的血量`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Abyss_Ability51",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,50050,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability1: AbilityInfo = {
+        Name: "Globe_Ability1",
+        Asset: {
+            Description: `每10秒自动落下3颗冰陨石`,
+            AbilityPath: "GASAbilities/Globe/GlobeAbility1",
+            UniqueName: "Globe_Ability1",
+            Cost: undefined,
+            Cooldown: 300001,
+            CooldownTime: -1,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[60001,0,0]],
+            AbilityType: () => GlobeAbility1,
+        },
+        AbilityClassType: GlobeAbility1
+    };
+    public static Globe_Ability2: AbilityInfo = {
+        Name: "Globe_Ability2",
+        Asset: {
+            Description: `冰陨石轰炸能力`,
+            AbilityPath: "GASAbilities/Common/BoomAbility",
+            UniqueName: "Globe_Ability2",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[10003,51000,0,0,1]],
+            AbilityType: () => BoomAbility,
+        },
+        AbilityClassType: BoomAbility
+    };
+    public static Globe_Ability3: AbilityInfo = {
+        Name: "Globe_Ability3",
+        Asset: {
+            Description: `每杀死一个怪物恢复防线1%生命`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "Globe_Ability3",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51001,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static Globe_Ability4: AbilityInfo = {
+        Name: "Globe_Ability4",
+        Asset: {
+            Description: `本局冰系技能额外附带10秒无限叠加的[冻伤]效果`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "Globe_Ability4",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51002,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static Globe_Ability6: AbilityInfo = {
+        Name: "Globe_Ability6",
+        Asset: {
+            Description: `对怪物造成伤害后，有3%概率将其传送到随机位置`,
+            AbilityPath: "GASAbilities/Common/TeleportAbility",
+            UniqueName: "Globe_Ability6",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51004,0]],
+            AbilityType: () => TeleportAbility,
+        },
+        AbilityClassType: TeleportAbility
+    };
+    public static Globe_Ability8: AbilityInfo = {
+        Name: "Globe_Ability8",
+        Asset: {
+            Description: `枪械命中附带移动速度减少50%，持续1秒`,
+            AbilityPath: "GASAbilities/Common/EventAbility",
+            UniqueName: "Globe_Ability8",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51006,0]],
+            AbilityType: () => EventAbility,
+        },
+        AbilityClassType: EventAbility
+    };
+    public static Globe_Ability9: AbilityInfo = {
+        Name: "Globe_Ability9",
+        Asset: {
+            Description: `本局怪物每次受到伤害后，在5秒内受到伤害降低5%，可叠加10次`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability9",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51007,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability10: AbilityInfo = {
+        Name: "Globe_Ability10",
+        Asset: {
+            Description: `每1秒对防线造成造成生命上限1%伤害`,
+            AbilityPath: "GASAbilities/Common/EmptyAbility",
+            UniqueName: "Globe_Ability10",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51008,0]],
+            AbilityType: () => EmptyAbility,
+        },
+        AbilityClassType: EmptyAbility
+    };
+    public static Globe_Ability11: AbilityInfo = {
+        Name: "Globe_Ability11",
+        Asset: {
+            Description: `本局怪物免疫[火系技能]与[燃烧效果]`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability11",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51009,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability12: AbilityInfo = {
+        Name: "Globe_Ability12",
+        Asset: {
+            Description: `本局怪物[火系技能]伤害减免+30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability12",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51010,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability13: AbilityInfo = {
+        Name: "Globe_Ability13",
+        Asset: {
+            Description: `本局怪物[物理技能]伤害减免+30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability13",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51011,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability14: AbilityInfo = {
+        Name: "Globe_Ability14",
+        Asset: {
+            Description: `本局怪物[冰系技能]伤害减免+30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability14",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51012,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability15: AbilityInfo = {
+        Name: "Globe_Ability15",
+        Asset: {
+            Description: `本局怪物获得可以抵挡6次伤害的护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability15",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51013,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability16: AbilityInfo = {
+        Name: "Globe_Ability16",
+        Asset: {
+            Description: `本局怪物受到的单次伤害不超过自身生命5%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability16",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51014,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability17: AbilityInfo = {
+        Name: "Globe_Ability17",
+        Asset: {
+            Description: `本局怪物免疫[地面技能]`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability17",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51015,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability18: AbilityInfo = {
+        Name: "Globe_Ability18",
+        Asset: {
+            Description: `本局怪物生命值首次低于50%后，提高50%移动速度`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability18",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51016,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability19: AbilityInfo = {
+        Name: "Globe_Ability19",
+        Asset: {
+            Description: `本局怪物每1秒增加自身生命上限1%的生命值`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability19",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51017,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability20: AbilityInfo = {
+        Name: "Globe_Ability20",
+        Asset: {
+            Description: `防线减少50%来自怪物的远程攻击伤害`,
+            AbilityPath: "GASAbilities/Common/EmptyAbility",
+            UniqueName: "Globe_Ability20",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51018,0]],
+            AbilityType: () => EmptyAbility,
+        },
+        AbilityClassType: EmptyAbility
+    };
+    public static Globe_Ability21: AbilityInfo = {
+        Name: "Globe_Ability21",
+        Asset: {
+            Description: `本局怪物[冰系技能]伤害减免+30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability21",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51012,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability22: AbilityInfo = {
+        Name: "Globe_Ability22",
+        Asset: {
+            Description: `本局怪物死亡后产生一个[墓碑]`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability22",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51020,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability23: AbilityInfo = {
+        Name: "Globe_Ability23",
+        Asset: {
+            Description: `本局怪物获得[免疫控制]`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability23",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51021,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability25: AbilityInfo = {
+        Name: "Globe_Ability25",
+        Asset: {
+            Description: `进入关卡时产生一个永久存在的[旋风加农]`,
+            AbilityPath: "GASAbilities/Globe/GlobeAbility2",
+            UniqueName: "Globe_Ability25",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[9001,51023,0]],
+            AbilityType: () => GlobeAbility2,
+        },
+        AbilityClassType: GlobeAbility2
+    };
+    public static Globe_Ability26: AbilityInfo = {
+        Name: "Globe_Ability26",
+        Asset: {
+            Description: `释放温压弹时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability26",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51024,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability27: AbilityInfo = {
+        Name: "Globe_Ability27",
+        Asset: {
+            Description: `释放干冰弹时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability27",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51025,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability28: AbilityInfo = {
+        Name: "Globe_Ability28",
+        Asset: {
+            Description: `释放电磁穿刺时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability28",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51026,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability29: AbilityInfo = {
+        Name: "Globe_Ability29",
+        Asset: {
+            Description: `释放装甲车时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability29",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51027,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability30: AbilityInfo = {
+        Name: "Globe_Ability30",
+        Asset: {
+            Description: `释放高能射线时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability30",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51028,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability31: AbilityInfo = {
+        Name: "Globe_Ability31",
+        Asset: {
+            Description: `释放制导激光时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability31",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51029,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability32: AbilityInfo = {
+        Name: "Globe_Ability32",
+        Asset: {
+            Description: `释放冰暴发生器时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability32",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51030,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability33: AbilityInfo = {
+        Name: "Globe_Ability33",
+        Asset: {
+            Description: `释放跃迁电子时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability33",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51031,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability34: AbilityInfo = {
+        Name: "Globe_Ability34",
+        Asset: {
+            Description: `释放旋风时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability34",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51032,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability35: AbilityInfo = {
+        Name: "Globe_Ability35",
+        Asset: {
+            Description: `释放空投轰炸时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability35",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51033,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability36: AbilityInfo = {
+        Name: "Globe_Ability36",
+        Asset: {
+            Description: `释放压缩气刃时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability36",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51034,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability37: AbilityInfo = {
+        Name: "Globe_Ability37",
+        Asset: {
+            Description: `释放燃油弹时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability37",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51035,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability38: AbilityInfo = {
+        Name: "Globe_Ability38",
+        Asset: {
+            Description: `释放无人机冲击时有30%概率额外释放一次`,
+            AbilityPath: "GASAbilities/Common/CDReductionAbility",
+            UniqueName: "Globe_Ability38",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51036,0]],
+            AbilityType: () => CDReductionAbility,
+        },
+        AbilityClassType: CDReductionAbility
+    };
+    public static Globe_Ability39: AbilityInfo = {
+        Name: "Globe_Ability39",
+        Asset: {
+            Description: `本局怪物[火系技能]伤害减免+30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability39",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51037,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability40: AbilityInfo = {
+        Name: "Globe_Ability40",
+        Asset: {
+            Description: `本局怪物受到暴击时，减少50%伤害`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability40",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51038,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability41: AbilityInfo = {
+        Name: "Globe_Ability41",
+        Asset: {
+            Description: `每10秒对全场怪物造成生命上限10%伤害`,
+            AbilityPath: "GASAbilities/Globe/GlobeAbility3",
+            UniqueName: "Globe_Ability41",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51039,0]],
+            AbilityType: () => GlobeAbility3,
+        },
+        AbilityClassType: GlobeAbility3
+    };
+    public static Globe_Ability42: AbilityInfo = {
+        Name: "Globe_Ability42",
+        Asset: {
+            Description: `本局怪物50%闪避所有技能`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability42",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51040,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability43: AbilityInfo = {
+        Name: "Globe_Ability43",
+        Asset: {
+            Description: `本局怪物死亡后可以复活1次，并恢复100%的生命值`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability43",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51041,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability44: AbilityInfo = {
+        Name: "Globe_Ability44",
+        Asset: {
+            Description: `每30秒全场怪物将传送到随机位置`,
+            AbilityPath: "GASAbilities/Common/TeleportAbility",
+            UniqueName: "Globe_Ability44",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51043,0]],
+            AbilityType: () => TeleportAbility,
+        },
+        AbilityClassType: TeleportAbility
+    };
+    public static Globe_Ability45: AbilityInfo = {
+        Name: "Globe_Ability45",
+        Asset: {
+            Description: `死亡后为周围怪物产生抵挡6次伤害的护盾`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability45",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51042,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability46: AbilityInfo = {
+        Name: "Globe_Ability46",
+        Asset: {
+            Description: `本局怪物生命值首次低于20%时会进入[无敌]状态，持续3秒`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability46",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51044,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Globe_Ability47: AbilityInfo = {
+        Name: "Globe_Ability47",
+        Asset: {
+            Description: `本局怪物[风系技能]伤害减免+30%`,
+            AbilityPath: "GASAbilities/Common/ZombieGrantedAbility",
+            UniqueName: "Globe_Ability47",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: undefined,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[0,51045,0]],
+            AbilityType: () => ZombieGrantedAbility,
+        },
+        AbilityClassType: ZombieGrantedAbility
+    };
+    public static Character_Ability1: AbilityInfo = {
+        Name: "Character_Ability1",
+        Asset: {
+            Description: `雷霆万钧`,
+            AbilityPath: "GASAbilities/Character/CharacterAbility1",
+            UniqueName: "Character_Ability1",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70002,61001,0]],
+            AbilityType: () => CharacterAbility1,
+        },
+        AbilityClassType: CharacterAbility1
+    };
+    public static Character_Ability2: AbilityInfo = {
+        Name: "Character_Ability2",
+        Asset: {
+            Description: `暴风雪`,
+            AbilityPath: "GASAbilities/Character/CharacterAbility2",
+            UniqueName: "Character_Ability2",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70001,61002,0]],
+            AbilityType: () => CharacterAbility2,
+        },
+        AbilityClassType: CharacterAbility2
+    };
+    public static Character_Ability3: AbilityInfo = {
+        Name: "Character_Ability3",
+        Asset: {
+            Description: `温压序列`,
+            AbilityPath: "GASAbilities/Character/CharacterAbility3",
+            UniqueName: "Character_Ability3",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70003,61003,0]],
+            AbilityType: () => CharacterAbility3,
+        },
+        AbilityClassType: CharacterAbility3
+    };
+    public static Character_Ability4: AbilityInfo = {
+        Name: "Character_Ability4",
+        Asset: {
+            Description: `扫荡激光`,
+            AbilityPath: "GASAbilities/Character/CharacterAbility4",
+            UniqueName: "Character_Ability4",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70004,61004,0]],
+            AbilityType: () => CharacterAbility4,
+        },
+        AbilityClassType: CharacterAbility4
+    };
+    public static SkinEffect1: AbilityInfo = {
+        Name: "SkinEffect1",
+        Asset: {
+            Description: `温压弹每命中12次，并列释放3波温压弹`,
+            AbilityPath: "GASAbilities/Character/CharacterAbility3",
+            UniqueName: "SkinEffect1",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70003,62001,0]],
+            AbilityType: () => CharacterAbility3,
+        },
+        AbilityClassType: CharacterAbility3
+    };
+    public static SkinEffect2: AbilityInfo = {
+        Name: "SkinEffect2",
+        Asset: {
+            Description: `干冰弹每命中32次，释放冰风暴Ⅲ`,
+            AbilityPath: "GASAbilities/Character/CharacterAbility2",
+            UniqueName: "SkinEffect2",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70001,62002,0]],
+            AbilityType: () => CharacterAbility2,
+        },
+        AbilityClassType: CharacterAbility2
+    };
+    public static SkinEffect3: AbilityInfo = {
+        Name: "SkinEffect3",
+        Asset: {
+            Description: `电磁穿刺每命中12次后，会释放一次雷霆万钧Ⅲ`,
+            AbilityPath: "GASAbilities/Character/CharacterAbility1",
+            UniqueName: "SkinEffect3",
+            Cost: undefined,
+            Cooldown: undefined,
+            CooldownTime: 0,
+            AssetTags: [  ],
+            CancelAbilityTags: [  ],
+            BlockAbilityTags: [  ],
+            ActivationOwnedTags: [  ],
+            ActivationRequiredTags: [  ],
+            ActivationBlockedTags: [  ],
+            CumsomParams: [[70002,62003,0]],
+            AbilityType: () => CharacterAbility1,
+        },
+        AbilityClassType: CharacterAbility1
+    };
 
     public static AbilityMap: { [key: string]: AbilityInfo } = {
         "GunShootNormalAbility": GAbilityLib.GunShootNormalAbility,
         "GunShootIceAbility": GAbilityLib.GunShootIceAbility,
         "GunShootFlameAbility": GAbilityLib.GunShootFlameAbility,
         "GunShootEmAbility": GAbilityLib.GunShootEmAbility,
-        "GunAfterHitBoomAbility": GAbilityLib.GunAfterHitBoomAbility,
-        "GunAfterHitSplitAbility": GAbilityLib.GunAfterHitSplitAbility,
+        "BulletBoomAbility": GAbilityLib.BulletBoomAbility,
+        "BulletTwoSplitAbility": GAbilityLib.BulletTwoSplitAbility,
         "GunSpearAfterHitBoomAbility": GAbilityLib.GunSpearAfterHitBoomAbility,
         "GunAfterHitSplitIceAbility": GAbilityLib.GunAfterHitSplitIceAbility,
+        "BulletFourSplitAbility": GAbilityLib.BulletFourSplitAbility,
+        "GunShootIceAbility": GAbilityLib.GunShootIceAbility,
+        "GunShootFlameAbility": GAbilityLib.GunShootFlameAbility,
+        "GunShootEmAbility": GAbilityLib.GunShootEmAbility,
         "WYD_NormalAbility": GAbilityLib.WYD_NormalAbility,
         "WYD_AfterHitBoomAbility": GAbilityLib.WYD_AfterHitBoomAbility,
         "WYD_AfterHitSplitAbility": GAbilityLib.WYD_AfterHitSplitAbility,
@@ -6116,6 +8789,7 @@ export class GAbilityLib {
         "DCCC_SJ2": GAbilityLib.DCCC_SJ2,
         "DCCC_SJ3": GAbilityLib.DCCC_SJ3,
         "DCCC_SJ4": GAbilityLib.DCCC_SJ4,
+        "DCCC_AfterKillZCSFAbility2": GAbilityLib.DCCC_AfterKillZCSFAbility2,
         "ZJC_NormalAbility": GAbilityLib.ZJC_NormalAbility,
         "ZJC_JianSuExtendAbility1": GAbilityLib.ZJC_JianSuExtendAbility1,
         "ZJC_JianSuExtendAbility2": GAbilityLib.ZJC_JianSuExtendAbility2,
@@ -6176,6 +8850,7 @@ export class GAbilityLib {
         "YQDZ_XYZSAbility": GAbilityLib.YQDZ_XYZSAbility,
         "YQDZ_YQAbility": GAbilityLib.YQDZ_YQAbility,
         "YQDZ_TSZSAbility": GAbilityLib.YQDZ_TSZSAbility,
+        "YQDZ_AfterHitAbility3": GAbilityLib.YQDZ_AfterHitAbility3,
         "XFJN_NormalAbility": GAbilityLib.XFJN_NormalAbility,
         "XFJN_EndHitSplitAbility": GAbilityLib.XFJN_EndHitSplitAbility,
         "SDJN_NormalAbility": GAbilityLib.SDJN_NormalAbility,
@@ -6338,12 +9013,36 @@ export class GAbilityLib {
         "Monster_Ability15": GAbilityLib.Monster_Ability15,
         "Monster_Attack4": GAbilityLib.Monster_Attack4,
         "Monster_Ability16": GAbilityLib.Monster_Ability16,
+        "Monster_Ability17": GAbilityLib.Monster_Ability17,
+        "Monster_Ability18": GAbilityLib.Monster_Ability18,
         "Monster_Ability101": GAbilityLib.Monster_Ability101,
         "Monster_Ability102": GAbilityLib.Monster_Ability102,
         "Monster_Ability103": GAbilityLib.Monster_Ability103,
         "Monster_Ability104": GAbilityLib.Monster_Ability104,
         "Monster_Ability105": GAbilityLib.Monster_Ability105,
         "Monster_Ability106": GAbilityLib.Monster_Ability106,
+        "AbyssMonster_Ability201": GAbilityLib.AbyssMonster_Ability201,
+        "AbyssMonster_Ability202": GAbilityLib.AbyssMonster_Ability202,
+        "AbyssMonster_Ability203": GAbilityLib.AbyssMonster_Ability203,
+        "AbyssMonster_Ability204": GAbilityLib.AbyssMonster_Ability204,
+        "AbyssMonster_Ability205": GAbilityLib.AbyssMonster_Ability205,
+        "AbyssMonster_Ability206": GAbilityLib.AbyssMonster_Ability206,
+        "AbyssMonster_Ability207": GAbilityLib.AbyssMonster_Ability207,
+        "AbyssMonster_Ability208": GAbilityLib.AbyssMonster_Ability208,
+        "AbyssMonster_Ability209": GAbilityLib.AbyssMonster_Ability209,
+        "AbyssMonster_Ability210": GAbilityLib.AbyssMonster_Ability210,
+        "AbyssMonster_Ability211": GAbilityLib.AbyssMonster_Ability211,
+        "AbyssMonster_Ability212": GAbilityLib.AbyssMonster_Ability212,
+        "AbyssMonster_Ability213": GAbilityLib.AbyssMonster_Ability213,
+        "AbyssMonster_Ability214": GAbilityLib.AbyssMonster_Ability214,
+        "AbyssMonster_Ability215": GAbilityLib.AbyssMonster_Ability215,
+        "GlobalMonster_Ability301": GAbilityLib.GlobalMonster_Ability301,
+        "GlobalMonster_Ability302": GAbilityLib.GlobalMonster_Ability302,
+        "GlobalMonster_Ability303": GAbilityLib.GlobalMonster_Ability303,
+        "GlobalMonster_Ability304": GAbilityLib.GlobalMonster_Ability304,
+        "GlobalMonster_Ability305": GAbilityLib.GlobalMonster_Ability305,
+        "GlobalMonster_Ability306": GAbilityLib.GlobalMonster_Ability306,
+        "GlobalMonster_Ability307": GAbilityLib.GlobalMonster_Ability307,
         "Soldier_Create": GAbilityLib.Soldier_Create,
         "JianBin_Attack": GAbilityLib.JianBin_Attack,
         "GongJianShou_Attack": GAbilityLib.GongJianShou_Attack,
@@ -6366,6 +9065,109 @@ export class GAbilityLib {
         "Wall_Ability9": GAbilityLib.Wall_Ability9,
         "Wall_Ability10": GAbilityLib.Wall_Ability10,
         "Wall_Ability11": GAbilityLib.Wall_Ability11,
+        "Wall_Ability12": GAbilityLib.Wall_Ability12,
+        "Abyss_Ability1": GAbilityLib.Abyss_Ability1,
+        "Abyss_Ability2": GAbilityLib.Abyss_Ability2,
+        "Abyss_Ability3": GAbilityLib.Abyss_Ability3,
+        "Abyss_Ability4": GAbilityLib.Abyss_Ability4,
+        "Abyss_Ability5": GAbilityLib.Abyss_Ability5,
+        "Abyss_Ability6": GAbilityLib.Abyss_Ability6,
+        "Abyss_Ability7": GAbilityLib.Abyss_Ability7,
+        "Abyss_Ability8": GAbilityLib.Abyss_Ability8,
+        "Abyss_Ability9": GAbilityLib.Abyss_Ability9,
+        "Abyss_Ability10": GAbilityLib.Abyss_Ability10,
+        "Abyss_Ability11": GAbilityLib.Abyss_Ability11,
+        "Abyss_Ability12": GAbilityLib.Abyss_Ability12,
+        "Abyss_Ability13": GAbilityLib.Abyss_Ability13,
+        "Abyss_Ability14": GAbilityLib.Abyss_Ability14,
+        "Abyss_Ability15": GAbilityLib.Abyss_Ability15,
+        "Abyss_Ability16": GAbilityLib.Abyss_Ability16,
+        "Abyss_Ability17": GAbilityLib.Abyss_Ability17,
+        "Abyss_Ability18": GAbilityLib.Abyss_Ability18,
+        "Abyss_Ability19": GAbilityLib.Abyss_Ability19,
+        "Abyss_Ability20": GAbilityLib.Abyss_Ability20,
+        "Abyss_Ability21": GAbilityLib.Abyss_Ability21,
+        "Abyss_Ability22": GAbilityLib.Abyss_Ability22,
+        "Abyss_Ability23": GAbilityLib.Abyss_Ability23,
+        "Abyss_Ability24": GAbilityLib.Abyss_Ability24,
+        "Abyss_Ability25": GAbilityLib.Abyss_Ability25,
+        "Abyss_Ability26": GAbilityLib.Abyss_Ability26,
+        "Abyss_Ability27": GAbilityLib.Abyss_Ability27,
+        "Abyss_Ability28": GAbilityLib.Abyss_Ability28,
+        "Abyss_Ability29": GAbilityLib.Abyss_Ability29,
+        "Abyss_Ability30": GAbilityLib.Abyss_Ability30,
+        "Abyss_Ability31": GAbilityLib.Abyss_Ability31,
+        "Abyss_Ability32": GAbilityLib.Abyss_Ability32,
+        "Abyss_Ability33": GAbilityLib.Abyss_Ability33,
+        "Abyss_Ability34": GAbilityLib.Abyss_Ability34,
+        "Abyss_Ability35": GAbilityLib.Abyss_Ability35,
+        "Abyss_Ability36": GAbilityLib.Abyss_Ability36,
+        "Abyss_Ability37": GAbilityLib.Abyss_Ability37,
+        "Abyss_Ability38": GAbilityLib.Abyss_Ability38,
+        "Abyss_Ability39": GAbilityLib.Abyss_Ability39,
+        "Abyss_Ability40": GAbilityLib.Abyss_Ability40,
+        "Abyss_Ability41": GAbilityLib.Abyss_Ability41,
+        "Abyss_Ability42": GAbilityLib.Abyss_Ability42,
+        "Abyss_Ability43": GAbilityLib.Abyss_Ability43,
+        "Abyss_Ability44": GAbilityLib.Abyss_Ability44,
+        "Abyss_Ability45": GAbilityLib.Abyss_Ability45,
+        "Abyss_Ability46": GAbilityLib.Abyss_Ability46,
+        "Abyss_Ability47": GAbilityLib.Abyss_Ability47,
+        "Abyss_Ability48": GAbilityLib.Abyss_Ability48,
+        "Abyss_Ability49": GAbilityLib.Abyss_Ability49,
+        "Abyss_Ability50": GAbilityLib.Abyss_Ability50,
+        "Abyss_Ability51": GAbilityLib.Abyss_Ability51,
+        "Globe_Ability1": GAbilityLib.Globe_Ability1,
+        "Globe_Ability2": GAbilityLib.Globe_Ability2,
+        "Globe_Ability3": GAbilityLib.Globe_Ability3,
+        "Globe_Ability4": GAbilityLib.Globe_Ability4,
+        "Globe_Ability6": GAbilityLib.Globe_Ability6,
+        "Globe_Ability8": GAbilityLib.Globe_Ability8,
+        "Globe_Ability9": GAbilityLib.Globe_Ability9,
+        "Globe_Ability10": GAbilityLib.Globe_Ability10,
+        "Globe_Ability11": GAbilityLib.Globe_Ability11,
+        "Globe_Ability12": GAbilityLib.Globe_Ability12,
+        "Globe_Ability13": GAbilityLib.Globe_Ability13,
+        "Globe_Ability14": GAbilityLib.Globe_Ability14,
+        "Globe_Ability15": GAbilityLib.Globe_Ability15,
+        "Globe_Ability16": GAbilityLib.Globe_Ability16,
+        "Globe_Ability17": GAbilityLib.Globe_Ability17,
+        "Globe_Ability18": GAbilityLib.Globe_Ability18,
+        "Globe_Ability19": GAbilityLib.Globe_Ability19,
+        "Globe_Ability20": GAbilityLib.Globe_Ability20,
+        "Globe_Ability21": GAbilityLib.Globe_Ability21,
+        "Globe_Ability22": GAbilityLib.Globe_Ability22,
+        "Globe_Ability23": GAbilityLib.Globe_Ability23,
+        "Globe_Ability25": GAbilityLib.Globe_Ability25,
+        "Globe_Ability26": GAbilityLib.Globe_Ability26,
+        "Globe_Ability27": GAbilityLib.Globe_Ability27,
+        "Globe_Ability28": GAbilityLib.Globe_Ability28,
+        "Globe_Ability29": GAbilityLib.Globe_Ability29,
+        "Globe_Ability30": GAbilityLib.Globe_Ability30,
+        "Globe_Ability31": GAbilityLib.Globe_Ability31,
+        "Globe_Ability32": GAbilityLib.Globe_Ability32,
+        "Globe_Ability33": GAbilityLib.Globe_Ability33,
+        "Globe_Ability34": GAbilityLib.Globe_Ability34,
+        "Globe_Ability35": GAbilityLib.Globe_Ability35,
+        "Globe_Ability36": GAbilityLib.Globe_Ability36,
+        "Globe_Ability37": GAbilityLib.Globe_Ability37,
+        "Globe_Ability38": GAbilityLib.Globe_Ability38,
+        "Globe_Ability39": GAbilityLib.Globe_Ability39,
+        "Globe_Ability40": GAbilityLib.Globe_Ability40,
+        "Globe_Ability41": GAbilityLib.Globe_Ability41,
+        "Globe_Ability42": GAbilityLib.Globe_Ability42,
+        "Globe_Ability43": GAbilityLib.Globe_Ability43,
+        "Globe_Ability44": GAbilityLib.Globe_Ability44,
+        "Globe_Ability45": GAbilityLib.Globe_Ability45,
+        "Globe_Ability46": GAbilityLib.Globe_Ability46,
+        "Globe_Ability47": GAbilityLib.Globe_Ability47,
+        "Character_Ability1": GAbilityLib.Character_Ability1,
+        "Character_Ability2": GAbilityLib.Character_Ability2,
+        "Character_Ability3": GAbilityLib.Character_Ability3,
+        "Character_Ability4": GAbilityLib.Character_Ability4,
+        "SkinEffect1": GAbilityLib.SkinEffect1,
+        "SkinEffect2": GAbilityLib.SkinEffect2,
+        "SkinEffect3": GAbilityLib.SkinEffect3,
     };
 
     public static AbilityMapById: { [id: number]: AbilityInfo } = {
@@ -6373,10 +9175,14 @@ export class GAbilityLib {
         2: GAbilityLib.GunShootIceAbility,
         3: GAbilityLib.GunShootFlameAbility,
         4: GAbilityLib.GunShootEmAbility,
-        5: GAbilityLib.GunAfterHitBoomAbility,
-        6: GAbilityLib.GunAfterHitSplitAbility,
+        5: GAbilityLib.BulletBoomAbility,
+        6: GAbilityLib.BulletTwoSplitAbility,
         7: GAbilityLib.GunSpearAfterHitBoomAbility,
         8: GAbilityLib.GunAfterHitSplitIceAbility,
+        9: GAbilityLib.BulletFourSplitAbility,
+        10: GAbilityLib.GunShootIceAbility,
+        11: GAbilityLib.GunShootFlameAbility,
+        12: GAbilityLib.GunShootEmAbility,
         1001: GAbilityLib.WYD_NormalAbility,
         1002: GAbilityLib.WYD_AfterHitBoomAbility,
         1003: GAbilityLib.WYD_AfterHitSplitAbility,
@@ -6418,6 +9224,7 @@ export class GAbilityLib {
         3010: GAbilityLib.DCCC_SJ2,
         3011: GAbilityLib.DCCC_SJ3,
         3012: GAbilityLib.DCCC_SJ4,
+        3013: GAbilityLib.DCCC_AfterKillZCSFAbility2,
         4001: GAbilityLib.ZJC_NormalAbility,
         4002: GAbilityLib.ZJC_JianSuExtendAbility1,
         4003: GAbilityLib.ZJC_JianSuExtendAbility2,
@@ -6478,6 +9285,7 @@ export class GAbilityLib {
         8009: GAbilityLib.YQDZ_XYZSAbility,
         8010: GAbilityLib.YQDZ_YQAbility,
         8011: GAbilityLib.YQDZ_TSZSAbility,
+        8012: GAbilityLib.YQDZ_AfterHitAbility3,
         9001: GAbilityLib.XFJN_NormalAbility,
         9002: GAbilityLib.XFJN_EndHitSplitAbility,
         9003: GAbilityLib.SDJN_NormalAbility,
@@ -6640,12 +9448,36 @@ export class GAbilityLib {
         30017: GAbilityLib.Monster_Ability15,
         30018: GAbilityLib.Monster_Attack4,
         30019: GAbilityLib.Monster_Ability16,
+        30020: GAbilityLib.Monster_Ability17,
+        30021: GAbilityLib.Monster_Ability18,
         30101: GAbilityLib.Monster_Ability101,
         30102: GAbilityLib.Monster_Ability102,
         30103: GAbilityLib.Monster_Ability103,
         30104: GAbilityLib.Monster_Ability104,
         30105: GAbilityLib.Monster_Ability105,
         30106: GAbilityLib.Monster_Ability106,
+        30201: GAbilityLib.AbyssMonster_Ability201,
+        30202: GAbilityLib.AbyssMonster_Ability202,
+        30203: GAbilityLib.AbyssMonster_Ability203,
+        30204: GAbilityLib.AbyssMonster_Ability204,
+        30205: GAbilityLib.AbyssMonster_Ability205,
+        30206: GAbilityLib.AbyssMonster_Ability206,
+        30207: GAbilityLib.AbyssMonster_Ability207,
+        30208: GAbilityLib.AbyssMonster_Ability208,
+        30209: GAbilityLib.AbyssMonster_Ability209,
+        30210: GAbilityLib.AbyssMonster_Ability210,
+        30211: GAbilityLib.AbyssMonster_Ability211,
+        30212: GAbilityLib.AbyssMonster_Ability212,
+        30213: GAbilityLib.AbyssMonster_Ability213,
+        30214: GAbilityLib.AbyssMonster_Ability214,
+        30215: GAbilityLib.AbyssMonster_Ability215,
+        30216: GAbilityLib.GlobalMonster_Ability301,
+        30217: GAbilityLib.GlobalMonster_Ability302,
+        30218: GAbilityLib.GlobalMonster_Ability303,
+        30219: GAbilityLib.GlobalMonster_Ability304,
+        30220: GAbilityLib.GlobalMonster_Ability305,
+        30221: GAbilityLib.GlobalMonster_Ability306,
+        30222: GAbilityLib.GlobalMonster_Ability307,
         40000: GAbilityLib.Soldier_Create,
         40001: GAbilityLib.JianBin_Attack,
         40002: GAbilityLib.GongJianShou_Attack,
@@ -6668,5 +9500,108 @@ export class GAbilityLib {
         50009: GAbilityLib.Wall_Ability9,
         50010: GAbilityLib.Wall_Ability10,
         50011: GAbilityLib.Wall_Ability11,
+        50012: GAbilityLib.Wall_Ability12,
+        60000: GAbilityLib.Abyss_Ability1,
+        60001: GAbilityLib.Abyss_Ability2,
+        60002: GAbilityLib.Abyss_Ability3,
+        60003: GAbilityLib.Abyss_Ability4,
+        60004: GAbilityLib.Abyss_Ability5,
+        60005: GAbilityLib.Abyss_Ability6,
+        60006: GAbilityLib.Abyss_Ability7,
+        60007: GAbilityLib.Abyss_Ability8,
+        60008: GAbilityLib.Abyss_Ability9,
+        60009: GAbilityLib.Abyss_Ability10,
+        60010: GAbilityLib.Abyss_Ability11,
+        60011: GAbilityLib.Abyss_Ability12,
+        60012: GAbilityLib.Abyss_Ability13,
+        60013: GAbilityLib.Abyss_Ability14,
+        60014: GAbilityLib.Abyss_Ability15,
+        60015: GAbilityLib.Abyss_Ability16,
+        60016: GAbilityLib.Abyss_Ability17,
+        60017: GAbilityLib.Abyss_Ability18,
+        60018: GAbilityLib.Abyss_Ability19,
+        60019: GAbilityLib.Abyss_Ability20,
+        60020: GAbilityLib.Abyss_Ability21,
+        60021: GAbilityLib.Abyss_Ability22,
+        60022: GAbilityLib.Abyss_Ability23,
+        60023: GAbilityLib.Abyss_Ability24,
+        60024: GAbilityLib.Abyss_Ability25,
+        60025: GAbilityLib.Abyss_Ability26,
+        60026: GAbilityLib.Abyss_Ability27,
+        60027: GAbilityLib.Abyss_Ability28,
+        60028: GAbilityLib.Abyss_Ability29,
+        60029: GAbilityLib.Abyss_Ability30,
+        60030: GAbilityLib.Abyss_Ability31,
+        60031: GAbilityLib.Abyss_Ability32,
+        60032: GAbilityLib.Abyss_Ability33,
+        60033: GAbilityLib.Abyss_Ability34,
+        60034: GAbilityLib.Abyss_Ability35,
+        60035: GAbilityLib.Abyss_Ability36,
+        60036: GAbilityLib.Abyss_Ability37,
+        60037: GAbilityLib.Abyss_Ability38,
+        60038: GAbilityLib.Abyss_Ability39,
+        60039: GAbilityLib.Abyss_Ability40,
+        60040: GAbilityLib.Abyss_Ability41,
+        60041: GAbilityLib.Abyss_Ability42,
+        60042: GAbilityLib.Abyss_Ability43,
+        60043: GAbilityLib.Abyss_Ability44,
+        60044: GAbilityLib.Abyss_Ability45,
+        60045: GAbilityLib.Abyss_Ability46,
+        60046: GAbilityLib.Abyss_Ability47,
+        60047: GAbilityLib.Abyss_Ability48,
+        60048: GAbilityLib.Abyss_Ability49,
+        60049: GAbilityLib.Abyss_Ability50,
+        60050: GAbilityLib.Abyss_Ability51,
+        61000: GAbilityLib.Globe_Ability1,
+        61001: GAbilityLib.Globe_Ability2,
+        61002: GAbilityLib.Globe_Ability3,
+        61003: GAbilityLib.Globe_Ability4,
+        61005: GAbilityLib.Globe_Ability6,
+        61007: GAbilityLib.Globe_Ability8,
+        61008: GAbilityLib.Globe_Ability9,
+        61009: GAbilityLib.Globe_Ability10,
+        61010: GAbilityLib.Globe_Ability11,
+        61011: GAbilityLib.Globe_Ability12,
+        61012: GAbilityLib.Globe_Ability13,
+        61013: GAbilityLib.Globe_Ability14,
+        61014: GAbilityLib.Globe_Ability15,
+        61015: GAbilityLib.Globe_Ability16,
+        61016: GAbilityLib.Globe_Ability17,
+        61017: GAbilityLib.Globe_Ability18,
+        61018: GAbilityLib.Globe_Ability19,
+        61019: GAbilityLib.Globe_Ability20,
+        61020: GAbilityLib.Globe_Ability21,
+        61021: GAbilityLib.Globe_Ability22,
+        61022: GAbilityLib.Globe_Ability23,
+        61024: GAbilityLib.Globe_Ability25,
+        61025: GAbilityLib.Globe_Ability26,
+        61026: GAbilityLib.Globe_Ability27,
+        61027: GAbilityLib.Globe_Ability28,
+        61028: GAbilityLib.Globe_Ability29,
+        61029: GAbilityLib.Globe_Ability30,
+        61030: GAbilityLib.Globe_Ability31,
+        61031: GAbilityLib.Globe_Ability32,
+        61032: GAbilityLib.Globe_Ability33,
+        61033: GAbilityLib.Globe_Ability34,
+        61034: GAbilityLib.Globe_Ability35,
+        61035: GAbilityLib.Globe_Ability36,
+        61036: GAbilityLib.Globe_Ability37,
+        61037: GAbilityLib.Globe_Ability38,
+        61038: GAbilityLib.Globe_Ability39,
+        61039: GAbilityLib.Globe_Ability40,
+        61040: GAbilityLib.Globe_Ability41,
+        61041: GAbilityLib.Globe_Ability42,
+        61042: GAbilityLib.Globe_Ability43,
+        61043: GAbilityLib.Globe_Ability44,
+        61044: GAbilityLib.Globe_Ability45,
+        61045: GAbilityLib.Globe_Ability46,
+        61046: GAbilityLib.Globe_Ability47,
+        71001: GAbilityLib.Character_Ability1,
+        71002: GAbilityLib.Character_Ability2,
+        71003: GAbilityLib.Character_Ability3,
+        71004: GAbilityLib.Character_Ability4,
+        72001: GAbilityLib.SkinEffect1,
+        72002: GAbilityLib.SkinEffect2,
+        72003: GAbilityLib.SkinEffect3,
     };
 }

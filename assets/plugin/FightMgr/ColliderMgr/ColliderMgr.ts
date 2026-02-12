@@ -1,305 +1,636 @@
 import { Trigfill } from "../../Fighting/Math";
 import UnitBullet from "../../Fighting/Units/UnitBullet";
 import UnitMonster from "../../Fighting/Units/UnitMonster";
-import { rotatePointAround, UnitType } from "../../FightUtils";
+import UnitSoldier from "../../Fighting/Units/UnitSoldier";
+import { Point, Ray, rotatePointAround, UnitType } from "../../FightUtils";
 
 // 碰撞体接口
 export interface Collider {
-    unitBase: UnitType;
-    autoCheck: boolean;
+  unitBase: UnitType;
+  autoCheck: boolean;
+  stepInfo: UnitInfo[];
+  update: () => void;
+}
+
+export interface UnitInfo {
+  position: {
+    x: number,
+    y: number
+  },
+  angle: number,
+  size: {
+    width: number;
+    height: number;
+  },
+  radius: number,
+  corners: { x: number, y: number }[],
+  axis: { x: number, y: number }[],
+}
+
+/**
+ * 获取矩形的四个角点坐标(锚点位于矩形中下部)
+ * @param position 矩形的锚点坐标
+ * @param width 矩形的宽度
+ * @param height 矩形的高度
+ * @param rotation 矩形的旋转角度(弧度)
+ * @returns 旋转后四个角点的世界坐标
+ */
+function getOBBCorners(
+  position: { x: number, y: number },
+  width: number,
+  height: number,
+  rotation: number
+): { x: number, y: number }[] {
+  const { x: posX, y: posY } = position;
+  const halfWidth = width / 2;
+
+  const corners = [
+    { x: -halfWidth, y: 0 },          // 左下角 (已调整锚点偏移)
+    { x: halfWidth, y: 0 },           // 右下角
+    { x: halfWidth, y: height },      // 右上角
+    { x: -halfWidth, y: height }      // 左上角
+  ];
+
+  // 优化: 旋转角度为0时直接返回平移后的坐标
+  if (rotation === 0) {
+    return corners.map(({ x, y }) => ({ x: x + posX, y: y + posY }));
+  }
+
+  // 缓存三角函数计算结果
+  const cos = Trigfill.cos(rotation);
+  const sin = Trigfill.sin(rotation);
+
+  // 合并旋转和坐标平移计算
+  return corners.map(({ x, y }) => ({
+    x: x * cos - y * sin + posX,
+    y: x * sin + y * cos + posY
+  }));
+}
+
+// 生成检测轴 (使用角度直接计算，避免从顶点推导)
+function getAxesFromAngle(angle: number) {
+  return [
+    { x: Trigfill.cos(angle), y: Trigfill.sin(angle) },          // 沿矩形方向
+    { x: Trigfill.cos(angle + Math.PI / 2), y: Trigfill.sin(angle + Math.PI / 2) } // 垂直矩形方向
+  ];
+}
+
+/**
+ *  矩形在法线上的投影
+ * @param corners 
+ * @param axis 
+ * @returns  投影的最小值和最大值
+ */
+function projectOntoAxis(corners: { x: number, y: number }[], axis: { x: number, y: number }) {
+  let min = Infinity;
+  let max = -Infinity;
+
+  for (const corner of corners) {
+    const projection = (corner.x * axis.x + corner.y * axis.y); // 点到轴的投影
+    min = Math.min(min, projection);
+    max = Math.max(max, projection);
+  }
+
+  return { min, max }; // 返回投影的最小值和最大值
 }
 
 // 矩形类
 export class Rectangle implements Collider {
-    public readonly unitBase: UnitType;
-    public readonly autoCheck: boolean;
+  public readonly unitBase: UnitType;
+  public readonly autoCheck: boolean;
+  public stepInfo: UnitInfo[];
 
-    constructor(unitBase: UnitType, autoCheck: boolean) {
-        this.unitBase = unitBase;
-        this.autoCheck = autoCheck;
+  constructor(unitBase: UnitType, autoCheck: boolean) {
+    this.unitBase = unitBase;
+    this.autoCheck = autoCheck;
+    this.update();
+  }
+
+  // 根据步数获取单位信息
+  public update() {
+    const step = 2;
+    let infoArray: UnitInfo[] = [];
+    for (let i = 0; i < step; i++) {
+      let info = null;
+      const pos = this.unitBase instanceof UnitSoldier ? this.unitBase.colliderPosition : this.unitBase.position;
+      const lastPos = this.unitBase instanceof UnitSoldier ? this.unitBase.lastColliderPosition : this.unitBase.lastPosition;
+      if (i !== step - 1) {
+        if (!lastPos) {
+          info = null;
+        } else {
+          info = {
+            position: {
+              x: lastPos.x + (pos.x - lastPos.x) * i / step,
+              y: lastPos.y + (pos.y - lastPos.y) * i / step,
+            },
+            rotation: this.unitBase.lastRotation + (this.unitBase.rotation - this.unitBase.lastRotation) * i / step,
+            scale: this.unitBase.lastScale + (this.unitBase.scale - this.unitBase.lastScale) * (i + 1) / step,
+            size: {
+              width: this.unitBase.lastSize.width + (this.unitBase.size.width - this.unitBase.lastSize.width) * i / step,
+              height: this.unitBase.lastSize.height + (this.unitBase.size.height - this.unitBase.lastSize.height) * i / step,
+            },
+            sizeScale: {
+              x: this.unitBase.lastSizeScale.x + (this.unitBase.sizeScale.x - this.unitBase.lastSizeScale.x) * i / step,
+              y: this.unitBase.lastSizeScale.y + (this.unitBase.sizeScale.y - this.unitBase.lastSizeScale.y) * i / step,
+            },
+            radius: this.unitBase.lastRadius + (this.unitBase.radius - this.unitBase.lastRadius) * i / step,
+          };
+        }
+      } else {
+        info = {
+          position: pos,
+          rotation: this.unitBase.rotation,
+          scale: this.unitBase.scale,
+          size: this.unitBase.size,
+          sizeScale: this.unitBase.sizeScale,
+          radius: this.unitBase.radius,
+        };
+      }
+      if (info) {
+        const position = info.position;
+        const angle = info.rotation * (Math.PI / 180);
+        const size = {
+          width: info.size.width * info.scale * info.sizeScale.x,
+          height: info.size.height * info.scale * info.sizeScale.y,
+        }
+        const radius = info.radius * info.scale * info.sizeScale.x;
+        const corners = getOBBCorners(position, size.width, size.height, angle);
+        const axis = getAxesFromAngle(angle);
+        infoArray[i] = {
+          position,
+          angle,
+          size,
+          radius,
+          corners,
+          axis,
+        };
+      } else {
+        infoArray[i] = null;
+      }
     }
+    this.stepInfo = infoArray;
+  }
 }
 
 // 圆形类
 export class Circle implements Collider {
-    public readonly unitBase: UnitType;
-    public readonly autoCheck: boolean;
+  public readonly unitBase: UnitType;
+  public readonly autoCheck: boolean;
+  public stepInfo: UnitInfo[];
 
-    constructor(unitBase: UnitType, autoCheck: boolean) {
-        this.unitBase = unitBase;
-        this.autoCheck = autoCheck;
+  constructor(unitBase: UnitType, autoCheck: boolean) {
+    this.unitBase = unitBase;
+    this.autoCheck = autoCheck;
+    this.update();
+  }
+
+  // 根据步数获取单位信息
+  public update() {
+    const step = 2;
+    let infoArray: UnitInfo[] = [];
+    for (let i = 0; i < step; i++) {
+      let info = null;
+      const pos = this.unitBase instanceof UnitSoldier ? this.unitBase.colliderPosition : this.unitBase.position;
+      const lastPos = this.unitBase instanceof UnitSoldier ? this.unitBase.lastColliderPosition : this.unitBase.lastPosition;
+      if (i !== step - 1) {
+        if (!lastPos) {
+          info = null;
+        } else {
+          info = {
+            position: {
+              x: lastPos.x + (pos.x - lastPos.x) * i / step,
+              y: lastPos.y + (pos.y - lastPos.y) * i / step,
+            },
+            rotation: this.unitBase.lastRotation + (this.unitBase.rotation - this.unitBase.lastRotation) * i / step,
+            scale: this.unitBase.lastScale + (this.unitBase.scale - this.unitBase.lastScale) * (i + 1) / step,
+            size: {
+              width: this.unitBase.lastSize.width + (this.unitBase.size.width - this.unitBase.lastSize.width) * i / step,
+              height: this.unitBase.lastSize.height + (this.unitBase.size.height - this.unitBase.lastSize.height) * i / step,
+            },
+            sizeScale: {
+              x: this.unitBase.lastSizeScale.x + (this.unitBase.sizeScale.x - this.unitBase.lastSizeScale.x) * i / step,
+              y: this.unitBase.lastSizeScale.y + (this.unitBase.sizeScale.y - this.unitBase.lastSizeScale.y) * i / step,
+            },
+            radius: this.unitBase.lastRadius + (this.unitBase.radius - this.unitBase.lastRadius) * i / step,
+          };
+        }
+      } else {
+        info = {
+          position: pos,
+          rotation: this.unitBase.rotation,
+          scale: this.unitBase.scale,
+          size: this.unitBase.size,
+          sizeScale: this.unitBase.sizeScale,
+          radius: this.unitBase.radius,
+        };
+      }
+
+      if (info) {
+        const position = info.position;
+        const angle = info.rotation * (Math.PI / 180);
+        const size = {
+          width: info.size.width * info.scale * info.sizeScale.x,
+          height: info.size.height * info.scale * info.sizeScale.y,
+        }
+        const radius = info.radius * info.scale * info.sizeScale.x;
+        const corners = getOBBCorners(position, size.width, size.height, angle);
+        const axis = getAxesFromAngle(angle);
+        infoArray[i] = {
+          position,
+          angle,
+          size,
+          radius,
+          corners,
+          axis,
+        };
+      } else {
+        infoArray[i] = null;
+      }
     }
+    this.stepInfo = infoArray;
+  }
 }
 
 // 碰撞系统类
 export class ColliderMgr {
-    private static _instance: ColliderMgr;
-    private _colliders: Collider[] = [];
+  private static _instance: ColliderMgr;
+  private _colliders: Collider[] = [];
 
-    public static get Instance(): ColliderMgr {
-        if (!this._instance) {
-            this._instance = new ColliderMgr();
-        }
-        return this._instance;
+  public static get Instance(): ColliderMgr {
+    if (!this._instance) {
+      this._instance = new ColliderMgr();
+    }
+    return this._instance;
+  }
+
+  public addCollider(collider: Collider) {
+    this._colliders.push(collider);
+  }
+
+  public removeCollider(collider: Collider) {
+    const index = this._colliders.indexOf(collider);
+    if (index !== -1) {
+      this._colliders.splice(index, 1);
+    }
+  }
+
+  public destory() {
+    this._colliders = [];
+    ColliderMgr._instance = null;
+  }
+
+  /**
+   * 优化后的排序函数：使用索引数组和预计算y值
+   * @param colliders 要排序的碰撞体数组
+   * @param filterFn 过滤函数，返回true表示需要包含该碰撞体
+   * @returns 排序后的碰撞体数组
+   */
+  private sortCollidersByYPosition(colliders: Collider[], filterFn: (c: Collider) => boolean): Collider[] {
+    const indices: number[] = [];
+    const yValues: number[] = [];
+
+    for (let i = 0; i < colliders.length; i++) {
+      const c = colliders[i];
+      if (filterFn(c)) {
+        indices.push(i);
+        yValues.push(c.unitBase.position.y);
+      }
     }
 
-    public addCollider(collider: Collider) {
-        this._colliders.push(collider);
+    // 仅当数组长度大于1时才进行排序
+    if (indices.length > 1) {
+      indices.sort((a, b) => yValues[a] - yValues[b]);
     }
 
-    public removeCollider(collider: Collider) {
-        const index = this._colliders.indexOf(collider);
-        if (index !== -1) {
-            this._colliders.splice(index, 1);
-        }
+    // 根据排序后的索引获取结果
+    const result: Collider[] = new Array(indices.length);
+    for (let i = 0; i < indices.length; i++) {
+      result[i] = colliders[indices[i]];
     }
 
-    public destory() {
-        ColliderMgr._instance = null;
+    return result;
+  }
+
+  public checkAllCollisions() {
+    const bullets: Collider[] = this._colliders.filter(c => c.unitBase instanceof UnitBullet).sort((a, b) => {
+      return b.unitBase.position.y - a.unitBase.position.y;
+    });
+    // 使用优化后的排序函数
+    const monsters = this.sortCollidersByYPosition(this._colliders, c => c.unitBase instanceof UnitMonster);
+    const len1 = bullets.length;
+    const len2 = monsters.length;
+    for (let i = 0; i < len1; i++) {
+      for (let j = 0; j < len2; j++) {
+        this.checkCollision(bullets[i], monsters[j]);
+      }
+    }
+  }
+  /**
+   * 检查两个碰撞体之间的碰撞状态并触发相应事件
+   * @param colliderA 碰撞体A
+   * @param colliderB 碰撞体B
+   */
+  private checkCollision(colliderA: Collider, colliderB: Collider): void {
+    // 基础条件检查：过滤非活动状态或无需检测的碰撞对
+    if (!colliderA.unitBase.active || !colliderB.unitBase.active ||
+      !colliderA.autoCheck || !colliderB.autoCheck ||
+      (colliderA.unitBase.parentTarget === colliderB.unitBase) ||
+      (colliderB.unitBase.parentTarget === colliderA.unitBase)) {
+      return;
     }
 
-    private needCheckCollision(unitA: UnitType, unitB: UnitType) {
-        if ((unitA instanceof UnitBullet && unitB instanceof UnitMonster) || (unitA instanceof UnitMonster && unitB instanceof UnitBullet)) {
-            return true;
-        }
+    // 获取碰撞状态数组 [上一帧状态, 当前帧状态, ...其他可能状态]
+    const collisionStates = this.stepColliding(colliderA, colliderB);
+    const previousCollision = collisionStates[0];
+    const currentCollision = collisionStates[1] || collisionStates.slice(2).some(state => state);
+
+    // 确定事件触发方向（子弹优先作为触发源）
+    const triggerSource = colliderA.unitBase instanceof UnitBullet ? colliderA : colliderB;
+    const triggerTarget = triggerSource === colliderA ? colliderB : colliderA;
+
+    // 根据碰撞状态变化触发相应事件
+    if (currentCollision) {
+      if (!previousCollision) {
+        triggerSource.unitBase.colliderComponent.onTriggerEnter(triggerTarget.unitBase);
+      } else {
+        triggerSource.unitBase.colliderComponent.onTriggerStay(triggerTarget.unitBase);
+      }
+    } else if (previousCollision) {
+      triggerSource.unitBase.colliderComponent.onTriggerExit(triggerTarget.unitBase);
+    }
+  }
+
+  /**
+   * 分步检查两个碰撞体是否发生碰撞
+   * @param colliderA 
+   * @param colliderB
+   * @param step  步数
+   */
+  public stepColliding(colliderA: Collider, colliderB: Collider, step: number = 2): boolean[] {
+    const states: boolean[] = [];
+    const unitA = colliderA.stepInfo;
+    const unitB = colliderB.stepInfo;
+    for (let i = 0; i < step; i++) {
+      if (colliderA instanceof Rectangle && colliderB instanceof Rectangle) {
+        states.push(this.checkRectangleCollision(unitA[i], unitB[i]));
+      } else if (colliderA instanceof Circle && colliderB instanceof Circle) {
+        states.push(this.checkCircleCollision(unitA[i], unitB[i]));
+      } else if (colliderA instanceof Rectangle && colliderB instanceof Circle) {
+        states.push(this.checkRectangleCircleCollision(unitA[i], unitB[i]));
+      } else if (colliderA instanceof Circle && colliderB instanceof Rectangle) {
+        states.push(this.checkRectangleCircleCollision(unitB[i], unitA[i]));
+      }
+    }
+    return states;
+  }
+
+  /**
+   * 检查两个碰撞体是否发生碰撞
+   * @param colliderA 
+   * @param colliderB
+   */
+  public isColliding(colliderA: Collider, colliderB: Collider): boolean {
+    const unitA = colliderA.stepInfo[colliderA.stepInfo.length - 1];
+    const unitB = colliderB.stepInfo[colliderB.stepInfo.length - 1];
+    if (colliderA instanceof Rectangle && colliderB instanceof Rectangle) {
+      return this.checkRectangleCollision(unitA, unitB);
+    } else if (colliderA instanceof Circle && colliderB instanceof Circle) {
+      return this.checkCircleCollision(unitA, unitB);
+    } else if (colliderA instanceof Rectangle && colliderB instanceof Circle) {
+      return this.checkRectangleCircleCollision(unitA, unitB);
+    } else if (colliderA instanceof Circle && colliderB instanceof Rectangle) {
+      return this.checkRectangleCircleCollision(unitB, unitA);
+    }
+  }
+
+  /**
+   * 检查两个矩形之间是否发生碰撞(矩形描点为中间底部，各自有旋转)
+   * @param unitA 第一个碰撞单元
+   * @param unitB 第二个碰撞单元
+   * @returns 是否发生碰撞
+   */
+  private checkRectangleCollision(unitA: UnitInfo, unitB: UnitInfo): boolean {
+    // 基础空值检查
+    if (!unitA || !unitB || !unitA.size || !unitB.size || !unitA.position || !unitB.position) {
+      return false;
+    }
+
+    // 计算实际尺寸 (考虑缩放)
+    const sizeA = unitA.size;
+    const sizeB = unitB.size;
+
+    // 如果都无旋转直接使用AABB相交检测
+    if (unitA.angle === 0 && unitB.angle === 0) {
+      const leftA = unitA.position.x - sizeA.width / 2;
+      const rightA = unitA.position.x + sizeA.width / 2;
+      const topA = unitA.position.y + sizeA.height;
+      const bottomA = unitA.position.y;
+
+      const leftB = unitB.position.x - sizeB.width / 2;
+      const rightB = unitB.position.x + sizeB.width / 2;
+      const topB = unitB.position.y + sizeB.height;
+      const bottomB = unitB.position.y;
+
+      return !(rightA < leftB || leftA > rightB || bottomA > topB || topA < bottomB);
+    }
+
+    const axes = unitA.axis.concat(unitB.axis);
+
+    // 检查所有轴上的投影分离
+    for (const axis of axes) {
+      const projectionA = projectOntoAxis(unitA.corners, axis);
+      const projectionB = projectOntoAxis(unitB.corners, axis);
+
+      // 投影不重叠，分离轴找到，无碰撞
+      if (projectionA.max < projectionB.min || projectionB.max < projectionA.min) {
         return false;
+      }
     }
 
-    public checkAllCollisions() {
-        for (let i = 0; i < this._colliders.length; i++) {
-            for (let j = i + 1; j < this._colliders.length; j++) {
-                this.checkCollision(this._colliders[i], this._colliders[j]);
-            }
+    return true; // 所有轴都重叠，发生碰撞
+  }
+
+  /**
+   * 检查圆形和圆形之间是否发生碰撞
+   * @param unitA
+   * @param unitA
+   */
+  private checkCircleCollision(unitA: UnitInfo, unitB: UnitInfo): boolean {
+    if (!unitA || !unitB) return false;
+    const dx = unitA.position.x - unitB.position.x;
+    const dy = unitA.position.y - unitB.position.y;
+    const distance = dx * dx + dy * dy;
+    return distance < (unitA.radius + unitB.radius) * (unitA.radius + unitB.radius);
+  }
+
+  /**
+   * 检查矩形和圆形之间是否发生碰撞
+   * @param unitA
+   * @param UnitB
+   */
+  private checkRectangleCircleCollision(unitA: UnitInfo, unitB: UnitInfo): boolean {
+    if (!unitA || !unitB) return false;
+    // 圆心绕矩形的锚点反向旋转后的坐标
+    const rotatedPosB = rotatePointAround(unitA.position, unitB.position, -unitA.angle);
+
+    // 计算矩形边界
+    const left = unitA.position.x - unitA.size.width / 2;
+    const right = unitA.position.x + unitA.size.width / 2;
+    const top = unitA.position.y + unitA.size.height;
+    const bottom = unitA.position.y;
+
+    // 计算矩形与圆心的最近点
+    const nearestPoint = {
+      x: Math.max(left, Math.min(right, rotatedPosB.x)),
+      y: Math.max(bottom, Math.min(top, rotatedPosB.y))
+    };
+
+    const dx = nearestPoint.x - rotatedPosB.x;
+    const dy = nearestPoint.y - rotatedPosB.y;
+
+    // 检查最近点是否在圆内
+    return dx * dx + dy * dy < unitB.radius * unitB.radius;
+  }
+
+  /**
+   * 计算射线与线段的交点
+   * @param rayOrigin 射线起点
+   * @param rayDirection 射线方向
+   * @param p1 线段起点
+   * @param p2 线段终点
+   * @returns 交点信息（t值和交点坐标），如果没有交点则返回null
+   */
+  private getLineSegmentIntersection(rayOrigin: Point, rayDirection: Point, p1: Point, p2: Point): { t: number, point: Point } | null {
+    const v1 = { x: rayOrigin.x, y: rayOrigin.y };
+    const v2 = { x: rayDirection.x, y: rayDirection.y };
+    const v3 = { x: p1.x, y: p1.y };
+    const v4 = { x: p2.x - p1.x, y: p2.y - p1.y };
+
+    const den = v2.x * v4.y - v2.y * v4.x;
+
+    if (den === 0) {
+      return null; // 平行或共线
+    }
+
+    const t = ((v3.x - v1.x) * v4.y - (v3.y - v1.y) * v4.x) / den;
+    const u = ((v3.x - v1.x) * v2.y - (v3.y - v1.y) * v2.x) / den;
+
+    if (t >= 0 && u >= 0 && u <= 1) {
+      const intersectionPoint = { x: v1.x + t * v2.x, y: v1.y + t * v2.y };
+      return { t, point: intersectionPoint };
+    }
+
+    return null;
+  }
+
+  /**
+   * 射线与矩形碰撞检测
+   * @param ray 射线
+   * @param rectangle 矩形碰撞体
+   * @returns 交点信息，如果没有交点则返回null
+   */
+  private rayIntersectsRectangle(ray: Ray, rectangle: Rectangle): { point: Point, collider: Rectangle } | null {
+    let minT = Infinity;
+    let closestPoint: Point | null = null;
+    const info = rectangle.stepInfo[rectangle.stepInfo.length - 1];
+    // 遍历矩形的四条边
+    for (let i = 0; i < 4; i++) {
+      const p1 = info.corners[i];
+      const p2 = info.corners[(i + 1) % 4];
+
+      const intersection = this.getLineSegmentIntersection(ray.origin, ray.direction, p1, p2);
+
+      if (intersection && intersection.t < minT) {
+        minT = intersection.t;
+        closestPoint = intersection.point;
+      }
+    }
+
+    if (closestPoint) {
+      return { point: closestPoint, collider: rectangle };
+    }
+
+    return null;
+  }
+
+  /**
+   * 射线与圆形碰撞检测
+   * @param ray 射线
+   * @param circle 圆形碰撞体
+   * @returns 交点信息，如果没有交点则返回null
+   */
+  private rayIntersectsCircle(ray: Ray, circle: Circle): { point: Point, collider: Circle } | null {
+    const info = circle.stepInfo[circle.stepInfo.length - 1];
+    const oc = { x: ray.origin.x - info.position.x, y: ray.origin.y - info.position.y };
+    const a = ray.direction.x * ray.direction.x + ray.direction.y * ray.direction.y;
+    const b = 2 * (oc.x * ray.direction.x + oc.y * ray.direction.y);
+    const c = oc.x * oc.x + oc.y * oc.y - info.radius * info.radius;
+
+    const discriminant = b * b - 4 * a * c;
+
+    if (discriminant < 0) {
+      return null; // 没有实数解，射线不与圆相交
+    }
+
+    const t1 = (-b - Math.sqrt(discriminant)) / (2 * a);
+    const t2 = (-b + Math.sqrt(discriminant)) / (2 * a);
+
+    let t = Infinity;
+
+    if (t1 >= 0 && t1 < t) {
+      t = t1;
+    }
+    if (t2 >= 0 && t2 < t) {
+      t = t2;
+    }
+
+    if (t === Infinity) {
+      return null; // 没有在射线方向上的交点
+    }
+
+    const intersectionPoint = { x: ray.origin.x + t * ray.direction.x, y: ray.origin.y + t * ray.direction.y };
+    return { point: intersectionPoint, collider: circle };
+  }
+
+  /**
+   * 射线检测主方法
+   * @param ray 射线
+   * @returns 最近的交点信息，如果没有交点则返回null
+   */
+  public raycast(ray: Ray): { point: Point, collider: Collider } | null {
+    // 归一化射线方向
+    const directionLength = Math.sqrt(ray.direction.x * ray.direction.x + ray.direction.y * ray.direction.y);
+    if (directionLength === 0) {
+      return null; // 射线方向为零向量，无法进行检测
+    }
+    const normalizedDirection = { x: ray.direction.x / directionLength, y: ray.direction.y / directionLength };
+    const normalizedRay: Ray = { origin: ray.origin, direction: normalizedDirection };
+
+    let closestIntersection: { point: Point, collider: Collider } | null = null;
+    let minDistanceSq = Infinity;
+
+    for (const collider of this._colliders) {
+      if (!(collider.unitBase instanceof UnitMonster)) continue;
+      let intersection: { point: Point, collider: Collider } | null = null;
+
+      if (collider instanceof Rectangle) {
+        intersection = this.rayIntersectsRectangle(normalizedRay, collider);
+      } else if (collider instanceof Circle) {
+        intersection = this.rayIntersectsCircle(normalizedRay, collider);
+      }
+
+      if (intersection) {
+        const dx = intersection.point.x - normalizedRay.origin.x;
+        const dy = intersection.point.y - normalizedRay.origin.y;
+        const distanceSq = dx * dx + dy * dy;
+
+        if (distanceSq < minDistanceSq) {
+          minDistanceSq = distanceSq;
+          closestIntersection = intersection;
         }
+      }
     }
 
-    /**
-     * 检查两个碰撞体是否发生碰撞，并根据前一帧的碰撞状态触发事件
-     */
-    private checkCollision(colliderA: Collider, colliderB: Collider) {
-        if (!colliderA.unitBase.active || !colliderB.unitBase.active) return;
-        if (!this.needCheckCollision(colliderA.unitBase, colliderB.unitBase)) return;
-        if (!colliderA.autoCheck || !colliderB.autoCheck) return;
-        if ((colliderA.unitBase.parentTarget && colliderA.unitBase.parentTarget === colliderB.unitBase) || (colliderB.unitBase.parentTarget && colliderB.unitBase.parentTarget === colliderA.unitBase)) return;
-        const colliding = this.isColliding(colliderA, colliderB);
-        const last_colliding = this.isColliding(colliderA, colliderB, true);
-        if (colliding && !last_colliding) {
-            if (colliderA.unitBase instanceof UnitBullet) {
-                colliderA.unitBase.colliderComponent.onTriggerEnter(colliderB.unitBase);
-            } else {
-                colliderB.unitBase.colliderComponent.onTriggerEnter(colliderA.unitBase);
-            }
-        } else if (!colliding && last_colliding) {
-            if (colliderA.unitBase instanceof UnitBullet) {
-                colliderA.unitBase.colliderComponent.onTriggerExit(colliderB.unitBase);
-            } else {
-                colliderB.unitBase.colliderComponent.onTriggerExit(colliderA.unitBase);
-            }
-        } else if (colliding && last_colliding) {
-            if (colliderA.unitBase instanceof UnitBullet) {
-                colliderA.unitBase.colliderComponent.onTriggerStay(colliderB.unitBase);
-            } else {
-                colliderB.unitBase.colliderComponent.onTriggerStay(colliderA.unitBase);
-            }
-        }
-    }
-
-    /**
-     * 检查两个碰撞体是否发生碰撞
-     * @param colliderA 
-     * @param colliderB
-     * @param isLast   是否是前一帧
-     */
-    public isColliding(colliderA: Collider, colliderB: Collider, isLast: boolean = false): boolean {
-        if (colliderA instanceof Rectangle && colliderB instanceof Rectangle) {
-            return this.checkRectangleCollision(colliderA, colliderB, isLast);
-        } else if (colliderA instanceof Circle && colliderB instanceof Circle) {
-            return this.checkCircleCollision(colliderA, colliderB, isLast);
-        } else if (colliderA instanceof Rectangle && colliderB instanceof Circle) {
-            return this.checkRectangleCircleCollision(colliderA, colliderB, isLast);
-        } else if (colliderA instanceof Circle && colliderB instanceof Rectangle) {
-            return this.checkRectangleCircleCollision(colliderB, colliderA, isLast);
-        }
-    }
-
-    // /**
-    //  * 检查点是否在矩形内
-    //  * @param point 
-    //  * @param corners 
-    //  */
-    // private isPointInsideRect(point: { x: number, y: number }, corners: { x: number, y: number }[]): boolean {
-    //     const [p0, p1, p2, p3] = corners;
-    //     const a = (p1.x - p0.x) * (point.y - p0.y) - (p1.y - p0.y) * (point.x - p0.x);
-    //     const b = (p2.x - p1.x) * (point.y - p1.y) - (p2.y - p1.y) * (point.x - p1.x);
-    //     const c = (p3.x - p2.x) * (point.y - p2.y) - (p3.y - p2.y) * (point.x - p2.x);
-    //     const d = (p0.x - p3.x) * (point.y - p3.y) - (p0.y - p3.y) * (point.x - p3.x);
-
-    //     return (a >= 0 && b >= 0 && c >= 0 && d >= 0) || (a <= 0 && b <= 0 && c <= 0 && d <= 0);
-    // }
-
-    /**
-     * 获取矩形的四个角点坐标(锚点位于矩形中下部)
-     * @param position 矩形的锚点坐标
-     * @param width  矩形的宽度
-     * @param height 矩形的高度
-     * @param rotation   矩形的旋转角度
-     */
-
-
-    private getOBBCorners(position: { x: number, y: number }, width: number, height: number, rotation: number) {
-        const cos = Trigfill.cos(rotation);
-        const sin = Trigfill.sin(rotation);
-        const halfWidth = width / 2;
-        const halfHeight = height / 2;
-
-        // 矩形的四个角点相对于锚点的位置
-        const corners = [
-            { x: -halfWidth, y: -halfHeight }, // 左下角
-            { x: halfWidth, y: -halfHeight },  // 右下角
-            { x: halfWidth, y: halfHeight },   // 右上角
-            { x: -halfWidth, y: halfHeight }    // 左上角
-        ];
-
-        // 由于锚点在中底部，调整角点的 y 坐标
-        corners.forEach(corner => {
-            corner.y += halfHeight; // 将 y 坐标向上移动 halfHeight
-        });
-
-        // 旋转矩形的角点
-        const rotatedCorners = corners.map(corner => {
-            const rotatedX = corner.x * cos - corner.y * sin;
-            const rotatedY = corner.x * sin + corner.y * cos;
-            return { x: rotatedX + position.x, y: rotatedY + position.y };
-        });
-
-        return rotatedCorners;
-    }
-
-    /**
-     *  矩形在法线上的投影
-     * @param corners 
-     * @param axis 
-     * @returns  投影的最小值和最大值
-     */
-    private projectOntoAxis(corners: { x: number, y: number }[], axis: { x: number, y: number }) {
-        let min = Infinity;
-        let max = -Infinity;
-
-        for (const corner of corners) {
-            const projection = (corner.x * axis.x + corner.y * axis.y); // 点到轴的投影
-            min = Math.min(min, projection);
-            max = Math.max(max, projection);
-        }
-
-        return { min, max }; // 返回投影的最小值和最大值
-    }
-
-    /**
-     * 检查矩形和矩形之间是否发生碰撞
-     * @param rectA 
-     * @param rectB 
-     * @param isLast   是否是前一帧
-     */
-    private checkRectangleCollision(rectA: Rectangle, rectB: Rectangle, isLast: boolean = false): boolean {
-        if (isLast && (!rectA.unitBase.lastPosition || !rectB.unitBase.lastPosition)) return false;
-        const posA = isLast ? rectA.unitBase.lastPosition : rectA.unitBase.position;
-        const posB = isLast ? rectB.unitBase.lastPosition : rectB.unitBase.position;
-        const angleA = (isLast ? rectA.unitBase.lastRotation : rectA.unitBase.rotation) * (Math.PI / 180); // 转换为弧度
-        const angleB = (isLast ? rectB.unitBase.lastRotation : rectB.unitBase.rotation) * (Math.PI / 180); // 转换为弧度
-        const scaleA = isLast ? rectA.unitBase.lastScale : rectA.unitBase.scale;
-        const scaleB = isLast ? rectB.unitBase.lastScale : rectB.unitBase.scale;
-        const sizeScaleA = rectA.unitBase.sizeScale;
-        const sizeScaleB = rectB.unitBase.sizeScale;
-        let sizeA = isLast ? rectA.unitBase.lastSize : rectA.unitBase.size;
-        let sizeB = isLast ? rectB.unitBase.lastSize : rectB.unitBase.size;
-        sizeA = { width: sizeA.width * scaleA * sizeScaleA.x, height: sizeA.height * scaleA * sizeScaleB.y };
-        sizeB = { width: sizeB.width * scaleB * sizeScaleB.x, height: sizeB.height * scaleB * sizeScaleB.y };
-
-        // 计算矩形的四个顶点
-        const cornersA = this.getOBBCorners(posA, sizeA.width, sizeA.height, angleA);
-        const cornersB = this.getOBBCorners(posB, sizeB.width, sizeB.height, angleB);
-
-        // // 检查任意一方是否包含对方的中心点
-        // if (this.isPointInsideRect(posB, cornersA) || this.isPointInsideRect(posA, cornersB)) {
-        //     return true;
-        // }
-        const axes = [
-            { x: cornersA[1].x - cornersA[0].x, y: cornersA[1].y - cornersA[0].y }, // A的边
-            { x: cornersA[3].x - cornersA[0].x, y: cornersA[3].y - cornersA[0].y }, // A的边
-            { x: cornersB[1].x - cornersB[0].x, y: cornersB[1].y - cornersB[0].y }, // B的边
-            { x: cornersB[3].x - cornersB[0].x, y: cornersB[3].y - cornersB[0].y }  // B的边
-        ];
-
-        for (const axis of axes) {
-            const normal = { x: -axis.y, y: axis.x }; // 计算法线
-            const projectionA = this.projectOntoAxis(cornersA, normal);
-            const projectionB = this.projectOntoAxis(cornersB, normal);
-
-            if (projectionA.max < projectionB.min || projectionB.max < projectionA.min) {
-                return false; // 没有重叠，返回 false
-            }
-        }
-
-        return true; // 如果所有轴都没有分离，返回 true
-    }
-
-    /**
-     * 检查圆形和圆形之间是否发生碰撞
-     * @param circleA
-     * @param circleB
-     * @param isLast   是否是前一帧
-     */
-    private checkCircleCollision(circleA: Circle, circleB: Circle, isLast: boolean = false): boolean {
-        if (isLast && (!circleA.unitBase.lastPosition || !circleB.unitBase.lastPosition)) return false;
-        const posA = isLast ? circleA.unitBase.lastPosition : circleA.unitBase.position;
-        const posB = isLast ? circleB.unitBase.lastPosition : circleB.unitBase.position;
-        const radiusA = isLast ? circleA.unitBase.lastRadius * circleA.unitBase.lastScale : circleA.unitBase.radius * circleA.unitBase.scale * circleA.unitBase.sizeScale.x;
-        const radiusB = isLast ? circleB.unitBase.lastRadius * circleB.unitBase.lastScale : circleB.unitBase.radius * circleB.unitBase.scale * circleB.unitBase.sizeScale.x;
-        const dx = posA.x - posB.x;
-        const dy = posA.y - posB.y;
-        const distance = dx * dx + dy * dy;
-        return distance < (radiusA + radiusB) * (radiusA + radiusB);
-    }
-
-    /**
-     * 检查矩形和圆形之间是否发生碰撞
-     * @param rect
-     * @param circle
-     * @param isLast   是否是前一帧
-     */
-    private checkRectangleCircleCollision(rect: Rectangle, circle: Circle, isLast: boolean = false): boolean {
-        if (isLast && (!rect.unitBase.lastPosition || !circle.unitBase.lastPosition)) return false;
-        const posA = isLast ? rect.unitBase.lastPosition : rect.unitBase.position;
-        const posB = isLast ? circle.unitBase.lastPosition : circle.unitBase.position;
-        const scaleA = isLast ? rect.unitBase.lastScale : rect.unitBase.scale;
-        const scaleB = isLast ? circle.unitBase.lastScale : circle.unitBase.scale;
-        const sizeScaleA = rect.unitBase.sizeScale;
-        const sizeScaleB = circle.unitBase.sizeScale;
-        let radius = isLast ? circle.unitBase.lastRadius : circle.unitBase.radius;
-        let size = isLast ? rect.unitBase.lastSize : rect.unitBase.size;
-        radius *= scaleB * sizeScaleB.x;
-        size = { width: size.width * scaleA * sizeScaleA.x, height: size.height * scaleA * sizeScaleA.y };
-        const rotation = (isLast ? rect.unitBase.lastRotation : rect.unitBase.rotation) * (Math.PI / 180);
-
-        // 圆心绕矩形的锚点反向旋转后的坐标
-        const rotatedPosB = rotatePointAround(posA, posB, -rotation);
-
-        // 计算矩形边界
-        const left = posA.x - size.width / 2;
-        const right = posA.x + size.width / 2;
-        const top = posA.y + size.height;
-        const bottom = posA.y;
-
-        // 计算矩形与圆心的最近点
-        const nearestPoint = {
-            x: Math.max(left, Math.min(right, rotatedPosB.x)),
-            y: Math.max(bottom, Math.min(top, rotatedPosB.y))
-        };
-
-        const dx = nearestPoint.x - rotatedPosB.x;
-        const dy = nearestPoint.y - rotatedPosB.y;
-
-        // 检查最近点是否在圆内
-        return dx * dx + dy * dy < radius * radius;
-    }
+    return closestIntersection;
+  }
 }

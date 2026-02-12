@@ -4,7 +4,7 @@ import { PB_t_RankPlayerInfo } from '../../../GM/DataMgr/PlayerMgr/Datas/PB_t_Ra
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { HeadData, HeadHandler } from '../Friend/HeadHandler';
 import Utils from 'db://assets/GM/Utils/Utils';
-import { playerData } from '../PlayerInfo/UIPlayerInfoTip';
+//import { playerData } from '../PlayerInfo/UIPlayerInfoTip';
 import { UIEnum } from 'db://assets/GM/UIMgr/UIList';
 const { ccclass, property } = _decorator;
 interface NeedComponent {
@@ -42,11 +42,11 @@ export abstract class Rank extends Component {
     InitData(): void {
 
 
-        this.rankSet = this.rankNode.getChildByPath('ScrollView/view/content');
+        this.rankSet = this.rankNode.getChildByPath('bg/ScrollView/view/content');
         this.rankShow = this.rankSet.children[0];
         this.coreString = this.rankShow.getChildByName('rd_txt_core').getComponent(Label).string;
         this.rankSet.removeAllChildren();
-        this.showHeight = this.node.getChildByPath("ScrollView/view").getComponent(UITransform).height;
+        this.showHeight = this.node.getChildByPath("bg/ScrollView/view").getComponent(UITransform).height;
         this.signalHeight = this.rankShow.getComponent(UITransform).height;
         this.prevHeight = this.rankSet.getPosition().y;
         this.allSignalInternalHeight = this.signalHeight + this.internalHeight;
@@ -210,11 +210,11 @@ export abstract class Rank extends Component {
     setClickHead(itemId: number, index: string) {
         this.saveRankShow[index].head.node.getChildByPath('HeadBG').off(Node.EventType.TOUCH_END)
         this.saveRankShow[index].head.node.getChildByPath('HeadBG').on(Node.EventType.TOUCH_END, () => {
-            const initData: playerData = this.getClickHead(itemId);
+            const initData = this.getClickHead(itemId);
             GM.UIMgr.Open(UIEnum.UIPlayerInfoTip, initData as any);
         }, this)
     }
-    abstract getClickHead(itemId: number): playerData;
+    abstract getClickHead(itemId: number);
     //设置当前展示的位置
     SetPostion(rankShow: Node, itemId: number): void {
         let index: number = itemId - 3;
@@ -263,7 +263,7 @@ export abstract class Rank extends Component {
                 let have: Node = rank.getChildByName('have');
                 have.off(Button.EventType.CLICK)
                 have.on(Button.EventType.CLICK, () => {
-                    const initData: playerData = {
+                    const initData = {
                         level: this.rankPeople[i - 1].lv,
                         power: this.rankPeople[i - 1].power,
                         uid: this.rankPeople[i - 1].uid,
@@ -317,7 +317,7 @@ export abstract class Rank extends Component {
         rank.getChildByPath('Head').getComponent(HeadHandler).showUI(data);
         rank.getChildByPath('Head/HeadBG').off(Node.EventType.TOUCH_END)
         rank.getChildByPath('Head/HeadBG').on(Node.EventType.TOUCH_END, () => {
-            const initData: playerData = {
+            const initData = {
                 level: GM.player.playerInfo.level,
                 power: GM.player.powerInfo.power,
                 uid: GM.player.playerInfo.uid,

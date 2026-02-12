@@ -33,7 +33,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": -680,
       "z": 0
     },
     "_lrot": {
@@ -107,7 +107,7 @@
       "r": 255,
       "g": 255,
       "b": 255,
-      "a": 255
+      "a": 150
     },
     "_skeletonData": {
       "__uuid__": "c1005060-5f4c-49f6-8d49-95a1f2e99759",
@@ -141,7 +141,6 @@
       "__id__": 0
     },
     "fileId": "c46/YsCPVOJYA4mWEpNYRx",
-    "instance": null,
     "targetOverrides": null
   }
 ]

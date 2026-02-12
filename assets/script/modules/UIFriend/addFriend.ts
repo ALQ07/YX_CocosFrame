@@ -89,6 +89,8 @@ export class addFriend extends Component {
         this.SetFriendLevel(friendNode, friendData.lv);
         this.SetFriendPower(friendNode, friendData.power);
         this.updateBtn(friendNode, friendData.fUid);
+        let otherInfo = { uid: friendData.fUid, playerName: friendData.fName, level: friendData.lv, power: friendData.power, icon: friendData.head };
+        this.SetFriendHead(friendNode, otherInfo);
     }
 
     updateBtn(friendNode: Node, uid: number) {
@@ -137,9 +139,13 @@ export class addFriend extends Component {
         let levelLabel: Label = friendNode.getChildByPath("level/num").getComponent(Label);
         levelLabel.string = level.toString();
     }
-    /**设置好友头像框 */
-    SetFriendHead(friendNode: Node, HeadName: string) {
-
+    /**设置好友弹窗 */
+    SetFriendHead(friendNode: Node, data: any) {
+        let operateBtn: Node = friendNode.getChildByPath("Head/Node");
+        operateBtn.off(Button.EventType.CLICK);
+        operateBtn.on(Button.EventType.CLICK, () => {
+            GM.UIMgr.Open(UIEnum.UIPlayerInfoTip, data as any);
+        }, this);
     }
     /**设置好友战力 */
     SetFriendPower(friendNode: Node, power: number): void {

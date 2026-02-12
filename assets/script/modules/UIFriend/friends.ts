@@ -1,4 +1,4 @@
-import { _decorator, Button, color, Component, instantiate, Label, Node, Sprite } from 'cc';
+import { _decorator, Button, color, Component, instantiate, Label, Node, Sprite, Toggle } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { PB_t_FriendNormal } from '../../../GM/DataMgr/PlayerMgr/Datas/PB_t_FriendNormal';
 import GM from '../../../GM/GM';
@@ -8,9 +8,12 @@ import { uidUIArg } from './testFriend';
 import { ShowTabData } from '../Common/ShowTab/UIShowTab';
 import Network from '../../../GM/Network/Network';
 import { UIBuyTimesUIArg } from '../Experience/UIBuyTimes';
+import { UIShowTabChatData } from '../Chat/UIShowTabChat';
+import { pb } from 'db://assets/GM/Protobuf/pb';
 const { ccclass, property } = _decorator;
 interface FriendState {
     node: Node;
+    uid: number;
     time: number;
     lv: number;
 };
@@ -35,7 +38,7 @@ export class friends extends Component {
     private uidSet: number[] = [];
     private giveMap: Map<number, () => void>;//方便进行赠送礼物回调
     private deleteGiveMap: Map<number, () => void>;//删除或者拉黑暂时储存的回调
-    private deleteMap: Map<number, number>;
+    private deleteMap: Map<number, Toggle>;
     private giveCount: number;
     private giveLimit: number;
     private residue: number = 0;
@@ -64,7 +67,7 @@ export class friends extends Component {
         this.giveMap = new Map<number, () => void>();
         this.deleteGiveMap = new Map<number, () => void>();
         this.refreshMap = new Map<number, FriendState>();
-        this.deleteMap = new Map<number, number>();
+        this.deleteMap = new Map<number, Toggle>();
         this.giveMap.clear();
         this.refreshMap.clear();
         this.giveLimit = excel.Constant_constant[24].Value1;
@@ -82,13 +85,10 @@ export class friends extends Component {
         GM.Network.SendMsg(11508, {}, (proto, data: any) => {
             if (data.code == 0) {
                 this.ShowFriend();
-                this.ChangeTogetherButton()
             }
         }, this)
     }
-    // protected onEnable(): void {
-    //     this.ChangeTogetherButton()
-    // }
+
     InitAllButton(): void {
         this.GiveAllButton();
         this.GetAllButton();
@@ -97,6 +97,10 @@ export class friends extends Component {
     //批量删除按钮
     AllDeleteBtn(): void {
         this.deletBtn.on(Button.EventType.CLICK, () => {
+            if (this.FriendCount == 0) {
+                Utils.ShowTip("暂无好友");
+                return;
+            }
             this.retBtn.active = true;
             this.deletBtn.active = false;
             this.sureBtn.active = true;
@@ -117,6 +121,11 @@ export class friends extends Component {
             this.HideFriendToggle();
         })
         this.sureBtn.on(Button.EventType.CLICK, () => {
+            if (this.deleteMap.size == 0) {
+                //没有选择
+                Utils.ShowTip(excel.Message_mes[110016].message_zh_CN);
+                return;
+            }
             let decision: boolean[] = [false];
             GM.UIMgr.Open(UIEnum.UIBuyTimes, {
                 messageId: 110014,
@@ -125,9 +134,13 @@ export class friends extends Component {
                 decision: decision,
                 callBack: () => {
                     if (decision[0]) {
-                        GM.Network.SendMsg(11506, { fid: [] }, (proto, data: any) => {
+                        GM.Network.SendMsg(11506, { fUid: Array.from(this.deleteMap.keys()) }, (proto, data: any) => {
                             if (data.code == 0) {
+                                for (const toggle of this.deleteMap.values()) {
+                                    toggle.isChecked = false;
+                                }
                                 this.deleteMap.clear();
+                                this.sureLabel.string = this.deleteMap.size.toString();
                             }
 
                         }, this)
@@ -140,13 +153,17 @@ export class friends extends Component {
     //展示用户删除toggle
     ShowFriendToggle(): void {
         for (const friend of this.refreshMap.values()) {
-            friend.node.getChildByPath("Layout/Toggle").active = true;
+            let toggle: Toggle = friend.node.getChildByPath("Layout/Toggle").getComponent(Toggle);
+            toggle.isChecked = false;
+            toggle.node.active = true;
             friend.node.getChildByPath("btn_zengsong").active = false;
         }
     }
     HideFriendToggle(): void {
         for (const friend of this.refreshMap.values()) {
-            friend.node.getChildByPath("Layout/Toggle").active = false;
+            let toggle: Toggle = friend.node.getChildByPath("Layout/Toggle").getComponent(Toggle);
+            toggle.isChecked = false;
+            toggle.node.active = false;
             friend.node.getChildByPath("btn_zengsong").active = true;
 
         }
@@ -154,7 +171,7 @@ export class friends extends Component {
     public ToggleChangeCallback(event, customEventData) {
         if (event.isChecked) {
             //加入删除列表
-            this.deleteMap.set(Number(event.node.parent.parent.name), 1);
+            this.deleteMap.set(Number(event.node.parent.parent.name), event.node);
             this.sureLabel.string = this.deleteMap.size.toString();
         } else {
             this.deleteMap.delete(Number(event.node.parent.parent.name));
@@ -168,12 +185,24 @@ export class friends extends Component {
                 Utils.ShowTip(excel.Message_mes[110001].message_zh_CN);
                 return;
             }
-            for (let value of this.giveMap.values()) {
+            //按顺序赠送
+            for (let i = 0; i < this.friendStateSet.length; ++i) {
                 if (this.giveCount + this.uidSet.length >= this.giveLimit) {
                     break;
                 }
+                let value = this.giveMap.get(this.friendStateSet[i].uid);
+                if (!value) {
+                    //已经赠送过了
+                    continue;
+                }
                 value();
             }
+            // for (let value of this.giveMap.values()) {
+            //     if (this.giveCount + this.uidSet.length >= this.giveLimit) {
+            //         break;
+            //     }
+            //     value();
+            // }
             this.SendTONetWork();
         })
     }
@@ -215,9 +244,18 @@ export class friends extends Component {
         this.SetFriendPower(friendNode, friendList.power);
         this.SetLoginState(friendNode, friendList);
         this.ListenFriendState(friendNode, friendList.fUid);
-        this.InitOprateFriendButton(friendNode, friendList.fUid);
+        let otherInfo = { uid: friendList.fUid, playerName: friendList.fName, level: friendList.lv, power: friendList.power, icon: friendList.head };
+        this.InitOprateFriendButton(friendNode, otherInfo);
         this.ChatButton(friendNode, friendList)
         this.SetGiveButton(friendNode, friendList);
+        let tempfriendState: FriendState = {
+            node: friendNode,
+            lv: friendList.lv,
+            time: friendList.online,
+            uid: friendList.fUid
+        };
+        this.friendStateSet.push(tempfriendState);
+        this.refreshMap.set(friendList.fUid, tempfriendState);
     }
     //当无人可赠送时修改一键按钮
     ChangeTogetherButton(): void {
@@ -243,13 +281,11 @@ export class friends extends Component {
         this.ChangeTogetherButton();
     }
     //操作好友按钮
-    InitOprateFriendButton(friendNode: Node, uid: number): void {
+    InitOprateFriendButton(friendNode: Node, data: any): void {
         let operateBtn: Node = friendNode.getChildByPath("Layout/mea/Head/Node");
         operateBtn.off(Button.EventType.CLICK);
         operateBtn.on(Button.EventType.CLICK, () => {
-            GM.UIMgr.Open(UIEnum.UItestFriend, {
-                uid: uid
-            } as uidUIArg)
+            GM.UIMgr.Open(UIEnum.UIPlayerInfoTip, data as any);
         }, this);
     }
     /**私聊按钮 */
@@ -258,14 +294,24 @@ export class friends extends Component {
 
         chatBtn.off(Button.EventType.CLICK);
         chatBtn.on(Button.EventType.CLICK, () => {
-            let data: ShowTabData = {
-                titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                views: [UIEnum.UIChatParticulars],
-                defaultSelectTabIndex: 2,
+            // let data: ShowTabData = {
+            //     titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
+            //     tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
+            //     views: [UIEnum.UIChatParticulars],
+            //     defaultSelectTabIndex: 2,
+            //     otherData: { frinedId: friendList.fUid }
+            // };
+            // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+            let strArr = ['招募', '配置求助', '跨服', '私聊', '仙盟', '赛季', '联盟']
+            let guildLock = GM.player.guildSystem.guildBaseInfo.guildId ? true : false
+            let lock = [false, false, true, true, guildLock, false, false]
+            let newData: UIShowTabChatData = {
+                index: 3,//索引，从0开始
+                titleNames: strArr,
+                isLock: lock,//是否锁定ta
                 otherData: { frinedId: friendList.fUid }
-            };
-            GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+            }
+            GM.UIMgr.Open(UIEnum.UIShowTabChat, newData as any);
         }, this);
     }
     /**设置赠送按钮 */
@@ -325,13 +371,6 @@ export class friends extends Component {
         let onlineState: Node = friendNode.getChildByName("state");
         let onlineNode: Node = onlineState.getChildByName("online");
         let offlienNode: Node = onlineState.getChildByName("offonline");
-        let tempfriendState: FriendState = {
-            node: friendNode,
-            lv: friendList.lv,
-            time: friendList.online
-        };
-        this.friendStateSet.push(tempfriendState);
-        this.refreshMap.set(friendList.fUid, tempfriendState);
         if (friendList.online == 1) {
             //默认是在线
             this.SetOnline(onlineNode, offlienNode);
@@ -400,6 +439,7 @@ export class friends extends Component {
             //新增好友
             this.UpdataFriendState(friendList, uid);
             this.haveFriendLabel.string = this.FriendCount.toString();
+            this.ChangeTogetherButton()
         }, this)
     }
     /**监听好友状态 */
@@ -476,6 +516,7 @@ export class friends extends Component {
         }
         tempFriendState.lv = friendList.lv;
         tempFriendState.time = friendList.online;
+        tempFriendState.node.getChildByPath("Layout/Toggle").getComponent(Toggle).isChecked = false;
         this.ShowFriend();
     }
     //将好友排序并展示
@@ -484,7 +525,7 @@ export class friends extends Component {
         //好友总数
         this.haveFriendLabel.string = this.FriendCount.toString();
         this.SortFriend();
-        if (this.friendStateSet.length == 0) {
+        if (this.FriendCount == 0) {
             this.friendNone.active = true;
             return;
         }

@@ -1,0 +1,76 @@
+
+boss_queen_bee.png
+size: 157,149
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm1_1
+  rotate: false
+  xy: 134, 7
+  size: 18, 24
+  orig: 26, 43
+  offset: 7, 18
+  index: -1
+arm2_1
+  rotate: false
+  xy: 2, 2
+  size: 22, 23
+  orig: 23, 23
+  offset: 1, 0
+  index: -1
+body1_1
+  rotate: false
+  xy: 53, 29
+  size: 53, 62
+  orig: 53, 62
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: true
+  xy: 2, 27
+  size: 120, 49
+  orig: 120, 49
+  offset: 0, 0
+  index: -1
+hand1_1
+  rotate: false
+  xy: 54, 2
+  size: 25, 25
+  orig: 26, 25
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: true
+  xy: 26, 8
+  size: 17, 26
+  orig: 18, 26
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: false
+  xy: 108, 33
+  size: 47, 58
+  orig: 54, 59
+  offset: 7, 0
+  index: -1
+neck1_1
+  rotate: false
+  xy: 53, 93
+  size: 61, 54
+  orig: 61, 55
+  offset: 0, 0
+  index: -1
+tail1_1
+  rotate: false
+  xy: 108, 2
+  size: 24, 29
+  orig: 24, 30
+  offset: 0, 0
+  index: -1
+wing1_1
+  rotate: true
+  xy: 116, 102
+  size: 45, 36
+  orig: 45, 37
+  offset: 0, 1
+  index: -1

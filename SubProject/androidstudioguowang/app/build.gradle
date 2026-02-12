@@ -23,6 +23,7 @@ dependencies {
     implementation 'com.blankj:utilcodex:1.31.0'
     implementation 'androidx.test.ext:junit:1.2.1'
     implementation 'junit:junit:4.12'
+    implementation 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
     //海量调试悬浮窗
     debugImplementation 'com.bytedance.applog:RangersAppLog-DevTools:3.3.5'
 
@@ -58,7 +59,7 @@ android {
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
         }
-        versionCode 10093
+        versionCode 10096
         versionName '2.6.1'
     }
 

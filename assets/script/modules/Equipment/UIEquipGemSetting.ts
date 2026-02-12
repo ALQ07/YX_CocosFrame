@@ -1,4 +1,4 @@
-import { _decorator, Button, color, Component, instantiate, Label, Node, Sprite } from 'cc';
+import { _decorator, Button, Color, Component, instantiate, Label, Node, Sprite, tween } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
 import { UIComponent } from '../../../GM/UIMgr/UIComponent';
@@ -19,6 +19,7 @@ export class UIEquipGemSetting extends Component {
     private quailtySprite: Sprite = null;  //可能替换成图片显示
     private gemSkillDesc: Label = null;
     private effectIconContent: Node = null;
+    private seed: Node;
 
     // private bgSpr: Sprite = null;
     private gemBgSpr: Sprite = null;
@@ -37,6 +38,8 @@ export class UIEquipGemSetting extends Component {
     private bgNode: Node = null;
     private maskNode: Node = null;
     private replaceNode: Node = null;
+    private upGemNode: Node = null;
+    private closedAreaNode: Node = null;
 
     private uniteId: number;
     private embedData;
@@ -51,6 +54,9 @@ export class UIEquipGemSetting extends Component {
         this.lockNode.on(Button.EventType.CLICK, this.onLock, this);
         // this.bgNode.on(Node.EventType.TOUCH_START, this.onBg, this);
         this.maskNode.on(Node.EventType.TOUCH_START, this.onMask, this);
+        this.closedAreaNode.children.forEach((item, index) => {
+            item.on(Node.EventType.TOUCH_END, this.onClose, this);
+        });
     }
 
     // public onBg(e: EventTouch) {
@@ -60,8 +66,17 @@ export class UIEquipGemSetting extends Component {
     //     GM.EventMgr.Emit(EquipSystem.Ins().CHECK_GEM_CLICK, point, this.onClose.bind(this));
     // }
 
+    onClose() {
+        GM.UIMgr.Close(this.node);
+    }
+
     onMask() {
         this.maskNode.active = this.replaceNode.active = false;
+    }
+
+    setUniteId(uniteId: number) {
+        this.uniteId = uniteId;
+        this.updateShow();
     }
 
     updateShow() {
@@ -69,12 +84,12 @@ export class UIEquipGemSetting extends Component {
         this.showUI(gemItemDate.goodsData.id, gemItemDate.goodsData.num);
     }
 
-    onClose() {
-        if (!this.isHitGood) {
-            GM.UIMgr.Close(this.node);
-        }
-        this.isHitGood = false;
-    }
+    // onClose() {
+    //     if (!this.isHitGood) {
+    //         GM.UIMgr.Close(this.node);
+    //     }
+    //     this.isHitGood = false;
+    // }
 
     start() {
         this.uniteId = this.node.getComponent(UIComponent).arg;
@@ -104,10 +119,13 @@ export class UIEquipGemSetting extends Component {
         this.quailtySprite = utils.getObj('Gem_details/Top/quailty/quailty', this.node, Sprite);
         this.gemSkillDesc = utils.getObj('Gem_details/effect/effectLayout/Layout/label', this.node, Label);
         this.effectIconContent = utils.getObj('Gem_details/effect/skillBg/Layout', this.node);
+        this.seed = instantiate(this.effectIconContent.children[0]);
+
 
         this.bgNode = utils.getObj('bg', this.node);
         this.maskNode = utils.getObj('mask', this.node);
         this.replaceNode = utils.getObj('replace_tips', this.node);
+        this.closedAreaNode = utils.getObj('CloseArea', this.node);
     }
 
     initGemEmbedClick() {
@@ -139,12 +157,13 @@ export class UIEquipGemSetting extends Component {
 
     showTopUI(goodId: number, num: number, attrData: excel.IGem_GemRow) {
         const gemEffects = attrData.EffectSkill;
-        const seed = this.effectIconContent.children[0];
-        seed.active = gemEffects.length > 0;
-        this.skillNode.active = seed.active;
+        // const seed = instantiate(this.effectIconContent.children[0]);
+        this.effectIconContent.removeAllChildren();
+        //seed.active = gemEffects.length > 0;
+        this.skillNode.active = gemEffects.length > 0;
         gemEffects.forEach((effect, index) => {
             if (!this.effectIconContent.children[index]) {
-                const iconItem = instantiate(seed);
+                const iconItem = instantiate(this.seed);
                 iconItem.parent = this.effectIconContent;
             }
             this.effectIconContent.children[index].off(Node.EventType.TOUCH_END);
@@ -236,11 +255,29 @@ export class UIEquipGemSetting extends Component {
         iconNode.active = effectNode.active = !noneNode.active;
     }
 
+    SaveUpGem(item: Node, checkGemId: number) {
+
+        let curInfo = GM.player.equipSystem.getGemItemDataById(this.uniteId);
+        if (
+            excel.Gem_Gem[curInfo.gemId]?.Gem_Attr?.length &&
+            excel.Gem_Gem[checkGemId]?.Gem_Attr?.length &&
+            excel.Gem_Gem[curInfo.gemId].Gem_Attr[0][0] === excel.Gem_Gem[checkGemId].Gem_Attr[0][0] &&
+            excel.Gem_Gem[curInfo.gemId].quality < excel.Gem_Gem[checkGemId].quality
+        ) {
+            this.upGemNode = item;
+            return;
+        }
+        if (curInfo.gemId === checkGemId) {
+            this.upGemNode = item;
+            return;
+        }
+    }
     updateSingleEmbedGem(item, uniteId) {
         this.setEmbedItemVisible(item, true);
 
         if (uniteId) {
             let info = GM.player.equipSystem.gemInfo.Get(uniteId);
+            this.SaveUpGem(item, info.gemId);
             let icon = item.getChildByPath('Icon').getComponent(Sprite)
             let desc = item.getChildByPath('label_effect').getComponent(Label);
             Utils.setSpriteFrame(icon, excel.Item_item[info.qualityId].Icon, SpriteType.icon);
@@ -281,10 +318,30 @@ export class UIEquipGemSetting extends Component {
                 }
             }
         } else {
+            if (this.upGemNode) {
+                //闪红
+                this.ShowRedEffect();
+            }
             Utils.ShowTip('同一装备无法镶嵌相同技能的宝石');
         }
     }
-
+    ShowRedEffect(): void {
+        let sprite: Sprite = this.upGemNode.getComponent(Sprite);
+        let count: number = 4;
+        let Tween = () => {
+            if (count-- > 0) {
+                return tween(sprite).to(0.1, { color: Color.RED }).call(() => {
+                    tween(sprite).to(0.1, { color: Color.WHITE }).call(() => {
+                        let tween = Tween();
+                        if (tween) { tween.start() };
+                    }).start()
+                });
+            } else {
+                return null;
+            }
+        }
+        Tween().start();
+    }
     sendEmbed(partIndex: number) {
         GM.Network.SendMsg(10705, { pos: partIndex, uniteId: this.uniteId }, (proto, data: any) => {
             if (data.code == 0) {
@@ -310,7 +367,7 @@ export class UIEquipGemSetting extends Component {
         for (let [i, item] of uniteIds.entries()) {
             if (!item) continue;
             const gemid = GM.player.equipSystem.gemInfo.Get(item).gemId;
-            if (excel.Gem_Gem[gemid].Gem_Attr.length !== 0 && gemAttrs.length !== 0 && excel.Gem_Gem[gemid].Gem_Attr[0][0] == gemAttrs[0][0]) {
+            if (excel.Gem_Gem[gemid].Gem_Type == gemInfo.Gem_Type) {
                 index = i;
                 if (excel.Gem_Gem[gemid].quality < gemInfo.quality) {
                     replace = true;

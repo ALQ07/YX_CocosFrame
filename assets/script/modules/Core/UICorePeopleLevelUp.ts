@@ -143,10 +143,10 @@ export class UICorePeopleLevelUp extends Component {
 
                     }
                     attrNode.getChildByPath("change").getComponent(Label).string = `+${nextAttr1[i][1] - attr1[i][1]}`;
+                    attrNode.getChildByPath("change").active = true;
                     continue;
                 }
                 attrNode.getChildByPath("change").active = false;
-
             } else {
                 attrNode.getChildByPath("change").active = false;
             }
@@ -364,6 +364,7 @@ export class UICorePeopleLevelUp extends Component {
                 if (data.code == 0) {
                     this.lackOfMatrial = false;//货币状态刷新
                     this.InitCoreData();
+                    GM.UIMgr.Open(UIEnum.UICoreLevelUpEffect, { curCoreLevel: this.coreDataRow, curCoreRow: this.coreRow } as any);
                     this.SetCoreLevel();
                     this.InitUpCoreCost();
                     this.InitUpgradeBonus();
@@ -402,6 +403,11 @@ export class UICorePeopleLevelUp extends Component {
             this.bonusString = this.bonusLabel.string;
         }
         this.bonusLabel.string = this.bonusString.replace("%d", ((nextCriticalDamage - CriticalDamage) / 100).toFixed(1) + '%')
+    }
+    protected onDestroy(): void {
+        if (!GM.GuideMgr.guideMap[10206].state) {
+            GM.GuideMgr.setBoot([10206]);
+        }
     }
 }
 

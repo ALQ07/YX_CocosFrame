@@ -7,7 +7,9 @@ import FrameUpdateMgr from "../FightMgr/FrameUpdateMgr/FrameUpdateMgr";
 import { MonsterMgr } from "../FightMgr/MonsterMgr/MonsterMgr";
 import { SolidierMgr } from "../FightMgr/SoldierMgr/SoldierMgr";
 import UnitMgr from "../FightMgr/UnitMgr/UnitMgr";
-import { FightState, FightType, GeInfo, LevelType, PlayerAllAttrs, UnitType, WaveInfo } from "../FightUtils";
+import { FightState, FightType, GeInfo, LevelType, ShowType, UnitType, WaveInfo } from "../FightUtils";
+import { GAttrLib } from "../GAS/GASGen/GAttrLib";
+import { ConstantList } from "../GAS/GASGen/GConstantLib";
 import { GEffectLib } from "../GAS/GASGen/GEffectLib";
 import { SkillList } from "../GAS/GASGen/GSkillLib";
 import { AbilitySystemComponentExtension } from "../GAS/Runtime/Component/AbilitySystemComponentExtension.gen";
@@ -15,27 +17,35 @@ import GasHost from "../GAS/Runtime/Core/GasHost";
 import { FireLineMgr } from './../FightMgr/FireLineMgr/FireLineMgr';
 import FightController from "./FightController";
 import { Random } from "./Math";
+import UnitFactory from "./UnitFactory";
 
 export default class Fighting {
   private static _instance: Fighting = null;
+  private _totalTime: number = 0; //总时间
   private _localFrameIndex: number = 1;
-  public asc: AbilitySystemComponentExtension;
+  public appearedMonsters: Set<number> = new Set();
+  public deathMonsters: Set<number> = new Set();
+  public levelId: number = 0;
+  public levelType: LevelType = LevelType.Normal;
+  public expConfig: number[] = [];
+  public playerId: number = 0;
+  public ownerId: number = 0;
   public seed: number = 0;
   public fightType: FightType = FightType.Local;
-  public levelType: LevelType = LevelType.Normal;
+  public startEffects: GeInfo[] = [];
+  public staticEffects: GeInfo[] = [];
+  public startMonsters: number[][] = [];
+  public waves: WaveInfo[] = [];
+  public allAttrs: { playerAttrs: { [key: number]: number }, soldierAttrs: { [key: number]: { [key: number]: number } } } = { playerAttrs: {}, soldierAttrs: {} };
+  public onlineParams: { ownerId: number, roomId: string, ip: string, fightServer: string } = null;
+  public asc: AbilitySystemComponentExtension;
   public fightUI: any = null;
-  public ownerId: number = 0;
-  public playerId: number = 0;
   public skillStayProgress: { [key: number]: number } = {};    //技能持续进度
-  public pauseShow: boolean = false;
-  private _expConfig: number[] = [];
   private _lv: number = 1;
   private _exp: number = 0;
   private _state: FightState = FightState.Stop;
-  private _allAttrs: PlayerAllAttrs = null;
-  private _staticEffects: GeInfo[] = []; //静态技能
-  private _startEffects: GeInfo[] = []; //初始技能
   private _effects: { [key: number]: number } = { 99999: 1 };   //动态技能
+  private _pusedNum: number = 0;
   private _bgMove: number = 0;
   private _tempExp: number = 0;
   private _saveExpTime: number = 0;
@@ -43,12 +53,17 @@ export default class Fighting {
   private _transLateNum: number = 0;
   public skillCardReflushNum: number = 1; //技能卡刷新次数
   public soldierCardReflushNum: number = 1; //士兵卡刷新次数
+  public enterAbyss: boolean = false; //进入深渊
 
   public static get Instance(): Fighting {
     if (!this._instance) {
       this._instance = new Fighting();
     }
     return this._instance;
+  }
+
+  public get totalTime(): number {
+    return this._totalTime;
   }
 
   public get localFrameIndex(): number {
@@ -67,84 +82,85 @@ export default class Fighting {
     return this._transLateNum;
   }
 
+  public get lv(): number {
+    return this._lv;
+  }
+
   public set transLateNum(value: number) {
     this._transLateNum = value;
   }
 
+  public get state(): FightState {
+    return this._state;
+  }
 
-  public init(fightUI: any, arg: {
-    ownerId: number,
-    playerId: number,
-    fightType: FightType,
+  public init(fightUI: any, initData: {
+    levelId: number,
     levelType: LevelType,
-    seed: number,
     expConfig: number[],
-    staticEffects: GeInfo[],
+    playerId: number,
+    ownerId: number,
+    seed: number,
+    fightType: FightType,
     startEffects: GeInfo[],
+    staticEffects: GeInfo[],
+    startMonsters: number[][],
     waves: WaveInfo[],
-    allAttrs: PlayerAllAttrs,
-    roomId: string,
-    ip: string,
-    fightServer: string,
+    allAttrs: { playerAttrs: { [key: number]: number }, soldierAttrs: { [key: number]: { [key: number]: number } } },
+    onlineParams: { ownerId: number, roomId: string, ip: string, fightServer: string }
   }) {
-    this.ownerId = arg.ownerId;
-    this.playerId = arg.playerId;
-    this.fightType = arg.fightType;
-    this.seed = arg.seed;
-    this._allAttrs = arg.allAttrs;
-    this._staticEffects = arg.staticEffects;
-    this._startEffects = arg.startEffects;
-    this._expConfig = arg.expConfig;
     this.fightUI = fightUI;
+    this.levelId = initData.levelId;
+    this.levelType = initData.levelType;
+    this.expConfig = initData.expConfig;
+    this.playerId = initData.playerId;
+    this.ownerId = initData.ownerId;
+    this.seed = initData.seed;
+    this.fightType = initData.fightType;
+    this.startEffects = initData.startEffects;
+    this.staticEffects = initData.staticEffects;
+    this.startMonsters = initData.startMonsters;
+    this.waves = initData.waves.sort((a, b) => a.time !== b.time ? a.time - b.time : a.wave_id - b.wave_id);
+    this.allAttrs = initData.allAttrs;
+    this.onlineParams = initData.onlineParams;
     this.asc = new AbilitySystemComponentExtension();
     Random.setSeed(this.seed);
-    this.levelType = arg.levelType;
-    if (arg.fightType == FightType.Online) {
+    if (this.fightType == FightType.Online) {
       this.addControlListener();
-      FightController.Instance.init(arg.fightServer, arg.roomId, arg.ip);
+      FightController.Instance.init();
     } else {
-      FightPlayerMgr.Instance.initPlayer({ playerId: arg.playerId, playerAllAttrs: arg.allAttrs });
+      FightPlayerMgr.Instance.initPlayer({ playerId: this.playerId, playerAllAttrs: this.allAttrs });
     }
-
-    MonsterMgr.Instance.init(arg.waves);
-
+    MonsterMgr.Instance.init();
     this.fightUI.updateLevel(this._lv);
-    this.fightUI.updateExp(this._exp, this._expConfig[this._lv - 1]);
-    // if (arg.startEffects.length > 0) {
-    //     this.chooseSkill(arg.startEffects);
-    // }
+    this.fightUI.updateExp(this._exp, this.expConfig[this._lv - 1]);
     FrameUpdateMgr.Instance.register((dt) => {
       UnitMgr.Instance.update(dt);
-      GasHost.Instance.update(dt);
       MonsterMgr.Instance.update(dt);
       SolidierMgr.Instance.update(dt);
       FireLineMgr.Instance.update(dt);
+      GasHost.Instance.update(dt);
       AutoActiveAbilityMgr.Instance.update(dt);
-
     });
-
+    if (FightType.Local == this.fightType) {
+      this.start();
+    }
     switch (this.levelType) {
       case LevelType.Abyss:
-        this.chooseSkill(arg.startEffects);
         this.fightUI?.openAbyssLevelDetail();
         break;
       case LevelType.GuildBoss:
-        this.chooseSkill(arg.startEffects);
-        this.fightUI?.openUIAbyssChooseOneOfThreeGuildBoss();
+        this.fightUI?.openUIChooseTwoOfFour();
         break;
-      default:
-        if (FightType.Local == this.fightType) {
-          this.chooseSkill(this._startEffects);
-          this.start();
-        }
+      case LevelType.ZhongMo:
+        this.fightUI?.openUIChooseTwoOfFour();
+        break;
     }
   }
   public start() {
-    if (this.fightType == FightType.Online) {
-      this.chooseSkill(this._startEffects);
-    }
     this._state = FightState.Fighting;
-    FightPlayerMgr.Instance.showSkillSelect();
+    this.chooseSkill(this.startEffects);
+    MonsterMgr.Instance.initStartMonsters();
   }
 
   public addUnit(unitbase: UnitType): UnitType {
@@ -154,21 +170,28 @@ export default class Fighting {
 
   // 暂停战斗
   public pause() {
+    if (this.fightType !== FightType.Local) return;
+    this._pusedNum++;
     this._state = FightState.Paused;
+    this.fightUI?.pauseAllUnitAnimate();
   }
 
   public resume() {
-    if (this.pauseShow) return;
-    this._state = FightState.Fighting;
+    if (this.fightType !== FightType.Local) return;
+    this._pusedNum = Math.max(0, this._pusedNum - 1);
+    if (this._pusedNum == 0) {
+      this._state = FightState.Fighting;
+      this.fightUI?.resumeAllUnitAnimate();
+    }
   }
 
   public isFighting() {
     return this._state == FightState.Fighting;
   }
 
-  public gameOver(result: boolean, jump: boolean = false) {
+  public gameOver(result: boolean, hpProgress: number, isExit: boolean) {
     this._state = FightState.Stop;
-    this.fightUI?.gameOver(result, jump);
+    this.fightUI?.gameOver(result, hpProgress, isExit);
   }
 
   public bgMoveUp() {
@@ -183,8 +206,8 @@ export default class Fighting {
     this._bgMove = 0;
   }
 
-  public addText(txt: string, pos: { x: number, y: number }, data?: any) {
-    this.fightUI?.addText(txt, pos, data);
+  public addText(txt: string, showType: ShowType, pos: { x: number, y: number }, data?: any) {
+    this.fightUI?.addText(txt, showType, pos, data);
   }
 
   public dropExp(exp: number, pos: { x: number, y: number }) {
@@ -194,8 +217,8 @@ export default class Fighting {
     if (this._saveExpTime == 0) {
       this._saveExpTime = 11;
     }
-    if (this._lv < this._expConfig.length) {
-      if (this._tempExp + this._exp >= this._expConfig[this._lv]) {
+    if (this._lv < this.expConfig.length) {
+      if (this._tempExp + this._exp >= this.expConfig[this._lv]) {
         this.addExp(this._tempExp);
       }
     }
@@ -203,21 +226,21 @@ export default class Fighting {
 
   private addExp(exp: number) {
     this._exp += exp;
-    if (this._exp >= this._expConfig[this._lv]) {
-      FightPlayerMgr.Instance.getPlayerAscByPlayerId(Fighting.Instance.playerId).ApplyGameplayEffectToSelf(GEffectLib.SkillSelectNumUp.SharedInstance);
-      if (this._lv < this._expConfig.length - 1) {
-        this._exp -= this._expConfig[this._lv];
+    if (this._exp >= this.expConfig[this._lv]) {
+      if (this._lv < this.expConfig.length - 1) {
+        this._exp -= this.expConfig[this._lv];
         this._lv++;
+        FightPlayerMgr.Instance.getPlayerAscByPlayerId(this.playerId).ApplyGameplayEffectToSelf(GEffectLib.SkillSelectNumUp.SharedInstance);
         Fighting.Instance.fightUI?.updateLevel(this._lv);
+        this.fightUI?.showLevelUp(this._exp, this._lv, this.expConfig[Math.min(this._lv, this.expConfig.length - 1)]);
+        FightEventMgr.Instance.Emit(FightEventList.TRIGGER_LEVEL_UP, { self: FightPlayerMgr.Instance.getFightPlayerById(this.ownerId), target: null, extra: { lv: this._lv } });
       } else {
-        this._exp = this._expConfig[this._lv];
-        this._lv++;
+        this._lv = this.expConfig.length - 1;
+        this._exp = this.expConfig[this._lv];
+        this.fightUI?.updateExp(this._exp, this.expConfig[Math.min(this._lv, this.expConfig.length - 1)]);
       }
-      this.fightUI?.showLevelUp(this._exp, this._lv, this._expConfig[Math.min(this._lv, this._expConfig.length - 1)]);
-      //FightPlayerMgr.Instance.showSkillSelect();
-      FightEventMgr.Instance.Emit(FightEventList.TRIGGER_LEVEL_UP, { self: FightPlayerMgr.Instance.getFightPlayerById(this.ownerId), target: null, extra: { lv: this._lv } });
     } else {
-      this.fightUI?.updateExp(this._exp, this._expConfig[Math.min(this._lv, this._expConfig.length - 1)]);
+      this.fightUI?.updateExp(this._exp, this.expConfig[Math.min(this._lv, this.expConfig.length - 1)]);
     }
 
     this._tempExp = 0;
@@ -234,7 +257,7 @@ export default class Fighting {
     ], (key, data) => {
       // 加入房间
       if (key == FightEventList.SOCKET_JOIN_ROOM) {
-        FightController.Instance.sendFrameData('initPlayer', { playerId: this.playerId, playerAllAttrs: this._allAttrs });
+        FightController.Instance.sendFrameData('initPlayer', { playerId: this.playerId, playerAllAttrs: this.allAttrs });
         return;
       }
 
@@ -263,9 +286,16 @@ export default class Fighting {
           return;
         }
         if (data[0] == 'add') {
-          const { playerId, geIds } = data[1];
+          const { playerId, geIds, needCost } = data[1];
+          console.log(`addGE playerId:${playerId} geIds:${geIds.join(',')}`);
           FightPlayerMgr.Instance.getFightPlayerById(playerId).applyGeffects(geIds);
-          // FightPlayerMgr.Instance.skillSelectEnd();
+          FightPlayerMgr.Instance.skillSelectEnd(needCost);
+          return;
+        }
+        if (data[0] == 'focus') {
+          const { playerId, ray } = data[1];
+          const target = ColliderMgr.Instance.raycast(ray);
+          FightEventMgr.Instance.Emit(FightEventList.BULLET_DIRCHANGED, { playerId, target: target?.collider?.unitBase });
           return;
         }
         if (data[0] == 'pong') {
@@ -278,7 +308,12 @@ export default class Fighting {
     });
   }
 
-  public chooseSkill(effects: GeInfo[]) {
+  /**
+   * 技能选择
+   * @param effects 技能效果
+   * @param costType 消耗类型 0无效消耗，1抽卡次数，2转盘次数
+   */
+  public chooseSkill(effects: GeInfo[], costType: number = 0) {
     let geIds = [];
     effects.forEach(effect => {
       geIds = [...geIds, ...effect.geIds];
@@ -287,9 +322,9 @@ export default class Fighting {
         if (!this._effects[effect.skillId]) {
           this._effects[effect.skillId] = effect.count;
           FightEventMgr.Instance.Emit(FightEventList.TRIGGER_SKILL_LEARN, { self: FightPlayerMgr.Instance.getFightPlayerById(this.playerId).playerUnit, target: null, extra: { skillId: effect.skillId } });
-          this._staticEffects.forEach(one => {
+          this.staticEffects.forEach(one => {
             if (one.skillId == effect.skillId) {
-              this._effects[effect.skillId] += effect.count;
+              this._effects[effect.skillId] += one.count;
               geIds = [...geIds, ...one.geIds];
             }
           });
@@ -299,11 +334,11 @@ export default class Fighting {
       }
     });
     if (this.fightType == FightType.Online) {
-      FightController.Instance.sendFrameData('add', { playerId: this.playerId, geIds });
+      FightController.Instance.sendFrameData('add', { playerId: this.playerId, geIds, costType });
     } else {
       FightPlayerMgr.Instance.getFightPlayerById(this.playerId).applyGeffects(geIds);
+      FightPlayerMgr.Instance.skillSelectEnd(costType);
     }
-    FightPlayerMgr.Instance.skillSelectEnd();
     this.updateSkills();
   }
 
@@ -358,11 +393,18 @@ export default class Fighting {
    */
   public updateFrame(dt: number) {
     if (this._state !== FightState.Fighting) return;
+    this._totalTime += dt;
+    this.fightUI?.updateTotalTime(this._totalTime);
+    if (this.levelType === LevelType.ZhongMo) {
+      if (this._totalTime > ConstantList[94].Value1) {
+        const maxhp = FightPlayerMgr.Instance.player1.asc.AttributeAggregators.get(GAttrLib.WallHP).base.MaxValue;
+        const hp = FightPlayerMgr.Instance.player1.asc.AttributeAggregators.get(GAttrLib.WallHP).base.CurrentValue;
+        this.gameOver(true, hp / maxhp, false);
+        return;
+      }
+    }
     FrameUpdateMgr.Instance.update(dt);
-    if (Fighting.Instance.fightType === FightType.Local) {
-      // if (this.fightUI) {
-      //     this.fightUI.blockLayer.active = false;
-      // }
+    if (this.fightType === FightType.Local) {
       this.fightUI?.hideLoading();
       this._localFrameIndex++;
     } else {
@@ -371,9 +413,6 @@ export default class Fighting {
       } else {
         this.fightUI?.hideLoading();
       }
-      // if (this.fightUI) {
-      //     this.fightUI.blockLayer.active = !!FightController.Instance.isRestore;
-      // }
     }
     this.updateSkills();
     this.fightUI?.bgUpdate(dt);
@@ -390,6 +429,8 @@ export default class Fighting {
     if (this.fightType == FightType.Online) {
       FightController.Instance.destroy();
     }
+    FrameUpdateMgr.Instance.destory();
+    UnitMgr.Instance.destory();
     FightPlayerMgr.Instance.destroy();
     MonsterMgr.Instance.destroy();
     SolidierMgr.Instance.destroy();
@@ -397,7 +438,7 @@ export default class Fighting {
     FightEventMgr.Instance.destory();
     ColliderMgr.Instance.destory();
     FrameUpdateMgr.Instance.destory();
-    UnitMgr.Instance.destory();
+    UnitFactory.reset();
     Fighting._instance = null;
   }
 }

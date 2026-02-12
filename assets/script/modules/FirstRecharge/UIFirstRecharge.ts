@@ -2,7 +2,6 @@ import { _decorator, Button, Component, Label, Node, Sprite } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
-import Utils, { SpriteType } from '../../../GM/Utils/Utils';
 import { Goods } from '../Common/Item/Goods';
 import { FirstRecharge3 } from '../RedPointList/FirstRecharge3';
 const { ccclass, property } = _decorator;
@@ -23,14 +22,14 @@ export class UIFirstRecharge extends Component {
     private DaysAry: Array<excel.IFirstRecharge_FirstRechargeRow> = []; //当前类型充值奖励数组
 
     protected onLoad(): void {
-        this.CloseBtn = this.node.getChildByPath('bg/close');
+        this.CloseBtn = this.node.getChildByPath('btn_close');
         this.BtnGroup = this.node.getChildByPath('bg/btnGroup');
         this.Gift1Btn = this.node.getChildByPath('bg/btnGroup/gift1');
         this.Gift2Btn = this.node.getChildByPath('bg/btnGroup/gift2');
         this.Gift3Btn = this.node.getChildByPath('bg/btnGroup/gift3');
-        this.EquipIcon = this.node.getChildByPath('bg/item').getComponent(Sprite);
-        this.EquipName = this.node.getChildByPath('bg/name').getComponent(Label);
-        this.Days = this.node.getChildByPath('bg/days');
+        // this.EquipIcon = this.node.getChildByPath('bg/item').getComponent(Sprite);
+        // this.EquipName = this.node.getChildByPath('bg/name').getComponent(Label);
+        this.Days = this.node.getChildByPath('bg/rd_days');
         this.BuyBtn = this.node.getChildByPath('bg/btn_buy');
 
         this.CloseBtn.on(Button.EventType.CLICK, this.closeBtnClick, this);
@@ -51,7 +50,9 @@ export class UIFirstRecharge extends Component {
     typeBtnClick(type: number) {
         this.NowType = type;
         this.BtnGroup.children.forEach((item, index) => {
-            item.getChildByPath('check').active = index + 1 == this.NowType;
+            item.getChildByPath('rd_check').active = index + 1 == this.NowType;
+            let label = item.getChildByPath('rd_text').getComponent(Label);
+            label.string = label.string.replace('%d', this.getPrice(index));
         })
         this.updateUI();
     }
@@ -78,15 +79,15 @@ export class UIFirstRecharge extends Component {
         })
 
         let equipConfig = excel.Item_item[this.DaysAry[0].Reward[0][0]];
-        this.EquipName.string = equipConfig.Name;
-        Utils.setSpriteFrame(this.EquipIcon, equipConfig.Icon, SpriteType.icon);
+        // this.EquipName.string = equipConfig.Name;
+        // Utils.setSpriteFrame(this.EquipIcon, equipConfig.Icon, SpriteType.icon);
 
         let firstCharge = GM.player.firstCharge;
         let getLength = Object.values(firstCharge).length;
         this.Days.children.forEach((item, index) => {
             let config = this.DaysAry[index];
-            let reward = item.getChildByPath('reward');
-            let getBtn = item.getChildByPath('get');
+            let reward = item.getChildByPath('rd_reward');
+            let getBtn = item.getChildByPath('btn_get');
             let red = item.getChildByPath('red');
 
             red.getComponent(FirstRecharge3).setId(config.Id);
@@ -127,10 +128,25 @@ export class UIFirstRecharge extends Component {
         //this.Gift2Btn.active = this.Gift3Btn.active = getLength != 0;
     }
 
+    getPrice(index: number) {
+        for (const value of Object.values(excel.FirstRecharge_FirstRecharge)) {
+            if (value.RewardType == index + 1) {
+                return value.Price.toString();
+            }
+        }
+    }
+
     private updateType() {
         let firstCharge = GM.player.firstCharge;
         let getLength = Object.values(firstCharge).length;
         let getNum = 0;
+
+        this.BtnGroup.children.forEach((item, index) => {
+            item.getChildByPath('rd_check').active = index + 1 == this.NowType;
+            let label = item.getChildByPath('rd_text').getComponent(Label);
+            label.string = label.string.replace('%d', this.getPrice(index));
+        })
+
         Object.values(firstCharge).forEach(item => {
             item == 2 ? getNum++ : getNum;
         })
@@ -164,9 +180,6 @@ export class UIFirstRecharge extends Component {
             Object.keys(ary).forEach(key => {
                 if (ary[key] != 3 && ary[this.NowType] == 3) {
                     this.NowType = parseInt(key);
-                    this.BtnGroup.children.forEach((item, index) => {
-                        item.getChildByPath('check').active = index + 1 == this.NowType;
-                    })
                     return false;
                 }
             })

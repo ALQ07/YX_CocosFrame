@@ -4,6 +4,7 @@ import { EventID } from '../../../GM/EventMgr/EventMgr';
 import { IDataChange } from '../../../GM/DataMgr/PlayerMgr/PlayerMgr';
 import GM from '../../../GM/GM';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
+import { Sperar4 } from './Sperar4';
 const { ccclass, property } = _decorator;
 
 /**研发总红点 */
@@ -16,6 +17,7 @@ export class Sperar2 extends RedPointBase {
             'player.spearTrainingList.*',
             'player.spearTrainingList',
             'player.bagMap.*.itemNum',
+            [Sperar4],
         ];
     }
 

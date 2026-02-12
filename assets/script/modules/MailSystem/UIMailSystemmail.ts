@@ -47,7 +47,12 @@ export class UIMailSystemmail extends Component {
         this.alreadyGain.active = this.initData.state == 2 && this.initData.lootInfoList.length > 0;
         this.rewardBtn.active = this.initData.state != 2 && this.initData.lootInfoList.length > 0;
         this.title.string = mailInfo.title;
-        this.contentLab.string = mailInfo.content;
+        if (this.initData.args.length > 0) {
+            this.contentLab.string = mailInfo.content.replace('d%', this.initData.args[0])
+
+        } else {
+            this.contentLab.string = mailInfo.content;
+        }
         if (this.initData.lootInfoList.length > 0) {
             this.showRewards();
         } else {

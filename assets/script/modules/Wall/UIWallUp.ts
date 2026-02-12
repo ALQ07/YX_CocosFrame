@@ -72,7 +72,11 @@ export class UIWallUp extends Component {
             }
         });
 
-        GM.EventMgr.Listen(["player.bagMap." + this.costId + ".itemNum"], () => {
+        GM.EventMgr.Listen(["player.bagMap." + 2010 + ".itemNum"], () => {
+            this.hasnum = GM.player.bagMap[this.costId] ? GM.player.bagMap[this.costId].itemNum : 0;
+            this.wallUpCostNum.getComponent(Label).string = this.hasnum + "/" + this.costnum;
+        }, this);
+        GM.EventMgr.Listen(["player.bagMap." + 2011 + ".itemNum"], () => {
             this.hasnum = GM.player.bagMap[this.costId] ? GM.player.bagMap[this.costId].itemNum : 0;
             this.wallUpCostNum.getComponent(Label).string = this.hasnum + "/" + this.costnum;
         }, this);

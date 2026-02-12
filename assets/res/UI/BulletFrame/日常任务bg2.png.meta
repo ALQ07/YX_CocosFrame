@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "01e92394-d220-49a9-96bd-6782a30330c6",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "01e92394-d220-49a9-96bd-6782a30330c6@6c48a",
+      "displayName": "日常任务bg2",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "nearest",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "01e92394-d220-49a9-96bd-6782a30330c6",
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "01e92394-d220-49a9-96bd-6782a30330c6@f9941",
+      "displayName": "日常任务bg2",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0.5,
+        "trimX": 1,
+        "trimY": 0,
+        "width": 958,
+        "height": 211,
+        "rawWidth": 960,
+        "rawHeight": 212,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -479,
+            -105.5,
+            0,
+            479,
+            -105.5,
+            0,
+            -479,
+            105.5,
+            0,
+            479,
+            105.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            1,
+            212,
+            959,
+            212,
+            1,
+            1,
+            959,
+            1
+          ],
+          "nuv": [
+            0.0010416666666666667,
+            0.0047169811320754715,
+            0.9989583333333333,
+            0.0047169811320754715,
+            0.0010416666666666667,
+            1,
+            0.9989583333333333,
+            1
+          ],
+          "minPos": [
+            -479,
+            -105.5,
+            0
+          ],
+          "maxPos": [
+            479,
+            105.5,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "01e92394-d220-49a9-96bd-6782a30330c6@6c48a",
+        "atlasUuid": ""
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "hasAlpha": true,
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "01e92394-d220-49a9-96bd-6782a30330c6@6c48a"
+  }
+}

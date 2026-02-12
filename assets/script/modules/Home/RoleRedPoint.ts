@@ -8,6 +8,8 @@ import { Sperar2 } from '../RedPointList/Sperar2';
 import { RedEquipUp } from '../RedPacket/RedEquipUp';
 import { Gem2 } from '../RedPointList/Gem2';
 import { equipAllRed } from '../RedPacket/equipAllRed';
+import { ItemAllred } from '../RedPacket/ItemAllred';
+import { Gem3 } from '../RedPointList/Gem3';
 const { ccclass, property } = _decorator;
 
 @ccclass('RoleRedPoint')
@@ -16,7 +18,7 @@ export class RoleRedPoint extends RedPointBase {
         super();
         this.type = eRedPointType.Normal;
         this.redName = "RoleRedPoint";
-        this.list = [[Sperar2], [RedEquipUp], [Gem2], [equipAllRed]];
+        this.list = [[Sperar2], [RedEquipUp], [Gem3], [equipAllRed], [ItemAllred]];
     }
 
     public OnListenDataChange(key: EventID, data: any, changeList: IDataChange[]): eRedPointState {

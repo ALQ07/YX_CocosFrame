@@ -264,15 +264,71 @@ function GetTypeDefineText(type) {
 processTMessage();
 processMapTMessage();
 
+// 修改重命名逻辑，增加错误处理和重试机制
+function safeRename(filePathName) {
+    try {
+        // 检查文件是否存在
+        if (!fs.existsSync(filePathName)) {
+            console.error(`文件不存在: ${filePathName}`);
+            return false;
+        }
+
+        const tmpPath = filePathName + '.tmp';
+
+        // 写入临时文件
+        fs.writeFileSync(tmpPath, fs.readFileSync(filePathName, 'utf8'));
+
+        // 尝试删除原文件，使用重试机制
+        let deleteAttempts = 3;
+        while (deleteAttempts > 0) {
+            try {
+                fs.unlinkSync(filePathName);
+                break;
+            } catch (e) {
+                deleteAttempts--;
+                if (deleteAttempts === 0) {
+                    console.error(`删除文件失败: ${filePathName}`, e);
+                    return false;
+                }
+                // 等待100ms后重试
+                require('timers/promises').setTimeout(100);
+            }
+        }
+
+        // 尝试重命名，使用重试机制
+        let renameAttempts = 3;
+        while (renameAttempts > 0) {
+            try {
+                fs.renameSync(tmpPath, filePathName);
+                return true;
+            } catch (e) {
+                renameAttempts--;
+                if (renameAttempts === 0) {
+                    console.error(`重命名文件失败: ${tmpPath} -> ${filePathName}`, e);
+                    return false;
+                }
+                // 等待100ms后重试
+                require('timers/promises').setTimeout(100);
+            }
+        }
+    } catch (e) {
+        console.error(`处理文件时出错: ${filePathName}`, e);
+        return false;
+    }
+}
+
+// 处理所有.ts文件
 fs.readdir(process.argv[3], (err, files) => {
+    if (err) {
+        console.error('读取目录失败:', err);
+        return;
+    }
+
     for (const file of files) {
         if (path.extname(file).toLowerCase() == ".ts") {
             const filePathName = path.join(process.argv[3], file);
-            fs.writeFileSync(filePathName + '.tmp', fs.readFileSync(filePathName, 'utf8'));
-            fs.unlinkSync(filePathName);
-            fs.renameSync(filePathName + '.tmp', filePathName);
+            safeRename(filePathName);
         }
     }
-
 });
 

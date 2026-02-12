@@ -22,7 +22,7 @@ export class UITeamNEwFireShop extends Component {
     InitAllMerchandise(): void {
         let index: number = 0;
         Object.values(excel.Shop_shop).forEach(item => {
-            if (item.shoptype == 4) {
+            if (item.shoptype == 4 && item.is_regular == 1) {
                 let merchandise: Node = this.merchandiseSet.children[index];
                 if (!merchandise) {
                     merchandise = instantiate(this.merchandiseSet.children[0]);

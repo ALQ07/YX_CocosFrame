@@ -22,6 +22,12 @@ export class UIHangUp extends Component {
   private watchADBtn: Node = null;
   private gainRewardBtn: Node = null;
   private quickHangUpBtn: Node = null;         //快速巡逻领取按钮
+  private quickUseEnergyLabel: Label = null;
+  private quickLabel: Label = null;
+  private quickSprite1: Node;
+  private quickSprite2: Node;
+  private quickHangUpCountArray: number[] = [1, 2, 5, 10];
+  private curQuickHangUpIndex: number = 0;
   private closeBtn: Node = null;
   private addWatchADBtn: Node = null;
   private contentNode: Node = null;
@@ -53,7 +59,11 @@ export class UIHangUp extends Component {
     this.closeBtn = utils.getObj('closeBtn', this.node);
     this.addWatchADBtn = utils.getObj('times/add', this.node);
     this.quickHangUpBtn = utils.getObj('bg/layaout/quickHangUp', this.node);
+    this.quickUseEnergyLabel = utils.getObj("icon/num", this.quickHangUpBtn, Label)
     this.contentNode = utils.getObj('bg/bg/ScrollView/view/content', this.node);
+    this.quickLabel = utils.getObj('bg/layaout/quickHangUp/times/Label', this.node, Label);
+    this.quickSprite1 = utils.getObj('bg/layaout/quickHangUp/times/sprite1', this.node);
+    this.quickSprite2 = utils.getObj('bg/layaout/quickHangUp/times/sprite2', this.node);
   }
 
   initEvent() {
@@ -62,7 +72,9 @@ export class UIHangUp extends Component {
     this.gainRewardBtn.on(Button.EventType.CLICK, this.onGainReward, this);
     this.addWatchADBtn.on(Button.EventType.CLICK, this.onAddWatchAd, this);
     this.quickHangUpBtn.on(Button.EventType.CLICK, this.onQuickHangUp, this);
-
+    this.quickLabel.node.parent.on(Button.EventType.CLICK, () => {
+      this.ChangeHangUpCount()
+    }, this);
     GM.EventMgr.Listen(['player.playerInfo.battleIndex'], (proto, data: any) => {      //监听过关
       this.showTop();
     }, this);
@@ -180,7 +192,51 @@ export class UIHangUp extends Component {
       });
     }
   }
-
+  //改变巡逻次数
+  ChangeHangUpCount() {
+    let curHangUpCount: number = this.curQuickHangUpIndex;
+    this.SetQuickHangUpCount()
+    if (this.curQuickHangUpIndex != curHangUpCount) {
+      //次数减少
+      this.curQuickHangUpIndex = ++curHangUpCount;
+    } else {
+      //到达最大次数
+      this.curQuickHangUpIndex = 0;
+    }
+    this.quickLabel.string = `×${this.quickHangUpCountArray[this.curQuickHangUpIndex]}`;
+    if (this.curQuickHangUpIndex > 1) {
+      this.quickSprite1.active = false;
+      this.quickSprite2.active = true;
+    } else {
+      this.quickSprite1.active = true;
+      this.quickSprite2.active = false;
+    }
+    this.quickUseEnergyLabel.string = `×${this.quickHangUpCountArray[this.curQuickHangUpIndex] * 5}`
+  }
+  //设置快速巡逻次数
+  SetQuickHangUpCount() {
+    let energy: number = GM.player.playerInfo.energy;
+    this.curQuickHangUpIndex = 0;
+    for (let i = 0; i < this.quickHangUpCountArray.length; i++) {
+      if (energy >= this.quickHangUpCountArray[i] * 5 && this.residueQuickHangUpCounts >= this.quickHangUpCountArray[i]) {
+        this.curQuickHangUpIndex = i;
+      }
+    }
+    if (this.curQuickHangUpIndex == 0) {
+      this.quickLabel.node.parent.active = false;
+    } else {
+      this.quickLabel.node.parent.active = true;
+    }
+    this.quickLabel.string = `×${this.quickHangUpCountArray[this.curQuickHangUpIndex]}`;
+    if (this.curQuickHangUpIndex > 1) {
+      this.quickSprite1.active = false;
+      this.quickSprite2.active = true;
+    } else {
+      this.quickSprite1.active = true;
+      this.quickSprite2.active = false;
+    }
+    this.quickUseEnergyLabel.string = `×${this.quickHangUpCountArray[this.curQuickHangUpIndex] * 5}`
+  }
   showHangUpCounts() {      //巡逻后请调用此函数
     let desc, count, count1;
     if (this.hasDayCount()) {
@@ -192,6 +248,7 @@ export class UIHangUp extends Component {
         this.hangUpCountLab2.node.active = false
       } else {
         count = `${this.residueQuickHangUpCounts}`;
+        this.SetQuickHangUpCount();
         count1 = `/${excel.Constant_constant[10].Value1}`
         // this.addWatchADBtn.active = true;
         this.hangUpCountLab2.node.active = true
@@ -202,6 +259,7 @@ export class UIHangUp extends Component {
       desc = '看广告额外点金次数：';
       count = `${this.residueWatchAdCounts}`;
       count1 = `/${excel.Constant_constant[11].Value1}`;
+      this.quickLabel.node.parent.active = false;
     }
     this.hangUpCountLabDes.string = desc
     this.hangUpCountLab1.string = count
@@ -222,7 +280,7 @@ export class UIHangUp extends Component {
   }
 
   onQuickHangUp() {
-    GM.Network.SendMsg(11401, {}, (proto, data: any) => {
+    GM.Network.SendMsg(11401, { num: this.quickHangUpCountArray[this.curQuickHangUpIndex] }, (proto, data: any) => {
       if (data.code == 0) {
         this.runTimeHandler();
         this.showRewardHandler();

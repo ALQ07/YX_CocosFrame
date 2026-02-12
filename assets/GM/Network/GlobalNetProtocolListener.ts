@@ -34,21 +34,20 @@ export class GlobalNetProtocolListener {
         "5": "服务器数据崩溃",
         "6": "强制下线",
       };
-      if (GM.ConfigMgr.GetChannel() == eChannel.zhiqu) {
-        GM.SDKMgr.System.RestartGame(false);
-      } else {
-        Utils.showConfirm({
-          txt: strs[pbmsg.code] || "错误码：" + pbmsg.code.toString(),
-          onConfirm: () => {
-            console.log("microSystem.RestartGame(111)");
-            GM.SDKMgr.System.RestartGame(!(pbmsg.code == 1 && GM.ConfigMgr.GetChannel() == eChannel.zhiqu));
-          },
-          onCancel: () => {
-            console.log("microSystem.RestartGame(222)");
-            GM.SDKMgr.System.RestartGame(!(pbmsg.code == 1 && GM.ConfigMgr.GetChannel() == eChannel.zhiqu));
-          }
-        } as any);
-      }
+      Utils.showConfirm({
+        txt: strs[pbmsg.code] || "错误码：" + pbmsg.code.toString(),
+        onConfirm: () => {
+          console.log("microSystem.RestartGame(111)");
+          GM.SDKMgr.System.RestartGame();
+        },
+        onCancel: () => {
+          console.log("microSystem.RestartGame(222)");
+          GM.SDKMgr.System.RestartGame(!(pbmsg.code == 1 && GM.ConfigMgr.GetChannel() == eChannel.zhiqu));
+        },
+        showCancel: (pbmsg.code == 1 && GM.ConfigMgr.GetChannel() == eChannel.zhiqu),
+        cancelTxt: "退出游戏",
+        confirmTxt: "重新登录",
+      } as any);
     }
     else {
       if (pbmsg.code == 4) {

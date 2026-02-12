@@ -5,7 +5,6 @@ import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
 import Utils from 'db://assets/GM/Utils/Utils';
 import { HeadData } from '../Friend/HeadHandler';
-import { playerData } from '../PlayerInfo/UIPlayerInfoTip';
 const { ccclass, property } = _decorator;
 
 @ccclass('MainLevel')
@@ -95,8 +94,8 @@ export class MainLevel extends Rank {
         return data
     }
 
-    getClickHead(itemId: number): playerData {
-        const initData: playerData = {
+    getClickHead(itemId: number) {
+        const initData = {
             level: this.rankPeople[itemId].lv,
             power: this.rankPeople[itemId].power,
             uid: this.rankPeople[itemId].uid,

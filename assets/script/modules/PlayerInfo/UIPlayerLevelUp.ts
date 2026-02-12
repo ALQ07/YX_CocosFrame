@@ -1,4 +1,4 @@
-import { _decorator, Button, Color, color, Component, instantiate, Label, Node, Sprite, Tween, tween, UIOpacity, UITransform, Vec2, Vec3 } from 'cc';
+import { _decorator, Button, Color, color, Component, instantiate, Label, Node, RichText, Sprite, Tween, tween, UIOpacity, UITransform, Vec2, Vec3 } from 'cc';
 import { UIArg } from '../../../GM/UIMgr/UIMgr';
 import { UIComponent } from '../../../GM/UIMgr/UIComponent';
 import GM from '../../../GM/GM';
@@ -13,6 +13,14 @@ export interface UIPlayerLevelUpUIArg extends UIArg {
     afterLv: number;
     onclose: () => void;
 }
+
+export interface SkillInfo {
+    skillDes: string;
+    skillImagePath: string;
+    skillLock: boolean;
+    isDouBing: boolean;
+}
+
 @ccclass('UIPlayerLevelUp')
 export class UIPlayerLevelUp extends Component {
     @property(Node)
@@ -116,21 +124,21 @@ export class UIPlayerLevelUp extends Component {
             let icon = itemPar.children[n].getChildByPath('icon')
             Utils.setSpriteFrame(icon, excel.Item_item[itemId[n]].Icon, SpriteType.icon)
         }
-        if (hasDaoJin) {
-            this.scheduleOnce(() => {
-                this.flyItem(this.node.getChildByPath('image/lyNode1'), 0)
-            }, 0.7)
-        }
-        if (hasGood) {
-            this.scheduleOnce(() => {
-                this.flyItem(this.node.getChildByPath('image/flyNode'), 1)
-            }, 0.7)
-        }
-        if (hasTiLi) {
-            this.scheduleOnce(() => {
-                this.flyItem(this.node.getChildByPath('image/flyNode2'), 2)
-            }, 0.7)
-        }
+        // if (hasDaoJin) {
+        //     this.scheduleOnce(() => {
+        //         this.flyItem(this.node.getChildByPath('image/lyNode1'), 0)
+        //     }, 0.7)
+        // }
+        // if (hasGood) {
+        //     this.scheduleOnce(() => {
+        //         this.flyItem(this.node.getChildByPath('image/flyNode'), 1)
+        //     }, 0.7)
+        // }
+        // if (hasTiLi) {
+        //     this.scheduleOnce(() => {
+        //         this.flyItem(this.node.getChildByPath('image/flyNode2'), 2)
+        //     }, 0.7)
+        // }
     }
 
     private flyItem(flyParent: Node, itemIndex: number) {
@@ -184,36 +192,109 @@ export class UIPlayerLevelUp extends Component {
         let count = 0;
         let skillSeed: Node = instantiate(this.skillRewward.children[0]);
         let icon = null;
-        Object.values(excel.Core_Core).forEach(item => {
+        let upLevelCfg = excel.LevelExp_levelExp[this.afterLv];
+        let hasNewSkill = upLevelCfg.UnlockRes && upLevelCfg.UnlockRes.length > 0;  //是否有新技能
+        let itemData: SkillInfo[] = []
+        if (hasNewSkill) {
+            count++
+            let objData: SkillInfo = {
+                skillDes: upLevelCfg.UnlockRewardDesc,
+                skillImagePath: upLevelCfg.UnlockRes,
+                skillLock: true,
+                isDouBing: upLevelCfg.iconType[0][0] == 2
+            }
+            itemData.push(objData)
+        }
+        if (upLevelCfg.PreviewRewardIcon1 && upLevelCfg.PreviewRewardIcon1.length > 0) {
+            count++
+            let objData: SkillInfo = {
+                skillDes: upLevelCfg.PreviewRewardDesc1,
+                skillImagePath: upLevelCfg.PreviewRewardIcon1,
+                skillLock: false,
+                isDouBing: upLevelCfg.iconType[0][1] == 2
+            }
+            itemData.push(objData)
+        }
+        if (upLevelCfg.PreviewRewardIcon2 && upLevelCfg.PreviewRewardIcon2.length > 0) {
+            count++
+            let objData: SkillInfo = {
+                skillDes: upLevelCfg.PreviewRewardDesc2,
+                skillImagePath: upLevelCfg.PreviewRewardIcon2,
+                skillLock: false,
+                isDouBing: upLevelCfg.iconType[0][2] == 2
+            }
+            itemData.push(objData)
+        }
+        this.skillRewward.children.forEach((value) => { value.active = false })
+        for (let index = 0; index < itemData.length; index++) {
             this.skillNode.active = true;
             this.skillTitle.active = true;
-            if (item.NeedLevel > this.befroeLv && item.NeedLevel <= this.afterLv) {
-                let skill: Node = this.skillRewward.children[count];
-                if (!skill) {
-                    skill = instantiate(skillSeed);
-                    skill.setParent(this.skillRewward);
-                }
-                skill.getChildByPath('name').getComponent(Label).string = item.Name
-                skill.getChildByPath('desc').getComponent(Label).string = item.Detail
-                icon = skill.getChildByPath('iconbg/icon').getComponent(Sprite)
-                Utils.setSpriteFrame(icon, item.Res, SpriteType.skill);
-                // skill.on(Button.EventType.CLICK, () => {
-                //     GM.UIMgr.Open(UIEnum.UICoreDetail, {
-                //         skillName: item.Name,
-                //         skillIcon: null,
-                //         skillDetail: item.Detail
-                //     } as UISkillDetail)
-                // })
-                ++count;
-            } else {
-                this.skillNode.active = false;
-                this.skillTitle.active = false;
+            let skill: Node = this.skillRewward.children[index];
+            if (!skill) {
+                skill = instantiate(skillSeed);
+                skill.setParent(this.skillRewward);
             }
-        })
-        if (count >= 1) {
-            this.skillRewward.active = true;
-            this.node.getChildByPath('image/skilltitle').active = true;
+            skill.active = true;
+            this.setInfo(skill, itemData[index])
         }
+        // Object.values(excel.Core_Core).forEach(item => {
+        //     this.skillNode.active = true;
+        //     this.skillTitle.active = true;
+        //     if (item.NeedLevel > this.befroeLv && item.NeedLevel <= this.afterLv) {
+        //         let skill: Node = this.skillRewward.children[count];
+        //         if (!skill) {
+        //             skill = instantiate(skillSeed);
+        //             skill.setParent(this.skillRewward);
+        //         }
+        //         skill.getChildByPath('name').getComponent(Label).string = item.Name
+        //         skill.getChildByPath('desc').getComponent(Label).string = item.Detail
+        //         icon = skill.getChildByPath('iconbg/icon').getComponent(Sprite)
+        //         Utils.setSpriteFrame(icon, item.Res, SpriteType.skill);
+        //         // skill.on(Button.EventType.CLICK, () => {
+        //         //     GM.UIMgr.Open(UIEnum.UICoreDetail, {
+        //         //         skillName: item.Name,
+        //         //         skillIcon: null,
+        //         //         skillDetail: item.Detail
+        //         //     } as UISkillDetail)
+        //         // })
+        //         ++count;
+        //     } else {
+        //         this.skillNode.active = false;
+        //         this.skillTitle.active = false;
+        //     }
+        // })
+        // this.skillRewward.active = hasNewSkill;
+        this.skillTitle.active = itemData.length > 0;
+        if (hasNewSkill) {
+        }
+    }
+
+    setInfo(item: Node, data: SkillInfo) {
+        let itemName = item.getChildByPath('name').getComponent(RichText);
+        let itemDes = item.getChildByPath('desc').getComponent(RichText);
+        let itemLockName = item.getChildByPath('new/Tips/Name').getComponent(RichText);
+        let itemLockDes = item.getChildByPath('new/Tips/Des').getComponent(RichText);
+        let itemIcon = item.getChildByPath('icon').getComponent(Sprite);
+        let itemLock = item.getChildByPath('wenhao');
+        let douBingItem = item.getChildByPath('Minionicon');
+        douBingItem.active = data.isDouBing;
+        itemIcon.node.active = !douBingItem.active;
+        item.getChildByPath('iconbg').active = data.skillLock;
+        item.getComponent(Sprite).grayscale = !data.skillLock;
+        itemLock.active = !data.skillLock;
+        // itemIcon.grayscale = !data.skillLock;
+        // itemIcon.color = data.skillLock ? color('#FFFFFF') : color('#000000')
+        Utils.setSpriteFrame(douBingItem, data.skillImagePath)
+        Utils.setSpriteFrame(itemIcon, data.skillImagePath)
+        // itemName.string = data.skillName;
+        itemDes.string = data.skillDes;
+        // itemLockName.string = data.skillName;
+        itemLockDes.string = data.skillDes;
+        itemName.node.active = false
+        itemDes.node.active = data.skillLock
+        itemLockName.node.active = false
+        itemLockDes.node.active = !data.skillLock
+
     }
 
     protected onDestroy(): void {

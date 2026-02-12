@@ -93,5 +93,14 @@
         }
       }
     }
+  },
+  "splash-setting": {
+    "logo": {
+      "type": "none"
+    },
+    "background": {
+      "image": "project://settings/背景.jpg",
+      "type": "custom"
+    }
   }
 }

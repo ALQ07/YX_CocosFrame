@@ -1,3 +1,5 @@
+import { FightEventList } from "../../FightMgr/FightEventMgr/FightEventList";
+import FightEventMgr from "../../FightMgr/FightEventMgr/FightEventMgr";
 import { FireLineMgr } from "../../FightMgr/FireLineMgr/FireLineMgr";
 import { BoxType, UnitParams } from "../../FightUtils";
 import { GAttrLib } from "../../GAS/GASGen/GAttrLib";
@@ -9,26 +11,44 @@ import UnitBase from "../UnitBase";
 
 export default class UnitMonster extends UnitBase {
   protected _boxType: BoxType = BoxType.Rectangle;
-  private repeatTimer: number = 0;
   public waveId: number = 0;
   public wave: number = 0;
   private _moving: boolean = false;
+  private _hatred: number = 0;
+  private _hatredFactor: number = 0;
+  public motion: boolean = true;
 
   constructor(params: UnitParams) {
     super(params);
     const monsterInfo = MonsterList[params.id];
+    Fighting.Instance.appearedMonsters.add(params.id);
     this._originScale = monsterInfo.scale / 100;
     this.waveId = params.waveId;
     this.wave = params.wave;
+    this._hatred = params.hatred;
+    this._hatredFactor = params.hatredFactor;
+  }
+
+  public get hatred(): number {
+    return this._hatred;
+  }
+
+  public get hatredFactor(): number {
+    return this._hatredFactor;
   }
 
   public get moving(): boolean {
     return this._moving;
   }
 
+  public get isDead(): boolean {
+    const hp = this.asc.GetAttributeCurrentValue(GAttrLib.HP);
+    return hp <= 0;
+  }
+
   private setMoving(value: boolean) {
     if (value && !this._moving) {
-      Fighting.Instance.fightUI?.playUnitAnimate(this, 'move', true);
+      Fighting.Instance.fightUI?.playUnitAnimate(this, 'walk', true);
     }
     if (!value && this._moving) {
       Fighting.Instance.fightUI?.playUnitAnimate(this, 'idle', true);
@@ -55,10 +75,10 @@ export default class UnitMonster extends UnitBase {
     } else {
       Fighting.Instance.fightUI?.stopAction(this);
     }
-    const hp = this.asc.GetAttributeCurrentValue(GAttrLib.HP);
-    const maxHp = this.asc.GetAttributeAttributeValue(GAttrLib.HP).MaxValue;
-    Fighting.Instance.fightUI?.updateUnitHp(this, hp, maxHp);
-    if (hp <= 0 && this._active) {
+    if (this.isDead && this._active) {
+      Fighting.Instance.dropExp(this.asc.GetAttributeCurrentValue(GAttrLib.MonsterExp), { ...this.position });
+      FightEventMgr.Instance.Emit(FightEventList.MONSTER_DEAD, { monsterId: this.id });
+      Fighting.Instance.deathMonsters.add(this.id);
       this.destory();
     }
   }

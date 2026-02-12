@@ -1,7 +1,10 @@
-import { _decorator, Button, Component, instantiate, Label, Node } from 'cc';
+import { _decorator, Button, Component, instantiate, Label, Node, Toggle } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { PB_t_FriendNormal } from '../../../GM/DataMgr/PlayerMgr/Datas/PB_t_FriendNormal';
 import GM from '../../../GM/GM';
+import { UIBuyTimesUIArg } from '../Experience/UIBuyTimes';
+import { UIEnum } from '../../../GM/UIMgr/UIList';
+import Utils from '../../../GM/Utils/Utils';
 const { ccclass, property } = _decorator;
 
 @ccclass('blackList')
@@ -9,7 +12,12 @@ export class blackList extends Component {
     private friendSet: Node;
     private friendChildNode: Node;
     private haveFriendLabel: Label;
+    private deletBtn: Node;
+    private retBtn: Node;
+    private sureBtn: Node;
+    private sureLabel: Label;
 
+    private deleteMap: Map<number, Toggle>;
     private refreshMap: Map<number, Node>;//方便后面更新节点状态
     private FriendCount: number;
     start() {
@@ -21,11 +29,95 @@ export class blackList extends Component {
         this.friendSet.removeAllChildren();
         this.haveFriendLabel = this.node.getChildByPath("firendCount/num2").getComponent(Label);
         this.node.getChildByPath("firendCount/num4").getComponent(Label).string = excel.Constant_constant[33].Value1.toString();
-
+        this.deletBtn = this.node.getChildByPath("btn_delete");
+        this.retBtn = this.node.getChildByPath("btn_back");
+        this.sureBtn = this.node.getChildByPath("btn_yijianDelete");
+        this.sureLabel = this.sureBtn.getChildByPath("textGroup/times").getComponent(Label);
         this.refreshMap = new Map<number, Node>();
+        this.deleteMap = new Map<number, Toggle>();
         this.InitFriend(Object.values(GM.player.friendSystem.block))
         this.UpdateFriendList();
+        this.AllDeleteBtn();
 
+    }
+    //批量删除按钮
+    AllDeleteBtn(): void {
+        this.deletBtn.on(Button.EventType.CLICK, () => {
+            if (this.FriendCount == 0) {
+                Utils.ShowTip("暂无黑名单");
+                return;
+            }
+            this.retBtn.active = true;
+            this.deletBtn.active = false;
+            this.sureBtn.active = true;
+            this.sureLabel.string = this.deleteMap.size.toString();
+            this.deleteMap.clear();
+            this.ShowFriendToggle();
+        })
+        this.retBtn.on(Button.EventType.CLICK, () => {
+            this.deletBtn.active = true;
+            this.retBtn.active = false;
+            this.sureBtn.active = false;
+            this.sureLabel.string = this.deleteMap.size.toString();
+            this.deleteMap.clear();
+            this.HideFriendToggle();
+        })
+        this.sureBtn.on(Button.EventType.CLICK, () => {
+            if (this.deleteMap.size == 0) {
+                //没有选择
+                Utils.ShowTip(excel.Message_mes[110017].message_zh_CN);
+                return;
+            }
+            let decision: boolean[] = [false];
+            GM.UIMgr.Open(UIEnum.UIBuyTimes, {
+                messageId: 110015,
+                title: "",
+                cost: 0,
+                decision: decision,
+                callBack: () => {
+                    if (decision[0]) {
+                        GM.Network.SendMsg(11902, {
+                            uid: Array.from(this.deleteMap.keys()), operator: 2
+                        }, (proto, data: any) => {
+                            if (data.code == 0) {
+                                this.deleteMap.clear();
+                                this.sureLabel.string = this.deleteMap.size.toString();
+                            }
+
+                        }, this)
+                        return;
+                    }
+                }
+            } as UIBuyTimesUIArg)
+        })
+    }
+    public ToggleChangeCallback(event, customEventData) {
+        if (event.isChecked) {
+            //加入删除列表
+            this.deleteMap.set(Number(event.node.parent.parent.name), event.node);
+            this.sureLabel.string = this.deleteMap.size.toString();
+        } else {
+            this.deleteMap.delete(Number(event.node.parent.parent.name));
+            this.sureLabel.string = this.deleteMap.size.toString();
+        }
+    }
+    //展示用户删除toggle
+    ShowFriendToggle(): void {
+        for (const friend of this.refreshMap.values()) {
+            let toggle: Toggle = friend.getChildByPath("Layout/Toggle").getComponent(Toggle);
+            toggle.isChecked = false;
+            toggle.node.active = true;
+            friend.getChildByPath("btn_zengsong").active = false;
+        }
+    }
+    HideFriendToggle(): void {
+        for (const friend of this.refreshMap.values()) {
+            let toggle: Toggle = friend.getChildByPath("Layout/Toggle").getComponent(Toggle);
+            toggle.isChecked = false;
+            toggle.node.active = false;
+            friend.getChildByPath("btn_zengsong").active = true;
+
+        }
     }
     InitFriend(friendLists: PB_t_FriendNormal[]): void {
         let length = friendLists.length;
@@ -49,11 +141,14 @@ export class blackList extends Component {
     }
     //初始化好友所有显示
     InitFriendShow(tempBlacklistNode: Node, friendList: PB_t_FriendNormal) {
+        tempBlacklistNode.name = friendList.fUid.toString();
         this.refreshMap.set(friendList.fUid, tempBlacklistNode);
         this.SetFriendName(tempBlacklistNode, friendList.fName, friendList.area);
         this.SetFriendLevel(tempBlacklistNode, friendList.lv);
         this.SetFriendPower(tempBlacklistNode, friendList.power);
         this.SetButton(tempBlacklistNode, friendList.fUid);
+        let otherInfo = { uid: friendList.fUid, playerName: friendList.fName, level: friendList.lv, power: friendList.power, icon: friendList.head };
+        this.SetFriendHead(tempBlacklistNode, otherInfo);
     }
 
     /**设置好友的姓名和区服信息 */
@@ -66,9 +161,13 @@ export class blackList extends Component {
         let levelLabel: Label = tempBlacklistNode.getChildByPath("Layout/mea/level/num").getComponent(Label);
         levelLabel.string = level.toString();
     }
-    /**设置好友头像框 */
-    SetFriendHead(tempBlacklistNode: Node, HeadName: string) {
-
+    /**设置好友弹窗 */
+    SetFriendHead(tempBlacklistNode: Node, data: any) {
+        let operateBtn: Node = tempBlacklistNode.getChildByPath("Layout/mea/Head/Node");
+        operateBtn.off(Button.EventType.CLICK);
+        operateBtn.on(Button.EventType.CLICK, () => {
+            GM.UIMgr.Open(UIEnum.UIPlayerInfoTip, data as any);
+        }, this);
     }
     /**设置好友战力 */
     SetFriendPower(tempBlacklistNode: Node, power: number): void {
@@ -80,7 +179,7 @@ export class blackList extends Component {
         removeBtn.off(Button.EventType.CLICK);
         removeBtn.on(Button.EventType.CLICK, () => {
             GM.Network.SendMsg(11902, {
-                uid: uid,
+                uid: [uid],
                 operator: 2
             }, (proto, data: any) => {
 
@@ -113,19 +212,21 @@ export class blackList extends Component {
         let tempBlacklistNode: Node = this.refreshMap.get(uid);
         if (!tempBlacklistNode) {
             //节点不存在
-            // tempBlacklistNode = instantiate(this.friendChildNode);
-            // this.friendSet.addChild(tempBlacklistNode);
-            // this.InitFriendShow(tempBlacklistNode, friendList);
+            tempBlacklistNode = instantiate(this.friendChildNode);
+            this.friendSet.addChild(tempBlacklistNode);
+            this.InitFriendShow(tempBlacklistNode, friendList);
             ++this.FriendCount
-            // this.haveFriendLabel.string = this.FriendCount.toString();
-            this.InitFriend(Object.values(GM.player.friendSystem.block));
+            this.haveFriendLabel.string = this.FriendCount.toString();
+            // this.InitFriend(Object.values(GM.player.friendSystem.block));
             this.node.getChildByPath('ScrollView/none').active = this.FriendCount == 0;
+            this.friendSet.active = this.FriendCount > 0;
             return;
         }
         if (!tempBlacklistNode.active) {
             tempBlacklistNode.active = true;
             ++this.FriendCount
         }
+        tempBlacklistNode.getChildByPath("Layout/Toggle").getComponent(Toggle).isChecked = false;
         this.haveFriendLabel.string = this.FriendCount.toString();
         this.node.getChildByPath('ScrollView/none').active = this.FriendCount == 0;
     }

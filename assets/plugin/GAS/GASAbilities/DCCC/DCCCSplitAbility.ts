@@ -13,87 +13,87 @@ import AbstractAbility from "../../Runtime/Ability/AbstractAbility";
 import AbilitySystemComponent from "../../Runtime/Component/AbilitySystemComponent";
 
 export class DCCCSplitAbility extends AbstractAbility {
-    public CreateSpec(owner: AbilitySystemComponent): AbilitySpec {
-        return new DCCCSplitAbilitySpec(this, owner);
-    }
+  public CreateSpec(owner: AbilitySystemComponent): AbilitySpec {
+    return new DCCCSplitAbilitySpec(this, owner);
+  }
 }
 
 class DCCCSplitAbilitySpec extends AbilitySpec {
-    protected AbilityTick(dt: number): void {
-    }
-    public ActivateAbility(): void {
-    }
+  protected AbilityTick(dt: number): void {
+  }
+  public ActivateAbility(): void {
+  }
 
-    public OnEnableAbility(): void {
-        // 前置监听
-        const unitId = this.Ability.CumsomParams[0][0];
-        const triggerGeData = TriggerGeList[this.Ability.CumsomParams[0][1]];
-        triggerGeData.forceTrigger.forEach((trigger, index) => {
-            const triggerList = [];
-            if (triggerGeData.forceTarget.length > 0) {
-                triggerGeData.forceTarget.forEach(target => {
-                    triggerList.push(`${trigger}-${target}`);
-                });
-            } else {
-                triggerList.push(trigger);
-            }
-            FightEventMgr.Instance.Listen(triggerList, (key, msgdata: any) => {
-                const self: UnitType = msgdata.self;
-                const target: UnitMonster = msgdata.target;
-                if (!triggerGeData.forceOptions[index].test(msgdata, this)) return;
-                // 电磁粒子分裂
-                const monsters = MonsterMgr.Instance.getAtckMostters({ unitId, num: 2, filters: [target] });
-                let num = 6;
-                const unitInfo = UnitLists[unitId];
-                const size = { width: unitInfo.colliderParams[0], height: unitInfo.colliderParams[1] };
-                for (let i = 0; i < num; i++) {
-                    let monster = monsters[0];
-                    const monsterPos = monster ? monster.position : { x: self.position.x + Random.getUniformInt(1, 10), y: self.position.y + Random.getUniformInt(1, 10) };
-                    let offset = (i % 2 === 0 ? -1 : 1) * Math.ceil(i / 2) * 360 / num;
-                    let angle = getAngle(self.position, monsterPos) + offset;
-                    let position = { x: self.position.x, y: self.position.y };
-                    position = rotatePointAround(self.position, position, angle * (Math.PI / 180));
-                    const scale = 1 * (1 + this.Owner.GetAttributeCurrentValue(GAttrLib.ColliderAmplifyParams));
-                    const velocity = getSpeed(angle);
-                    let speed = unitInfo.moveParams[0] * (1 + this.Owner.GetAttributeCurrentValue(GAttrLib.SpeedAdd));
-                    if (unitInfo.type) {
-                        speed = unitInfo.moveParams[0] * (1 + this.Owner.GetAttributeCurrentValue(GAttrLib.FlySpeedAdd));
-                    }
-                    const penetrateCount = this.Owner.GetAttributeCurrentValue(GAttrLib.Penetration) + this.Owner.GetAttributeCurrentValue(GAttrLib.DCLZ_Penetration);
-                    const params: UnitParams = {
-                        id: unitId,
-                        name: unitInfo.desc,
-                        position,
-                        velocity,
-                        speed,
-                        size,
-                        scale,
-                        rotation: angle,
-                        forceTarget: monster,
-                        penetrateCount,
-                        reboundCount: Number.MAX_SAFE_INTEGER,
-                    }
-                    const bullet = UnitFactory.createBullet(this.Owner, params);
-                }
-            }, this);
+  public OnEnableAbility(): void {
+    // 前置监听
+    const unitId = this.Ability.CumsomParams[0][0];
+    const triggerGeData = TriggerGeList[this.Ability.CumsomParams[0][1]];
+    triggerGeData.forceTrigger.forEach((trigger, index) => {
+      const triggerList = [];
+      if (triggerGeData.forceTarget.length > 0) {
+        triggerGeData.forceTarget.forEach(target => {
+          triggerList.push(`${trigger}-${target}`);
         });
+      } else {
+        triggerList.push(trigger);
+      }
+      FightEventMgr.Instance.Listen(triggerList, (key, msgdata: any) => {
+        const self: UnitType = msgdata.self;
+        const target: UnitMonster = msgdata.target;
+        if (!triggerGeData.forceOptions[index].test(msgdata, this)) return;
+        // 电磁粒子分裂
+        const monsters = MonsterMgr.Instance.getAttackMonsters({ unitId, num: 1, asc: this.Owner, type: 0, oldTargets: [] });
+        let num = triggerGeData.unitParams[1];
+        const unitInfo = UnitLists[unitId];
+        const size = { width: unitInfo.colliderParams[0], height: unitInfo.colliderParams[1] };
+        for (let i = 0; i < num; i++) {
+          let monster = monsters[0];
+          const monsterPos = monster ? monster.position : { x: self.position.x + Random.getUniformInt(1, 10), y: self.position.y + Random.getUniformInt(1, 10) };
+          let offset = (i % 2 === 0 ? -1 : 1) * Math.ceil(i / 2) * 360 / num;
+          let angle = getAngle(self.position, monsterPos) + offset;
+          let position = { x: self.position.x, y: self.position.y };
+          position = rotatePointAround(self.position, position, angle * (Math.PI / 180));
+          const scale = 1 * (1 + this.Owner.GetAttributeCurrentValue(GAttrLib.ColliderAmplifyParams));
+          const velocity = getSpeed(angle);
+          let speed = unitInfo.moveParams[0] * (1 + this.Owner.GetAttributeCurrentValue(GAttrLib.SpeedAdd));
+          if (unitInfo.type) {
+            speed = unitInfo.moveParams[0] * (1 + this.Owner.GetAttributeCurrentValue(GAttrLib.FlySpeedAdd));
+          }
+          const penetrateCount = this.Owner.GetAttributeCurrentValue(GAttrLib.Penetration) + this.Owner.GetAttributeCurrentValue(triggerGeData.unitParams[2]);
+          const params: UnitParams = {
+            id: unitId,
+            name: unitInfo.desc,
+            position,
+            velocity,
+            speed,
+            size,
+            scale,
+            rotation: angle,
+            forceTarget: monster,
+            penetrateCount,
+            reboundCount: Number.MAX_SAFE_INTEGER,
+          }
+          const bullet = UnitFactory.createBullet(this.Owner, params);
+        }
+      }, this);
+    });
 
-        // 后续监听
-        triggerGeData.data.forEach(arg => {
-            FightEventMgr.Instance.Listen([`${arg.trigger}-${unitId}`], (key, msgdata: any) => {
-                const self: UnitType = msgdata.self;
-                const target: UnitType = msgdata.target;
-                if (arg.options && !arg.options.test(msgdata, this)) return;
-                this.Owner.ApplyGameplayEffectTo(arg.params[0] ? target.asc : this.Owner, GEffectLib.GameplayEffectMap[arg.geId].SharedInstance, undefined, { unit: self });
-            }, this);
-        });
-    }
+    // 后续监听
+    triggerGeData.data.forEach(arg => {
+      FightEventMgr.Instance.Listen([`${arg.trigger}-${unitId}`], (key, msgdata: any) => {
+        const self: UnitType = msgdata.self;
+        const target: UnitType = msgdata.target;
+        if (arg.options && !arg.options.test(msgdata, this)) return;
+        this.Owner.ApplyGameplayEffectTo(arg.params[0] ? target.asc : this.Owner, GEffectLib.GameplayEffectMap[arg.geId].SharedInstance, undefined, { unit: self });
+      }, this);
+    });
+  }
 
-    public CancelAbility(): void {
+  public CancelAbility(): void {
 
-    }
+  }
 
-    public EndAbility(): void {
+  public EndAbility(): void {
 
-    }
+  }
 }

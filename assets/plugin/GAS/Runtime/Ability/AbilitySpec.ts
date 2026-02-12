@@ -15,10 +15,13 @@ export abstract class AbilitySpec {
 
     public Ability: AbstractAbility;
     public Owner: AbilitySystemComponent;
+    public triggerByCDReduce: boolean = false;
     protected Level: number;
     protected IsActive: boolean = false;
     protected IsReMoved: boolean = false;
     protected ActiveCount: number = 0;
+    public IgnoreCD: boolean = false;
+    public IgnoreCost: boolean = false;
 
     private _onActivateResult?: (result: AbilityActivateResult) => void;
     private _onEndAbility?: () => void;
@@ -97,6 +100,7 @@ export abstract class AbilitySpec {
     }
 
     protected CheckCost(): boolean {
+        if (this.IgnoreCost) return true;
         if (this.Ability.Cost == null) return true;
 
         const costSpec = this.Ability.Cost.CreateSpec(this.Owner, this.Owner, this.Level);
@@ -130,6 +134,7 @@ export abstract class AbilitySpec {
     }
 
     public DoCost(): void {
+        if (this.IgnoreCost) return;
         if (this.Ability.Cost) {
             this.Owner.ApplyGameplayEffectToSelf(this.Ability.Cost);
         }
@@ -138,6 +143,10 @@ export abstract class AbilitySpec {
     public DoCooldown(): void {
         if (this.Ability.Cooldown) {
             const cdSpec = this.Owner.ApplyGameplayEffectToSelf(this.Ability.Cooldown);
+            if (this.IgnoreCD) {
+                cdSpec?.Value?.SetDuration(0);
+                return;
+            }
             cdSpec?.Value?.SetDuration(this.Ability.CooldownTime);
         }
     }

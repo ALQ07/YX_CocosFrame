@@ -1,0 +1,174 @@
+
+03_legend_Jumong.png
+size: 512, 128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+arm1_1
+  rotate: true
+  xy: 409, 100
+  size: 26, 37
+  orig: 27, 37
+  offset: 1, 0
+  index: -1
+arm2_1
+  rotate: true
+  xy: 448, 100
+  size: 26, 36
+  orig: 28, 37
+  offset: 1, 1
+  index: -1
+arrow1_1
+  rotate: false
+  xy: 61, 20
+  size: 43, 38
+  orig: 43, 38
+  offset: 0, 0
+  index: -1
+body1_1
+  rotate: false
+  xy: 370, 91
+  size: 37, 35
+  orig: 38, 42
+  offset: 0, 7
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 215, 102
+  size: 59, 24
+  orig: 59, 24
+  offset: 0, 0
+  index: -1
+eff1
+  rotate: true
+  xy: 2, 2
+  size: 56, 57
+  orig: 59, 59
+  offset: 2, 1
+  index: -1
+eff2_1
+  rotate: false
+  xy: 129, 46
+  size: 28, 12
+  orig: 50, 32
+  offset: 11, 10
+  index: -1
+eff2_2
+  rotate: false
+  xy: 129, 46
+  size: 28, 12
+  orig: 50, 32
+  offset: 11, 10
+  index: -1
+eff2_3
+  rotate: true
+  xy: 106, 20
+  size: 38, 21
+  orig: 50, 32
+  offset: 6, 5
+  index: -1
+eff2_4
+  rotate: false
+  xy: 78, 60
+  size: 50, 17
+  orig: 50, 32
+  offset: 0, 8
+  index: -1
+eff2_5
+  rotate: false
+  xy: 61, 2
+  size: 50, 16
+  orig: 50, 32
+  offset: 0, 8
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 113, 3
+  size: 15, 8
+  orig: 25, 10
+  offset: 6, 0
+  index: -1
+eyes2_1
+  rotate: false
+  xy: 409, 94
+  size: 25, 4
+  orig: 25, 6
+  offset: 0, 0
+  index: -1
+hair2_1
+  rotate: true
+  xy: 327, 94
+  size: 32, 41
+  orig: 33, 41
+  offset: 1, 0
+  index: -1
+hair_acc1_1
+  rotate: false
+  xy: 276, 106
+  size: 49, 20
+  orig: 50, 20
+  offset: 1, 0
+  index: -1
+hair_acc2_1
+  rotate: true
+  xy: 215, 83
+  size: 17, 38
+  orig: 18, 40
+  offset: 1, 2
+  index: -1
+hair_acc3_1
+  rotate: true
+  xy: 130, 60
+  size: 17, 38
+  orig: 17, 40
+  offset: 0, 2
+  index: -1
+hand1_1
+  rotate: false
+  xy: 255, 83
+  size: 17, 17
+  orig: 17, 17
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: false
+  xy: 129, 26
+  size: 18, 18
+  orig: 18, 19
+  offset: 0, 1
+  index: -1
+head1_1
+  rotate: false
+  xy: 169, 82
+  size: 44, 44
+  orig: 49, 49
+  offset: 3, 1
+  index: -1
+leg1_1
+  rotate: false
+  xy: 170, 63
+  size: 17, 17
+  orig: 17, 17
+  offset: 0, 0
+  index: -1
+leg2_1
+  rotate: false
+  xy: 486, 106
+  size: 19, 20
+  orig: 19, 20
+  offset: 0, 0
+  index: -1
+weapon1_1
+  rotate: true
+  xy: 78, 79
+  size: 47, 89
+  orig: 48, 90
+  offset: 0, 0
+  index: -1
+weapon2_1
+  rotate: false
+  xy: 2, 60
+  size: 74, 66
+  orig: 75, 66
+  offset: 1, 0
+  index: -1

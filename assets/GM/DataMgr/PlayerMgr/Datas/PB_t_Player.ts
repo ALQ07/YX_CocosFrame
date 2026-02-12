@@ -1,3 +1,6 @@
+import { PB_t_UltraWeapon } from "./PB_t_UltraWeapon";
+import { PB_t_BattleFieldSystem } from "./PB_t_BattleFieldSystem";
+import { PB_t_FogMazeSystem } from "./PB_t_FogMazeSystem";
 import { PB_t_AbyssChallenge } from "./PB_t_AbyssChallenge";
 import { PB_t_AdSystem } from "./PB_t_AdSystem";
 import { PB_t_Bag } from "./PB_t_Bag";
@@ -12,6 +15,7 @@ import { PB_t_EquipSystem } from "./PB_t_EquipSystem";
 import { PB_t_FightCore } from "./PB_t_FightCore";
 import { PB_t_FriendSystem } from "./PB_t_FriendSystem";
 import { PB_t_FunctionInfo } from "./PB_t_FunctionInfo";
+import { PB_t_GlobalRescueSystem } from "./PB_t_GlobalRescueSystem";
 import { PB_t_GuideSystem } from "./PB_t_GuideSystem";
 import { PB_t_GuildSystem } from "./PB_t_GuildSystem";
 import { PB_t_Int64Message } from "./PB_t_Int64Message";
@@ -32,35 +36,36 @@ import { PB_t_ServerInfo } from "./PB_t_ServerInfo";
 import { PB_t_SevenDaysSystem } from "./PB_t_SevenDaysSystem";
 import { PB_t_ShopSystem } from "./PB_t_ShopSystem";
 import { PB_t_TaskSystem } from "./PB_t_TaskSystem";
+import { PB_t_TerminalCrisisSystem } from "./PB_t_TerminalCrisisSystem";
 import { PB_t_UnLoopActivity } from "./PB_t_UnLoopActivity";
 import { PB_t_WallSystem } from "./PB_t_WallSystem";
 import { PB_t_fightGroup } from "./PB_t_fightGroup";
 import { PB_t_int32List } from "./PB_t_int32List";
 import { PB_t_myEnvelope } from "./PB_t_myEnvelope";
 
+import GM from "../../../GM";
 import { pb } from "../../../Protobuf/pb";
 import Utils from "../../../Utils/Utils";
 import { excel } from "../../ExcelData/excel";
 import { PB_Base } from "../PB_Base";
 import { PB_BaseMap } from "../PB_BaseMap";
 import { IDataChange } from "../PlayerMgr";
-import GM from "../../../GM";
 
 export class MaterialItemData {
-    id: number;
-    qualityId: number;
-    goodsData: {
-        id: number;          //道具id
-        num: number;         //数量
-        type: number;         //材料类型
-        time: number;        //有效时长
-    };
-    isLock: boolean;
+  id: number;
+  qualityId: number;
+  goodsData: {
+    id: number;          //道具id
+    num: number;         //数量
+    type: number;         //材料类型
+    time: number;        //有效时长
+  };
+  isLock: boolean;
 };
 
 export class PB_t_Player extends PB_Base {
-    //不要删除下面一行注释
-    //property begin
+  //不要删除下面一行注释
+  //property begin
     readonly serverInfo?: PB_t_ServerInfo = null;   //// 服务器相关信息
     readonly playerInfo?: PB_t_PlayerInfo = null;   //// 人物信息
     readonly bagMap?: PB_BaseMap<PB_t_Bag> = null;   //// 背包 key:道具id key:道具数量
@@ -105,144 +110,142 @@ export class PB_t_Player extends PB_Base {
     readonly sevenDaysSystem?: PB_t_SevenDaysSystem = null;   //// 七日好礼
     readonly upBag?: PB_BaseMap<PB_t_int32List> = null;   //// 升级宝箱
     readonly abyss?: PB_t_AbyssChallenge = null;   //// 深渊基础数据
+    readonly rescueSystem?: PB_t_GlobalRescueSystem = null;   //// 全局救援
+    readonly terminalCrisisSystem?: PB_t_TerminalCrisisSystem = null;   //// 终末危机
+    readonly fogMazeSystem?: PB_t_FogMazeSystem = null;   //// 雾镜迷宫
+    readonly battleFieldSystem?: PB_t_BattleFieldSystem = null;   //// 战场争霸
+    readonly ultraWeapon?: PB_t_UltraWeapon = null;   //// 超武
 
     //property end
-    //不要删除上面一行注释
+  //不要删除上面一行注释
 
-    //method
-    constructor(id: number, player: PB_t_Player) {
-        super(id, player);
+  //method
+  constructor(id: number, player: PB_t_Player) {
+    super(id, player);
+  }
+
+  onDataChange(key: string, info: IDataChange) {
+  }
+
+  /**
+   * 获取指定路径数据，统一用数组形式返回
+   * @param path 
+   * @returns 
+   */
+  getPathData(path: string): any[] {
+    const getKeyData = (data: any, key: string) => {
+      if (key != '*') {
+        return data[key];
+      } else {
+        return Object.keys(data).map(k => data[k]);
+      }
+    }
+    const keys = path.split(".");
+    let data: any = this;
+    for (let i = 1; i < keys.length; i++) {
+      const key = keys[i];
+      if (data instanceof Array) {
+        data = data.map(d => getKeyData(d, key));
+      } else {
+        data = getKeyData(data, key);
+      }
+      if (!data) {
+        break;
+      }
+    }
+    // console.log("getPathData", path, data);
+    if (!(data instanceof Array)) {
+      data = [data];
+    }
+    return data;
+  }
+
+  /**获取玩家附带属性集合 */
+  get attrSet() {
+    const merged: { [k: number]: number } = {};
+    const soldierAttrSet = this.coreInfo?.attrSet?.SoldierAttrSet;
+    const coreAttrSet = this.coreInfo?.attrSet?.CoreAttrSet;
+    //使用后端的属性
+    let attrMap = Object.entries(GM.player.attrMap);
+    attrMap.forEach(([key, value]) => {
+      const numericKey = parseInt(key);
+      if (merged[numericKey]) {
+        merged[numericKey] += value.value;
+      } else {
+        merged[numericKey] = value.value;
+      }
+    })
+
+    if (coreAttrSet) {
+      Object.entries(coreAttrSet).forEach(([key, value]) => {
+        const numericKey = parseInt(key);
+        merged[numericKey] = value;
+      });
     }
 
-    onDataChange(key: string, info: IDataChange) {
-    }
-
-    /**
-     * 获取指定路径数据，统一用数组形式返回
-     * @param path 
-     * @returns 
-     */
-    getPathData(path: string): any[] {
-        const getKeyData = (data: any, key: string) => {
-            if (key != '*') {
-                return data[key];
-            } else {
-                return Object.keys(data).map(k => data[k]);
-            }
-        }
-        const keys = path.split(".");
-        let data: any = this;
-        for (let i = 1; i < keys.length; i++) {
-            const key = keys[i];
-            if (data instanceof Array) {
-                data = data.map(d => getKeyData(d, key));
-            } else {
-                data = getKeyData(data, key);
-            }
-            if (!data) {
-                break;
-            }
-        }
-        // console.log("getPathData", path, data);
-        if (!(data instanceof Array)) {
-            data = [data];
-        }
-        return data;
-    }
-
-    /**获取玩家附带属性集合 */
-    get attrSet() {
-        const merged: { [k: number]: number } = {};
-        const soldierAttrSet = this.coreInfo?.attrSet?.SoldierAttrSet;
-        const coreAttrSet = this.coreInfo?.attrSet?.CoreAttrSet;
-        // const objectsToMerge = [
-        //     this.coreInfo?.attrSet?.CoreAttrSet || {},
-        //     this.equipSystem?.attrSet || {}
-        // ];
-        // for (const obj of objectsToMerge) {
-        //使用后端的属性
-        let attrMap = Object.entries(GM.player.attrMap);
-        attrMap.forEach(([key, value]) => {
-            const numericKey = parseInt(key);
-            if (merged[numericKey]) {
-                merged[numericKey] += value.value;
-            } else {
-                merged[numericKey] = value.value;
-            }
-        })
-
-        if (coreAttrSet) {
-            Object.entries(coreAttrSet).forEach(([key, value]) => {
-                const numericKey = parseInt(key);
-                if (merged[numericKey] === undefined) {
-                    merged[numericKey] = value as number;
-                }
-            });
-        }
-
-        return {
-            playerAttrs: merged,
-            soldierAttrs: soldierAttrSet
-        };
-    }
+    return {
+      playerAttrs: merged,
+      soldierAttrs: soldierAttrSet
+    };
+  }
 
 
-    getItemNum(itemId: number) {
-        return this.bagMap.Get(itemId).itemNum ?? 0;
-    }
+  getItemNum(itemId: number) {
+    return this.bagMap.Get(itemId).itemNum ?? 0;
+  }
 
-    getMaterialDataInBag() {
-        const materials: MaterialItemData[] = [];
-        Object.keys(this.bagMap).forEach((id: string) => {
-            const item = excel.Item_item[id];
-            const num = this.bagMap.Get(id).itemNum || 0;
-            const type = item.I_Type;
-            const time = this.bagMap.Get(id).itemTime || 0;
-            if (num > 0 && item.I_Type !== 1 && item.I_Type !== 3 && item.I_Type !== 4) {
-                materials.push({
-                    id: item.Item_id,
-                    qualityId: item.Quality,
-                    goodsData: {
-                        id: item.Item_id,
-                        num,
-                        type,
-                        time,
-                    },
-                    isLock: false
-                });
-            }
+  getMaterialDataInBag() {
+    const materials: MaterialItemData[] = [];
+    Object.keys(this.bagMap).forEach((id: string) => {
+      const item = excel.Item_item[id];
+      const num = this.bagMap.Get(id).itemNum || 0;
+      const type = item.I_Type;
+      const time = this.bagMap.Get(id).itemTime || 0;
+      if (num > 0 && item.I_Type !== 1 && item.I_Type !== 3 && item.I_Type !== 4) {
+        materials.push({
+          id: item.Item_id,
+          qualityId: item.Quality,
+          goodsData: {
+            id: item.Item_id,
+            num,
+            type,
+            time,
+          },
+          isLock: false
         });
-        return materials;
-    }
+      }
+    });
+    return materials;
+  }
 
-    //得到第一个结束的活动id
-    public getFirstEnd() {
-        let list: number[] = [];
-        let nowTime = Math.ceil(Utils.getNowTime() / 1000);
-        this.PopupSystem.ForEach((key, value) => {
-            let acConfig = excel.Activity_Activity[key];
-            let endTime = value.startTime + acConfig.act_hours * 3600;
-            if (endTime > nowTime) {
-                list.push(parseInt(key));
-            }
-            return true;
-        })
+  //得到第一个结束的活动id
+  public getFirstEnd() {
+    let list: number[] = [];
+    let nowTime = Math.ceil(Utils.getNowTime() / 1000);
+    this.PopupSystem.ForEach((key, value) => {
+      let acConfig = excel.Activity_Activity[key];
+      let endTime = value.startTime + acConfig.act_hours * 3600;
+      if (endTime > nowTime) {
+        list.push(parseInt(key));
+      }
+      return true;
+    })
 
-        list.sort((a, b) => {
-            let infoA = this.PopupSystem.Get(a);
-            let infoB = this.PopupSystem.Get(b);
-            let acConfigA = excel.Activity_Activity[a];
-            let acConfigB = excel.Activity_Activity[b];
-            let endTimeA = infoA.startTime + acConfigA.act_hours * 3600;
-            let endTimeB = infoB.startTime + acConfigB.act_hours * 3600;
-            let disA = endTimeA - nowTime;
-            let disB = endTimeB - nowTime;
+    list.sort((a, b) => {
+      let infoA = this.PopupSystem.Get(a);
+      let infoB = this.PopupSystem.Get(b);
+      let acConfigA = excel.Activity_Activity[a];
+      let acConfigB = excel.Activity_Activity[b];
+      let endTimeA = infoA.startTime + acConfigA.act_hours * 3600;
+      let endTimeB = infoB.startTime + acConfigB.act_hours * 3600;
+      let disA = endTimeA - nowTime;
+      let disB = endTimeB - nowTime;
 
-            return disA - disB;
-        })
+      return disA - disB;
+    })
 
-        return list.length > 0 ? list[0] : -1;
-    }
+    return list.length > 0 ? list[0] : -1;
+  }
 }
 
 window["PBClassMap"]["PB_t_Player"] = PB_t_Player;

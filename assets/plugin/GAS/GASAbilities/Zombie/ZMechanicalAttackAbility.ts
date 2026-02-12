@@ -59,7 +59,7 @@ class ZMechanicalAttackAbilitySpec extends AbilitySpec {
     const unit = this.Owner.unit as UnitMonster;
     this.animateTime = MonsterList[unit.id].atkActionTime / 1000;
     this.repeatTimer += dt;
-    const attackSpeed = this.Owner.GetAttributeCurrentValue(GAttrLib.AttackSpeed) / 1000;
+    const attackSpeed = 1 / (this.Owner.GetAttributeCurrentValue(GAttrLib.AttackSpeed) / 1000);
     if (this.repeatTimer >= attackSpeed && !unit.moving) {
       this.repeatTimer = 0;
       let target = null;
@@ -73,7 +73,7 @@ class ZMechanicalAttackAbilitySpec extends AbilitySpec {
         target = SolidierMgr.Instance.getAttackTarget(unit);
       }
       if (target) {
-        Fighting.Instance.fightUI?.playUnitAnimate(unit, 'attack');
+        Fighting.Instance.fightUI?.playUnitAnimate(unit, 'attack1');
         if (target == "invincible") return;
         this.isAnimating = true;
         this.animateTimer = 0;
@@ -88,7 +88,7 @@ class ZMechanicalAttackAbilitySpec extends AbilitySpec {
     if (!target) return;
     this.isAttack = true;
     if (target instanceof UnitPlayer) {
-      Fighting.Instance.fightUI?.wallAttacked();
+      Fighting.Instance.fightUI?.playHitShakeAnimation(0.2, 4);
       if (target.asc.GetAttributeCurrentValue(GAttrLib.WallImmunityTimes) <= 0) {
         let maxHp = target.asc.GetAttributeAttributeValue(GAttrLib.WallHP).MaxValue;
         target.asc.AttributeAggregators.get(GAttrLib.WallHP).base.SetMaxValue(maxHp - 3000);
@@ -99,7 +99,14 @@ class ZMechanicalAttackAbilitySpec extends AbilitySpec {
     FightEventMgr.Instance.Emit(`${FightEventList.MONSTER_ON_ATTACK}`, { self: unit, target });
 
     if (target instanceof UnitSoldier) {
-      const soldiers = [...SolidierMgr.Instance.team1, ...SolidierMgr.Instance.team2];
+      let soldiers = [];
+      if (this.isAlive(SolidierMgr.Instance.team1)) {
+        soldiers = [...SolidierMgr.Instance.team1, ...SolidierMgr.Instance.team2];
+      } else if (this.isAlive(SolidierMgr.Instance.team2)) {
+        soldiers = [...SolidierMgr.Instance.team2, ...SolidierMgr.Instance.team3];
+      } else if (this.isAlive(SolidierMgr.Instance.team3)) {
+        soldiers = [...SolidierMgr.Instance.team3];
+      }
       soldiers.forEach(soldier => {
         if (soldier) {
           this.Owner.ApplyGameplayEffectTo(soldier.asc, GEffectLib.MonsterAttack4.SharedInstance, undefined, this.Owner.unit ? { unit: this.Owner.unit } : undefined);
@@ -115,6 +122,13 @@ class ZMechanicalAttackAbilitySpec extends AbilitySpec {
         this.Owner.ApplyGameplayEffectTo(arg.params[0] ? target.asc : this.Owner, GEffectLib.GameplayEffectMap[arg.geId].SharedInstance, undefined, this.Owner.unit ? { unit: this.Owner.unit } : undefined);
       }
     });
+  }
+
+  isAlive(teams: UnitSoldier[]) {
+    for (let i of teams) {
+      if (i) return true;
+    }
+    return false;
   }
 
   public OnEnableAbility(): void {

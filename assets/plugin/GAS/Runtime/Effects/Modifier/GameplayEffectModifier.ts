@@ -40,13 +40,18 @@ export interface FormulaCalculateArg {
     extra: {
         [key: string]: number[];
     },
-    resist: number[];
+    all: {
+        [key: string]: number[][];
+    }
+    param: number[],
 }
 
 export interface CalculateResult {
     value: number;
     isCrit?: boolean; //是否暴击
     StackCount?: number; //堆叠层数
+    isDeadly?: boolean; //是否触发弓箭手致死射击
+    geSpec?: GameplayEffectSpec; //游戏效果
 }
 
 export class GameplayEffectModifier {

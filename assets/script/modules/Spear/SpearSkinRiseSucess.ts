@@ -27,8 +27,8 @@ export class SpearSkinRiseSucess extends Component {
 
         let curConfig = excel.Spear_SpearSkin[coreItemSuccuse.spearSkinId];
         let lastConfig = excel.Spear_SpearSkin[coreItemSuccuse.lastSkinLevelId];
-
-        Utils.setSpriteFrame(this.Icon, curConfig.SkinRes);
+        let spearResCfg = Object.values(excel.Spear_SkinRes).find(it => it.ID == curConfig.Skin_id);   //武器配置表
+        Utils.setSpriteFrame(this.Icon, spearResCfg.SkinRes);
 
         if (lastConfig) {//升星
             this.Rise.active = true;

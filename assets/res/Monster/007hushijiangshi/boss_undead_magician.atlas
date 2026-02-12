@@ -1,0 +1,111 @@
+
+boss_undead_magician.png
+size: 270,236
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+acc1_1
+  rotate: true
+  xy: 200, 2
+  size: 52, 39
+  orig: 52, 39
+  offset: 0, 0
+  index: -1
+arm1_1
+  rotate: false
+  xy: 221, 56
+  size: 46, 56
+  orig: 46, 57
+  offset: 0, 1
+  index: -1
+arm2_1
+  rotate: true
+  xy: 196, 134
+  size: 49, 56
+  orig: 49, 56
+  offset: 0, 0
+  index: -1
+body1_1
+  rotate: false
+  xy: 96, 114
+  size: 98, 69
+  orig: 98, 70
+  offset: 0, 1
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 96, 185
+  size: 120, 49
+  orig: 120, 49
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: false
+  xy: 2, 109
+  size: 92, 125
+  orig: 165, 150
+  offset: 15, 14
+  index: -1
+eff1_2
+  rotate: false
+  xy: 2, 7
+  size: 111, 100
+  orig: 165, 150
+  offset: 25, 14
+  index: -1
+eff1_3
+  rotate: false
+  xy: 115, 74
+  size: 104, 38
+  orig: 165, 150
+  offset: 46, 16
+  index: -1
+eyes1_1
+  rotate: false
+  xy: 196, 114
+  size: 35, 18
+  orig: 36, 18
+  offset: 0, 0
+  index: -1
+eyes1_2
+  rotate: false
+  xy: 233, 120
+  size: 35, 12
+  orig: 35, 12
+  offset: 0, 0
+  index: -1
+hand1_1
+  rotate: false
+  xy: 241, 27
+  size: 27, 27
+  orig: 27, 27
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: false
+  xy: 241, 27
+  size: 27, 27
+  orig: 27, 27
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: false
+  xy: 115, 6
+  size: 83, 66
+  orig: 84, 73
+  offset: 0, 6
+  index: -1
+mouth1_1
+  rotate: true
+  xy: 254, 169
+  size: 16, 8
+  orig: 17, 9
+  offset: 1, 0
+  index: -1
+weapon1_1
+  rotate: true
+  xy: 218, 187
+  size: 47, 50
+  orig: 47, 51
+  offset: 0, 0
+  index: -1

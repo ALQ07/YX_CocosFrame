@@ -216,14 +216,14 @@ flame02/flame02_flame20_00028
   index: -1
 flame02/flame02_flame20_00029
   rotate: false
-  xy: 336, 138
+  xy: 239, 325
   size: 108, 185
   orig: 256, 200
   offset: 68, 0
   index: -1
 flame02/flame02_flame20_00030
   rotate: false
-  xy: 239, 325
+  xy: 336, 138
   size: 108, 185
   orig: 256, 200
   offset: 66, 0

@@ -88,13 +88,16 @@ export class AttributeAggregator {
         switch (this.ProcessedAttribute.CalculateMode) {
             case CalculateMode.Stacking: {
                 let newValue = this.ProcessedAttribute.BaseValue;
-                for (const modifierSpec of this.ModifierCache) {
+                for (const [index, modifierSpec] of this.ModifierCache.entries()) {
                     let attributeId: number = modifierSpec.Modifier.AttributeId
                     const spec = modifierSpec.SpecRef;
                     const modifier = modifierSpec.Modifier;
                     const calResult = modifier?.calculateMagnitude(spec, modifier)
                     let magnitude = calResult.value || 0;
-                    if (GAttrLib.getAttributeById(attributeId).valueType == 2) {
+                    if (spec.StackCount > 1) {
+                        magnitude *= spec.StackCount;
+                    }
+                    if (GAttrLib.getAttributeById(attributeId).valueType == 2 && index == 0) {
                         newValue *= 10000;
                         // magnitude = magnitude / 10000;
                     }

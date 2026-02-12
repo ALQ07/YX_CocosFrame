@@ -97,8 +97,8 @@ export class UIComponent extends Component {
     }
 
     private ShowMask() {
-        const width = 5000;
-        const height = 5000;
+        const width = 3000;
+        const height = 3000;
         this.maskbg = new Node("Umaskbg");
         this.maskbg.layer = this.node.layer;
         const uitrans = this.maskbg.addComponent(UITransform);
@@ -114,10 +114,12 @@ export class UIComponent extends Component {
             g.fillRect(-width / 2, -height / 2, width, height);
         }
         this.node.addChild(this.maskbg);
-        this.scheduleOnce(() => {
-            uitrans.width = width;
-            uitrans.height = height;
-        }, 0);
+        uitrans.width = width;
+        uitrans.height = height;
+        // this.scheduleOnce(() => {
+        //     uitrans.width = width;
+        //     uitrans.height = height;
+        // }, 0);
         this.maskbg.setSiblingIndex(0);
         if (this.blockInputEvents) {
             this.maskbg.addComponent(BlockInputEvents);

@@ -9,6 +9,9 @@ import static com.metek.gamesdk.callback.ResultCode.LOGIN_SUCCESS;
 import static com.metek.gamesdk.callback.ResultCode.LOGOUT_FAIL;
 import static com.metek.gamesdk.callback.ResultCode.LOGOUT_SUCCESS;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.AsyncTask;
 import android.util.Log;
@@ -24,6 +27,7 @@ import com.metek.gamesdk.callback.IResponse;
 import com.metek.gamesdk.callback.ResultCode;
 import com.metek.kingdomsaga.WebViewHelper;
 import com.metek.kingdomsaga.sdk.SDKInterface;
+import com.metek.kingdomsaga.utlis.NotchUtils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -142,6 +146,14 @@ public class ZQSDKDelegate implements SDKInterface {
         ZQGameSDK.getInstance().newZQLogin();
     }
 
+    @Override
+    public void SDKLoginOut() {
+        ZQGameSDK.getInstance().logout();
+//        mainActivity.finishAffinity();
+//        mainActivity.finish();
+        System.exit(0);
+    }
+
     private String dataPay = "";
     @Override
     public void SDKPay(String data) {
@@ -193,6 +205,24 @@ public class ZQSDKDelegate implements SDKInterface {
     @Override
     public void UploadData(String data) {
 
+    }
+
+    @Override
+    public void Clipboard(String data) {
+        ClipboardManager clipboard = (ClipboardManager) mainActivity.getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipData clip = ClipData.newPlainText("UID", data);
+        clipboard.setPrimaryClip(clip);
+    }
+
+    @Override
+    public int GetNotchHeight() {
+        int result = 0;
+        int resourceId = mainActivity.getResources().getIdentifier("status_bar_height", "dimen", "android");
+        if (resourceId > 0) {
+            result = mainActivity.getResources().getDimensionPixelSize(resourceId);
+        }
+        Log.d("12SafeArea", "状态栏高度: " + result + "px");
+        return result;
     }
 
     private IResponse<Void> loginIResponse = new IResponse<Void>() {

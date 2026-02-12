@@ -1,6 +1,8 @@
 package com.metek.kingdomsaga.sdk;
 
 
+import android.webkit.JavascriptInterface;
+
 import androidx.fragment.app.FragmentActivity;
 
 public interface SDKInterface {
@@ -17,7 +19,15 @@ public interface SDKInterface {
     void InitSDK(String data);//初始化sdk
 
     void SDKLogin(String data);//sdk登录
+
+    @JavascriptInterface
+    void SDKLoginOut();
+
     void SDKPay(String data);//sdk支付
 
     void UploadData(String data);
+
+    void Clipboard(String data);
+
+    int GetNotchHeight(); //获取刘海高度
 }

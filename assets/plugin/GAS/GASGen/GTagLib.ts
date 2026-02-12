@@ -51,6 +51,10 @@ export class GTagLib {
     public static BuffState_DeBuff_ZhongShang: GameplayTag = new GameplayTag("BuffState.DeBuff.ZhongShang");
     public static BuffState_DeBuff_ShenDuDongJie: GameplayTag = new GameplayTag("BuffState.DeBuff.ShenDuDongJie");
     public static BuffState_DeBuff_Ranshao_RYDRanshao: GameplayTag = new GameplayTag("BuffState.DeBuff.Ranshao.RYDRanshao");
+    public static BuffState_DeBuff_Ranshao_WYDRanshao: GameplayTag = new GameplayTag("BuffState.DeBuff.Ranshao.WYDRanshao");
+    public static BuffState_DeBuff_Ranshao_ZDRanshao: GameplayTag = new GameplayTag("BuffState.DeBuff.Ranshao.ZDRanshao");
+    public static BuffState_DeBuff_Ranshao_ZJCRanshao: GameplayTag = new GameplayTag("BuffState.DeBuff.Ranshao.ZJCRanshao");
+    public static BuffState_DeBuff_Mabi_YQDZMabi: GameplayTag = new GameplayTag("BuffState.DeBuff.Mabi.YQDZMabi");
     public static BuffState_Buff_WuXianHuoLi: GameplayTag = new GameplayTag("BuffState.Buff.WuXianHuoLi");
     public static BuffState_Buff_HPMaxCriticalMax: GameplayTag = new GameplayTag("BuffState.Buff.HPMaxCriticalMax");
     public static BuffState_Buff_ChooseOnceSkill: GameplayTag = new GameplayTag("BuffState.Buff.ChooseOnceSkill");
@@ -60,6 +64,7 @@ export class GTagLib {
     public static BuffState_Buff_BaoJiBS: GameplayTag = new GameplayTag("BuffState.Buff.BaoJiBS");
     public static BuffState_Buff_YQDZBS: GameplayTag = new GameplayTag("BuffState.Buff.YQDZBS");
     public static BuffState_Buff_GNSXSJ: GameplayTag = new GameplayTag("BuffState.Buff.GNSXSJ");
+    public static BuffState_Buff_QYDFB: GameplayTag = new GameplayTag("BuffState.Buff.QYDFB");
     public static Ability_WYD: GameplayTag = new GameplayTag("Ability.WYD");
     public static Ability_CBD: GameplayTag = new GameplayTag("Ability.CBD");
     public static Ability_GBD: GameplayTag = new GameplayTag("Ability.GBD");
@@ -109,6 +114,9 @@ export class GTagLib {
     public static AttrImmunitytag_TrajectoryDeviation: GameplayTag = new GameplayTag("AttrImmunitytag.TrajectoryDeviation");
     public static AttrImmunitytag_BlockBullet: GameplayTag = new GameplayTag("AttrImmunitytag.BlockBullet");
     public static AttrImmunitytag_ElectricAOE: GameplayTag = new GameplayTag("AttrImmunitytag.ElectricAOE");
+    public static AttrImmunitytag_DamageHPReturn: GameplayTag = new GameplayTag("AttrImmunitytag.DamageHPReturn");
+    public static AttrImmunitytag_CriticalHalve: GameplayTag = new GameplayTag("AttrImmunitytag.CriticalHalve");
+    public static AttrImmunitytag_huifuInterval: GameplayTag = new GameplayTag("AttrImmunitytag.huifuInterval");
     public static AttrImmunitytag_DiMianImmunity: GameplayTag = new GameplayTag("AttrImmunitytag.DiMianImmunity");
     public static Enemy: GameplayTag = new GameplayTag("Enemy");
     public static Enemy_CommonEnemy: GameplayTag = new GameplayTag("Enemy.CommonEnemy");
@@ -128,6 +136,7 @@ export class GTagLib {
     public static DCCC_SmallBoom: GameplayTag = new GameplayTag("DCCC_SmallBoom");
     public static DCCC_BigBoom: GameplayTag = new GameplayTag("DCCC_BigBoom");
     public static GNSX_GNGZ: GameplayTag = new GameplayTag("GNSX_GNGZ");
+    public static ZJC_JTCL: GameplayTag = new GameplayTag("ZJC_JTCL");
     public static WallHpReduce: GameplayTag = new GameplayTag("WallHpReduce");
     public static Mushi_Buff: GameplayTag = new GameplayTag("Mushi_Buff");
     public static CD_AddBulletCD: GameplayTag = new GameplayTag("CD.AddBulletCD");
@@ -145,6 +154,7 @@ export class GTagLib {
     public static CD_YSQRCD: GameplayTag = new GameplayTag("CD.YSQRCD");
     public static CD_RYDCD: GameplayTag = new GameplayTag("CD.RYDCD");
     public static CD_WRJCJCD: GameplayTag = new GameplayTag("CD.WRJCJCD");
+    public static CD_GLOBECD1: GameplayTag = new GameplayTag("CD.GLOBECD1");
 
     public static TagMap: { [index: string]: GameplayTag } = {
         "Effect": GTagLib.Effect,
@@ -191,6 +201,10 @@ export class GTagLib {
         "BuffState.DeBuff.ZhongShang": GTagLib.BuffState_DeBuff_ZhongShang,
         "BuffState.DeBuff.ShenDuDongJie": GTagLib.BuffState_DeBuff_ShenDuDongJie,
         "BuffState.DeBuff.Ranshao.RYDRanshao": GTagLib.BuffState_DeBuff_Ranshao_RYDRanshao,
+        "BuffState.DeBuff.Ranshao.WYDRanshao": GTagLib.BuffState_DeBuff_Ranshao_WYDRanshao,
+        "BuffState.DeBuff.Ranshao.ZDRanshao": GTagLib.BuffState_DeBuff_Ranshao_ZDRanshao,
+        "BuffState.DeBuff.Ranshao.ZJCRanshao": GTagLib.BuffState_DeBuff_Ranshao_ZJCRanshao,
+        "BuffState.DeBuff.Mabi.YQDZMabi": GTagLib.BuffState_DeBuff_Mabi_YQDZMabi,
         "BuffState.Buff.WuXianHuoLi": GTagLib.BuffState_Buff_WuXianHuoLi,
         "BuffState.Buff.HPMaxCriticalMax": GTagLib.BuffState_Buff_HPMaxCriticalMax,
         "BuffState.Buff.ChooseOnceSkill": GTagLib.BuffState_Buff_ChooseOnceSkill,
@@ -200,6 +214,7 @@ export class GTagLib {
         "BuffState.Buff.BaoJiBS": GTagLib.BuffState_Buff_BaoJiBS,
         "BuffState.Buff.YQDZBS": GTagLib.BuffState_Buff_YQDZBS,
         "BuffState.Buff.GNSXSJ": GTagLib.BuffState_Buff_GNSXSJ,
+        "BuffState.Buff.QYDFB": GTagLib.BuffState_Buff_QYDFB,
         "Ability.WYD": GTagLib.Ability_WYD,
         "Ability.CBD": GTagLib.Ability_CBD,
         "Ability.GBD": GTagLib.Ability_GBD,
@@ -249,6 +264,9 @@ export class GTagLib {
         "AttrImmunitytag.TrajectoryDeviation": GTagLib.AttrImmunitytag_TrajectoryDeviation,
         "AttrImmunitytag.BlockBullet": GTagLib.AttrImmunitytag_BlockBullet,
         "AttrImmunitytag.ElectricAOE": GTagLib.AttrImmunitytag_ElectricAOE,
+        "AttrImmunitytag.DamageHPReturn": GTagLib.AttrImmunitytag_DamageHPReturn,
+        "AttrImmunitytag.CriticalHalve": GTagLib.AttrImmunitytag_CriticalHalve,
+        "AttrImmunitytag.huifuInterval": GTagLib.AttrImmunitytag_huifuInterval,
         "AttrImmunitytag.DiMianImmunity": GTagLib.AttrImmunitytag_DiMianImmunity,
         "Enemy": GTagLib.Enemy,
         "Enemy.CommonEnemy": GTagLib.Enemy_CommonEnemy,
@@ -268,6 +286,7 @@ export class GTagLib {
         "DCCC_SmallBoom": GTagLib.DCCC_SmallBoom,
         "DCCC_BigBoom": GTagLib.DCCC_BigBoom,
         "GNSX_GNGZ": GTagLib.GNSX_GNGZ,
+        "ZJC_JTCL": GTagLib.ZJC_JTCL,
         "WallHpReduce": GTagLib.WallHpReduce,
         "Mushi_Buff": GTagLib.Mushi_Buff,
         "CD.AddBulletCD": GTagLib.CD_AddBulletCD,
@@ -285,6 +304,7 @@ export class GTagLib {
         "CD.YSQRCD": GTagLib.CD_YSQRCD,
         "CD.RYDCD": GTagLib.CD_RYDCD,
         "CD.WRJCJCD": GTagLib.CD_WRJCJCD,
+        "CD.GLOBECD1": GTagLib.CD_GLOBECD1,
     };
 
     public static TagMapById: { [id: number]: GameplayTag } = {
@@ -332,6 +352,10 @@ export class GTagLib {
         308: GTagLib.BuffState_DeBuff_ZhongShang,
         309: GTagLib.BuffState_DeBuff_ShenDuDongJie,
         310: GTagLib.BuffState_DeBuff_Ranshao_RYDRanshao,
+        311: GTagLib.BuffState_DeBuff_Ranshao_WYDRanshao,
+        312: GTagLib.BuffState_DeBuff_Ranshao_ZDRanshao,
+        313: GTagLib.BuffState_DeBuff_Ranshao_ZJCRanshao,
+        314: GTagLib.BuffState_DeBuff_Mabi_YQDZMabi,
         401: GTagLib.BuffState_Buff_WuXianHuoLi,
         402: GTagLib.BuffState_Buff_HPMaxCriticalMax,
         403: GTagLib.BuffState_Buff_ChooseOnceSkill,
@@ -341,6 +365,7 @@ export class GTagLib {
         503: GTagLib.BuffState_Buff_BaoJiBS,
         504: GTagLib.BuffState_Buff_YQDZBS,
         505: GTagLib.BuffState_Buff_GNSXSJ,
+        506: GTagLib.BuffState_Buff_QYDFB,
         1001: GTagLib.Ability_WYD,
         1002: GTagLib.Ability_CBD,
         2001: GTagLib.Ability_GBD,
@@ -390,6 +415,9 @@ export class GTagLib {
         20017: GTagLib.AttrImmunitytag_TrajectoryDeviation,
         20018: GTagLib.AttrImmunitytag_BlockBullet,
         20019: GTagLib.AttrImmunitytag_ElectricAOE,
+        20020: GTagLib.AttrImmunitytag_DamageHPReturn,
+        20021: GTagLib.AttrImmunitytag_CriticalHalve,
+        20022: GTagLib.AttrImmunitytag_huifuInterval,
         20099: GTagLib.AttrImmunitytag_DiMianImmunity,
         30000: GTagLib.Enemy,
         30001: GTagLib.Enemy_CommonEnemy,
@@ -409,6 +437,7 @@ export class GTagLib {
         500051: GTagLib.DCCC_SmallBoom,
         500052: GTagLib.DCCC_BigBoom,
         500053: GTagLib.GNSX_GNGZ,
+        500054: GTagLib.ZJC_JTCL,
         600001: GTagLib.WallHpReduce,
         700001: GTagLib.Mushi_Buff,
         60000: GTagLib.CD_AddBulletCD,
@@ -426,5 +455,6 @@ export class GTagLib {
         60012: GTagLib.CD_YSQRCD,
         60013: GTagLib.CD_RYDCD,
         60014: GTagLib.CD_WRJCJCD,
+        70000: GTagLib.CD_GLOBECD1,
     };
 }

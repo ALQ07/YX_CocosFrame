@@ -24,14 +24,14 @@ export class ServerListMgr {
 
   private urlTable: { serverUrl: string, lastLoginUrl: string, playerInfoUrl: string, announcementUrl: string, policyUrl: string, whiteList: string, submitEventUrl: string, exchangeTicket: string }[] = [
     {
-      serverUrl: 'http://172.16.16.237:4090/serverList/game',
-      lastLoginUrl: 'http://172.16.16.237:4090/last_login',
-      playerInfoUrl: 'http://172.16.16.237:4090/role_info',
-      announcementUrl: 'http://172.16.16.237:4090/noticeInfo',
-      policyUrl: 'http://172.16.16.237:4090/policy',
-      whiteList: 'http://172.16.16.237:4090/serverWhiteList/game',
-      submitEventUrl: 'http://172.16.16.237:4090/collect_event',
-      exchangeTicket: 'http://172.16.16.237:4090/exchange_ticket'
+      serverUrl: 'http://49.235.117.156:4090/serverList/game',
+      lastLoginUrl: 'http://49.235.117.156:4090/last_login',
+      playerInfoUrl: 'http://49.235.117.156:4090/role_info',
+      announcementUrl: 'http://49.235.117.156:4090/noticeInfo',
+      policyUrl: 'http://49.235.117.156:4090/policy',
+      whiteList: 'http://49.235.117.156:4090/serverWhiteList/game',
+      submitEventUrl: 'http://49.235.117.156:4090/collect_event',
+      exchangeTicket: 'http://49.235.117.156:4090/exchange_ticket'
     },
     {
       serverUrl: 'https://cn-rouge-wss.atm.run/rouge/serverList/game',
@@ -52,14 +52,14 @@ export class ServerListMgr {
       // exchangeTicket: 'https://cn-knight-wss.atm.run/xyzwonlinecopy/exchange_ticket'
     },
     {
-      serverUrl: 'https://cn-knight-wss.atm.run/xyzwonline/serverList/game',
-      lastLoginUrl: 'https://cn-knight-wss.atm.run/xyzwonline/last_login',
-      playerInfoUrl: 'https://cn-knight-wss.atm.run/xyzw_online_role_info',
-      announcementUrl: 'https://cn-knight-wss.atm.run/xyzwonline/noticeInfo',
-      policyUrl: 'https://cn-knight-wss.atm.run/xyzwonline/policy',
-      whiteList: 'https://cn-knight-wss.atm.run/xyzwonline/serverWhiteList/game',
-      submitEventUrl: 'https://cn-knight-wss.atm.run/xyzwonline/collect_event',
-      exchangeTicket: 'https://cn-knight-wss.atm.run/xyzwonline/exchange_ticket'
+      serverUrl: 'https://cn-rouge-wss.atm.run/rouge_online/serverList/game',
+      lastLoginUrl: 'https://cn-rouge-wss.atm.run/rouge_online/last_login',
+      playerInfoUrl: 'https://cn-knight-wss.atm.run/rouge_online/role_info',
+      announcementUrl: 'https://cn-rouge-wss.atm.run/rouge_online/noticeInfo',
+      policyUrl: 'https://cn-rouge-wss.atm.run/rouge_online/policy',
+      whiteList: 'https://cn-rouge-wss.atm.run/rouge_online/serverWhiteList/game',
+      submitEventUrl: 'https://cn-rouge-wss.atm.run/rouge_online/collect_event',
+      exchangeTicket: 'https://cn-rouge-wss.atm.run/rouge_online/exchange_ticket'
     }
   ]
 
@@ -614,7 +614,7 @@ export class ServerListMgr {
 
   //判断是否是武汉内网访问
   public IsWuhanEnter() {
-    HttpHelper.Http('GET', "http://172.16.16.237:3090//xyzw/wuhan_feature_code", null, (error, datastr) => {
+    HttpHelper.Http('GET', "http://49.235.117.156:3090//xyzw/wuhan_feature_code", null, (error, datastr) => {
       if ("error" == error) {
         error = "获取状态失败";
       }
@@ -651,14 +651,10 @@ export class ServerListMgr {
   public getFightHost(): string {
     if (GM.ConfigMgr.GetChannel() == eChannel.zhiqu) {
       return "wss://cn-rouge-wss.atm.run/zombie_fight_online/1";
+      // return "ws://172.16.16.125:3000"; //测试
     } else {
-      return "wss://cn-rouge-wss.atm.run/zombie_fight/1";
+      return "wss://cn-rouge-wss.atm.run/zombie_fight/2";
+      // return "ws://172.16.16.125:3000"; //测试
     }
-    // if (GM.ConfigMgr.GetChannel() == eChannel.zhiqu) {
-    //   return "ws://101.35.19.69:20060";
-    // } else {
-    //   return "ws://101.35.19.69:3000";
-    // }
   }
-
 }

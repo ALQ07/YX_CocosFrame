@@ -3,6 +3,7 @@ import GM from '../../../GM/GM';
 import { PB_t_FriendNormal } from '../../../GM/DataMgr/PlayerMgr/Datas/PB_t_FriendNormal';
 import Utils from '../../../GM/Utils/Utils';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
+import { UIEnum } from 'db://assets/GM/UIMgr/UIList';
 const { ccclass, property } = _decorator;
 
 @ccclass('UIFriendAdd')
@@ -133,6 +134,8 @@ export class UIFriendAdd extends Component {
         this.SetFriendLevel(friendNode, friendList.lv);
         this.SetFriendPower(friendNode, friendList.power);
         this.SetFriendButton(friendNode, friendList.fUid);
+        let otherInfo = { uid: friendList.fUid, playerName: friendList.fName, level: friendList.lv, power: friendList.power, icon: friendList.head };
+        this.SetFriendHead(friendNode, otherInfo);
     }
     /**设置好友的姓名和区服信息 */
     SetFriendName(friendNode: Node, name: string, area: number): void {
@@ -145,8 +148,12 @@ export class UIFriendAdd extends Component {
         levelLabel.string = level.toString();
     }
     /**设置好友头像框 */
-    SetFriendHead(friendNode: Node, HeadName: string) {
-
+    SetFriendHead(friendNode: Node, data: any) {
+        let operateBtn: Node = friendNode.getChildByPath("Head/Node");
+        operateBtn.off(Button.EventType.CLICK);
+        operateBtn.on(Button.EventType.CLICK, () => {
+            GM.UIMgr.Open(UIEnum.UIPlayerInfoTip, data as any);
+        }, this);
     }
     /**设置好友战力 */
     SetFriendPower(friendNode: Node, power: number): void {

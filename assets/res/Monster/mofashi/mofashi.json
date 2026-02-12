@@ -1,7 +1,7 @@
 {
 "skeleton": {
-	"hash": "zztBBcOCdMA",
-	"spine": "3.8-from-4.0-from-4.1-from-4.2.40",
+	"hash": "e0rRiUdH8EM",
+	"spine": "3.8-from-4.0-from-4.1-from-4.2.42",
 	"x": -128,
 	"y": -45.9,
 	"width": 256,
@@ -74,10 +74,10 @@
 			"boneBase": {
 				"scale": [
 					{ "y": 1.047 },
-					{ "time": 0.2667 },
-					{ "time": 0.6, "y": 0.96 },
-					{ "time": 0.9333, "y": 1.04 },
-					{ "time": 1, "y": 1.047 }
+					{ "time": 0.5333 },
+					{ "time": 1.2, "y": 0.96 },
+					{ "time": 1.8667, "y": 1.04 },
+					{ "time": 2, "y": 1.047 }
 				]
 			}
 		}

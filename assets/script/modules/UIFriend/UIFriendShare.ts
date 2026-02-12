@@ -4,6 +4,7 @@ import Utils from '../../../GM/Utils/Utils';
 import { ShowTabData } from '../Common/ShowTab/UIShowTab';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
 import { eMessageType } from '../Chat/UIChatParticulars';
+import { UIShowTabChatData } from '../Chat/UIShowTabChat';
 const { ccclass, property } = _decorator;
 
 @ccclass('UIFriendShare')
@@ -46,14 +47,24 @@ export class UIFriendShare extends Component {
 
             shareBtn.off(Button.EventType.CLICK);
             shareBtn.on(Button.EventType.CLICK, () => {
-                let data: ShowTabData = {
-                    titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                    tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                    views: [UIEnum.UIChatParticulars],
-                    defaultSelectTabIndex: 2,
-                    otherData: { messageType: eMessageType.Share, frinedId: item.fUid }
-                };
-                GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                // let data: ShowTabData = {
+                //     titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
+                //     tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
+                //     views: [UIEnum.UIChatParticulars],
+                //     defaultSelectTabIndex: 2,
+                //     otherData: { messageType: eMessageType.Share, frinedId: item.fUid }
+                // };
+                // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                let strArr = ['招募', '配置求助', '跨服', '私聊', '仙盟', '赛季', '联盟']
+                let guildLock = GM.player.guildSystem.guildBaseInfo.guildId ? true : false
+                let lock = [false, false, true, true, guildLock, false, false]
+                let newData: UIShowTabChatData = {
+                    index: 3,//索引，从0开始
+                    titleNames: strArr,
+                    isLock: lock,//是否锁定ta
+                    otherData: { messageType: eMessageType.Share, frinedId: item.fUid },
+                }
+                GM.UIMgr.Open(UIEnum.UIShowTabChat, newData as any);
             }, this);
         })
 

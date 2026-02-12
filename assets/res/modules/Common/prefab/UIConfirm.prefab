@@ -1264,7 +1264,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 749.633,
-      "height": 40.32
+      "height": 45.36
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1294,22 +1294,22 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 108,
-      "g": 125,
-      "b": 140,
+      "r": 84,
+      "g": 102,
+      "b": 117,
       "a": 255
     },
     "_string": "%s",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 32,
-    "_fontSize": 32,
+    "_actualFontSize": 36,
+    "_fontSize": 36,
     "_fontFamily": "Arial",
-    "_lineHeight": 32,
+    "_lineHeight": 36,
     "_overflow": 3,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "b23391b6-52eb-46a6-8da1-6244d9d315fb",
+      "__uuid__": "b337f269-cbf8-4146-8063-44549683eb82",
       "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
@@ -4461,7 +4461,7 @@
     },
     "allInactive": false,
     "keepActive": false,
-    "onClose": true,
+    "onClose": false,
     "blockInputEvents": true,
     "_id": ""
   },

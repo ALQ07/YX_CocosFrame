@@ -223,9 +223,9 @@ export class UISavedEnergy extends Component {
         //展示待制作的参数
         tempNode.getChildByName("timeGroup1").active = false;
         tempNode.getChildByName("timeGroup2").active = true;
-        tempNode.getChildByName("di").getComponent(Sprite).color = color("#B3AA86");
+        // tempNode.getChildByName("di").getComponent(Sprite).color = color("#B3AA86");
         tempNode.getChildByName("icon").getComponent(Sprite).color = color("#B3AA86");
-        tempNode.getChildByName("bg").getComponent(Sprite).color = color("#B3AA86");
+        // tempNode.getChildByName("bg").getComponent(Sprite).color = color("#B3AA86");
         tempNode.getChildByName("tili").getComponent(Sprite).color = color("#B3AA86");
 
         //制作还剩的时间

@@ -4,13 +4,15 @@ import { BaseFormula } from "./FightFormulas/BaseFormula";
 import { GunDamageFormula } from "./FightFormulas/GunDamageFormula";
 import { SkillCoolFormula } from "./FightFormulas/SkillCoolFormula";
 import { SoldierDamageFormula } from "./FightFormulas/SoldierDamageFormula";
+import { WallHpDecreaseFormula } from "./FightFormulas/WallHpDecreaseFormula";
 import { ZombieDamageFormula } from "./FightFormulas/ZombieDamageFormula";
 
 export enum FormulaNames {
-    GunDamage = 3, // 枪械/技能伤害公式
+    PlayerDamageFormula = 3, // 枪械/技能伤害公式
     SkillCD = 4, // 技能冷却计算公式
     SoldierDamage = 5, // 士兵伤害计算公式
     ZombieDamageFormula = 6, // 僵尸伤害计算公式
+    WallHpDecrease = 7, // 防线自动扣血公式
 }
 
 export class FightFormula {
@@ -19,10 +21,11 @@ export class FightFormula {
 
     private constructor() {
         this.formulas = new Map<number, BaseFormula>();
-        this.registerFormula(FormulaNames.GunDamage, new GunDamageFormula());
+        this.registerFormula(FormulaNames.PlayerDamageFormula, new GunDamageFormula());
         this.registerFormula(FormulaNames.SkillCD, new SkillCoolFormula());
         this.registerFormula(FormulaNames.SoldierDamage, new SoldierDamageFormula());
         this.registerFormula(FormulaNames.ZombieDamageFormula, new ZombieDamageFormula());
+        this.registerFormula(FormulaNames.WallHpDecrease, new WallHpDecreaseFormula());
     }
 
     public static get instance(): FightFormula {

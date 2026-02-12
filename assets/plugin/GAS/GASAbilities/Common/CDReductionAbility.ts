@@ -41,12 +41,28 @@ class CDReductionAbilitySpec extends AbilitySpec {
         const valueType = triggerGeData.unitParams[1];
         const value = valueType ? this.Owner.GetAttributeCurrentValue(triggerGeData.unitParams[0]) : triggerGeData.unitParams[0];
         const gameplayEffects = this.curTarget.asc.GameplayEffectContainer.GameplayEffects();
+        const abilities = this.curTarget.asc.AbilityContainer.AbilitySpecs();
         Tags.forEach(tag => {
             // if (!this.Owner.HasTag(tag)) return;
             const geSpec = gameplayEffects.filter(e => e.GameplayEffect.TagContainer.GrantedTags.hasTag(tag));
             if (geSpec.length > 0) {
                 geSpec.forEach(ge => {
-                    ge.SetDuration(valueType ? ge.RemainingTime * (1 - value) : ge.RemainingTime - value / 1000)
+                    for (let [key, abilitySpec] of abilities.entries()) {
+                        if (abilitySpec.Ability?.Cooldown?.Description == ge.GameplayEffect.Description) {
+                            if (triggerGeData.unitParams[4]) {
+                                if (!abilitySpec.triggerByCDReduce) {
+                                    abilitySpec.triggerByCDReduce = true;
+                                    ge.SetDuration(valueType ? ge.RemainingTime * (1 - value) : ge.RemainingTime - value / 1000);
+                                } else {
+                                    abilitySpec.triggerByCDReduce = false;
+                                }
+                            } else {
+                                ge.SetDuration(valueType ? ge.RemainingTime * (1 - value) : ge.RemainingTime - value / 1000);
+                            }
+                            return;
+                        }
+                    }
+                    ge.SetDuration(valueType ? ge.RemainingTime * (1 - value) : ge.RemainingTime - value / 1000);
                 })
             }
         })

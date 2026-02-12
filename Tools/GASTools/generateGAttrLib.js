@@ -11,22 +11,20 @@ const sheetName = "Attr-属性表-cs";
 const worksheet = workbook.find(sheet => sheet.name === sheetName);
 
 if (!worksheet) {
-    console.error(`未找到名为 '${sheetName}' 的工作表，请检查表名是否正确。`);
-    process.exit(1);
+  console.error(`未找到名为 '${sheetName}' 的工作表，请检查表名是否正确。`);
+  process.exit(1);
 }
 
 // 读取数据并处理
 const data = worksheet.data.slice(5).map(row => ({
-    id: row[0],
-    name: row[1],
-    desc: row[2],
-    valueType: row[4],
-    defaultValue: row[5],
-    uses: row[6] ? row[6].toString().split(';').map(s => parseInt(s)) : [],
-    maxValue: row[7] ? row[7].toString().split(';').map(s => parseInt(s)) : [],
+  id: row[0],
+  name: row[1],
+  desc: row[2],
+  valueType: row[4],
+  defaultValue: row[5],
+  uses: row[6] ? row[6].toString().split(';').map(s => parseInt(s)) : [],
+  maxValue: row[7] ? row[7].toString().split(';').map(s => parseInt(s)) : [],
 })).filter(row => row.id !== undefined && row.name !== undefined && row.desc !== undefined);
-
-console.log('读取的数据:', data);
 
 // 生成 TypeScript 代码字符串
 let outputCode = `///////////////////////////////////
@@ -55,15 +53,15 @@ outputCode += `    public static PlayerAttrIds = [${data.filter(row => row.uses.
 outputCode += `    public static MonsterAttrIds = [${data.filter(row => row.uses.includes(2)).map(row => row.id).join(', ')}]; \n`;
 outputCode += `    public static SoldierAttrIds = [${data.filter(row => row.uses.includes(3)).map(row => row.id).join(', ')}]; `;
 data.forEach(row => {
-    if (row.name && row.desc && row.id !== undefined) {
-        outputCode += `    /**
+  if (row.name && row.desc && row.id !== undefined) {
+    outputCode += `    /**
      * ${row.desc}
      */
 `;
-        // 使用 AttributeBase(id, 属性名)
-        outputCode += `    public static ${row.name}: number = ${row.id}; \n 
+    // 使用 AttributeBase(id, 属性名)
+    outputCode += `    public static ${row.name}: number = ${row.id}; \n 
 `;
-    }
+  }
 });
 
 // 修改 AttributeMap 格式为 switch-case 方式
@@ -71,10 +69,10 @@ outputCode += `    public static getAttributeById(id: number): AttrInfo {
     switch (id) {
 `;
 data.forEach(row => {
-    if (row.id != undefined && row.name) {
-        outputCode += `            case ${row.id}: return ${JSON.stringify(row)};
+  if (row.id != undefined && row.name) {
+    outputCode += `            case ${row.id}: return ${JSON.stringify(row)};
     `;
-    }
+  }
 });
 outputCode += `        }
     }
@@ -91,9 +89,9 @@ outputCode += `}`;
 
 let outPath = path.resolve(__dirname, '../../assets/plugin/GAS/GASGen/GAttrLib.ts');
 fs.writeFile(outPath, outputCode, (err) => {
-    if (err) {
-        console.error('写入 TypeScript 文件失败:', err);
-        return;
-    }
-    console.log('TypeScript 代码已成功生成并写入到 ' + outPath);
+  if (err) {
+    console.error('写入 TypeScript 文件失败:', err);
+    return;
+  }
+  console.log('TypeScript 代码已成功生成并写入到 ' + outPath);
 });

@@ -830,7 +830,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -2606,7 +2606,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 15.84,
+      "x": 0,
       "y": -24.113,
       "z": 0
     },
@@ -2908,7 +2908,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -3033,7 +3033,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 19.18399999999997,
+      "x": 0,
       "y": -439.0899999999999,
       "z": 0
     },
@@ -3481,7 +3481,7 @@
       "b": 70,
       "a": 255
     },
-    "_string": "金币（",
+    "_string": "灵石（",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 32,
@@ -3976,7 +3976,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -15.022000000000048,
+      "x": 0,
       "y": -534.204,
       "z": 0
     },
@@ -4221,7 +4221,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -6841,7 +6841,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -9482,7 +9482,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -12123,7 +12123,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -14764,7 +14764,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -15941,7 +15941,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 15.84,
+      "x": 0,
       "y": -24.113,
       "z": 0
     },
@@ -16007,8 +16007,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 21.855999999999995,
-      "y": -440.1019999999999,
+      "x": 0,
+      "y": -439.09,
       "z": 0
     },
     "_lrot": {
@@ -16455,7 +16455,7 @@
       "b": 70,
       "a": 255
     },
-    "_string": "金币（",
+    "_string": "灵石（",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 32,
@@ -16950,8 +16950,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -28.278999999999996,
-      "y": -536.915,
+      "x": 0,
+      "y": -534.204,
       "z": 0
     },
     "_lrot": {
@@ -17001,7 +17001,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 8,
+      "y": 6,
       "z": 0
     },
     "_lrot": {
@@ -17514,7 +17514,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -0.6499999999999773,
+      "x": 0,
       "y": 144.34949999999995,
       "z": 0
     },
@@ -19965,7 +19965,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -22603,7 +22603,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,

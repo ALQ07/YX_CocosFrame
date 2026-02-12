@@ -1,0 +1,181 @@
+
+12_legend_Arura.png
+size: 512, 128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+acc1_1
+  rotate: false
+  xy: 262, 85
+  size: 63, 40
+  orig: 63, 40
+  offset: 0, 0
+  index: -1
+arm1_1
+  rotate: false
+  xy: 479, 85
+  size: 29, 40
+  orig: 31, 40
+  offset: 1, 0
+  index: -1
+arm2_1
+  rotate: false
+  xy: 181, 2
+  size: 32, 38
+  orig: 32, 38
+  offset: 0, 0
+  index: -1
+belt1_1
+  rotate: false
+  xy: 121, 9
+  size: 58, 31
+  orig: 58, 31
+  offset: 0, 0
+  index: -1
+body1_1
+  rotate: false
+  xy: 202, 67
+  size: 58, 58
+  orig: 59, 58
+  offset: 1, 0
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 327, 101
+  size: 59, 24
+  orig: 59, 24
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: true
+  xy: 327, 63
+  size: 36, 41
+  orig: 64, 64
+  offset: 15, 13
+  index: -1
+eff1_2
+  rotate: true
+  xy: 434, 88
+  size: 37, 43
+  orig: 64, 64
+  offset: 14, 10
+  index: -1
+eff1_3
+  rotate: true
+  xy: 388, 87
+  size: 38, 44
+  orig: 64, 64
+  offset: 13, 10
+  index: -1
+eff1_4
+  rotate: false
+  xy: 307, 32
+  size: 21, 21
+  orig: 64, 64
+  offset: 21, 14
+  index: -1
+eff2_1
+  rotate: true
+  xy: 307, 55
+  size: 28, 18
+  orig: 64, 47
+  offset: 19, 11
+  index: -1
+eff2_2
+  rotate: true
+  xy: 215, 7
+  size: 37, 19
+  orig: 64, 47
+  offset: 14, 11
+  index: -1
+eff2_3
+  rotate: false
+  xy: 262, 64
+  size: 43, 19
+  orig: 64, 47
+  offset: 11, 15
+  index: -1
+eff2_4
+  rotate: false
+  xy: 202, 46
+  size: 49, 19
+  orig: 64, 47
+  offset: 7, 17
+  index: -1
+eff3_1
+  rotate: true
+  xy: 370, 79
+  size: 20, 16
+  orig: 24, 18
+  offset: 4, 0
+  index: -1
+eff3_2
+  rotate: false
+  xy: 412, 67
+  size: 19, 18
+  orig: 24, 18
+  offset: 1, 0
+  index: -1
+eff3_3
+  rotate: true
+  xy: 253, 46
+  size: 16, 18
+  orig: 24, 18
+  offset: 0, 0
+  index: -1
+eyes1_1
+  rotate: false
+  xy: 388, 76
+  size: 22, 9
+  orig: 37, 12
+  offset: 8, 0
+  index: -1
+eyes2_1
+  rotate: true
+  xy: 303, 32
+  size: 30, 2
+  orig: 37, 12
+  offset: 4, 3
+  index: -1
+hand1_1
+  rotate: false
+  xy: 330, 36
+  size: 25, 25
+  orig: 25, 25
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: false
+  xy: 357, 36
+  size: 25, 25
+  orig: 25, 25
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: false
+  xy: 121, 42
+  size: 79, 83
+  orig: 81, 83
+  offset: 0, 0
+  index: -1
+leg1_1
+  rotate: true
+  xy: 273, 37
+  size: 25, 28
+  orig: 25, 28
+  offset: 0, 0
+  index: -1
+leg2_1
+  rotate: false
+  xy: 236, 15
+  size: 25, 29
+  orig: 25, 29
+  offset: 0, 0
+  index: -1
+ring1_1
+  rotate: false
+  xy: 2, 8
+  size: 117, 117
+  orig: 117, 117
+  offset: 0, 0
+  index: -1

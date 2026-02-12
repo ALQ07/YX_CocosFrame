@@ -11,8 +11,8 @@ export class PB_t_CharacterSkin extends PB_Base {
     //property begin
     readonly dressId?: number = 0;   //// 皮肤穿戴id
     readonly skillId?: number = 0;   //// 技能是哪一套
-    readonly skin?: { [k: number]: number } = null;   //// key = skinId, value=skinLv
-    readonly skill?: { [k: number]: number } = null;   //// key=pos,value=skillId
+    readonly skin?: { [k: number]: number } = null;   //// key:关联id
+    readonly skill?: { [k: number]: number } = null;   //// key:套*100+位置*10+槽
 
     //property end
     //不要删除上面一行注释

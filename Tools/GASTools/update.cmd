@@ -132,5 +132,15 @@ if %errorlevel% neq 0 (
     exit /b %errorlevel%
 )
 
+REM 运行 generateGFindRuleLib.js
+call node %~dp0generateGFindRuleLib.js
+
+REM 检查上一个命令是否成功
+if %errorlevel% neq 0 (
+    echo 运行 generateGFindRuleLib.js 时出错
+    pause
+    exit /b %errorlevel%
+)
+
 echo 所有脚本运行完成！
 call TortoiseProc /command:commit /path:"%gas_outDir%" /logmsg:"========== update gas =========="

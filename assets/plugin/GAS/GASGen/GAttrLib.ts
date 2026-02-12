@@ -17,8 +17,8 @@ export interface AttrInfo {
 }
 
 export class GAttrLib {
-    public static PlayerAttrIds = [0, 1, 101, 102, 103, 104, 105, 106, 107, 108, 110, 111, 150, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 504, 505, 511, 513, 514, 515, 516, 517, 519, 520, 521, 650, 651, 701, 702, 801, 901, 902, 903, 1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008, 3009, 3010, 3011, 3012, 3013, 3014, 3015, 3016, 3017, 3018, 3019, 3020, 3021, 3022, 3023, 3024, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019, 4020, 4021, 4022, 5001, 5002, 5003, 5004, 5005, 5006, 5007, 5008, 5009, 5010, 5011, 5012, 5013, 5014, 5015, 5016, 5017, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6020, 7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012, 7013, 7014, 7015, 7016, 7017, 7018, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013, 8014, 8015, 8016, 8017, 8018, 8019, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014, 9015, 10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10011, 10012, 10013, 10014, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 11001, 11002, 11003, 11004, 11005, 11006, 11007, 11008, 11009, 11010, 11011, 11012, 11013, 11014, 11015, 11016, 11017, 11018, 11019, 11020, 11021, 11022, 11023, 11024, 11025, 12001, 12002, 12003, 12004, 12005, 12006, 12007, 12008, 12009, 12010, 12011, 12012, 12013, 12014, 12015, 12016, 12017, 12018, 12019, 12020, 12021, 12022, 12023, 13001, 13002, 13003, 13004, 13005, 13006, 13007, 13008, 13009, 13010, 13011, 13013, 13014, 13015, 13016, 13017, 13018, 13019, 14001, 14002, 14003, 14004, 14005, 14006, 14007, 14008, 14012, 14014, 14015, 14016, 14017, 14018, 14019, 14020, 14021, 14022, 14023, 14024, 15000, 15001, 15002, 15003, 15004, 15005, 15006, 15007, 15008, 15010, 15100, 15101, 15102, 15103, 15104, 15105, 15106, 15107, 15108, 15111, 15200, 15201, 15202, 15203, 15204, 15205, 15206, 15207, 15208, 15209, 15300, 15301, 15302, 15303, 15304, 15305, 15306, 15307, 15308, 15311, 15400, 15401, 15402, 15403, 15404, 15405, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019, 20020, 20021, 20101, 20201, 20301, 20401, 20402, 20403, 20501, 20502, 20503, 20504, 20505, 20506, 20601, 20602, 20603, 20604, 20605, 20701, 20702, 20801, 20802, 20901, 20902, 21001, 21002, 21011, 21101, 21102, 21103, 21104, 21201, 21202, 21203, 21204, 21205, 21301, 21302, 21303, 21401, 21501, 21602, 21701, 21801, 21802, 21901, 21902, 21903, 22001, 22101, 22201, 22301, 22401, 22501, 22601, 22701, 22801, 22901, 30001, 30002, 30003]; 
-    public static MonsterAttrIds = [0, 101, 102, 103, 109, 501, 502, 503, 504, 505, 511, 512, 518, 520, 521, 550, 551, 552, 553, 554, 555, 556, 601, 602, 603, 604, 605, 606, 607, 608, 609, 650, 902, 6019]; 
+    public static PlayerAttrIds = [0, 1, 101, 102, 103, 104, 105, 106, 107, 108, 110, 111, 112, 113, 114, 150, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 504, 505, 511, 513, 514, 515, 516, 517, 519, 520, 521, 650, 651, 701, 702, 703, 704, 705, 706, 801, 901, 902, 903, 904, 905, 1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2050, 3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008, 3009, 3010, 3011, 3012, 3013, 3014, 3015, 3016, 3017, 3018, 3019, 3020, 3021, 3022, 3023, 3024, 3025, 3026, 3027, 3028, 3050, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019, 4020, 4021, 4022, 4023, 4024, 4025, 4026, 4027, 4028, 4029, 4030, 4050, 5001, 5002, 5003, 5004, 5005, 5006, 5007, 5008, 5009, 5010, 5011, 5012, 5013, 5014, 5015, 5016, 5017, 5018, 5019, 5050, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6020, 6021, 6022, 6050, 7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012, 7013, 7014, 7015, 7016, 7017, 7018, 7019, 7020, 7021, 7022, 7023, 7050, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013, 8014, 8015, 8016, 8017, 8018, 8019, 8020, 8021, 8022, 8023, 8050, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014, 9015, 9016, 9017, 9018, 9019, 9050, 10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10011, 10012, 10013, 10014, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10025, 10050, 11001, 11002, 11003, 11004, 11005, 11006, 11007, 11008, 11009, 11010, 11011, 11012, 11013, 11014, 11015, 11016, 11017, 11018, 11019, 11020, 11021, 11022, 11023, 11024, 11025, 11026, 11027, 11050, 12001, 12002, 12003, 12004, 12005, 12006, 12007, 12008, 12009, 12010, 12011, 12012, 12013, 12014, 12015, 12016, 12017, 12018, 12019, 12020, 12021, 12022, 12023, 12024, 12025, 12050, 13001, 13002, 13003, 13004, 13005, 13006, 13007, 13008, 13009, 13010, 13011, 13013, 13014, 13015, 13016, 13017, 13018, 13019, 13020, 13021, 13022, 13023, 13050, 14001, 14002, 14003, 14004, 14005, 14006, 14007, 14008, 14012, 14014, 14015, 14016, 14017, 14018, 14019, 14020, 14021, 14022, 14023, 14024, 14025, 14026, 14050, 15000, 15001, 15002, 15003, 15004, 15005, 15006, 15007, 15008, 15010, 15100, 15101, 15102, 15103, 15104, 15105, 15106, 15107, 15108, 15111, 15200, 15201, 15202, 15203, 15204, 15205, 15206, 15207, 15208, 15209, 15300, 15301, 15302, 15303, 15304, 15305, 15306, 15307, 15308, 15311, 15400, 15401, 15402, 15403, 15404, 15405, 15406, 15407, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019, 20020, 20021, 20101, 20201, 20301, 20401, 20402, 20403, 20501, 20502, 20503, 20504, 20505, 20506, 20601, 20602, 20603, 20604, 20605, 20701, 20702, 20801, 20802, 20901, 20902, 21001, 21002, 21011, 21101, 21102, 21103, 21104, 21201, 21202, 21203, 21204, 21205, 21301, 21302, 21303, 21401, 21501, 21602, 21701, 21801, 21802, 21901, 21902, 21903, 22001, 22101, 22201, 22301, 22401, 22501, 22601, 22701, 22801, 22901, 30001, 30002, 30003, 40001, 40011, 40012, 40013, 40014, 40015, 40016]; 
+    public static MonsterAttrIds = [0, 101, 102, 103, 109, 112, 501, 502, 503, 504, 505, 511, 512, 518, 520, 521, 550, 551, 552, 553, 554, 555, 556, 557, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 650, 902, 6019]; 
     public static SoldierAttrIds = [102, 501, 502, 503, 504, 505, 510, 520, 522, 523, 902, 15000, 15001, 15006, 15009, 15010, 15100, 15101, 15106, 15109, 15110, 15111, 15200, 15201, 15206, 15209, 15300, 15301, 15306, 15309, 15310, 15311];     /**
      * 空属性
      */
@@ -83,6 +83,21 @@ export class GAttrLib {
      * 技能随机次数
      */
     public static SkillRandomNum: number = 111; 
+ 
+    /**
+     * 宝石攻击
+     */
+    public static GemAttackDamage: number = 112; 
+ 
+    /**
+     * 全伤害增加
+     */
+    public static TotalDamage2: number = 113; 
+ 
+    /**
+     * 全基础伤害增加
+     */
+    public static TotalBaseDamage: number = 114; 
  
     /**
      * 公会boss攻击百分比增幅
@@ -165,7 +180,47 @@ export class GAttrLib {
     public static BoomDamage: number = 215; 
  
     /**
-     * 当前生命
+     * 法剑伤害
+     */
+    public static GunDamage2: number = 216; 
+ 
+    /**
+     * 法剑伤害
+     */
+    public static GunDamage3: number = 217; 
+ 
+    /**
+     * 火法伤害
+     */
+    public static FireDamage2: number = 218; 
+ 
+    /**
+     * 冰法伤害
+     */
+    public static IceDamage2: number = 219; 
+ 
+    /**
+     * 电法伤害
+     */
+    public static ElectricityDamage2: number = 220; 
+ 
+    /**
+     * 物理伤害
+     */
+    public static PhysicsDamage2: number = 221; 
+ 
+    /**
+     * 能量伤害
+     */
+    public static EnergyDamage2: number = 222; 
+ 
+    /**
+     * 风法伤害
+     */
+    public static WindDamage2: number = 223; 
+ 
+    /**
+     * 生命
      */
     public static HP: number = 501; 
  
@@ -190,12 +245,12 @@ export class GAttrLib {
     public static Dodge: number = 505; 
  
     /**
-     * 最大攻击
+     * 攻击
      */
     public static MaxAttack: number = 510; 
  
     /**
-     * 最大防御力
+     * 防御
      */
     public static MaxDefensive: number = 511; 
  
@@ -295,6 +350,11 @@ export class GAttrLib {
     public static TrajectoryResist: number = 556; 
  
     /**
+     * 怪物减伤
+     */
+    public static damageResist: number = 557; 
+ 
+    /**
      * 免疫次数
      */
     public static ImmunityTimes: number = 601; 
@@ -340,6 +400,11 @@ export class GAttrLib {
     public static jituiResist_base: number = 609; 
  
     /**
+     * 治疗百分比减少
+     */
+    public static healBFBreduce: number = 610; 
+ 
+    /**
      * debuff伤害加成
      */
     public static DebuffDamage: number = 650; 
@@ -350,14 +415,34 @@ export class GAttrLib {
     public static DebuffIncreased: number = 651; 
  
     /**
-     * 【debuff】燃烧伤害系数
+     * 温压弹燃烧伤害系数
      */
-    public static RanshaoDamage: number = 701; 
+    public static WYDRanshaoDamage: number = 701; 
  
     /**
-     * 【debuff】冻伤伤害系数
+     * 冻伤伤害系数
      */
     public static DongshangDamage: number = 702; 
+ 
+    /**
+     * 装甲车燃烧伤害系数
+     */
+    public static ZJCRanshaoDamage: number = 703; 
+ 
+    /**
+     * 制导激光燃烧伤害系数
+     */
+    public static ZDJGRanshaoDamage: number = 704; 
+ 
+    /**
+     * 无人机燃烧伤害系数
+     */
+    public static WRJRanshaoDamage: number = 705; 
+ 
+    /**
+     * 火焰子弹燃烧伤害系数
+     */
+    public static HYZDRanshaoDamage: number = 706; 
  
     /**
      * 变身时间
@@ -380,7 +465,17 @@ export class GAttrLib {
     public static WallImmunityTimes: number = 903; 
  
     /**
-     * 法剑主子弹体积放大系数
+     * 法阵护盾
+     */
+    public static WallShield: number = 904; 
+ 
+    /**
+     * 受到远程减伤
+     */
+    public static RemoteReduce: number = 905; 
+ 
+    /**
+     * 通用子弹体积放大系数
      */
     public static ColliderAmplifyParams: number = 1000; 
  
@@ -510,6 +605,26 @@ export class GAttrLib {
     public static GunAtkRange: number = 1025; 
  
     /**
+     * 主子弹大小放大系数
+     */
+    public static Gun_WidthRange: number = 1026; 
+ 
+    /**
+     * 子弹四射子弹数量
+     */
+    public static GunSplitCount2: number = 1027; 
+ 
+    /**
+     * 子弹四射开合角
+     */
+    public static GunSplitAngle: number = 1028; 
+ 
+    /**
+     * 【乘法增幅】主子弹伤害系数（宝石）
+     */
+    public static GunMainDamage_p2: number = 1029; 
+ 
+    /**
      * 伤害
      */
     public static WYD_Damage: number = 2001; 
@@ -593,6 +708,41 @@ export class GAttrLib {
      * 温压弹技能范围
      */
     public static WYD_AtkRange: number = 2017; 
+ 
+    /**
+     * 温压弹大小放大系数
+     */
+    public static WYD_WidthRange: number = 2018; 
+ 
+    /**
+     * 温压弹冲击基础伤害系数
+     */
+    public static WYD_Damage_p2: number = 2019; 
+ 
+    /**
+     * 温压弹爆炸基础伤害系数
+     */
+    public static WYD_BoomDamage2: number = 2020; 
+ 
+    /**
+     * 温压弹冲击伤害增幅（宝石）
+     */
+    public static WYD_Damage_p3: number = 2021; 
+ 
+    /**
+     * 温压弹爆炸伤害增幅（宝石）
+     */
+    public static WYD_BoomDamage3: number = 2022; 
+ 
+    /**
+     * 温压弹伤害增幅（宝石）
+     */
+    public static WYD_Damage_p4: number = 2023; 
+ 
+    /**
+     * 温压弹升级伤害系数
+     */
+    public static WYD_LevelDamage: number = 2050; 
  
     /**
      * 伤害
@@ -715,6 +865,31 @@ export class GAttrLib {
     public static GBD_MabiZS: number = 3024; 
  
     /**
+     * 干冰弹大小放大系数
+     */
+    public static GBD_WidthRange: number = 3025; 
+ 
+    /**
+     * 干冰弹首次命中生成冰爆持续时间
+     */
+    public static GBD_BBFSQDruing: number = 3026; 
+ 
+    /**
+     * 干冰弹基础伤害系数
+     */
+    public static GBD_Damage2: number = 3027; 
+ 
+    /**
+     * 【乘法增幅】干冰弹伤害系数（宝石）
+     */
+    public static GBD_Damage_p2: number = 3028; 
+ 
+    /**
+     * 干冰弹升级伤害系数
+     */
+    public static GBD_LevelDamage: number = 3050; 
+ 
+    /**
      * 伤害
      */
     public static DCCC_Damage: number = 4001; 
@@ -755,12 +930,12 @@ export class GAttrLib {
     public static DCCC_Damage_p: number = 4008; 
  
     /**
-     * 【乘法增幅】电磁穿刺溅射伤害系数
+     * 【乘法增幅】电磁穿刺爆炸系数
      */
     public static DCCC_BoomDamage_p: number = 4009; 
  
     /**
-     * 伤害
+     * 【技能】电磁矩阵伤害系数
      */
     public static DCJZ_Damage: number = 4010; 
  
@@ -775,7 +950,7 @@ export class GAttrLib {
     public static DCJZ_Time: number = 4012; 
  
     /**
-     * 伤害
+     * 【技能】电磁粒子伤害系数
      */
     public static DCLZ_Damage: number = 4013; 
  
@@ -823,6 +998,51 @@ export class GAttrLib {
      * 电磁穿刺技能范围
      */
     public static DCCC_AtkRange: number = 4022; 
+ 
+    /**
+     * 电磁穿刺基础伤害系数
+     */
+    public static DCCC_Damage2: number = 4023; 
+ 
+    /**
+     * 电磁穿刺溅射基础伤害系数
+     */
+    public static DCCC_BoomDamage2: number = 4024; 
+ 
+    /**
+     * 【乘法增幅】电磁穿刺雷击伤害系数（宝石）
+     */
+    public static DCCC_Damage_p2: number = 4025; 
+ 
+    /**
+     * 【乘法增幅】电磁穿刺溅射伤害系数（宝石）
+     */
+    public static DCCC_BoomDamage_p2: number = 4026; 
+ 
+    /**
+     * 【乘法增幅】电磁穿刺伤害系数（宝石）
+     */
+    public static DCCC_Damage_p3: number = 4027; 
+ 
+    /**
+     * 【技能】电磁爆炸伤害系数
+     */
+    public static DCBZ_Damage: number = 4028; 
+ 
+    /**
+     * 冰冻子弹穿透
+     */
+    public static BDZD_Penetration: number = 4029; 
+ 
+    /**
+     * 冰冻子弹系数
+     */
+    public static BDZD_Damage: number = 4030; 
+ 
+    /**
+     * 电磁穿刺升级伤害系数
+     */
+    public static DCCC_LevelDamage: number = 4050; 
  
     /**
      * 伤害
@@ -905,9 +1125,24 @@ export class GAttrLib {
     public static ZJC_BoomRange: number = 5016; 
  
     /**
-     * 装甲车伤害范围
+     * 装甲车伤害范围增幅
      */
     public static ZJC_Range_p: number = 5017; 
+ 
+    /**
+     * 装甲车基础伤害系数
+     */
+    public static ZJC_Damage2: number = 5018; 
+ 
+    /**
+     * 【乘法增幅】装甲车伤害系数（宝石）
+     */
+    public static ZJC_Damage_p2: number = 5019; 
+ 
+    /**
+     * 装甲车升级伤害系数
+     */
+    public static ZJC_LevelDamage: number = 5050; 
  
     /**
      * 伤害
@@ -1010,6 +1245,21 @@ export class GAttrLib {
     public static GNSX_ZZZS: number = 6020; 
  
     /**
+     * 高能射线额外释放数量
+     */
+    public static GNSX_ExtraCount: number = 6021; 
+ 
+    /**
+     * 高能射线基础伤害系数
+     */
+    public static GNSX_Damage2: number = 6022; 
+ 
+    /**
+     * 高能射线升级伤害系数
+     */
+    public static GNSX_LevelDamage: number = 6050; 
+ 
+    /**
      * 伤害
      */
     public static ZDJG_Damage: number = 7001; 
@@ -1098,6 +1348,36 @@ export class GAttrLib {
      * 【技能】制导激光爆炸伤害系数
      */
     public static ZDJG_BZDamage: number = 7018; 
+ 
+    /**
+     * 制导激光大小放大系数
+     */
+    public static ZDJG_WidthRange: number = 7019; 
+ 
+    /**
+     * 制导激光折射技能系数
+     */
+    public static ZDJG_ZSJNXS: number = 7020; 
+ 
+    /**
+     * 制导激光基础伤害系数
+     */
+    public static ZDJG_Damage2: number = 7021; 
+ 
+    /**
+     * 制导激光寻敌移动速度
+     */
+    public static ZDJG_FoundSpeed: number = 7022; 
+ 
+    /**
+     * 制导电磁基础伤害系数
+     */
+    public static ZDDC_Damage: number = 7023; 
+ 
+    /**
+     * 制导激光升级伤害系数
+     */
+    public static ZDJG_LevelDamage: number = 7050; 
  
     /**
      * 中心伤害
@@ -1195,6 +1475,31 @@ export class GAttrLib {
     public static BBFSQ_BoomDamage: number = 8019; 
  
     /**
+     * 冰爆发生器内圈基础伤害系数
+     */
+    public static BBFSQ_NeiDamage2: number = 8020; 
+ 
+    /**
+     * 冰爆发生器外圈基础伤害系数
+     */
+    public static BBFSQ_WaiDamage2: number = 8021; 
+ 
+    /**
+     * 【乘法增幅】冰暴发生器伤害系数(宝石）
+     */
+    public static BBFSQ_NeiDamage_p2: number = 8022; 
+ 
+    /**
+     * 冰爆发生器减速效果增幅
+     */
+    public static BBFSQ_jiansuStrength: number = 8023; 
+ 
+    /**
+     * 冰爆发生器升级伤害系数
+     */
+    public static BBFSQ_LevelDamage: number = 8050; 
+ 
+    /**
      * 伤害
      */
     public static YQDZ_Damage: number = 9001; 
@@ -1268,6 +1573,31 @@ export class GAttrLib {
      * 跃迁电子技能范围
      */
     public static YQDZ_AtkRange: number = 9015; 
+ 
+    /**
+     * 跃迁电子大小放大系数
+     */
+    public static YQDZ_WidthRange: number = 9016; 
+ 
+    /**
+     * 跃迁电子基础伤害系数
+     */
+    public static YQDZ_Damage2: number = 9017; 
+ 
+    /**
+     * 自发电子基础伤害系数
+     */
+    public static ZFDZ_Damage: number = 9018; 
+ 
+    /**
+     * 跃迁电子弹射伤害增幅
+     */
+    public static YQDZ_ReBoundDamage: number = 9019; 
+ 
+    /**
+     * 跃迁电子升级伤害系数
+     */
+    public static YQDZ_LevelDamage: number = 9050; 
  
     /**
      * 伤害
@@ -1373,6 +1703,31 @@ export class GAttrLib {
      * 范围
      */
     public static XFJN_Range: number = 10021; 
+ 
+    /**
+     * 【技能】旋风加农额外释放数量
+     */
+    public static XFJN_ExtraCount: number = 10022; 
+ 
+    /**
+     * 旋风加农基础伤害系数
+     */
+    public static XFJN_Damage2: number = 10023; 
+ 
+    /**
+     * 【乘法增幅】旋风加农伤害系数（宝石）
+     */
+    public static XFJN_Damage_p2: number = 10024; 
+ 
+    /**
+     * 旋风加农电击伤害系数
+     */
+    public static XFJN_DJDamage: number = 10025; 
+ 
+    /**
+     * 旋风加农升级伤害系数
+     */
+    public static XFJN_LevelDamage: number = 10050; 
  
     /**
      * 伤害
@@ -1500,6 +1855,21 @@ export class GAttrLib {
     public static KTHZ_Range: number = 11025; 
  
     /**
+     * 空投轰炸基础伤害系数
+     */
+    public static KTHZ_NeiDamage2: number = 11026; 
+ 
+    /**
+     * 【乘法增幅】空投轰炸伤害系数（宝石）
+     */
+    public static KTHZ_NeiDamage_p2: number = 11027; 
+ 
+    /**
+     * 空投轰炸升级伤害系数
+     */
+    public static KTHZ_LevelDamage: number = 11050; 
+ 
+    /**
      * 伤害
      */
     public static YSQR_Damage: number = 12001; 
@@ -1615,6 +1985,21 @@ export class GAttrLib {
     public static YSQS_AtkRange: number = 12023; 
  
     /**
+     * 压缩气刃基础伤害系数
+     */
+    public static YSQR_Damage2: number = 12024; 
+ 
+    /**
+     * 【乘法增幅】压缩气刃伤害系数（宝石）
+     */
+    public static YSQR_Damage_P2: number = 12025; 
+ 
+    /**
+     * 压缩气刃升级伤害系数
+     */
+    public static YSQR_LevelDamage: number = 12050; 
+ 
+    /**
      * 伤害
      */
     public static RYD_HitDamage: number = 13001; 
@@ -1703,6 +2088,31 @@ export class GAttrLib {
      * 持续时间
      */
     public static RYDWQH_OngoingCD: number = 13019; 
+ 
+    /**
+     * 燃油弹爆炸基础伤害系数
+     */
+    public static RYD_HitDamage2: number = 13020; 
+ 
+    /**
+     * 燃油弹点燃基础伤害系数
+     */
+    public static RYD_BurnDamage2: number = 13021; 
+ 
+    /**
+     * 【乘法增幅】燃油弹灼烧伤害系数（宝石）
+     */
+    public static RYD_HitDamage_p2: number = 13022; 
+ 
+    /**
+     * 【乘法增幅】燃油弹点燃伤害系数（宝石）
+     */
+    public static RYD_BurnDamage_p2: number = 13023; 
+ 
+    /**
+     * 燃油弹升级伤害系数
+     */
+    public static RYD_LevelDamage: number = 13050; 
  
     /**
      * 伤害
@@ -1805,6 +2215,21 @@ export class GAttrLib {
     public static WRJCJ_Range: number = 14024; 
  
     /**
+     * 无人机额外释放数量
+     */
+    public static WRJ_ExtraCount: number = 14025; 
+ 
+    /**
+     * 无人机基础伤害系数
+     */
+    public static WRJCJ_Damage2: number = 14026; 
+ 
+    /**
+     * 无人机升级伤害系数
+     */
+    public static WRJCJ_LevelDamage: number = 14050; 
+ 
+    /**
      * 【乘法增幅】瞌睡盾兵生命值成长系数
      */
     public static JianShi_HP: number = 15000; 
@@ -1815,7 +2240,7 @@ export class GAttrLib {
     public static JianShi_ATK: number = 15001; 
  
     /**
-     * 瞌睡盾兵出战数量
+     * 出战数量
      */
     public static JianShi_Num1: number = 15002; 
  
@@ -1870,7 +2295,7 @@ export class GAttrLib {
     public static GongJianShou_ATK: number = 15101; 
  
     /**
-     * 追风箭士出战数量
+     * 出战数量
      */
     public static GongJianShou_Num1: number = 15102; 
  
@@ -1930,7 +2355,7 @@ export class GAttrLib {
     public static MuShi_ATK: number = 15201; 
  
     /**
-     * 妙手奶妈出战数量
+     * 出战数量
      */
     public static MuShi_Num1: number = 15202; 
  
@@ -1980,7 +2405,7 @@ export class GAttrLib {
     public static FaShi_ATK: number = 15301; 
  
     /**
-     * 小丑法师出战数量
+     * 出战数量
      */
     public static FaShi_Num1: number = 15302; 
  
@@ -2058,6 +2483,16 @@ export class GAttrLib {
      * 每个妙手奶妈减少伤害的点数
      */
     public static Soldier_MuShi_JianShang: number = 15405; 
+ 
+    /**
+     * 治疗
+     */
+    public static Soldier_MuShi_ZiLiao: number = 15406; 
+ 
+    /**
+     * 治疗范围
+     */
+    public static Soldier_MuShi_ZiLiaoFanWei: number = 15407; 
  
     /**
      * 温压弹附带的燃烧效果追加目标最大生命值的伤害系数
@@ -2435,7 +2870,7 @@ export class GAttrLib {
     public static BS_SJBFBHX: number = 22601; 
  
     /**
-     * 宝石：击杀精英BOSS恢复血量百分比
+     * 宝石：击杀精英BOSS恢复血量固定值
      */
     public static BS_JSGDHX: number = 22701; 
  
@@ -2464,6 +2899,41 @@ export class GAttrLib {
      */
     public static Wall_JRJCD: number = 30003; 
  
+    /**
+     * 落下3颗冰陨石CD
+     */
+    public static Globe_AbilityCD1: number = 40001; 
+ 
+    /**
+     * 雷霆万钧释放次数
+     */
+    public static LTWJ_NUM: number = 40011; 
+ 
+    /**
+     * 暴风雪释放次数
+     */
+    public static BFX_NUM: number = 40012; 
+ 
+    /**
+     * 温压序列释放次数
+     */
+    public static WYXL_NUM: number = 40013; 
+ 
+    /**
+     * 扫荡激光释放次数
+     */
+    public static SDJG_NUM: number = 40014; 
+ 
+    /**
+     * 寰球：浮动增伤最小值
+     */
+    public static HQ_FDZXZ: number = 40015; 
+ 
+    /**
+     * 寰球：浮动增伤最大值
+     */
+    public static HQ_FDZDZ: number = 40016; 
+ 
     public static getAttributeById(id: number): AttrInfo {
     switch (id) {
             case 0: return {"id":0,"name":"Null","desc":"空属性","valueType":2,"defaultValue":0,"uses":[1,2],"maxValue":[]};
@@ -2479,6 +2949,9 @@ export class GAttrLib {
                 case 109: return {"id":109,"name":"MonsterExp","desc":"怪物经验","valueType":1,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 110: return {"id":110,"name":"SkillSelectNum","desc":"技能选择次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 111: return {"id":111,"name":"SkillRandomNum","desc":"技能随机次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 112: return {"id":112,"name":"GemAttackDamage","desc":"宝石攻击","valueType":1,"defaultValue":0,"uses":[1,2],"maxValue":[]};
+                case 113: return {"id":113,"name":"TotalDamage2","desc":"全伤害增加","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 114: return {"id":114,"name":"TotalBaseDamage","desc":"全基础伤害增加","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 150: return {"id":150,"name":"AllianceBossAttack","desc":"公会boss攻击百分比增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 201: return {"id":201,"name":"GunDamage","desc":"法剑伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 202: return {"id":202,"name":"FireDamage","desc":"火法伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2495,13 +2968,21 @@ export class GAttrLib {
                 case 213: return {"id":213,"name":"EnergyAttack","desc":"能量攻击","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 214: return {"id":214,"name":"WindAttack","desc":"风法攻击","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 215: return {"id":215,"name":"BoomDamage","desc":"爆炸伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 501: return {"id":501,"name":"HP","desc":"当前生命","valueType":1,"defaultValue":200,"uses":[2,3],"maxValue":[-1,-1]};
+                case 216: return {"id":216,"name":"GunDamage2","desc":"法剑伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 217: return {"id":217,"name":"GunDamage3","desc":"法剑伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 218: return {"id":218,"name":"FireDamage2","desc":"火法伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 219: return {"id":219,"name":"IceDamage2","desc":"冰法伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 220: return {"id":220,"name":"ElectricityDamage2","desc":"电法伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 221: return {"id":221,"name":"PhysicsDamage2","desc":"物理伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 222: return {"id":222,"name":"EnergyDamage2","desc":"能量伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 223: return {"id":223,"name":"WindDamage2","desc":"风法伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 501: return {"id":501,"name":"HP","desc":"生命","valueType":1,"defaultValue":200,"uses":[2,3],"maxValue":[-1,-1]};
                 case 502: return {"id":502,"name":"Speed","desc":"移动速度","valueType":1,"defaultValue":100,"uses":[2,3],"maxValue":[]};
                 case 503: return {"id":503,"name":"AttackSpeed","desc":"攻速","valueType":1,"defaultValue":1000,"uses":[2,3],"maxValue":[]};
                 case 504: return {"id":504,"name":"Hit","desc":"命中率","valueType":2,"defaultValue":10000,"uses":[1,2,3],"maxValue":[]};
                 case 505: return {"id":505,"name":"Dodge","desc":"闪避率","valueType":2,"defaultValue":0,"uses":[1,2,3],"maxValue":[]};
-                case 510: return {"id":510,"name":"MaxAttack","desc":"最大攻击","valueType":1,"defaultValue":40,"uses":[3],"maxValue":[]};
-                case 511: return {"id":511,"name":"MaxDefensive","desc":"最大防御力","valueType":1,"defaultValue":0,"uses":[1,2],"maxValue":[]};
+                case 510: return {"id":510,"name":"MaxAttack","desc":"攻击","valueType":1,"defaultValue":40,"uses":[3],"maxValue":[]};
+                case 511: return {"id":511,"name":"MaxDefensive","desc":"防御","valueType":1,"defaultValue":0,"uses":[1,2],"maxValue":[]};
                 case 512: return {"id":512,"name":"MaxHP","desc":"最大生命(废弃)","valueType":1,"defaultValue":10,"uses":[2],"maxValue":[]};
                 case 513: return {"id":513,"name":"Penetration","desc":"通用穿透次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 514: return {"id":514,"name":"ReBound","desc":"通用反弹次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2521,6 +3002,7 @@ export class GAttrLib {
                 case 554: return {"id":554,"name":"EnergyResist","desc":"能量系抗性","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 555: return {"id":555,"name":"WindResist","desc":"风系抗性","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 556: return {"id":556,"name":"TrajectoryResist","desc":"弹道抗性","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
+                case 557: return {"id":557,"name":"damageResist","desc":"怪物减伤","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 601: return {"id":601,"name":"ImmunityTimes","desc":"免疫次数","valueType":1,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 602: return {"id":602,"name":"ranshaoResist","desc":"燃烧抗性","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 603: return {"id":603,"name":"bingdongResist","desc":"冰冻抗性","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
@@ -2530,15 +3012,22 @@ export class GAttrLib {
                 case 607: return {"id":607,"name":"jiansuResist","desc":"减速抗性","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 608: return {"id":608,"name":"zhongshangResist","desc":"重伤抗性","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[]};
                 case 609: return {"id":609,"name":"jituiResist_base","desc":"击退抗性(基础值)","valueType":1,"defaultValue":0,"uses":[2],"maxValue":[]};
+                case 610: return {"id":610,"name":"healBFBreduce","desc":"治疗百分比减少","valueType":2,"defaultValue":10000,"uses":[2],"maxValue":[]};
                 case 650: return {"id":650,"name":"DebuffDamage","desc":"debuff伤害加成","valueType":2,"defaultValue":0,"uses":[1,2],"maxValue":[]};
                 case 651: return {"id":651,"name":"DebuffIncreased","desc":"对负面状态怪物增伤","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 701: return {"id":701,"name":"RanshaoDamage","desc":"【debuff】燃烧伤害系数","valueType":2,"defaultValue":3000,"uses":[1],"maxValue":[]};
-                case 702: return {"id":702,"name":"DongshangDamage","desc":"【debuff】冻伤伤害系数","valueType":2,"defaultValue":3000,"uses":[1],"maxValue":[]};
+                case 701: return {"id":701,"name":"WYDRanshaoDamage","desc":"温压弹燃烧伤害系数","valueType":2,"defaultValue":800,"uses":[1],"maxValue":[]};
+                case 702: return {"id":702,"name":"DongshangDamage","desc":"冻伤伤害系数","valueType":2,"defaultValue":270,"uses":[1],"maxValue":[]};
+                case 703: return {"id":703,"name":"ZJCRanshaoDamage","desc":"装甲车燃烧伤害系数","valueType":2,"defaultValue":400,"uses":[1],"maxValue":[]};
+                case 704: return {"id":704,"name":"ZDJGRanshaoDamage","desc":"制导激光燃烧伤害系数","valueType":2,"defaultValue":500,"uses":[1],"maxValue":[]};
+                case 705: return {"id":705,"name":"WRJRanshaoDamage","desc":"无人机燃烧伤害系数","valueType":2,"defaultValue":160,"uses":[1],"maxValue":[]};
+                case 706: return {"id":706,"name":"HYZDRanshaoDamage","desc":"火焰子弹燃烧伤害系数","valueType":2,"defaultValue":160,"uses":[1],"maxValue":[]};
                 case 801: return {"id":801,"name":"MechaSustainTime","desc":"变身时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 901: return {"id":901,"name":"WallHP","desc":"法阵耐久","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[-1]};
+                case 901: return {"id":901,"name":"WallHP","desc":"法阵耐久","valueType":1,"defaultValue":3000,"uses":[1],"maxValue":[-1]};
                 case 902: return {"id":902,"name":"ReduceNum","desc":"受到伤害固定值减少","valueType":1,"defaultValue":0,"uses":[1,2,3],"maxValue":[]};
                 case 903: return {"id":903,"name":"WallImmunityTimes","desc":"法阵免疫次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[-1]};
-                case 1000: return {"id":1000,"name":"ColliderAmplifyParams","desc":"法剑主子弹体积放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 904: return {"id":904,"name":"WallShield","desc":"法阵护盾","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 905: return {"id":905,"name":"RemoteReduce","desc":"受到远程减伤","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 1000: return {"id":1000,"name":"ColliderAmplifyParams","desc":"通用子弹体积放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1001: return {"id":1001,"name":"GunCriticalStrikeRate","desc":"法剑额外暴击率","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1002: return {"id":1002,"name":"GunCriticalDamage","desc":"法剑额外暴击伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1003: return {"id":1003,"name":"GunChangeAmmunitionTime","desc":"换弹时间","valueType":1,"defaultValue":2000,"uses":[1],"maxValue":[]};
@@ -2553,7 +3042,7 @@ export class GAttrLib {
                 case 1012: return {"id":1012,"name":"GunBoomRange","desc":"子弹爆炸范围放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1013: return {"id":1013,"name":"GunSplitCount","desc":"子弹分裂子弹数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1014: return {"id":1014,"name":"GunReBoundCount","desc":"子弹反弹次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 1015: return {"id":1015,"name":"GunMainDamage","desc":"【技能】法剑主子弹伤害系数","valueType":2,"defaultValue":2300,"uses":[1],"maxValue":[]};
+                case 1015: return {"id":1015,"name":"GunMainDamage","desc":"【技能】法剑主子弹伤害系数","valueType":2,"defaultValue":2400,"uses":[1],"maxValue":[]};
                 case 1016: return {"id":1016,"name":"GunSpearDamage","desc":"【技能】法剑次级子弹伤害系数","valueType":2,"defaultValue":630,"uses":[1],"maxValue":[]};
                 case 1017: return {"id":1017,"name":"GunFireRate","desc":"法剑的射速（开火频率）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1018: return {"id":1018,"name":"TrajectorySpeed","desc":"弹道速度系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2564,6 +3053,10 @@ export class GAttrLib {
                 case 1023: return {"id":1023,"name":"GunMainDamage_p","desc":"【乘法增幅】主子弹伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1024: return {"id":1024,"name":"GunSpearDamage_p","desc":"【乘法增幅】次级子弹伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 1025: return {"id":1025,"name":"GunAtkRange","desc":"法剑攻击范围","valueType":1,"defaultValue":1790,"uses":[1],"maxValue":[]};
+                case 1026: return {"id":1026,"name":"Gun_WidthRange","desc":"主子弹大小放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 1027: return {"id":1027,"name":"GunSplitCount2","desc":"子弹四射子弹数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 1028: return {"id":1028,"name":"GunSplitAngle","desc":"子弹四射开合角","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 1029: return {"id":1029,"name":"GunMainDamage_p2","desc":"【乘法增幅】主子弹伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2001: return {"id":2001,"name":"WYD_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2002: return {"id":2002,"name":"WYD_BoomDamage","desc":"爆炸伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2003: return {"id":2003,"name":"WYD_BoomRange","desc":"爆炸范围","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2573,7 +3066,7 @@ export class GAttrLib {
                 case 2007: return {"id":2007,"name":"WYD_jitui_addp","desc":"【乘法增幅】温压弹击退放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2008: return {"id":2008,"name":"WYD_RepeatCount","desc":"温压弹连发数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 2009: return {"id":2009,"name":"WYD_Penetration","desc":"温压弹穿透数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 2010: return {"id":2010,"name":"WYD_SpearDamage","desc":"【技能】温压弹火花基础伤害系数","valueType":2,"defaultValue":630,"uses":[1],"maxValue":[]};
+                case 2010: return {"id":2010,"name":"WYD_SpearDamage","desc":"【技能】温压弹火花基础伤害系数","valueType":2,"defaultValue":3000,"uses":[1],"maxValue":[]};
                 case 2011: return {"id":2011,"name":"WYD_SplitCount","desc":"温压弹火花子弹数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2012: return {"id":2012,"name":"WYD_Damage_p","desc":"【乘法增幅】温压弹冲击伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2013: return {"id":2013,"name":"WYD_BoomDamage_p","desc":"【乘法增幅】温压弹爆炸伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2581,6 +3074,13 @@ export class GAttrLib {
                 case 2015: return {"id":2015,"name":"CBD_BoomDamage","desc":"爆炸伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2016: return {"id":2016,"name":"WYD_BoomRange_C","desc":"爆炸范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 2017: return {"id":2017,"name":"WYD_AtkRange","desc":"温压弹技能范围","valueType":1,"defaultValue":1510,"uses":[1],"maxValue":[]};
+                case 2018: return {"id":2018,"name":"WYD_WidthRange","desc":"温压弹大小放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 2019: return {"id":2019,"name":"WYD_Damage_p2","desc":"温压弹冲击基础伤害系数","valueType":2,"defaultValue":12500,"uses":[1],"maxValue":[]};
+                case 2020: return {"id":2020,"name":"WYD_BoomDamage2","desc":"温压弹爆炸基础伤害系数","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
+                case 2021: return {"id":2021,"name":"WYD_Damage_p3","desc":"温压弹冲击伤害增幅（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 2022: return {"id":2022,"name":"WYD_BoomDamage3","desc":"温压弹爆炸伤害增幅（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 2023: return {"id":2023,"name":"WYD_Damage_p4","desc":"温压弹伤害增幅（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 2050: return {"id":2050,"name":"WYD_LevelDamage","desc":"温压弹升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 3001: return {"id":3001,"name":"GBD_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 3002: return {"id":3002,"name":"GBD_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 3003: return {"id":3003,"name":"GBD_CD_addp","desc":"干冰弹冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2591,7 +3091,7 @@ export class GAttrLib {
                 case 3008: return {"id":3008,"name":"GBD_Damage_p","desc":"【乘法增幅】干冰弹伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 3009: return {"id":3009,"name":"GBD_GunShootCount","desc":"干冰弹弹道数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 3010: return {"id":3010,"name":"GBD_FlySpeed_addp","desc":"【乘法增幅】干冰弹飞行速度增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 3011: return {"id":3011,"name":"XBD_Damage","desc":"伤害","valueType":2,"defaultValue":630,"uses":[1],"maxValue":[]};
+                case 3011: return {"id":3011,"name":"XBD_Damage","desc":"伤害","valueType":2,"defaultValue":1800,"uses":[1],"maxValue":[]};
                 case 3012: return {"id":3012,"name":"XBD_Damage_p","desc":"【乘法增幅】小冰弹伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 3013: return {"id":3013,"name":"XBD_Penetration","desc":"小冰弹穿透数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 3014: return {"id":3014,"name":"XBD_BG_SplitCount","desc":"首次命中时，小冰弹子弹数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2605,6 +3105,11 @@ export class GAttrLib {
                 case 3022: return {"id":3022,"name":"GBD_DJtime_p","desc":"干冰弹冻结时间增幅","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 3023: return {"id":3023,"name":"GBD_AtkRange","desc":"干冰弹技能范围","valueType":1,"defaultValue":1360,"uses":[1],"maxValue":[]};
                 case 3024: return {"id":3024,"name":"GBD_MabiZS","desc":"干冰弹麻痹增伤","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 3025: return {"id":3025,"name":"GBD_WidthRange","desc":"干冰弹大小放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 3026: return {"id":3026,"name":"GBD_BBFSQDruing","desc":"干冰弹首次命中生成冰爆持续时间","valueType":1,"defaultValue":1000,"uses":[1],"maxValue":[]};
+                case 3027: return {"id":3027,"name":"GBD_Damage2","desc":"干冰弹基础伤害系数","valueType":2,"defaultValue":9000,"uses":[1],"maxValue":[]};
+                case 3028: return {"id":3028,"name":"GBD_Damage_p2","desc":"【乘法增幅】干冰弹伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 3050: return {"id":3050,"name":"GBD_LevelDamage","desc":"干冰弹升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 4001: return {"id":4001,"name":"DCCC_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 4002: return {"id":4002,"name":"DCCC_BoomDamage","desc":"溅射伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 4003: return {"id":4003,"name":"DCCC_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2613,11 +3118,11 @@ export class GAttrLib {
                 case 4006: return {"id":4006,"name":"DCCC_jitui_addp","desc":"电磁穿刺击退放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 4007: return {"id":4007,"name":"DCCC_RepeatCount","desc":"电磁穿刺连发数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 4008: return {"id":4008,"name":"DCCC_Damage_p","desc":"【乘法增幅】电磁穿刺伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 4009: return {"id":4009,"name":"DCCC_BoomDamage_p","desc":"【乘法增幅】电磁穿刺溅射伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 4010: return {"id":4010,"name":"DCJZ_Damage","desc":"伤害","valueType":2,"defaultValue":2000,"uses":[1],"maxValue":[]};
+                case 4009: return {"id":4009,"name":"DCCC_BoomDamage_p","desc":"【乘法增幅】电磁穿刺爆炸系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 4010: return {"id":4010,"name":"DCJZ_Damage","desc":"【技能】电磁矩阵伤害系数","valueType":2,"defaultValue":2000,"uses":[1],"maxValue":[]};
                 case 4011: return {"id":4011,"name":"DCJZ_Damage_p","desc":"【乘法增幅】电磁矩阵伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 4012: return {"id":4012,"name":"DCJZ_Time","desc":"电磁矩阵持续时间（毫秒）","valueType":1,"defaultValue":1500,"uses":[1],"maxValue":[]};
-                case 4013: return {"id":4013,"name":"DCLZ_Damage","desc":"伤害","valueType":2,"defaultValue":1000,"uses":[1],"maxValue":[]};
+                case 4012: return {"id":4012,"name":"DCJZ_Time","desc":"电磁矩阵持续时间（毫秒）","valueType":1,"defaultValue":2000,"uses":[1],"maxValue":[]};
+                case 4013: return {"id":4013,"name":"DCLZ_Damage","desc":"【技能】电磁粒子伤害系数","valueType":2,"defaultValue":1000,"uses":[1],"maxValue":[]};
                 case 4014: return {"id":4014,"name":"DCLZ_Damage_p","desc":"【乘法增幅】电磁粒子伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 4015: return {"id":4015,"name":"DCLZ_Penetration","desc":"电磁粒子穿透数","valueType":1,"defaultValue":5,"uses":[1],"maxValue":[]};
                 case 4016: return {"id":4016,"name":"DCCC_BoomRange_C","desc":"爆炸范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2627,15 +3132,24 @@ export class GAttrLib {
                 case 4020: return {"id":4020,"name":"DCCC_BoomNum","desc":"电磁穿刺溅射伤害次数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 4021: return {"id":4021,"name":"DCCC_FrozenBullets","desc":"冰冻子弹数量","valueType":1,"defaultValue":4,"uses":[1],"maxValue":[]};
                 case 4022: return {"id":4022,"name":"DCCC_AtkRange","desc":"电磁穿刺技能范围","valueType":1,"defaultValue":1510,"uses":[1],"maxValue":[]};
+                case 4023: return {"id":4023,"name":"DCCC_Damage2","desc":"电磁穿刺基础伤害系数","valueType":2,"defaultValue":12000,"uses":[1],"maxValue":[]};
+                case 4024: return {"id":4024,"name":"DCCC_BoomDamage2","desc":"电磁穿刺溅射基础伤害系数","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
+                case 4025: return {"id":4025,"name":"DCCC_Damage_p2","desc":"【乘法增幅】电磁穿刺雷击伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 4026: return {"id":4026,"name":"DCCC_BoomDamage_p2","desc":"【乘法增幅】电磁穿刺溅射伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 4027: return {"id":4027,"name":"DCCC_Damage_p3","desc":"【乘法增幅】电磁穿刺伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 4028: return {"id":4028,"name":"DCBZ_Damage","desc":"【技能】电磁爆炸伤害系数","valueType":2,"defaultValue":2000,"uses":[1],"maxValue":[]};
+                case 4029: return {"id":4029,"name":"BDZD_Penetration","desc":"冰冻子弹穿透","valueType":1,"defaultValue":2,"uses":[1],"maxValue":[]};
+                case 4030: return {"id":4030,"name":"BDZD_Damage","desc":"冰冻子弹系数","valueType":2,"defaultValue":500,"uses":[1],"maxValue":[]};
+                case 4050: return {"id":4050,"name":"DCCC_LevelDamage","desc":"电磁穿刺升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 5001: return {"id":5001,"name":"ZJC_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 5002: return {"id":5002,"name":"ZJC_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 5002: return {"id":5002,"name":"ZJC_CD","desc":"冷却","valueType":1,"defaultValue":17400,"uses":[1],"maxValue":[]};
                 case 5003: return {"id":5003,"name":"ZJC_CD_addp","desc":"【乘法增幅】装甲车冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 5004: return {"id":5004,"name":"ZJC_jitui","desc":"装甲车击退基础数值","valueType":1,"defaultValue":4,"uses":[1],"maxValue":[]};
                 case 5005: return {"id":5005,"name":"ZJC_jitui_addp","desc":"【乘法增幅】装甲车击退放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 5006: return {"id":5006,"name":"ZJC_RepeatCount","desc":"装甲车连发数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 5007: return {"id":5007,"name":"ZJC_Damage_p","desc":"【乘法增幅】装甲车伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 5008: return {"id":5008,"name":"ZJC_FlySpeed_addp","desc":"【乘法增幅】装甲车通用移速增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 5009: return {"id":5009,"name":"ZJC_BoomRange_C","desc":"伤害间隔","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 5009: return {"id":5009,"name":"ZJC_BoomRange_C","desc":"伤害间隔","valueType":1,"defaultValue":133,"uses":[1],"maxValue":[]};
                 case 5010: return {"id":5010,"name":"ZJC_jiansu_mstime","desc":"减速时长增幅(装甲车)（毫秒）","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 5011: return {"id":5011,"name":"ZJC_RepeatCountSpeed","desc":"装甲车通用连发间隔时间ms","valueType":1,"defaultValue":1666,"uses":[1],"maxValue":[]};
                 case 5012: return {"id":5012,"name":"ZJC_BDZS","desc":"装甲车对冰冻单位增伤","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2643,20 +3157,23 @@ export class GAttrLib {
                 case 5014: return {"id":5014,"name":"ZJC_BZ_Damage","desc":"装甲车首次命中爆炸伤害系数","valueType":2,"defaultValue":2000,"uses":[1],"maxValue":[]};
                 case 5015: return {"id":5015,"name":"ZJC_AtkRange","desc":"装甲车技能范围","valueType":1,"defaultValue":1790,"uses":[1],"maxValue":[]};
                 case 5016: return {"id":5016,"name":"ZJC_BoomRange","desc":"伤害范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 5017: return {"id":5017,"name":"ZJC_Range_p","desc":"装甲车伤害范围","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 5017: return {"id":5017,"name":"ZJC_Range_p","desc":"装甲车伤害范围增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 5018: return {"id":5018,"name":"ZJC_Damage2","desc":"装甲车基础伤害系数","valueType":2,"defaultValue":800,"uses":[1],"maxValue":[]};
+                case 5019: return {"id":5019,"name":"ZJC_Damage_p2","desc":"【乘法增幅】装甲车伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 5050: return {"id":5050,"name":"ZJC_LevelDamage","desc":"装甲车升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 6001: return {"id":6001,"name":"GNSX_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 6002: return {"id":6002,"name":"GNSX_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 6003: return {"id":6003,"name":"GNSX_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 6004: return {"id":6004,"name":"GNSX_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 6002: return {"id":6002,"name":"GNSX_CD","desc":"冷却","valueType":1,"defaultValue":7500,"uses":[1],"maxValue":[]};
+                case 6003: return {"id":6003,"name":"GNSX_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":1600,"uses":[1],"maxValue":[]};
+                case 6004: return {"id":6004,"name":"GNSX_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":266,"uses":[1],"maxValue":[]};
                 case 6005: return {"id":6005,"name":"GNSX_WidthRange","desc":"高能射线范围放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 6006: return {"id":6006,"name":"GNSX_Damage_p","desc":"【乘法增幅】高能射线伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 6007: return {"id":6007,"name":"GNSX_FinalDamageTimes","desc":"伤害次数","valueType":1,"defaultValue":6,"uses":[1],"maxValue":[]};
                 case 6008: return {"id":6008,"name":"GNSX_CD_addp","desc":"【乘法增幅】高能射线冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 6009: return {"id":6009,"name":"GNSX_DamageTimes","desc":"伤害次数（增幅固定值）","valueType":1,"defaultValue":7,"uses":[1],"maxValue":[]};
                 case 6010: return {"id":6010,"name":"GNSX_DamageTimesRatio","desc":"持续时间ms（增幅万分比）","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
-                case 6011: return {"id":6011,"name":"SJSX_AppearInterval","desc":"闪击射线出现间隔ms(闪击射线)","valueType":1,"defaultValue":200,"uses":[1],"maxValue":[]};
-                case 6012: return {"id":6012,"name":"SDSX_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 6013: return {"id":6013,"name":"GNSX_OngoingCD_add","desc":"持续时间ms（增幅固定值）","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 6011: return {"id":6011,"name":"SJSX_AppearInterval","desc":"闪击射线出现间隔ms(闪击射线)","valueType":1,"defaultValue":400,"uses":[1],"maxValue":[]};
+                case 6012: return {"id":6012,"name":"SDSX_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":1600,"uses":[1],"maxValue":[]};
+                case 6013: return {"id":6013,"name":"GNSX_OngoingCD_add","desc":"持续时间ms（增幅固定值）","valueType":1,"defaultValue":1600,"uses":[1],"maxValue":[]};
                 case 6014: return {"id":6014,"name":"SJSX_Damage","desc":"闪击射线伤害系数","valueType":2,"defaultValue":800,"uses":[1],"maxValue":[]};
                 case 6015: return {"id":6015,"name":"GNGB_JT","desc":"高能光波击退基础数值","valueType":1,"defaultValue":30,"uses":[1],"maxValue":[]};
                 case 6016: return {"id":6016,"name":"JSJG_Damage","desc":"高能射线结束追加激光伤害系数","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
@@ -2664,17 +3181,20 @@ export class GAttrLib {
                 case 6018: return {"id":6018,"name":"GNSX_AtkRange","desc":"高能射线技能范围","valueType":1,"defaultValue":1790,"uses":[1],"maxValue":[]};
                 case 6019: return {"id":6019,"name":"GNSX_CSZS","desc":"高能射线同目标持续增伤","valueType":2,"defaultValue":0,"uses":[2],"maxValue":[10000]};
                 case 6020: return {"id":6020,"name":"GNSX_ZZZS","desc":"高能射线杀死怪物的折射激光数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 6021: return {"id":6021,"name":"GNSX_ExtraCount","desc":"高能射线额外释放数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 6022: return {"id":6022,"name":"GNSX_Damage2","desc":"高能射线基础伤害系数","valueType":2,"defaultValue":3000,"uses":[1],"maxValue":[]};
+                case 6050: return {"id":6050,"name":"GNSX_LevelDamage","desc":"高能射线升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 7001: return {"id":7001,"name":"ZDJG_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 7002: return {"id":7002,"name":"ZDJG_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 7003: return {"id":7003,"name":"ZDJG_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 7002: return {"id":7002,"name":"ZDJG_CD","desc":"冷却","valueType":1,"defaultValue":10300,"uses":[1],"maxValue":[]};
+                case 7003: return {"id":7003,"name":"ZDJG_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":4000,"uses":[1],"maxValue":[]};
                 case 7004: return {"id":7004,"name":"ZDJG_FinalDamageTimes","desc":"伤害次数","valueType":1,"defaultValue":15,"uses":[1],"maxValue":[]};
-                case 7005: return {"id":7005,"name":"ZDJG_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 7005: return {"id":7005,"name":"ZDJG_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":266,"uses":[1],"maxValue":[]};
                 case 7006: return {"id":7006,"name":"ZDJG_Damage_p","desc":"【乘法增幅】制导激光伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 7007: return {"id":7007,"name":"ZDJG_MainTargetDamage_p","desc":"【乘法增幅】对主目标额外伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 7008: return {"id":7008,"name":"ZDJG_RefractionTimes","desc":"激光折射次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 7009: return {"id":7009,"name":"ZDJG_BoomRange","desc":"爆炸范围","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 7010: return {"id":7010,"name":"ZDJG_CD_addp","desc":"【乘法增幅】制导激光冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 7011: return {"id":7011,"name":"ZDJG_OngoingCD_add","desc":"持续时间ms（增幅固定值）","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 7011: return {"id":7011,"name":"ZDJG_OngoingCD_add","desc":"持续时间ms（增幅固定值）","valueType":1,"defaultValue":4000,"uses":[1],"maxValue":[]};
                 case 7012: return {"id":7012,"name":"ZDJG_CriticalRate","desc":"制导激光额外暴击率","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 7013: return {"id":7013,"name":"ZDJG_jitui","desc":"制导激光击退基础数值","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 7014: return {"id":7014,"name":"ZDJG_jitui_addp","desc":"【乘法增幅】制导激光击退放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2682,9 +3202,15 @@ export class GAttrLib {
                 case 7016: return {"id":7016,"name":"ZDJG_DamageTimesRatio","desc":"持续时间ms（增幅百分比）","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
                 case 7017: return {"id":7017,"name":"ZDJG_AtkRange","desc":"制导激光技能范围","valueType":1,"defaultValue":1510,"uses":[1],"maxValue":[]};
                 case 7018: return {"id":7018,"name":"ZDJG_BZDamage","desc":"【技能】制导激光爆炸伤害系数","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
+                case 7019: return {"id":7019,"name":"ZDJG_WidthRange","desc":"制导激光大小放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 7020: return {"id":7020,"name":"ZDJG_ZSJNXS","desc":"制导激光折射技能系数","valueType":2,"defaultValue":750,"uses":[1],"maxValue":[]};
+                case 7021: return {"id":7021,"name":"ZDJG_Damage2","desc":"制导激光基础伤害系数","valueType":2,"defaultValue":2500,"uses":[1],"maxValue":[]};
+                case 7022: return {"id":7022,"name":"ZDJG_FoundSpeed","desc":"制导激光寻敌移动速度","valueType":1,"defaultValue":825,"uses":[1],"maxValue":[]};
+                case 7023: return {"id":7023,"name":"ZDDC_Damage","desc":"制导电磁基础伤害系数","valueType":2,"defaultValue":1000,"uses":[1],"maxValue":[]};
+                case 7050: return {"id":7050,"name":"ZDJG_LevelDamage","desc":"制导激光升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 8001: return {"id":8001,"name":"BBFSQ_NeiDamage","desc":"中心伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 8002: return {"id":8002,"name":"BBFSQ_WaiDamage","desc":"外圈伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 8003: return {"id":8003,"name":"BBFSQ_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 8003: return {"id":8003,"name":"BBFSQ_CD","desc":"冷却","valueType":1,"defaultValue":6200,"uses":[1],"maxValue":[]};
                 case 8004: return {"id":8004,"name":"BBFSQ_FinalDamageTimes","desc":"伤害次数","valueType":1,"defaultValue":5,"uses":[1],"maxValue":[]};
                 case 8005: return {"id":8005,"name":"BBFSQ_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":266,"uses":[1],"maxValue":[]};
                 case 8006: return {"id":8006,"name":"BBFSQ_NeiDamage_p","desc":"【乘法增幅】冰暴发生器中心伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2701,9 +3227,14 @@ export class GAttrLib {
                 case 8017: return {"id":8017,"name":"BBFSQ_AtkRange","desc":"冰暴发生器技能范围","valueType":1,"defaultValue":1220,"uses":[1],"maxValue":[]};
                 case 8018: return {"id":8018,"name":"BBFSQ_Range","desc":"伤害范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 8019: return {"id":8019,"name":"BBFSQ_BoomDamage","desc":"冰爆发生器结束爆炸伤害系数","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
+                case 8020: return {"id":8020,"name":"BBFSQ_NeiDamage2","desc":"冰爆发生器内圈基础伤害系数","valueType":2,"defaultValue":3600,"uses":[1],"maxValue":[]};
+                case 8021: return {"id":8021,"name":"BBFSQ_WaiDamage2","desc":"冰爆发生器外圈基础伤害系数","valueType":2,"defaultValue":1000,"uses":[1],"maxValue":[]};
+                case 8022: return {"id":8022,"name":"BBFSQ_NeiDamage_p2","desc":"【乘法增幅】冰暴发生器伤害系数(宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 8023: return {"id":8023,"name":"BBFSQ_jiansuStrength","desc":"冰爆发生器减速效果增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 8050: return {"id":8050,"name":"BBFSQ_LevelDamage","desc":"冰爆发生器升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 9001: return {"id":9001,"name":"YQDZ_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 9002: return {"id":9002,"name":"YQDZ_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 9003: return {"id":9003,"name":"YQDZ_ReBoundCount","desc":"弹射次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 9002: return {"id":9002,"name":"YQDZ_CD","desc":"冷却","valueType":1,"defaultValue":6100,"uses":[1],"maxValue":[]};
+                case 9003: return {"id":9003,"name":"YQDZ_ReBoundCount","desc":"弹射次数","valueType":1,"defaultValue":4,"uses":[1],"maxValue":[]};
                 case 9004: return {"id":9004,"name":"YQDZ_Range","desc":"跃迁范围","valueType":1,"defaultValue":400,"uses":[1],"maxValue":[]};
                 case 9005: return {"id":9005,"name":"YQDZ_Mabi_mstime","desc":"麻痹时长增幅ms（跃迁电子）","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 9006: return {"id":9006,"name":"YQDZ_RepeatCount","desc":"跃迁电子连发数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
@@ -2716,13 +3247,18 @@ export class GAttrLib {
                 case 9013: return {"id":9013,"name":"YQDZ_qianyin","desc":"跃迁电子牵引基础数值","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 9014: return {"id":9014,"name":"YQDZ_qianyin_addp","desc":"【乘法增幅】跃迁电子牵引放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 9015: return {"id":9015,"name":"YQDZ_AtkRange","desc":"跃迁电子技能范围","valueType":1,"defaultValue":1220,"uses":[1],"maxValue":[]};
+                case 9016: return {"id":9016,"name":"YQDZ_WidthRange","desc":"跃迁电子大小放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 9017: return {"id":9017,"name":"YQDZ_Damage2","desc":"跃迁电子基础伤害系数","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
+                case 9018: return {"id":9018,"name":"ZFDZ_Damage","desc":"自发电子基础伤害系数","valueType":2,"defaultValue":5000,"uses":[1],"maxValue":[]};
+                case 9019: return {"id":9019,"name":"YQDZ_ReBoundDamage","desc":"跃迁电子弹射伤害增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 9050: return {"id":9050,"name":"YQDZ_LevelDamage","desc":"跃迁电子升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 10001: return {"id":10001,"name":"XFJN_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 10002: return {"id":10002,"name":"XFJN_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 10003: return {"id":10003,"name":"XFJN_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 10002: return {"id":10002,"name":"XFJN_CD","desc":"冷却","valueType":1,"defaultValue":17100,"uses":[1],"maxValue":[]};
+                case 10003: return {"id":10003,"name":"XFJN_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":9000,"uses":[1],"maxValue":[]};
                 case 10004: return {"id":10004,"name":"XFJN_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":333,"uses":[1],"maxValue":[]};
                 case 10005: return {"id":10005,"name":"XFJN_Damage_p","desc":"【乘法增幅】旋风加农伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 10006: return {"id":10006,"name":"XFJN_BoomRange","desc":"范围","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 10007: return {"id":10007,"name":"XFJN_OngoingCD_add","desc":"持续时间ms(增幅固定值)","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 10007: return {"id":10007,"name":"XFJN_OngoingCD_add","desc":"持续时间ms(增幅固定值)","valueType":1,"defaultValue":9000,"uses":[1],"maxValue":[]};
                 case 10008: return {"id":10008,"name":"XFJN_OngoingCD_addp","desc":"持续时间ms（增幅万分比）","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
                 case 10009: return {"id":10009,"name":"XFJN_qianyin","desc":"【最终】旋风加农牵引基础数值","valueType":1,"defaultValue":30,"uses":[1],"maxValue":[]};
                 case 10010: return {"id":10010,"name":"XFJN_qianyin_add","desc":"旋风加农牵引基础数值","valueType":1,"defaultValue":30,"uses":[1],"maxValue":[]};
@@ -2735,11 +3271,16 @@ export class GAttrLib {
                 case 10017: return {"id":10017,"name":"XFJN_centerDamage_p","desc":"旋风加农中心伤害增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 10018: return {"id":10018,"name":"XFJN_AtkRange","desc":"旋风加农技能范围","valueType":1,"defaultValue":1220,"uses":[1],"maxValue":[]};
                 case 10019: return {"id":10019,"name":"XFJN_EndRange","desc":"旋风加农结束旋风范围放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 10020: return {"id":10020,"name":"XFJN_Time","desc":"旋风加农持续时间（毫秒）","valueType":1,"defaultValue":1500,"uses":[1],"maxValue":[]};
+                case 10020: return {"id":10020,"name":"XFJN_Time","desc":"旋风加农持续时间（毫秒）","valueType":1,"defaultValue":3000,"uses":[1],"maxValue":[]};
                 case 10021: return {"id":10021,"name":"XFJN_Range","desc":"范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 10022: return {"id":10022,"name":"XFJN_ExtraCount","desc":"【技能】旋风加农额外释放数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 10023: return {"id":10023,"name":"XFJN_Damage2","desc":"旋风加农基础伤害系数","valueType":2,"defaultValue":5000,"uses":[1],"maxValue":[]};
+                case 10024: return {"id":10024,"name":"XFJN_Damage_p2","desc":"【乘法增幅】旋风加农伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 10025: return {"id":10025,"name":"XFJN_DJDamage","desc":"旋风加农电击伤害系数","valueType":2,"defaultValue":2000,"uses":[1],"maxValue":[]};
+                case 10050: return {"id":10050,"name":"XFJN_LevelDamage","desc":"旋风加农升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11001: return {"id":11001,"name":"KTHZ_NeiDamage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11002: return {"id":11002,"name":"KTHZ_WaiDamage","desc":"外圈轰炸伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 11003: return {"id":11003,"name":"KTHZ_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 11003: return {"id":11003,"name":"KTHZ_CD","desc":"冷却","valueType":1,"defaultValue":7700,"uses":[1],"maxValue":[]};
                 case 11004: return {"id":11004,"name":"KTHZ_addp","desc":"空投轰炸冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11005: return {"id":11005,"name":"KTHZ_Damage_p","desc":"【乘法增幅】空投轰炸伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11006: return {"id":11006,"name":"KTHZ_jitui","desc":"空投轰炸击退基础数值","valueType":1,"defaultValue":70,"uses":[1],"maxValue":[]};
@@ -2747,7 +3288,7 @@ export class GAttrLib {
                 case 11008: return {"id":11008,"name":"KTHZ_NeiDamage_p","desc":"【乘法增幅】内圈空投轰炸伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11009: return {"id":11009,"name":"KTHZ_WaiDamage_p","desc":"【乘法增幅】外圈空投轰炸伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11010: return {"id":11010,"name":"KTHZ_BoomRange","desc":"空投轰炸范围放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 11011: return {"id":11011,"name":"KTHZ_HuoYuDuration","desc":"持续时间","valueType":1,"defaultValue":4000,"uses":[1],"maxValue":[]};
+                case 11011: return {"id":11011,"name":"KTHZ_HuoYuDuration","desc":"持续时间","valueType":1,"defaultValue":3000,"uses":[1],"maxValue":[]};
                 case 11012: return {"id":11012,"name":"KTHZ_HuoYuDurationAdd","desc":"【加法增幅】增加燃烧区域持续时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11013: return {"id":11013,"name":"KTHZ_HuoYuDamage","desc":"燃烧区域基础伤害系数","valueType":2,"defaultValue":3000,"uses":[1],"maxValue":[]};
                 case 11014: return {"id":11014,"name":"KTHZ_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":333,"uses":[1],"maxValue":[]};
@@ -2760,17 +3301,20 @@ export class GAttrLib {
                 case 11021: return {"id":11021,"name":"KTHZ_GLDamage_p","desc":"空投轰炸概率增伤","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11022: return {"id":11022,"name":"KTHZ_XYDuration_p","desc":"【加法增幅】空投轰炸眩晕时长增幅","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 11023: return {"id":11023,"name":"KTHZ_BD_Damage_p","desc":"空投轰炸对冰冻怪物增伤","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 11024: return {"id":11024,"name":"KTHZ_AtkRange","desc":"空投轰炸技能范围","valueType":1,"defaultValue":1790,"uses":[1],"maxValue":[]};
+                case 11024: return {"id":11024,"name":"KTHZ_AtkRange","desc":"空投轰炸技能范围","valueType":1,"defaultValue":1590,"uses":[1],"maxValue":[]};
                 case 11025: return {"id":11025,"name":"KTHZ_Range","desc":"范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 11026: return {"id":11026,"name":"KTHZ_NeiDamage2","desc":"空投轰炸基础伤害系数","valueType":2,"defaultValue":17500,"uses":[1],"maxValue":[]};
+                case 11027: return {"id":11027,"name":"KTHZ_NeiDamage_p2","desc":"【乘法增幅】空投轰炸伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 11050: return {"id":11050,"name":"KTHZ_LevelDamage","desc":"空投轰炸升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 12001: return {"id":12001,"name":"YSQR_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 12002: return {"id":12002,"name":"YSQR_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 12002: return {"id":12002,"name":"YSQR_CD","desc":"冷却","valueType":1,"defaultValue":6500,"uses":[1],"maxValue":[]};
                 case 12003: return {"id":12003,"name":"YSQR_CD_addp","desc":"压缩气刃冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 12004: return {"id":12004,"name":"YSQR_Damage_P","desc":"【乘法增幅】压缩气刃伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 12005: return {"id":12005,"name":"YSQR_RepeatCount","desc":"压缩气刃连发数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 12006: return {"id":12006,"name":"YSQR_jitui","desc":"压缩气刃击退基础数值","valueType":1,"defaultValue":30,"uses":[1],"maxValue":[]};
                 case 12007: return {"id":12007,"name":"YSQR_GunShootCount","desc":"压缩气刃弹道数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 12008: return {"id":12008,"name":"YSQR_Volume","desc":"【乘法增幅】压缩气刃体积放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 12009: return {"id":12009,"name":"YSQR_Penetration","desc":"穿透","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 12009: return {"id":12009,"name":"YSQR_Penetration","desc":"穿透","valueType":1,"defaultValue":4,"uses":[1],"maxValue":[]};
                 case 12010: return {"id":12010,"name":"XFB_Damage_p","desc":"【乘法增幅】小风波伤害系数","valueType":2,"defaultValue":1500,"uses":[1],"maxValue":[]};
                 case 12011: return {"id":12011,"name":"YSQS_jitui_addp","desc":"【乘法增幅】压缩气刃击退放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 12012: return {"id":12012,"name":"WQHYSQR_Damage","desc":"伤害","valueType":2,"defaultValue":3000,"uses":[1],"maxValue":[]};
@@ -2781,13 +3325,16 @@ export class GAttrLib {
                 case 12017: return {"id":12017,"name":"QRFB_Duration","desc":"气刃风暴持续时间","valueType":1,"defaultValue":2340,"uses":[1],"maxValue":[]};
                 case 12018: return {"id":12018,"name":"QRFB_ShootInterval","desc":"气刃风暴间隔时间","valueType":1,"defaultValue":260,"uses":[1],"maxValue":[]};
                 case 12019: return {"id":12019,"name":"XXF_Range_addp","desc":"【乘法增幅】小旋风体积放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 12020: return {"id":12020,"name":"XXF_Duration","desc":"小旋风持续时间","valueType":1,"defaultValue":3500,"uses":[1],"maxValue":[]};
+                case 12020: return {"id":12020,"name":"XXF_Duration","desc":"小旋风持续时间","valueType":1,"defaultValue":3000,"uses":[1],"maxValue":[]};
                 case 12021: return {"id":12021,"name":"XXF_DamageInterval","desc":"小旋风间隔时间","valueType":1,"defaultValue":216,"uses":[1],"maxValue":[]};
                 case 12022: return {"id":12022,"name":"YSQS_bingdong_jitui_addp","desc":"【乘法增幅】压缩气刃对冰冻击退放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 12023: return {"id":12023,"name":"YSQS_AtkRange","desc":"压缩气刃技能范围","valueType":1,"defaultValue":1510,"uses":[1],"maxValue":[]};
+                case 12024: return {"id":12024,"name":"YSQR_Damage2","desc":"压缩气刃基础伤害系数","valueType":2,"defaultValue":12500,"uses":[1],"maxValue":[]};
+                case 12025: return {"id":12025,"name":"YSQR_Damage_P2","desc":"【乘法增幅】压缩气刃伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 12050: return {"id":12050,"name":"YSQR_LevelDamage","desc":"压缩气刃升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 13001: return {"id":13001,"name":"RYD_HitDamage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 13002: return {"id":13002,"name":"RYD_BurnDamage","desc":"【技能】点燃伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 13003: return {"id":13003,"name":"RYD_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 13003: return {"id":13003,"name":"RYD_CD","desc":"冷却","valueType":1,"defaultValue":4000,"uses":[1],"maxValue":[]};
                 case 13004: return {"id":13004,"name":"RYD_HitDamage_p","desc":"【乘法增幅】燃油弹灼烧伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 13005: return {"id":13005,"name":"RYD_BurnDamage_p","desc":"【乘法增幅】燃油弹点燃伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 13006: return {"id":13006,"name":"RYD_Range","desc":"燃油弹灼烧范围放大系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2795,21 +3342,26 @@ export class GAttrLib {
                 case 13008: return {"id":13008,"name":"RYD_DamageInterval","desc":"伤害间隔ms（燃油弹灼烧）","valueType":1,"defaultValue":500,"uses":[1],"maxValue":[]};
                 case 13009: return {"id":13009,"name":"RYD_RepeatCount","desc":"燃油弹连发数","valueType":1,"defaultValue":1,"uses":[1],"maxValue":[]};
                 case 13010: return {"id":13010,"name":"RYD_CD_addp","desc":"【乘法增幅】燃油弹冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 13011: return {"id":13011,"name":"RYD_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 13011: return {"id":13011,"name":"RYD_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":3000,"uses":[1],"maxValue":[]};
                 case 13013: return {"id":13013,"name":"RYD_FireDamage","desc":"【技能】溅射火焰伤害系数","valueType":2,"defaultValue":1000,"uses":[1],"maxValue":[]};
                 case 13014: return {"id":13014,"name":"RYD_DRDuration_p","desc":"点燃持续时间增幅","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 13015: return {"id":13015,"name":"RYD_ZS_Damage","desc":"无强化灼烧技能系数","valueType":2,"defaultValue":5000,"uses":[1],"maxValue":[]};
                 case 13016: return {"id":13016,"name":"RYD_JS_p","desc":"燃油弹减速效果增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 13017: return {"id":13017,"name":"RYD_AtkRange","desc":"燃油弹技能范围","valueType":1,"defaultValue":640,"uses":[1],"maxValue":[]};
+                case 13017: return {"id":13017,"name":"RYD_AtkRange","desc":"燃油弹技能范围","valueType":1,"defaultValue":740,"uses":[1],"maxValue":[]};
                 case 13018: return {"id":13018,"name":"RYD_BoomRange","desc":"范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 13019: return {"id":13019,"name":"RYDWQH_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":3000,"uses":[1],"maxValue":[]};
+                case 13020: return {"id":13020,"name":"RYD_HitDamage2","desc":"燃油弹爆炸基础伤害系数","valueType":2,"defaultValue":12000,"uses":[1],"maxValue":[]};
+                case 13021: return {"id":13021,"name":"RYD_BurnDamage2","desc":"燃油弹点燃基础伤害系数","valueType":2,"defaultValue":1500,"uses":[1],"maxValue":[]};
+                case 13022: return {"id":13022,"name":"RYD_HitDamage_p2","desc":"【乘法增幅】燃油弹灼烧伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 13023: return {"id":13023,"name":"RYD_BurnDamage_p2","desc":"【乘法增幅】燃油弹点燃伤害系数（宝石）","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 13050: return {"id":13050,"name":"RYD_LevelDamage","desc":"燃油弹升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 14001: return {"id":14001,"name":"WRJCJ_Damage","desc":"伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 14002: return {"id":14002,"name":"WRJCJ_CD","desc":"冷却","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 14003: return {"id":14003,"name":"WRJCJ_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 14002: return {"id":14002,"name":"WRJCJ_CD","desc":"冷却","valueType":1,"defaultValue":10000,"uses":[1],"maxValue":[]};
+                case 14003: return {"id":14003,"name":"WRJCJ_OngoingCD","desc":"持续时间","valueType":1,"defaultValue":14400,"uses":[1],"maxValue":[]};
                 case 14004: return {"id":14004,"name":"WRJCJ_DamageInterval","desc":"伤害间隔","valueType":1,"defaultValue":200,"uses":[1],"maxValue":[]};
                 case 14005: return {"id":14005,"name":"WRJCJ_Damage_p","desc":"【乘法增幅】无人机冲击伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 14006: return {"id":14006,"name":"WRJCJ_BoomRange","desc":"范围","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 14007: return {"id":14007,"name":"WRJCJ_OngoingCD_add","desc":"持续时间ms(增幅固定值)","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 14007: return {"id":14007,"name":"WRJCJ_OngoingCD_add","desc":"持续时间ms(增幅固定值)","valueType":1,"defaultValue":14400,"uses":[1],"maxValue":[]};
                 case 14008: return {"id":14008,"name":"WRJCJ_OngoingCD_addp","desc":"持续时间ms（增幅万分比）","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
                 case 14012: return {"id":14012,"name":"WRJCJ_CD_addp","desc":"【乘法增幅】无人机冲击冷却增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 14014: return {"id":14014,"name":"WRJCJ_MoveSpeed_addp","desc":"【乘法增幅】无人机飞行速度增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2823,9 +3375,12 @@ export class GAttrLib {
                 case 14022: return {"id":14022,"name":"WRJCJ_speed_p","desc":"无人机速度增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 14023: return {"id":14023,"name":"WRJCJ_AtkRange","desc":"无人机技能范围","valueType":1,"defaultValue":1510,"uses":[1],"maxValue":[]};
                 case 14024: return {"id":14024,"name":"WRJCJ_Range","desc":"范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 14025: return {"id":14025,"name":"WRJ_ExtraCount","desc":"无人机额外释放数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 14026: return {"id":14026,"name":"WRJCJ_Damage2","desc":"无人机基础伤害系数","valueType":2,"defaultValue":4000,"uses":[1],"maxValue":[]};
+                case 14050: return {"id":14050,"name":"WRJCJ_LevelDamage","desc":"无人机升级伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15000: return {"id":15000,"name":"JianShi_HP","desc":"【乘法增幅】瞌睡盾兵生命值成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
                 case 15001: return {"id":15001,"name":"JianShi_ATK","desc":"【乘法增幅】瞌睡盾兵攻击成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
-                case 15002: return {"id":15002,"name":"JianShi_Num1","desc":"瞌睡盾兵出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 15002: return {"id":15002,"name":"JianShi_Num1","desc":"出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15003: return {"id":15003,"name":"JianShi_Num2","desc":"瞌睡盾兵出战数量成长","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15004: return {"id":15004,"name":"JianShi_AtkRange","desc":"【乘法增幅】瞌睡盾兵攻击范围增幅系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15005: return {"id":15005,"name":"JianShi_MoveSpeed","desc":"【乘法增幅】瞌睡盾兵移速成长系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2836,7 +3391,7 @@ export class GAttrLib {
                 case 15010: return {"id":15010,"name":"JianShi_MaxHP","desc":"【乘法增幅】瞌睡盾兵最大生命值成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
                 case 15100: return {"id":15100,"name":"GongJianShou_HP","desc":"【乘法增幅】追风箭士生命值成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
                 case 15101: return {"id":15101,"name":"GongJianShou_ATK","desc":"【乘法增幅】追风箭士攻击成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
-                case 15102: return {"id":15102,"name":"GongJianShou_Num1","desc":"追风箭士出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 15102: return {"id":15102,"name":"GongJianShou_Num1","desc":"出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15103: return {"id":15103,"name":"GongJianShou_Num2","desc":"追风箭士出战数量成长","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15104: return {"id":15104,"name":"GongJianShou_AtkRange","desc":"【乘法增幅】追风箭士攻击范围增幅系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15105: return {"id":15105,"name":"GongJianShou_MoveSpeed","desc":"【乘法增幅】追风箭士移速成长系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2848,7 +3403,7 @@ export class GAttrLib {
                 case 15111: return {"id":15111,"name":"GongJianShou_MaxHP","desc":"【乘法增幅】追风箭士最大生命值成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
                 case 15200: return {"id":15200,"name":"MuShi_HP","desc":"【乘法增幅】妙手奶妈生命值成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
                 case 15201: return {"id":15201,"name":"MuShi_ATK","desc":"【乘法增幅】妙手奶妈治疗成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
-                case 15202: return {"id":15202,"name":"MuShi_Num1","desc":"妙手奶妈出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 15202: return {"id":15202,"name":"MuShi_Num1","desc":"出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15203: return {"id":15203,"name":"MuShi_Num2","desc":"妙手奶妈出战数量成长","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15204: return {"id":15204,"name":"MuShi_AtkRange","desc":"【乘法增幅】妙手奶妈治疗范围增幅系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15205: return {"id":15205,"name":"MuShi_MoveSpeed","desc":"【乘法增幅】妙手奶妈移速成长系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2858,7 +3413,7 @@ export class GAttrLib {
                 case 15209: return {"id":15209,"name":"MuShi_MaxHP","desc":"【乘法增幅】妙手奶妈最大生命值成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
                 case 15300: return {"id":15300,"name":"FaShi_HP","desc":"【乘法增幅】小丑法师生命值成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
                 case 15301: return {"id":15301,"name":"FaShi_ATK","desc":"【乘法增幅】小丑法师攻击成长系数","valueType":2,"defaultValue":0,"uses":[1,3],"maxValue":[]};
-                case 15302: return {"id":15302,"name":"FaShi_Num1","desc":"小丑法师出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 15302: return {"id":15302,"name":"FaShi_Num1","desc":"出战数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15303: return {"id":15303,"name":"FaShi_Num2","desc":"小丑法师出战数量成长","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15304: return {"id":15304,"name":"FaShi_AtkRange","desc":"【乘法增幅】小丑法师攻击范围增幅系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15305: return {"id":15305,"name":"FaShi_MoveSpeed","desc":"【乘法增幅】小丑法师移速成长系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2874,6 +3429,8 @@ export class GAttrLib {
                 case 15403: return {"id":15403,"name":"Soldier_increase_MaxHp_num","desc":"恢复全体小兵最大生命值的次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15404: return {"id":15404,"name":"Soldier_FuHuo_num","desc":"小兵燃命复活的次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 15405: return {"id":15405,"name":"Soldier_MuShi_JianShang","desc":"每个妙手奶妈减少伤害的点数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 15406: return {"id":15406,"name":"Soldier_MuShi_ZiLiao","desc":"治疗","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 15407: return {"id":15407,"name":"Soldier_MuShi_ZiLiaoFanWei","desc":"治疗范围","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 20001: return {"id":20001,"name":"BS_WYD1","desc":"温压弹附带的燃烧效果追加目标最大生命值的伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 20002: return {"id":20002,"name":"BS_WYDRS","desc":"温压弹燃烧时长增益","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 20003: return {"id":20003,"name":"BS_WYDRSQY","desc":"温压弹燃烧区域时间","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2924,7 +3481,7 @@ export class GAttrLib {
                 case 21101: return {"id":21101,"name":"BS_ZDJGZS","desc":"宝石：制导激光折射数量","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 21102: return {"id":21102,"name":"BS_ZDJGZSGL","desc":"宝石：制导激光命中冰冻折射概率","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 21103: return {"id":21103,"name":"BS_ZDJGGL","desc":"宝石：制导激光释放多一条激光概率","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 21104: return {"id":21104,"name":"BS_ZDJGZESH","desc":"宝石：制导激光折射伤害系数","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 21104: return {"id":21104,"name":"BS_ZDJGZESH","desc":"宝石：制导激光折射伤害系数","valueType":2,"defaultValue":250,"uses":[1],"maxValue":[]};
                 case 21201: return {"id":21201,"name":"BS_EWSFGL","desc":"宝石：额外释放技能概率","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 21202: return {"id":21202,"name":"BS_XXZS","desc":"宝石：学习技能增加的伤害","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 21203: return {"id":21203,"name":"BS_MSGL","desc":"宝石：秒杀概率","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
@@ -2949,12 +3506,19 @@ export class GAttrLib {
                 case 22401: return {"id":22401,"name":"BS_WRJSDZF","desc":"宝石：无人机速度增幅","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 22501: return {"id":22501,"name":"BS_JSBFBHX","desc":"宝石：击杀精英BOSS恢复血量百分比","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 22601: return {"id":22601,"name":"BS_SJBFBHX","desc":"宝石：升级恢复血量百分比","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
-                case 22701: return {"id":22701,"name":"BS_JSGDHX","desc":"宝石：击杀精英BOSS恢复血量百分比","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 22701: return {"id":22701,"name":"BS_JSGDHX","desc":"宝石：击杀精英BOSS恢复血量固定值","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 22801: return {"id":22801,"name":"BS_QWBZS","desc":"宝石：前5波增伤","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
                 case 22901: return {"id":22901,"name":"BS_GBDBB","desc":"宝石：干冰弹冰爆技能系数","valueType":2,"defaultValue":1000,"uses":[1],"maxValue":[]};
                 case 30001: return {"id":30001,"name":"Wall_Skill01","desc":"爆破地雷伤害系数","valueType":2,"defaultValue":50000,"uses":[1],"maxValue":[]};
                 case 30002: return {"id":30002,"name":"Wall_Skill02","desc":"爆破地雷燃烧伤害系数","valueType":2,"defaultValue":10000,"uses":[1],"maxValue":[]};
                 case 30003: return {"id":30003,"name":"Wall_JRJCD","desc":"绞肉机CD","valueType":1,"defaultValue":40000,"uses":[1],"maxValue":[]};
+                case 40001: return {"id":40001,"name":"Globe_AbilityCD1","desc":"落下3颗冰陨石CD","valueType":1,"defaultValue":10000,"uses":[1],"maxValue":[]};
+                case 40011: return {"id":40011,"name":"LTWJ_NUM","desc":"雷霆万钧释放次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 40012: return {"id":40012,"name":"BFX_NUM","desc":"暴风雪释放次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 40013: return {"id":40013,"name":"WYXL_NUM","desc":"温压序列释放次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 40014: return {"id":40014,"name":"SDJG_NUM","desc":"扫荡激光释放次数","valueType":1,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 40015: return {"id":40015,"name":"HQ_FDZXZ","desc":"寰球：浮动增伤最小值","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
+                case 40016: return {"id":40016,"name":"HQ_FDZDZ","desc":"寰球：浮动增伤最大值","valueType":2,"defaultValue":0,"uses":[1],"maxValue":[]};
             }
     }
 

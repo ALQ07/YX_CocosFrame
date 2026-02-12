@@ -1,14 +1,15 @@
 import { _decorator, Button, Component, instantiate, Label, macro, Node } from 'cc';
+import { LevelType } from 'db://assets/plugin/FightUtils';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
-import { Goods } from '../Common/Item/Goods';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
+import Utils from '../../../GM/Utils/Utils';
 import { UIRuleUIArg } from '../agreement/UIRule';
-import { UIExperienceShopUIArg } from './UIExperienceShop';
+import { Goods } from '../Common/Item/Goods';
+import { UIRankUIArg } from '../Rank/UIRank';
 import { UIAbyssChallengeUIArg } from './UIAbyssChallenge';
 import { UIBuyTimesUIArg } from './UIBuyTimes';
-import Utils from '../../../GM/Utils/Utils';
-import { UIRankUIArg } from '../Rank/UIRank';
+import { UIExperienceShopUIArg } from './UIExperienceShop';
 const { ccclass, property } = _decorator;
 
 @ccclass('UIExperienceMain')
@@ -19,6 +20,7 @@ export class UIExperienceMain extends Component {
     public crisisShop: boolean = false;//终末危机商店
     public striveShop: boolean = false;//战场争霸商店
     public trialShop: boolean = false;//元素试炼商店
+
 
     chasmChallengeData: { times: number/**剩余次数 */, rank: number /**当前层数 */, buyTimes/**购买次数 */ };//深渊数据
 
@@ -63,7 +65,7 @@ export class UIExperienceMain extends Component {
     SetShopButton(): void {
         if (this.crisisShop) {
             let shopBtn: Node = this.node.getChildByPath('bg/btn_shop');
-            shopBtn.active = true;
+            // shopBtn.active = true;暂时屏蔽
             shopBtn.on(Button.EventType.CLICK, () => {
                 GM.UIMgr.Open(UIEnum.UIExperienceShop, {
                     crisisFlag: this.crisisShop,
@@ -90,6 +92,7 @@ abstract class UIPattern {
     protected goodsSet: Node;//货物集合
     protected good: Node;
     protected introductBtn: Node;
+    private sceneList: excel.IScene_SceneRow[] = [];
     constructor(uIExperienceMain: UIExperienceMain) {
         this.uiExperienceMain = uIExperienceMain;
     }
@@ -150,7 +153,30 @@ abstract class UIPattern {
     }
     /**可获得的货物 */
     ReceiveAward(): void {
-        for (const [index, good] of this.patternRow.ShowReward.entries()) {
+        const rewards = excel.Drop_Drop_BootyID[this.patternRow.ShowReward];
+        rewards.forEach((reward, index) => {
+            let goodNode: Node = this.goodsSet.children[index];
+            if (!goodNode) {
+                goodNode = instantiate(this.good);
+                goodNode.setParent(this.goodsSet);
+            }
+            goodNode.getComponent(Goods).init(reward.ItemID, { num: reward.ItemCnt });
+        });
+    }
+
+    // 寰球救援奖励单独展示
+    ReceivehuanqiuAward(): void {
+        Object.values(excel.Scene_Scene).forEach(row => {
+            if (row.Scene_type == LevelType.Global) {
+                this.sceneList.push(row);
+            }
+        })
+        const eliteIds = Object.values(GM.player.checkPoint.elite).map(e => e.id as number);
+        const maxEliteId = eliteIds.length > 0 ? Math.max(...eliteIds) : 21100;
+        const targetScene = this.sceneList.find(scene =>
+            scene.onlock === maxEliteId
+        ) || this.sceneList[0];
+        for (const [index, good] of targetScene.Reward_Show.entries()) {
             let goodNode: Node = this.goodsSet.children[index];
             if (!goodNode) {
                 goodNode = instantiate(this.good);
@@ -187,9 +213,6 @@ class ChasmChallenge extends UIPattern {
         this.SetModeIntroduct(excel.Message_mes[120004].message_zh_CN, 130004);
         this.nextState = new Rescue(this.uiExperienceMain);
         this.nextState.Init();
-        // GM.EventMgr.Listen(["player.abyss.times"], () => {
-        //     this.open.getChildByPath('times/Label2').getComponent(Label).string = GM.player.abyss.times.toString();
-        // }, this.uiExperienceMain);
     }
     InitData(pattern: Node): void {
         this.pattern = pattern;
@@ -271,8 +294,10 @@ class ChasmChallenge extends UIPattern {
             GM.UIMgr.Open(UIEnum.UIAbyssChallenge, {
                 chasmChallengeData: this.uiExperienceMain.chasmChallengeData,
                 refresh: () => {
-                    this.SetResidue();
-                    this.SetRank();
+                    if (this.uiExperienceMain.node) {
+                        this.SetResidue();
+                        this.SetRank();
+                    }
                 }
             } as UIAbyssChallengeUIArg);
         })
@@ -304,15 +329,47 @@ class ChasmChallenge extends UIPattern {
     SetRankButton(): void {
         let rankBtn: Node = this.pattern.getChildByName('btn_rank');
         rankBtn.on(Button.EventType.CLICK, () => {
-            GM.UIMgr.Open(UIEnum.UIRank, { index: 1 } as UIRankUIArg);
+            if (this.DecideUnlock(16)) {
+                GM.UIMgr.Open(UIEnum.UIRank, { index: 1, name: "伏魔排行" } as UIRankUIArg);
+            } else {
+                GM.UIMgr.Open(UIEnum.UIRank, { index: 0, name: "主线关卡" } as UIRankUIArg);
+            }
         })
     }
     public Update(): void {
         this.uiExperienceMain.State = this.nextState;
         this.nextState.Update();
     }
+    DecideUnlock(functionID: number) {
+        let fuctionRow: excel.IFuction_functionRow = excel.Fuction_function[functionID];
+        let condition: number[] = fuctionRow.condition;
+        if (condition) {
+            //存在解锁条件
+            switch (condition[0]) {
+                case 1:
+                    //等级
+                    let lv: number = GM.player.playerInfo.level;
+                    if (lv >= fuctionRow.condition_num[0]) {
+                        break;
+                    }
+                    return false;
+                    break;
+                case 2:
+                    //关卡
+                    let stage: number = fuctionRow.condition_num[0];
+                    if (GM.player.checkPoint.ordinary[stage]) {
+                        break;
+                    }
+                    return false;
+                    break;
+                default:
+                    break;
+            }
+        }
+        return true;
+    }
 }
-//寰宇救援
+//位面探索
 class Rescue extends UIPattern {
     constructor(uiExperienceMain: UIExperienceMain) {
         super(uiExperienceMain);
@@ -320,9 +377,9 @@ class Rescue extends UIPattern {
     Init(): void {
         this.InitData(this.uiExperienceMain.node.getChildByPath('bg/ScrollView/view/content/obj2/obj1'));
         this.LockStage();
-        this.ReceiveAward();
-        this.SetRank();
-        this.SetModeIntroduct('寰宇救援', 130005);
+        this.ReceivehuanqiuAward();
+        // this.SetRank();
+        this.SetModeIntroduct('位面探索', 130005);
         this.nextState = new Expedition(this.uiExperienceMain);
         this.nextState.Init();
     }
@@ -330,18 +387,43 @@ class Rescue extends UIPattern {
         this.pattern = pattern;
         this.patternRow = excel.Experience_Experience[201];
         this.open = this.pattern.getChildByName('Open');
+        this.limit = this.pattern.getChildByName('limit');
         this.goodsSet = this.pattern.getChildByName('Layout');
         this.good = instantiate(this.goodsSet.children[0]);
         this.introductBtn = this.pattern.getChildByPath('tittle/btn_rule');
     }
     Opened(): void {
         this.open.active = true;
+        this.limit.active = false;
+        GM.EventMgr.Listen(['player.rescueSystem.rank.rank'], () => {
+            let rankBtn = this.pattern.getChildByName('btn_rank');
+            let data = GM.player.rescueSystem
+            if (data.rank.rank == 0) {
+                rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = '未上榜'
+            } else {
+                rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = `第${data.rank.rank}名`
+            }
+        }, this.uiExperienceMain);
         let goBtn: Node = this.open.getChildByName('btn_go');
         goBtn.on(Button.EventType.CLICK, () => {
-
+            GM.UIMgr.Open(UIEnum.UIGlobalRescueMain);
         })
+        let rankBtn = this.pattern.getChildByName('btn_rank');
+        rankBtn.active = true
+        rankBtn.on(Button.EventType.CLICK, () => { GM.UIMgr.Open(UIEnum.UIRank, { index: 3, name: "位面探索" } as UIRankUIArg); })
+        rankBtn.getChildByPath('Rank/Label-001').active = false
+        rankBtn.getChildByPath('Rank/Label-002').active = false
+        let data = GM.player.rescueSystem
+        if (data.rank.rank == 0) {
+            rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = '未上榜'
+        } else {
+            rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = `第${data.rank.rank}名`
+        }
     }
     Closed(): void {
+        this.open.active = false;
+        this.limit.active = true;
+        this.limit.getComponent(Label).string = `玩家等级到达${excel.Fuction_function[17].condition_num[0]}级开启`;
     }
     SetRank(): void {
         let rank: number = 0;
@@ -416,9 +498,10 @@ class Crisis extends UIPattern {
     Init(): void {
         this.InitData(this.uiExperienceMain.node.getChildByPath('bg/ScrollView/view/content/obj3'));
         this.LockStage();
-        this.ReceiveAward();
-        this.SetRank();
-        this.SetModeIntroduct('终末危机', 130007);
+        this.showReward()
+        // this.ReceiveAward();
+        // this.SetRank();
+        this.SetModeIntroduct('次元入侵', 130007);
         this.nextState = new Contend(this.uiExperienceMain);
         this.nextState.Init();
     }
@@ -432,34 +515,102 @@ class Crisis extends UIPattern {
         this.introductBtn = this.pattern.getChildByPath('tittle/btn_rule');
     }
     Opened(): void {
+        GM.EventMgr.Listen([13800, 11219, 13801], () => {
+            let limitCount: number = 1 + GM.player.terminalCrisisSystem.crisisInfo.buyTimes;
+            let residue: number = GM.player.terminalCrisisSystem.crisisInfo.tdFre;
+            residueLabel.string = residue.toString();
+            limitLabel.string = limitCount.toString();
+
+        }, this.uiExperienceMain);
+        GM.EventMgr.Listen(['player.terminalCrisisSystem.rank.rank'], () => {
+            let rankBtn = this.pattern.getChildByName('btn_rank');
+            let data = GM.player.terminalCrisisSystem
+            if (data.rank.rank == 0) {
+                rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = '未上榜'
+            } else {
+                rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = `当前:${data.rank.rank}`
+            }
+
+        }, this.uiExperienceMain);
+        let goBtn: Node = this.open.getChildByName('btn_go');
+        goBtn.on(Button.EventType.CLICK, () => {
+            GM.UIMgr.Open(UIEnum.UIZhongMoMain);
+        })
+        let playerData = GM.player.playerInfo
         this.uiExperienceMain.crisisShop = true;
-        this.limit.active = false;
-        this.open.active = true;
+        this.limit.active = playerData.level < excel.Fuction_function[19].condition_num[0];
+        this.open.active = playerData.level >= excel.Fuction_function[19].condition_num[0];
         let openFlag = true;
-        let opening: Node = this.open.getChildByName('opening');
-        let residueTime: Node = this.open.getChildByName('time');
+        // let opening: Node = this.open.getChildByName('times');
+        // let residueTime: Node = this.open.getChildByName('time');
         if (openFlag) {
             //开启时间未到
-            opening.active = false;
-            residueTime.active = true;
-            return;
+            // opening.active = false;
+            // residueTime.active = true;
+            // return;
         }
-        let limitCount: number = this.patternRow.DailyTimes;
-        let residue: number = 0;
-        let times: Node = opening.getChildByName('times-001');
+        let rankBtn = this.pattern.getChildByName('btn_rank');
+        rankBtn.active = true
+        rankBtn.on(Button.EventType.CLICK, () => { GM.UIMgr.Open(UIEnum.UIRank, { index: 4, name: "次元入侵" } as UIRankUIArg); })
+        rankBtn.getChildByPath('Rank/Label-001').active = false
+        rankBtn.getChildByPath('Rank/Label-002').active = false
+        let data = GM.player.terminalCrisisSystem
+        if (data.rank.rank == 0) {
+            rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = '未上榜'
+        } else {
+            rankBtn.getChildByPath('Rank/Label').getComponent(Label).string = `当前:${data.rank.rank}`
+        }
+        let limitCount: number = 1 + GM.player.terminalCrisisSystem.crisisInfo.buyTimes;
+        let residue: number = GM.player.terminalCrisisSystem.crisisInfo.tdFre;
+        let times: Node = this.open.getChildByName('times');
         let residueLabel: Label = times.getChildByName('Label2').getComponent(Label);
         let limitLabel: Label = times.getChildByName('Label4').getComponent(Label);
         residueLabel.string = residue.toString();
         limitLabel.string = limitCount.toString();
         let addBtn: Node = times.getChildByName("btn_add");
         addBtn.on(Button.EventType.CLICK, () => {
-
+            let data = GM.player.terminalCrisisSystem
+            let cfg = excel.ZhongMo_Constant[1]
+            let decision: boolean[] = [false];
+            let costNum = data.crisisInfo.buyTimes == 0 ? excel.ZhongMo_Constant[2].value3 : excel.ZhongMo_Constant[2].value3 + excel.ZhongMo_Constant[3].value3
+            if (data.crisisInfo.buyTimes < cfg.value3) {
+                GM.UIMgr.Open(UIEnum.UIBuyTimes, {
+                    messageId: 210001,
+                    cost: costNum,
+                    decision: decision,
+                    callBack: () => {
+                        GM.Network.SendMsg(13801, { uid: GM.player.playerInfo.uid }, (proto: number, data: any) => {
+                            if (data.code === 0) {
+                                let sysData = GM.player.terminalCrisisSystem
+                                residueLabel.string = sysData.crisisInfo.tdFre.toString();
+                                limitLabel.string = (1 + sysData.crisisInfo.buyTimes).toString();
+                            } else if (data.code === 3) {
+                                Utils.ShowTip('材料不足')
+                            }
+                        }, this.uiExperienceMain);
+                    }
+                } as UIBuyTimesUIArg)
+            } else {
+                Utils.ShowTip('今日购买次数已达上限')
+            }
         })
-        let goBtn: Node = this.open.getChildByName('btn_go');
-        goBtn.on(Button.EventType.CLICK, () => {
-
-        })
+        this.showTime()
     }
+
+    showReward() {
+        let reward = excel.ZhongMo_Constant[4].Value1;
+        let rewardPar = this.pattern.getChildByName('Layout')
+        for (const [index, good] of reward.entries()) {
+            let goodNode: Node = rewardPar.children[index];
+            if (!goodNode) {
+                goodNode = instantiate(this.good);
+                goodNode.setParent(rewardPar);
+            }
+            goodNode.getComponent(Goods).init(good[0], { num: good[1] });
+        }
+    }
+
+
     Closed(): void {
         this.limit.active = true;
         this.open.active = false;
@@ -488,6 +639,45 @@ class Crisis extends UIPattern {
     public Update(): void {
         this.uiExperienceMain.State = this.nextState;
         this.nextState.Update();
+        this.showTime()
+    }
+
+    showTime() {
+        let isOpen = this.getOpenType()
+        if (isOpen) {
+            this.open.getChildByName('times').active = true
+            this.open.getChildByName('openTime').active = false
+        } else {
+            this.open.getChildByName('times').active = false
+            this.open.getChildByName('openTime').active = true
+            let time = this.getStartOfDayTimestamp(Utils.getNowTime() / 1000);
+            let curTime = Utils.getNowTime() / 1000;
+            let disTime = 3600 * 12 + time - curTime;
+            this.open.getChildByName('openTime').getComponent(Label).string = `开启倒计时:${Utils.convertToHHMMSS(disTime).replace(':', '时').replace(':', '分') + '秒'}`
+        }
+    }
+
+    getOpenType() {
+        let bool = false;
+        let time = this.getStartOfDayTimestamp(Utils.getNowTime() / 1000);
+        let curTime = Utils.getNowTime() / 1000;
+        const h = 3600;
+        const cfg = excel.ZhongMo_Constant[6].Value1;
+        if (curTime - time >= (h * cfg[0][0]) && curTime - time <= (h * cfg[1][0])) {
+            bool = true;
+        }
+        return bool;
+    }
+
+    getStartOfDayTimestamp(ts: number): number {
+        // 创建一个新的Date对象，基于传入的时间戳ts（假设ts是以秒为单位）
+        const date = new Date(ts * 1000);
+
+        // 设置时间为00:00:00.000
+        date.setHours(0, 0, 0, 0);
+
+        // 返回新的时间戳，注意要除以1000将毫秒转换回秒
+        return Math.floor(date.getTime() / 1000);
     }
 }
 //战场争霸
@@ -518,17 +708,17 @@ class Contend extends UIPattern {
         this.limit.active = false;
         this.open.active = true;
         let openFlag = true;
-        let opening: Node = this.open.getChildByName('opening');
-        let residueTime: Node = this.open.getChildByName('time');
+        // let opening: Node = this.open.getChildByName('opening');
+        // let residueTime: Node = this.open.getChildByName('time');
         if (openFlag) {
             //开启时间未到
-            opening.active = false;
-            residueTime.active = true;
-            return;
+            // opening.active = false;
+            // residueTime.active = true;
+            // return;
         }
         let limitCount: number = this.patternRow.DailyTimes;
         let residue: number = 0;
-        let times: Node = opening.getChildByName('times-001');
+        let times: Node = this.open.getChildByName('times');
         let residueLabel: Label = times.getChildByName('Label2').getComponent(Label);
         let limitLabel: Label = times.getChildByName('Label4').getComponent(Label);
         residueLabel.string = residue.toString();
@@ -538,8 +728,9 @@ class Contend extends UIPattern {
 
         })
         let goBtn: Node = this.open.getChildByName('btn_go');
+        goBtn.active = true
         goBtn.on(Button.EventType.CLICK, () => {
-
+            // GM.UIMgr.Open(UIEnum.UIBattleRank)
         })
     }
     Closed(): void {
@@ -578,7 +769,7 @@ class Labyrinth extends UIPattern {
         super(uiExperienceMain);
     }
     Init(): void {
-        this.InitData(this.uiExperienceMain.node.getChildByPath('bg/ScrollView/view/content/obj5'));
+        this.InitData(this.uiExperienceMain.node.getChildByPath('bg/ScrollView/view/content/obj4'));
         this.LockStage();
         this.ReceiveAward();
         this.SetRank();
@@ -600,17 +791,17 @@ class Labyrinth extends UIPattern {
         this.open.active = true;
         let openFlag = true;
         let goBtn: Node = this.open.getChildByName('btn_go');
-        let residueTime: Node = this.open.getChildByName('time');
-        if (openFlag) {
-            //开启时间未到
-            goBtn.active = false;
-            residueTime.active = true;
-            return;
-        }
+        let residueTime: Node = this.open.getChildByName('times');
+        // if (openFlag) {
+        //     //开启时间未到
+        //     goBtn.active = false;
+        //     residueTime.active = true;
+        //     return;
+        // }
         goBtn.active = true;
         residueTime.active = false;
         goBtn.on(Button.EventType.CLICK, () => {
-
+            GM.UIMgr.Open(UIEnum.UIFogMazeMain);
         })
     }
     Closed(): void {

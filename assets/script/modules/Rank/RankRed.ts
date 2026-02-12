@@ -11,7 +11,7 @@ export class RankRed extends RedPointBase {
     constructor() {
         super();
         this.type = eRedPointType.Normal;
-        this.list = ['player.redPoint.rankRed'];
+        this.list = ['player.redPoint.rankRed', 'player.playerInfo.level'];
 
     }
     public OnListenDataChange(key: EventID, data: any, changeList: IDataChange[]): eRedPointState {

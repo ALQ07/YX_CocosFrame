@@ -1839,7 +1839,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 164.548828125,
+      "width": 199.212890625,
       "height": 50.4
     },
     "_anchorPoint": {
@@ -1875,7 +1875,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "2天后过期",
+    "_string": "%d天后过期",
     "_horizontalAlign": 2,
     "_verticalAlign": 1,
     "_actualFontSize": 36,
@@ -3500,7 +3500,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 164.548828125,
+      "width": 199.212890625,
       "height": 50.4
     },
     "_anchorPoint": {
@@ -3536,7 +3536,7 @@
       "b": 255,
       "a": 255
     },
-    "_string": "2天后过期",
+    "_string": "%d天后过期",
     "_horizontalAlign": 2,
     "_verticalAlign": 1,
     "_actualFontSize": 36,
@@ -4772,7 +4772,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -5623,7 +5623,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -5822,7 +5822,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,

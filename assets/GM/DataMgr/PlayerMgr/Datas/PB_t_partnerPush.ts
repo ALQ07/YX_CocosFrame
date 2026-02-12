@@ -14,6 +14,7 @@ export class PB_t_partnerPush extends PB_Base {
     readonly partner?: PB_t_FriendNormal = null;   //// 邀请人id
     readonly isOk?: number = 0;   //// 是否同意
     readonly time?: number = 0;   //// 次数
+    readonly additionalGoldTimes?: number = 0;   //// 组队获得额外金币次数
 
     //property end
     //不要删除上面一行注释

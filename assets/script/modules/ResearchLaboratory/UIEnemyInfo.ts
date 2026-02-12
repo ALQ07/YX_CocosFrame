@@ -59,8 +59,8 @@ export class UIEnemyInfo extends Component {
                 this.Icon.children[0].getChildByName("Skin").getComponent(sp.Skeleton).color = math.color('#FFFFFF');
                 this.Name.string = this.Config.MonsterName;
                 this.Desc.string = this.Config.MonsterDescribe;
-                this.Title1.active = this.Config.MonsterType == 2;
-                this.Title2.active = this.Config.MonsterType == 3;
+                // this.Title1.active = this.Config.MonsterType == 2;
+                // this.Title2.active = this.Config.MonsterType == 3;
                 this.introduct.active = true;
                 let skillLayout: Node = this.introduct.getChildByPath("skillBg/Layout")
                 let skillIcon: Node = instantiate(skillLayout.children[0]);
@@ -111,8 +111,9 @@ export class UIEnemyInfo extends Component {
 
             } else {
                 this.Icon.children[0].getChildByName("Skin").getComponent(sp.Skeleton).color = math.color('#000000');
-                this.Title1.active = false;
-                this.Title2.active = false;
+                this.Desc.string = `解锁后可获得${this.Config.CollectReward[0][1]}道金`;
+                //    this.Title1.active = false;
+                //  this.Title2.active = false;
                 this.introduct.active = false;
             }
         }

@@ -43,11 +43,11 @@
         "trimThreshold": 1,
         "rotated": false,
         "offsetX": 0,
-        "offsetY": 0.5,
+        "offsetY": 0,
         "trimX": 0,
-        "trimY": 1,
+        "trimY": 2,
         "width": 768,
-        "height": 5,
+        "height": 4,
         "rawWidth": 768,
         "rawHeight": 8,
         "borderTop": 0,
@@ -62,16 +62,16 @@
         "vertices": {
           "rawPosition": [
             -384,
-            -2.5,
+            -2,
             0,
             384,
-            -2.5,
+            -2,
             0,
             -384,
-            2.5,
+            2,
             0,
             384,
-            2.5,
+            2,
             0
           ],
           "indexes": [
@@ -84,9 +84,9 @@
           ],
           "uv": [
             0,
-            7,
+            6,
             768,
-            7,
+            6,
             0,
             2,
             768,
@@ -98,18 +98,18 @@
             1,
             0.25,
             0,
-            0.875,
+            0.75,
             1,
-            0.875
+            0.75
           ],
           "minPos": [
             -384,
-            -2.5,
+            -2,
             0
           ],
           "maxPos": [
             384,
-            2.5,
+            2,
             0
           ]
         },

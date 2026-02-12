@@ -1,0 +1,160 @@
+
+mon_balog.png
+size: 78,270
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm1_1
+  rotate: false
+  xy: 31, 67
+  size: 16, 20
+  orig: 17, 20
+  offset: 0, 0
+  index: -1
+arm2_1
+  rotate: true
+  xy: 58, 172
+  size: 15, 18
+  orig: 15, 18
+  offset: 0, 0
+  index: -1
+armor1_1
+  rotate: true
+  xy: 31, 48
+  size: 17, 16
+  orig: 17, 16
+  offset: 0, 0
+  index: -1
+armor1_2
+  rotate: false
+  xy: 49, 69
+  size: 17, 16
+  orig: 17, 16
+  offset: 0, 0
+  index: -1
+armor2_1
+  rotate: false
+  xy: 49, 51
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+armor2_2
+  rotate: false
+  xy: 58, 15
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+belt1_1
+  rotate: true
+  xy: 58, 141
+  size: 29, 14
+  orig: 29, 14
+  offset: 0, 0
+  index: -1
+belt1_2
+  rotate: false
+  xy: 31, 89
+  size: 29, 14
+  orig: 29, 14
+  offset: 0, 0
+  index: -1
+body1_1
+  rotate: false
+  xy: 37, 105
+  size: 33, 32
+  orig: 33, 32
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: true
+  xy: 37, 139
+  size: 48, 19
+  orig: 48, 19
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: true
+  xy: 2, 188
+  size: 80, 33
+  orig: 102, 102
+  offset: 8, 39
+  index: -1
+eff1_2
+  rotate: true
+  xy: 2, 106
+  size: 80, 33
+  orig: 102, 102
+  offset: 11, 39
+  index: -1
+eff1_3
+  rotate: true
+  xy: 37, 189
+  size: 79, 29
+  orig: 102, 102
+  offset: 10, 41
+  index: -1
+eff1_4
+  rotate: true
+  xy: 2, 33
+  size: 71, 27
+  orig: 102, 102
+  offset: 19, 42
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 68, 253
+  size: 15, 3
+  orig: 15, 3
+  offset: 0, 0
+  index: -1
+hand1_1
+  rotate: false
+  xy: 47, 33
+  size: 13, 13
+  orig: 13, 13
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: false
+  xy: 62, 36
+  size: 13, 13
+  orig: 13, 13
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: true
+  xy: 2, 2
+  size: 29, 26
+  orig: 29, 26
+  offset: 0, 0
+  index: -1
+head1_2
+  rotate: true
+  xy: 30, 2
+  size: 29, 26
+  orig: 29, 26
+  offset: 0, 0
+  index: -1
+leg1_1
+  rotate: true
+  xy: 31, 33
+  size: 13, 14
+  orig: 15, 14
+  offset: 2, 0
+  index: -1
+leg2_1
+  rotate: false
+  xy: 62, 87
+  size: 14, 16
+  orig: 14, 16
+  offset: 0, 0
+  index: -1
+mouth1_1
+  rotate: true
+  xy: 73, 253
+  size: 15, 3
+  orig: 15, 3
+  offset: 0, 0
+  index: -1

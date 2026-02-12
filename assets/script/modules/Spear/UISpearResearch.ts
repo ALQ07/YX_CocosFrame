@@ -14,9 +14,11 @@ export class UISpearResearch extends Component {
     private scvNode: Node = null;
     private seedNode: Node = null;
     private content: Node = null;
+    private viewNode: UITransform = null;
     private selectBgNode: Node = null;
     private maskNode: Node = null;
     private maskSprite: UITransform;
+    private spriteTransform: UITransform;
 
     private _seedHeight: number;
     private _unlockLv: number;
@@ -55,12 +57,14 @@ export class UISpearResearch extends Component {
         this.attrExplainBtn = utils.getObj('attrExplainBtn', this.node);
         this.scvNode = utils.getObj('Content/ScrollView', this.node);
         this.seedNode = utils.getObj('view/content/item', this.scvNode);
+        this.viewNode = utils.getObj('view', this.scvNode).getComponent(UITransform);
         this.content = utils.getObj('view/content', this.scvNode);
         this.primHeight = this.content.getPosition().y;
         this.selectBgNode = utils.getObj('view/mask/selectBg', this.scvNode);
         this.maskNode = utils.getObj('view/mask', this.scvNode);
         this.maskSprite = utils.getObj('view/spriteParent/Sprite', this.scvNode).getComponent(UITransform);
         this.maskSpriteHeight = this.maskSprite.height;
+        this.spriteTransform = this.selectBgNode.getComponent(UITransform);
     }
 
     onScrollBegin(scv: ScrollView) {
@@ -121,7 +125,7 @@ export class UISpearResearch extends Component {
                 //   let count = Math.floor(this.scvNode.getComponent(UITransform).height / this._seedHeight) - 4;
                 let unlockLv: number = GM.player.spearTrainingList[0] + 2;
                 if (unlockLv > 100) {
-                    unlockLv = unlockLv + 2;
+                    unlockLv = unlockLv + Math.floor(unlockLv / 100) + 1;
                 }
                 //  unlockLv += count;
                 this.scvNode.getComponent(CLoopScroll).scrollToTaget(unlockLv);
@@ -157,13 +161,16 @@ export class UISpearResearch extends Component {
         // this.SetBg(null, true);
         let count = Math.floor(this.scvNode.getComponent(UITransform).height / this._seedHeight);
         if (unlockLv > count) {
-            unlockLv = unlockLv + 2;
-            this.scvNode.getComponent(CLoopScroll).scrollToTaget(unlockLv);
+            let unlockLv: number = GM.player.spearTrainingList[0] + 2;
             if (unlockLv > 100) {
-                unlockLv = unlockLv + 1;
-                this.scvNode.getComponent(CLoopScroll).scrollToTaget(unlockLv);
-
+                unlockLv = unlockLv + Math.floor(unlockLv / 100) + 1;
             }
+            this.scvNode.getComponent(CLoopScroll).scrollToTaget(unlockLv);
+            // if (unlockLv > 100) {
+            //     unlockLv = unlockLv + Math.floor(unlockLv / 100) + 1;
+            //     this.scvNode.getComponent(CLoopScroll).scrollToTaget(unlockLv);
+
+            // }
         } else {
             this.scvNode.getComponent(CLoopScroll).scrollToTaget(unlockLv > 1 ? unlockLv + 2 : unlockLv);
         }
@@ -172,6 +179,7 @@ export class UISpearResearch extends Component {
         //  this.selectBgNode.active = true;
         this.scheduleOnce(() => {
             this.selectBgNode.active = true;
+            this.SetBg(null, false);
         }, 0.1)
         // //  tween(temp).to(5, { position: pos }).start();
         // // this.scvNode.getComponent(ScrollView).scrollTo(new Vec2(temp.getPosition().x, targetY), 0.1, true)
@@ -219,8 +227,12 @@ export class UISpearResearch extends Component {
     //设置背景图
     SetBg(scrollview: Node, animation: boolean = false): void {
         //增长的绝对值,去除描点相关
-        let posY: number = -this.content.getPosition().y + this.primHeight;
-        let allLenth = posY + this.scvNode.getComponent(UITransform).height;
+        let posY: number = -this.content.getPosition().y - this.viewNode.height / 2;
+        let scrollviewNode = this.scvNode.getComponent(UITransform).height;
+        let allLenth = posY + scrollviewNode;
+        if (this.spriteTransform.height != scrollviewNode) {
+            this.spriteTransform.height = scrollviewNode;
+        }
         let maskY: number = 0;
         for (let i = 0; i < this.content.children.length; ++i) {
             let seedNode: Node = this.content.children[i];
@@ -229,11 +241,21 @@ export class UISpearResearch extends Component {
                 //排除负数的影响
                 continue;
             }
-            if (seedNodeY > allLenth || seedNode.getChildByPath('obj/mask').active) {
+
+
+            if (seedNode.getChildByPath('obj/mask').active) {
                 //找到的没激活的节点
                 break;
             }
+            if (seedNodeY > allLenth) {
+                maskY = allLenth - posY;
+                break;
+            }
             maskY = seedNodeY - posY;
+            if (i == this.content.children.length - 1) {
+                //全屏图片
+                maskY = allLenth - posY;
+            }
         }
         //计算的绝对值设置高度
         let transform: UITransform = this.maskNode.getComponent(UITransform);

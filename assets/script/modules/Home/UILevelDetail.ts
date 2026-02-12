@@ -1,10 +1,9 @@
-import { _decorator, Button, Component, instantiate, Label, math, Node, Prefab, sp, Sprite, tiledLayerAssembler } from 'cc';
-import { UIComponent } from '../../../GM/UIMgr/UIComponent';
+import { _decorator, Button, Component, instantiate, Label, Node, Prefab, sp, Sprite } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
-import Utils from '../../../GM/Utils/Utils';
-import { Goods } from '../Common/Item/Goods';
 import GM from '../../../GM/GM';
+import { UIComponent } from '../../../GM/UIMgr/UIComponent';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
+import { Goods } from '../Common/Item/Goods';
 const { ccclass, property } = _decorator;
 
 @ccclass('UILevelDetail')
@@ -92,11 +91,11 @@ export class UILevelDetail extends Component {
 
     updateEnemy() {
         // let sceneConfig = excel.Scene_Scene[this.SceneId];
-        let newRewardId = this.rewardId < 15000 ? this.rewardId + 10000 : this.rewardId - 10000;
+        let newRewardId = this.rewardId < 2001 ? this.rewardId + 1000 : this.rewardId - 1000;
         let sceneConfig = excel.Scene_Scene[this.rewardId];
         let sceneConfig1 = excel.Scene_Scene[newRewardId];
         let rewardArr = []
-        if (this.rewardId < 15000) {
+        if (this.rewardId < 2001) {
             rewardArr.push(sceneConfig)
             rewardArr.push(sceneConfig1)
         } else {
@@ -127,10 +126,10 @@ export class UILevelDetail extends Component {
                 let icon = temp1.getChildByPath('icon');
                 icon.getComponent(Sprite).spriteFrame = null;
                 // Utils.setSpriteFrame(icon, enemyConfig.Model);
-                this.SetSkeleton(icon, enemyConfig.Model, enemyConfig.Scale, true);
+                this.SetSkeleton(icon, enemyConfig.Model, enemyConfig.Scale, true, enemyConfig.illustratedScale);
                 temp1.off(Button.EventType.CLICK);
                 temp1.on(Button.EventType.CLICK, () => {
-                    GM.UIMgr.Open(UIEnum.UIEnemyTip, sceneConfig.enemylist[i] as any);
+                    GM.UIMgr.Open(UIEnum.UIEnemyTip, { EnemyId: sceneConfig.enemylist[i] } as any);
                 }, this);
             }
         }
@@ -155,11 +154,11 @@ export class UILevelDetail extends Component {
     }
 
     updateRewards() {
-        let newRewardId = this.rewardId < 15000 ? this.rewardId + 10000 : this.rewardId - 10000;
+        let newRewardId = this.rewardId < 2001 ? this.rewardId + 1000 : this.rewardId - 1000;
         let sceneConfig = excel.Scene_Scene[this.rewardId];
         let sceneConfig1 = excel.Scene_Scene[newRewardId];
-        let rewardArr = []
-        if (this.rewardId < 15000) {
+        let rewardArr: excel.IScene_SceneRow[] = []
+        if (this.rewardId < 2001) {
             rewardArr.push(sceneConfig)
             rewardArr.push(sceneConfig1)
         } else {
@@ -169,7 +168,7 @@ export class UILevelDetail extends Component {
         this.RewardContent.children.forEach(item => item.active = false);
         let temp = null
         let temp1 = null
-        let cfg = null
+        let cfg: excel.IDrop_DropRow[] = null
         for (let index = 0; index < rewardArr.length; index++) {
             temp = this.RewardContent.children[index];
             if (!temp) {
@@ -177,15 +176,18 @@ export class UILevelDetail extends Component {
                 temp.parent = this.RewardContent;
             }
             temp.active = true;
-            for (let i = 0; i < rewardArr[index].drop_item.length; i++) {
-                cfg = rewardArr[index].drop_item[i];
-                temp1 = this.RewardContent.children[index].getChildByPath('content').children[i];
-                if (!temp1) {
-                    temp1 = instantiate(this.RewardContent.children[index].getChildByPath('content').children[0]);
-                    temp1.parent = this.RewardContent.children[index].getChildByPath('content');
+            for (let i = 0; i < rewardArr.length; i++) {
+                cfg = excel.Drop_Drop_BootyID[rewardArr[index].drop_item] || [];
+                for (let j = 0; j < cfg.length; j++) {
+                    let Icfg = cfg[j];
+                    temp1 = this.RewardContent.children[index].getChildByPath('content').children[i];
+                    if (!temp1) {
+                        temp1 = instantiate(this.RewardContent.children[index].getChildByPath('content').children[0]);
+                        temp1.parent = this.RewardContent.children[index].getChildByPath('content');
+                    }
+                    temp1.active = true;
+                    temp1.getComponent(Goods).init(Icfg.ItemID, { num: Icfg.ItemCnt });
                 }
-                temp1.active = true;
-                temp1.getComponent(Goods).init(cfg[0], { num: cfg[1] });
             }
         }
         // sceneConfig.drop_item.forEach((item, index) => {
@@ -199,12 +201,12 @@ export class UILevelDetail extends Component {
         // })
     }
 
-    SetSkeleton(icon: Node, path: string, scale: number, show: boolean = true) {
+    SetSkeleton(icon: Node, path: string, scale: number, show: boolean = true, illustratedScale: number) {
         if (!icon && icon.children.length > 0) return;
         GM.ResMgr.Res.load("Monster/" + path, Prefab, (err: Error, prefab) => {
             let monster = instantiate(prefab);
             let spine = monster.getChildByName("Skin").getComponent(sp.Skeleton);
-            monster.setScale(scale / 100, scale / 100)
+            monster.setScale(illustratedScale / 100, illustratedScale / 100)
             monster.setPosition(0, -100, 0);
             monster.parent = icon
             //   spine.animation = "idle";

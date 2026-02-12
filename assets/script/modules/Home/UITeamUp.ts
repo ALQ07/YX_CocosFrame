@@ -6,6 +6,7 @@ import Network from '../../../GM/Network/Network';
 import { UIComponent } from '../../../GM/UIMgr/UIComponent';
 import { UIArg } from '../../../GM/UIMgr/UIMgr';
 import Utils from '../../../GM/Utils/Utils';
+import { LevelType } from 'db://assets/plugin/FightUtils';
 const { ccclass, property } = _decorator;
 
 export interface TeamUpUIArg extends UIArg {
@@ -93,7 +94,7 @@ export class UITeamUp extends Component {
     }
     InitData(): void {
         //修改奖励以及次数的显示
-        this.recommendAcquire.string = this.friendAcquire.string = excel.Constant_constant[47].Value1.toString();
+        this.recommendAcquire.string = this.friendAcquire.string = excel.Constant_constant[47].Value3[0][1].toString();
         let recommendLimitLabel: Label = this.node.getChildByPath('RecommendList/btn_group/textGroup/Label-003').getComponent(Label);
         let friendLimitLabel: Label = this.node.getChildByPath('FriendList/btn_group/textGroup/Label-003').getComponent(Label);
         recommendLimitLabel.string = friendLimitLabel.string = recommendLimitLabel.string.replace('%d', this.limitCount.toString());
@@ -108,7 +109,7 @@ export class UITeamUp extends Component {
             if (data.code == 0) {
                 this.recommmendList = data.partnerList;
                 this.ShowRecommend();
-                let residue: number = this.limitCount - data.time;
+                let residue: number = data.additionalGoldTimes;
                 if (Number(this.recommendRedius.string) != residue) {
                     if (residue == 0) {
                         this.recommendRedius.color = color(255, 0, 0)
@@ -186,6 +187,17 @@ export class UITeamUp extends Component {
             leisure: true
         }
         inviteBtn.on(Button.EventType.CLICK, () => {
+            const sceneData = excel.Scene_Scene[this.curLevelId];
+            if (sceneData.Scene_type == LevelType.Global) {
+                if (!GM.player.bagMap[1007]) {
+                    Utils.ShowTip('入场卷不足');
+                    return;
+                }
+                if (GM.player.bagMap[1007].itemNum < sceneData.cost[0][1]) {
+                    Utils.ShowTip('入场卷不足');
+                    return;
+                }
+            }
             this.inviteList[inviteIndex][index].callBcak();
             this.SendToNet();
         })
@@ -200,8 +212,29 @@ export class UITeamUp extends Component {
             switch (data.code) {
                 case 0:
                     break;
+                case 1172101:
+                    //已经在战斗中
+                    Utils.ShowTip(excel.Message_mes[100017].message_zh_CN);
+                    break;
+                case 1172102:
+                    //队伍已经满了
+                    Utils.ShowTip(excel.Message_mes[100014].message_zh_CN);
+                    break;
+                case 1172103:
+                    //房主离线了
+                    Utils.ShowTip(excel.Message_mes[100016].message_zh_CN);
+                    break;
+                case 1172105:
+                    //已经在别人的房间里了,不删除请求
+                    Utils.ShowTip(excel.Message_mes[200010].message_zh_CN);
+                    return;
                 case 1172106:
-                    Utils.ShowTip(excel.Message_mes[200002].message_zh_CN);
+                    // 对方关卡未解锁
+                    Utils.ShowTip(excel.Message_mes[311006].message_zh_CN);
+                    break;
+                case 1172107:
+                    //对方已经有队伍了
+                    Utils.ShowTip(excel.Message_mes[100015].message_zh_CN);
                     break;
                 default:
                     break;
@@ -336,6 +369,17 @@ export class UITeamUp extends Component {
     //推荐一键邀请按钮
     SetRecommendAllInviteButton(): void {
         this.recommendAllInviteBtn.on(Button.EventType.CLICK, () => {
+            const sceneData = excel.Scene_Scene[this.curLevelId];
+            if (sceneData.Scene_type == LevelType.Global) {
+                if (!GM.player.bagMap[1007]) {
+                    Utils.ShowTip('入场卷不足');
+                    return;
+                }
+                if (GM.player.bagMap[1007].itemNum < sceneData.cost[0][1]) {
+                    Utils.ShowTip('入场卷不足');
+                    return;
+                }
+            }
             this.InviteAllPeople(InviteIndex.recommend);
         })
     }

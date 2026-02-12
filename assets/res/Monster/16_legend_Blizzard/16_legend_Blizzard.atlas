@@ -1,0 +1,230 @@
+
+16_legend_Blizzard.png
+size: 1024, 128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+arm1_1
+  rotate: true
+  xy: 189, 31
+  size: 19, 23
+  orig: 19, 23
+  offset: 0, 0
+  index: -1
+arm1_2
+  rotate: false
+  xy: 499, 57
+  size: 19, 23
+  orig: 19, 23
+  offset: 0, 0
+  index: -1
+arm2_1
+  rotate: true
+  xy: 541, 64
+  size: 17, 21
+  orig: 18, 21
+  offset: 0, 0
+  index: -1
+body1_1
+  rotate: false
+  xy: 854, 89
+  size: 38, 35
+  orig: 38, 42
+  offset: 0, 7
+  index: -1
+cape0_0
+  rotate: false
+  xy: 573, 80
+  size: 48, 44
+  orig: 48, 44
+  offset: 0, 0
+  index: -1
+cape1_1
+  rotate: false
+  xy: 977, 104
+  size: 45, 20
+  orig: 46, 24
+  offset: 1, 1
+  index: -1
+cape1_4
+  rotate: false
+  xy: 713, 90
+  size: 45, 34
+  orig: 46, 37
+  offset: 1, 0
+  index: -1
+cape1_5
+  rotate: false
+  xy: 760, 90
+  size: 45, 34
+  orig: 46, 37
+  offset: 1, 0
+  index: -1
+cape1_6
+  rotate: false
+  xy: 807, 90
+  size: 45, 34
+  orig: 46, 37
+  offset: 1, 0
+  index: -1
+cape2_1
+  rotate: false
+  xy: 623, 80
+  size: 48, 44
+  orig: 48, 44
+  offset: 0, 0
+  index: -1
+cape2_2
+  rotate: false
+  xy: 341, 69
+  size: 57, 55
+  orig: 57, 55
+  offset: 0, 0
+  index: -1
+cape3_1
+  rotate: false
+  xy: 673, 80
+  size: 38, 44
+  orig: 38, 44
+  offset: 0, 0
+  index: -1
+cape3_2
+  rotate: true
+  xy: 458, 82
+  size: 42, 58
+  orig: 42, 58
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 2, 2
+  size: 59, 24
+  orig: 59, 24
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: false
+  xy: 518, 83
+  size: 53, 41
+  orig: 53, 41
+  offset: 0, 0
+  index: -1
+eff1_2
+  rotate: true
+  xy: 894, 95
+  size: 29, 41
+  orig: 53, 41
+  offset: 0, 0
+  index: -1
+eff1_3
+  rotate: true
+  xy: 458, 55
+  size: 25, 39
+  orig: 53, 41
+  offset: 0, 2
+  index: -1
+eff_weapon1_1
+  rotate: true
+  xy: 149, 28
+  size: 22, 38
+  orig: 22, 38
+  offset: 0, 0
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 63, 3
+  size: 23, 15
+  orig: 30, 15
+  offset: 4, 0
+  index: -1
+eyes2_1
+  rotate: false
+  xy: 713, 82
+  size: 29, 6
+  orig: 30, 8
+  offset: 1, 1
+  index: -1
+hand1_1
+  rotate: false
+  xy: 977, 85
+  size: 17, 17
+  orig: 17, 17
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: false
+  xy: 977, 85
+  size: 17, 17
+  orig: 17, 17
+  offset: 0, 0
+  index: -1
+hand1_2
+  rotate: false
+  xy: 996, 85
+  size: 17, 17
+  orig: 17, 17
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: false
+  xy: 400, 68
+  size: 56, 56
+  orig: 64, 58
+  offset: 8, 0
+  index: -1
+head1_2
+  rotate: false
+  xy: 279, 62
+  size: 60, 62
+  orig: 66, 62
+  offset: 5, 0
+  index: -1
+head1_3
+  rotate: false
+  xy: 216, 53
+  size: 61, 71
+  orig: 66, 71
+  offset: 5, 0
+  index: -1
+head1_4
+  rotate: false
+  xy: 149, 52
+  size: 65, 72
+  orig: 67, 72
+  offset: 2, 0
+  index: -1
+head1_5
+  rotate: false
+  xy: 75, 39
+  size: 72, 85
+  orig: 72, 85
+  offset: 0, 0
+  index: -1
+head1_6
+  rotate: false
+  xy: 2, 28
+  size: 71, 96
+  orig: 74, 96
+  offset: 2, 0
+  index: -1
+leg1_1
+  rotate: true
+  xy: 279, 45
+  size: 15, 16
+  orig: 17, 17
+  offset: 1, 0
+  index: -1
+leg2_1
+  rotate: false
+  xy: 520, 61
+  size: 19, 20
+  orig: 19, 20
+  offset: 0, 0
+  index: -1
+weapon1_1
+  rotate: true
+  xy: 937, 93
+  size: 31, 38
+  orig: 31, 38
+  offset: 0, 0
+  index: -1

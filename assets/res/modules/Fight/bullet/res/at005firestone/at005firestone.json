@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "sfYgx3UZt85hDjhw926ExIiNS3k",
+	"hash": "OS5l2V4sUq3Ds3z1z6LJLnhTIXg",
 	"spine": "3.8.75",
 	"x": -126,
 	"y": -56.5,
@@ -17,7 +17,7 @@
 ],
 "slots": [
 	{ "name": "firestone", "bone": "stone", "attachment": "firestone" },
-	{ "name": "fire", "bone": "fire", "attachment": "flame02/flame02_flame20_00030", "blend": "additive" }
+	{ "name": "fire", "bone": "fire", "attachment": "flame02/flame02_flame20_00030" }
 ],
 "skins": [
 	{

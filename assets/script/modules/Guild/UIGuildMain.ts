@@ -8,6 +8,7 @@ import Utils from '../../../GM/Utils/Utils';
 import { ShowTabData } from '../Common/ShowTab/UIShowTab';
 import { UIHome } from '../Home/UIHome';
 import { UIRuleUIArg } from '../agreement/UIRule';
+import { UIShowTabChatData } from '../Chat/UIShowTabChat';
 const { ccclass, property } = _decorator;
 
 /**军团主界面 */
@@ -66,7 +67,7 @@ export class UIGuildMain extends Component {
         this.tipBtn = utils.getObj('Layer/btn_guild/tipBtn', this.node);
         this.guildIconBtn = utils.getObj('Layer/btn_guild/flag', this.node);
         this.guildNameLab = utils.getObj('Layer/btn_guild/GuildName', this.node, Label);
-        this.lvLab = utils.getObj('Layer/btn_guild/guildLevel', this.node, Label);
+        this.lvLab = utils.getObj('Layer/btn_guild/flag/icon/guildLevel', this.node, Label);
         this.peopleNumLab = utils.getObj('Layer/btn_guild/GuildNum/Label', this.node, Label);
         this.guildApplyBtn = utils.getObj('Layer/btn_ApplicationList', this.node);
         this.guildRankBtn = utils.getObj('Layer/btn_Rank', this.node);
@@ -113,14 +114,25 @@ export class UIGuildMain extends Component {
     }
 
     chatBtnClick() {
-        let data: ShowTabData = {
-            titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
-            tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
-            views: [UIEnum.UIChatParticulars],
-            defaultSelectTabIndex: 1,
-            otherData: null
-        };
-        GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+        // let data: ShowTabData = {
+        //     titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
+        //     tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
+        //     views: [UIEnum.UIChatParticulars],
+        //     defaultSelectTabIndex: 1,
+        //     otherData: null
+        // };
+        // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+        let strArr = ['招募', '配置求助', '跨服', '私聊', '仙盟', '赛季', '联盟']
+        let guildLock = GM.player.guildSystem.guildBaseInfo.guildId ? true : false
+        let lock = [false, false, true, true, guildLock, false, false]
+        let newData: UIShowTabChatData = {
+            index: 2,//索引，从0开始
+            titleNames: strArr,
+            isLock: lock,//是否锁定ta
+            otherData: null,
+        }
+        // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+        GM.UIMgr.Open(UIEnum.UIShowTabChat, newData as any);
     }
 
     otherLandChangeBtnClick() {

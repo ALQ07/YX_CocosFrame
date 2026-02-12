@@ -33,7 +33,7 @@ export class UIInviteTip extends Component {
                 //别人邀请
                 let partnerPush: PB_t_partnerPush = data.partnerInfo;
                 if (partnerPush.isOk == -1) {
-                    this.residue = data.partnerInfo.time;
+                    this.residue = data.partnerInfo.additionalGoldTimes;
                     //传递邀请信息
                     this.AddCurIdInvite(partnerPush);
                     return;

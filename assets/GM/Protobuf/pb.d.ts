@@ -161,6 +161,21 @@ export namespace pb {
 
         /** t_Player abyss */
         abyss?: (pb.It_AbyssChallenge|null);
+
+        /** t_Player rescueSystem */
+        rescueSystem?: (pb.It_GlobalRescueSystem|null);
+
+        /** t_Player terminalCrisisSystem */
+        terminalCrisisSystem?: (pb.It_TerminalCrisisSystem|null);
+
+        /** t_Player fogMazeSystem */
+        fogMazeSystem?: (pb.It_FogMazeSystem|null);
+
+        /** t_Player battleFieldSystem */
+        battleFieldSystem?: (pb.It_BattleFieldSystem|null);
+
+        /** t_Player ultraWeapon */
+        ultraWeapon?: (pb.It_UltraWeapon|null);
     }
 
     /** Represents a t_Player. */
@@ -304,6 +319,21 @@ export namespace pb {
         /** t_Player abyss. */
         public abyss?: (pb.It_AbyssChallenge|null);
 
+        /** t_Player rescueSystem. */
+        public rescueSystem?: (pb.It_GlobalRescueSystem|null);
+
+        /** t_Player terminalCrisisSystem. */
+        public terminalCrisisSystem?: (pb.It_TerminalCrisisSystem|null);
+
+        /** t_Player fogMazeSystem. */
+        public fogMazeSystem?: (pb.It_FogMazeSystem|null);
+
+        /** t_Player battleFieldSystem. */
+        public battleFieldSystem?: (pb.It_BattleFieldSystem|null);
+
+        /** t_Player ultraWeapon. */
+        public ultraWeapon?: (pb.It_UltraWeapon|null);
+
         /**
          * Creates a new t_Player instance using the specified properties.
          * @param [properties] Properties to set
@@ -376,6 +406,321 @@ export namespace pb {
 
         /**
          * Gets the default type url for t_Player
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_UltraWeapon. */
+    interface It_UltraWeapon {
+
+        /** t_UltraWeapon ultraInfo */
+        ultraInfo?: ({ [k: string]: pb.It_ultraInfo }|null);
+
+        /** t_UltraWeapon option */
+        option?: ({ [k: string]: number }|null);
+    }
+
+    /** Represents a t_UltraWeapon. */
+    class t_UltraWeapon implements It_UltraWeapon {
+
+        /**
+         * Constructs a new t_UltraWeapon.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_UltraWeapon);
+
+        /** t_UltraWeapon ultraInfo. */
+        public ultraInfo: { [k: string]: pb.It_ultraInfo };
+
+        /** t_UltraWeapon option. */
+        public option: { [k: string]: number };
+
+        /**
+         * Creates a new t_UltraWeapon instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_UltraWeapon instance
+         */
+        public static create(properties?: pb.It_UltraWeapon): pb.t_UltraWeapon;
+
+        /**
+         * Encodes the specified t_UltraWeapon message. Does not implicitly {@link pb.t_UltraWeapon.verify|verify} messages.
+         * @param message t_UltraWeapon message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_UltraWeapon, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_UltraWeapon message, length delimited. Does not implicitly {@link pb.t_UltraWeapon.verify|verify} messages.
+         * @param message t_UltraWeapon message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_UltraWeapon, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_UltraWeapon message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_UltraWeapon
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_UltraWeapon;
+
+        /**
+         * Decodes a t_UltraWeapon message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_UltraWeapon
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_UltraWeapon;
+
+        /**
+         * Verifies a t_UltraWeapon message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_UltraWeapon message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_UltraWeapon
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_UltraWeapon;
+
+        /**
+         * Creates a plain object from a t_UltraWeapon message. Also converts values to other types if specified.
+         * @param message t_UltraWeapon
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_UltraWeapon, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_UltraWeapon to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_UltraWeapon
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_ultraInfo. */
+    interface It_ultraInfo {
+
+        /** t_ultraInfo lv */
+        lv?: (number|null);
+
+        /** t_ultraInfo star */
+        star?: (number|null);
+
+        /** t_ultraInfo activate */
+        activate?: (number|null);
+    }
+
+    /** Represents a t_ultraInfo. */
+    class t_ultraInfo implements It_ultraInfo {
+
+        /**
+         * Constructs a new t_ultraInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_ultraInfo);
+
+        /** t_ultraInfo lv. */
+        public lv: number;
+
+        /** t_ultraInfo star. */
+        public star: number;
+
+        /** t_ultraInfo activate. */
+        public activate: number;
+
+        /**
+         * Creates a new t_ultraInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_ultraInfo instance
+         */
+        public static create(properties?: pb.It_ultraInfo): pb.t_ultraInfo;
+
+        /**
+         * Encodes the specified t_ultraInfo message. Does not implicitly {@link pb.t_ultraInfo.verify|verify} messages.
+         * @param message t_ultraInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_ultraInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_ultraInfo message, length delimited. Does not implicitly {@link pb.t_ultraInfo.verify|verify} messages.
+         * @param message t_ultraInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_ultraInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_ultraInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_ultraInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_ultraInfo;
+
+        /**
+         * Decodes a t_ultraInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_ultraInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_ultraInfo;
+
+        /**
+         * Verifies a t_ultraInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_ultraInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_ultraInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_ultraInfo;
+
+        /**
+         * Creates a plain object from a t_ultraInfo message. Also converts values to other types if specified.
+         * @param message t_ultraInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_ultraInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_ultraInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_ultraInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a LocalServerPlayerBaseInfo. */
+    interface ILocalServerPlayerBaseInfo {
+
+        /** LocalServerPlayerBaseInfo errCode */
+        errCode?: (number|null);
+
+        /** LocalServerPlayerBaseInfo playerInfo */
+        playerInfo?: (pb.It_PlayerInfo|null);
+    }
+
+    /** Represents a LocalServerPlayerBaseInfo. */
+    class LocalServerPlayerBaseInfo implements ILocalServerPlayerBaseInfo {
+
+        /**
+         * Constructs a new LocalServerPlayerBaseInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ILocalServerPlayerBaseInfo);
+
+        /** LocalServerPlayerBaseInfo errCode. */
+        public errCode: number;
+
+        /** LocalServerPlayerBaseInfo playerInfo. */
+        public playerInfo?: (pb.It_PlayerInfo|null);
+
+        /**
+         * Creates a new LocalServerPlayerBaseInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns LocalServerPlayerBaseInfo instance
+         */
+        public static create(properties?: pb.ILocalServerPlayerBaseInfo): pb.LocalServerPlayerBaseInfo;
+
+        /**
+         * Encodes the specified LocalServerPlayerBaseInfo message. Does not implicitly {@link pb.LocalServerPlayerBaseInfo.verify|verify} messages.
+         * @param message LocalServerPlayerBaseInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ILocalServerPlayerBaseInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified LocalServerPlayerBaseInfo message, length delimited. Does not implicitly {@link pb.LocalServerPlayerBaseInfo.verify|verify} messages.
+         * @param message LocalServerPlayerBaseInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ILocalServerPlayerBaseInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a LocalServerPlayerBaseInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns LocalServerPlayerBaseInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.LocalServerPlayerBaseInfo;
+
+        /**
+         * Decodes a LocalServerPlayerBaseInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns LocalServerPlayerBaseInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.LocalServerPlayerBaseInfo;
+
+        /**
+         * Verifies a LocalServerPlayerBaseInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a LocalServerPlayerBaseInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns LocalServerPlayerBaseInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.LocalServerPlayerBaseInfo;
+
+        /**
+         * Creates a plain object from a LocalServerPlayerBaseInfo message. Also converts values to other types if specified.
+         * @param message LocalServerPlayerBaseInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.LocalServerPlayerBaseInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this LocalServerPlayerBaseInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for LocalServerPlayerBaseInfo
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -4040,17 +4385,23 @@ export namespace pb {
     /** Properties of a t_EquipInfo. */
     interface It_EquipInfo {
 
-        /** t_EquipInfo equipId */
-        equipId?: (number|Long|null);
+        /** t_EquipInfo uniteId */
+        uniteId?: (number|Long|null);
 
-        /** t_EquipInfo initCsvId */
-        initCsvId?: (number|null);
+        /** t_EquipInfo posStage */
+        posStage?: (number|null);
 
-        /** t_EquipInfo equipCsvId */
-        equipCsvId?: (number|null);
+        /** t_EquipInfo qualityInitId */
+        qualityInitId?: (number|null);
 
-        /** t_EquipInfo refine */
-        refine?: ({ [k: string]: pb.It_ArrayAttr }|null);
+        /** t_EquipInfo qualityNowId */
+        qualityNowId?: (number|null);
+
+        /** t_EquipInfo baseAttr */
+        baseAttr?: ({ [k: string]: pb.It_ArrayAttr }|null);
+
+        /** t_EquipInfo addAttr */
+        addAttr?: ({ [k: string]: pb.It_ArrayAttr }|null);
 
         /** t_EquipInfo isUp */
         isUp?: (number|null);
@@ -4065,17 +4416,23 @@ export namespace pb {
          */
         constructor(properties?: pb.It_EquipInfo);
 
-        /** t_EquipInfo equipId. */
-        public equipId: (number|Long);
+        /** t_EquipInfo uniteId. */
+        public uniteId: (number|Long);
 
-        /** t_EquipInfo initCsvId. */
-        public initCsvId: number;
+        /** t_EquipInfo posStage. */
+        public posStage: number;
 
-        /** t_EquipInfo equipCsvId. */
-        public equipCsvId: number;
+        /** t_EquipInfo qualityInitId. */
+        public qualityInitId: number;
 
-        /** t_EquipInfo refine. */
-        public refine: { [k: string]: pb.It_ArrayAttr };
+        /** t_EquipInfo qualityNowId. */
+        public qualityNowId: number;
+
+        /** t_EquipInfo baseAttr. */
+        public baseAttr: { [k: string]: pb.It_ArrayAttr };
+
+        /** t_EquipInfo addAttr. */
+        public addAttr: { [k: string]: pb.It_ArrayAttr };
 
         /** t_EquipInfo isUp. */
         public isUp: number;
@@ -5442,6 +5799,1955 @@ export namespace pb {
 
         /**
          * Gets the default type url for t_SevenDaysSystem
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_BattleFieldSystem. */
+    interface It_BattleFieldSystem {
+
+        /** t_BattleFieldSystem bfInfo */
+        bfInfo?: (pb.It_BFInfo|null);
+
+        /** t_BattleFieldSystem lineup */
+        lineup?: ({ [k: string]: number }|null);
+
+        /** t_BattleFieldSystem blameHave */
+        blameHave?: ({ [k: string]: number }|null);
+    }
+
+    /** Represents a t_BattleFieldSystem. */
+    class t_BattleFieldSystem implements It_BattleFieldSystem {
+
+        /**
+         * Constructs a new t_BattleFieldSystem.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_BattleFieldSystem);
+
+        /** t_BattleFieldSystem bfInfo. */
+        public bfInfo?: (pb.It_BFInfo|null);
+
+        /** t_BattleFieldSystem lineup. */
+        public lineup: { [k: string]: number };
+
+        /** t_BattleFieldSystem blameHave. */
+        public blameHave: { [k: string]: number };
+
+        /**
+         * Creates a new t_BattleFieldSystem instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_BattleFieldSystem instance
+         */
+        public static create(properties?: pb.It_BattleFieldSystem): pb.t_BattleFieldSystem;
+
+        /**
+         * Encodes the specified t_BattleFieldSystem message. Does not implicitly {@link pb.t_BattleFieldSystem.verify|verify} messages.
+         * @param message t_BattleFieldSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_BattleFieldSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_BattleFieldSystem message, length delimited. Does not implicitly {@link pb.t_BattleFieldSystem.verify|verify} messages.
+         * @param message t_BattleFieldSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_BattleFieldSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_BattleFieldSystem message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_BattleFieldSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_BattleFieldSystem;
+
+        /**
+         * Decodes a t_BattleFieldSystem message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_BattleFieldSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_BattleFieldSystem;
+
+        /**
+         * Verifies a t_BattleFieldSystem message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_BattleFieldSystem message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_BattleFieldSystem
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_BattleFieldSystem;
+
+        /**
+         * Creates a plain object from a t_BattleFieldSystem message. Also converts values to other types if specified.
+         * @param message t_BattleFieldSystem
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_BattleFieldSystem, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_BattleFieldSystem to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_BattleFieldSystem
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_BFInfo. */
+    interface It_BFInfo {
+
+        /** t_BFInfo rank */
+        rank?: (number|null);
+
+        /** t_BFInfo challengeTimes */
+        challengeTimes?: (number|null);
+
+        /** t_BFInfo buyTimes */
+        buyTimes?: (number|null);
+
+        /** t_BFInfo hangUpTime */
+        hangUpTime?: (number|Long|null);
+
+        /** t_BFInfo cumulative */
+        cumulative?: (number|null);
+
+        /** t_BFInfo restLine */
+        restLine?: (number|null);
+    }
+
+    /** Represents a t_BFInfo. */
+    class t_BFInfo implements It_BFInfo {
+
+        /**
+         * Constructs a new t_BFInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_BFInfo);
+
+        /** t_BFInfo rank. */
+        public rank: number;
+
+        /** t_BFInfo challengeTimes. */
+        public challengeTimes: number;
+
+        /** t_BFInfo buyTimes. */
+        public buyTimes: number;
+
+        /** t_BFInfo hangUpTime. */
+        public hangUpTime: (number|Long);
+
+        /** t_BFInfo cumulative. */
+        public cumulative: number;
+
+        /** t_BFInfo restLine. */
+        public restLine: number;
+
+        /**
+         * Creates a new t_BFInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_BFInfo instance
+         */
+        public static create(properties?: pb.It_BFInfo): pb.t_BFInfo;
+
+        /**
+         * Encodes the specified t_BFInfo message. Does not implicitly {@link pb.t_BFInfo.verify|verify} messages.
+         * @param message t_BFInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_BFInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_BFInfo message, length delimited. Does not implicitly {@link pb.t_BFInfo.verify|verify} messages.
+         * @param message t_BFInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_BFInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_BFInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_BFInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_BFInfo;
+
+        /**
+         * Decodes a t_BFInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_BFInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_BFInfo;
+
+        /**
+         * Verifies a t_BFInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_BFInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_BFInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_BFInfo;
+
+        /**
+         * Creates a plain object from a t_BFInfo message. Also converts values to other types if specified.
+         * @param message t_BFInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_BFInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_BFInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_BFInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a BFRecordInfo. */
+    interface IBFRecordInfo {
+
+        /** BFRecordInfo Uid */
+        Uid?: (number|null);
+
+        /** BFRecordInfo Name */
+        Name?: (string|null);
+
+        /** BFRecordInfo Head */
+        Head?: (string|null);
+
+        /** BFRecordInfo HeadFrame */
+        HeadFrame?: (number|null);
+
+        /** BFRecordInfo Lv */
+        Lv?: (number|null);
+
+        /** BFRecordInfo Power */
+        Power?: (number|Long|null);
+
+        /** BFRecordInfo Victory */
+        Victory?: (number|null);
+
+        /** BFRecordInfo Attack */
+        Attack?: (number|null);
+    }
+
+    /** Represents a BFRecordInfo. */
+    class BFRecordInfo implements IBFRecordInfo {
+
+        /**
+         * Constructs a new BFRecordInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.IBFRecordInfo);
+
+        /** BFRecordInfo Uid. */
+        public Uid: number;
+
+        /** BFRecordInfo Name. */
+        public Name: string;
+
+        /** BFRecordInfo Head. */
+        public Head: string;
+
+        /** BFRecordInfo HeadFrame. */
+        public HeadFrame: number;
+
+        /** BFRecordInfo Lv. */
+        public Lv: number;
+
+        /** BFRecordInfo Power. */
+        public Power: (number|Long);
+
+        /** BFRecordInfo Victory. */
+        public Victory: number;
+
+        /** BFRecordInfo Attack. */
+        public Attack: number;
+
+        /**
+         * Creates a new BFRecordInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BFRecordInfo instance
+         */
+        public static create(properties?: pb.IBFRecordInfo): pb.BFRecordInfo;
+
+        /**
+         * Encodes the specified BFRecordInfo message. Does not implicitly {@link pb.BFRecordInfo.verify|verify} messages.
+         * @param message BFRecordInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.IBFRecordInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BFRecordInfo message, length delimited. Does not implicitly {@link pb.BFRecordInfo.verify|verify} messages.
+         * @param message BFRecordInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.IBFRecordInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BFRecordInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BFRecordInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.BFRecordInfo;
+
+        /**
+         * Decodes a BFRecordInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BFRecordInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.BFRecordInfo;
+
+        /**
+         * Verifies a BFRecordInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BFRecordInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BFRecordInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.BFRecordInfo;
+
+        /**
+         * Creates a plain object from a BFRecordInfo message. Also converts values to other types if specified.
+         * @param message BFRecordInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.BFRecordInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BFRecordInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BFRecordInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_FogMazeSystem. */
+    interface It_FogMazeSystem {
+
+        /** t_FogMazeSystem fogMazeInfo */
+        fogMazeInfo?: (pb.It_FogMazeInfo|null);
+
+        /** t_FogMazeSystem nextPositions */
+        nextPositions?: ({ [k: string]: pb.It_NextPosition }|null);
+
+        /** t_FogMazeSystem availableSkills */
+        availableSkills?: (number[]|null);
+
+        /** t_FogMazeSystem collectedCapsules */
+        collectedCapsules?: (number[]|null);
+
+        /** t_FogMazeSystem medicineInventory */
+        medicineInventory?: (number[]|null);
+
+        /** t_FogMazeSystem healthStatus */
+        healthStatus?: (pb.It_HealthStatus|null);
+
+        /** t_FogMazeSystem snacksStatus */
+        snacksStatus?: ({ [k: string]: pb.It_SnacksStatus }|null);
+    }
+
+    /** Represents a t_FogMazeSystem. */
+    class t_FogMazeSystem implements It_FogMazeSystem {
+
+        /**
+         * Constructs a new t_FogMazeSystem.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_FogMazeSystem);
+
+        /** t_FogMazeSystem fogMazeInfo. */
+        public fogMazeInfo?: (pb.It_FogMazeInfo|null);
+
+        /** t_FogMazeSystem nextPositions. */
+        public nextPositions: { [k: string]: pb.It_NextPosition };
+
+        /** t_FogMazeSystem availableSkills. */
+        public availableSkills: number[];
+
+        /** t_FogMazeSystem collectedCapsules. */
+        public collectedCapsules: number[];
+
+        /** t_FogMazeSystem medicineInventory. */
+        public medicineInventory: number[];
+
+        /** t_FogMazeSystem healthStatus. */
+        public healthStatus?: (pb.It_HealthStatus|null);
+
+        /** t_FogMazeSystem snacksStatus. */
+        public snacksStatus: { [k: string]: pb.It_SnacksStatus };
+
+        /**
+         * Creates a new t_FogMazeSystem instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_FogMazeSystem instance
+         */
+        public static create(properties?: pb.It_FogMazeSystem): pb.t_FogMazeSystem;
+
+        /**
+         * Encodes the specified t_FogMazeSystem message. Does not implicitly {@link pb.t_FogMazeSystem.verify|verify} messages.
+         * @param message t_FogMazeSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_FogMazeSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_FogMazeSystem message, length delimited. Does not implicitly {@link pb.t_FogMazeSystem.verify|verify} messages.
+         * @param message t_FogMazeSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_FogMazeSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_FogMazeSystem message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_FogMazeSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_FogMazeSystem;
+
+        /**
+         * Decodes a t_FogMazeSystem message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_FogMazeSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_FogMazeSystem;
+
+        /**
+         * Verifies a t_FogMazeSystem message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_FogMazeSystem message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_FogMazeSystem
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_FogMazeSystem;
+
+        /**
+         * Creates a plain object from a t_FogMazeSystem message. Also converts values to other types if specified.
+         * @param message t_FogMazeSystem
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_FogMazeSystem, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_FogMazeSystem to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_FogMazeSystem
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_SnacksStatus. */
+    interface It_SnacksStatus {
+
+        /** t_SnacksStatus geId */
+        geId?: (number|null);
+
+        /** t_SnacksStatus snacks */
+        snacks?: (number|null);
+    }
+
+    /** Represents a t_SnacksStatus. */
+    class t_SnacksStatus implements It_SnacksStatus {
+
+        /**
+         * Constructs a new t_SnacksStatus.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_SnacksStatus);
+
+        /** t_SnacksStatus geId. */
+        public geId: number;
+
+        /** t_SnacksStatus snacks. */
+        public snacks: number;
+
+        /**
+         * Creates a new t_SnacksStatus instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_SnacksStatus instance
+         */
+        public static create(properties?: pb.It_SnacksStatus): pb.t_SnacksStatus;
+
+        /**
+         * Encodes the specified t_SnacksStatus message. Does not implicitly {@link pb.t_SnacksStatus.verify|verify} messages.
+         * @param message t_SnacksStatus message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_SnacksStatus, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_SnacksStatus message, length delimited. Does not implicitly {@link pb.t_SnacksStatus.verify|verify} messages.
+         * @param message t_SnacksStatus message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_SnacksStatus, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_SnacksStatus message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_SnacksStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_SnacksStatus;
+
+        /**
+         * Decodes a t_SnacksStatus message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_SnacksStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_SnacksStatus;
+
+        /**
+         * Verifies a t_SnacksStatus message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_SnacksStatus message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_SnacksStatus
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_SnacksStatus;
+
+        /**
+         * Creates a plain object from a t_SnacksStatus message. Also converts values to other types if specified.
+         * @param message t_SnacksStatus
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_SnacksStatus, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_SnacksStatus to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_SnacksStatus
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_FogMazeInfo. */
+    interface It_FogMazeInfo {
+
+        /** t_FogMazeInfo currentFloor */
+        currentFloor?: (number|null);
+
+        /** t_FogMazeInfo currentPosition */
+        currentPosition?: (number|null);
+
+        /** t_FogMazeInfo selectedPosition */
+        selectedPosition?: (number|null);
+
+        /** t_FogMazeInfo resetNum */
+        resetNum?: (number|null);
+
+        /** t_FogMazeInfo claimed */
+        claimed?: (number|null);
+
+        /** t_FogMazeInfo points */
+        points?: (number|null);
+
+        /** t_FogMazeInfo maxPoints */
+        maxPoints?: (number|null);
+
+        /** t_FogMazeInfo coin */
+        coin?: (number|null);
+    }
+
+    /** Represents a t_FogMazeInfo. */
+    class t_FogMazeInfo implements It_FogMazeInfo {
+
+        /**
+         * Constructs a new t_FogMazeInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_FogMazeInfo);
+
+        /** t_FogMazeInfo currentFloor. */
+        public currentFloor: number;
+
+        /** t_FogMazeInfo currentPosition. */
+        public currentPosition: number;
+
+        /** t_FogMazeInfo selectedPosition. */
+        public selectedPosition: number;
+
+        /** t_FogMazeInfo resetNum. */
+        public resetNum: number;
+
+        /** t_FogMazeInfo claimed. */
+        public claimed: number;
+
+        /** t_FogMazeInfo points. */
+        public points: number;
+
+        /** t_FogMazeInfo maxPoints. */
+        public maxPoints: number;
+
+        /** t_FogMazeInfo coin. */
+        public coin: number;
+
+        /**
+         * Creates a new t_FogMazeInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_FogMazeInfo instance
+         */
+        public static create(properties?: pb.It_FogMazeInfo): pb.t_FogMazeInfo;
+
+        /**
+         * Encodes the specified t_FogMazeInfo message. Does not implicitly {@link pb.t_FogMazeInfo.verify|verify} messages.
+         * @param message t_FogMazeInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_FogMazeInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_FogMazeInfo message, length delimited. Does not implicitly {@link pb.t_FogMazeInfo.verify|verify} messages.
+         * @param message t_FogMazeInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_FogMazeInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_FogMazeInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_FogMazeInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_FogMazeInfo;
+
+        /**
+         * Decodes a t_FogMazeInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_FogMazeInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_FogMazeInfo;
+
+        /**
+         * Verifies a t_FogMazeInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_FogMazeInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_FogMazeInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_FogMazeInfo;
+
+        /**
+         * Creates a plain object from a t_FogMazeInfo message. Also converts values to other types if specified.
+         * @param message t_FogMazeInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_FogMazeInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_FogMazeInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_FogMazeInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_HealthStatus. */
+    interface It_HealthStatus {
+
+        /** t_HealthStatus currentHp */
+        currentHp?: (number|null);
+
+        /** t_HealthStatus maxHp */
+        maxHp?: (number|null);
+
+        /** t_HealthStatus defenseCount */
+        defenseCount?: (number|null);
+    }
+
+    /** Represents a t_HealthStatus. */
+    class t_HealthStatus implements It_HealthStatus {
+
+        /**
+         * Constructs a new t_HealthStatus.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_HealthStatus);
+
+        /** t_HealthStatus currentHp. */
+        public currentHp: number;
+
+        /** t_HealthStatus maxHp. */
+        public maxHp: number;
+
+        /** t_HealthStatus defenseCount. */
+        public defenseCount: number;
+
+        /**
+         * Creates a new t_HealthStatus instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_HealthStatus instance
+         */
+        public static create(properties?: pb.It_HealthStatus): pb.t_HealthStatus;
+
+        /**
+         * Encodes the specified t_HealthStatus message. Does not implicitly {@link pb.t_HealthStatus.verify|verify} messages.
+         * @param message t_HealthStatus message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_HealthStatus, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_HealthStatus message, length delimited. Does not implicitly {@link pb.t_HealthStatus.verify|verify} messages.
+         * @param message t_HealthStatus message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_HealthStatus, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_HealthStatus message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_HealthStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_HealthStatus;
+
+        /**
+         * Decodes a t_HealthStatus message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_HealthStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_HealthStatus;
+
+        /**
+         * Verifies a t_HealthStatus message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_HealthStatus message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_HealthStatus
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_HealthStatus;
+
+        /**
+         * Creates a plain object from a t_HealthStatus message. Also converts values to other types if specified.
+         * @param message t_HealthStatus
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_HealthStatus, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_HealthStatus to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_HealthStatus
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_NextPosition. */
+    interface It_NextPosition {
+
+        /** t_NextPosition resNum */
+        resNum?: (number|null);
+
+        /** t_NextPosition encounterContent */
+        encounterContent?: ({ [k: string]: number }|null);
+
+        /** t_NextPosition eventId */
+        eventId?: (number|null);
+
+        /** t_NextPosition optionId */
+        optionId?: (number|null);
+    }
+
+    /** Represents a t_NextPosition. */
+    class t_NextPosition implements It_NextPosition {
+
+        /**
+         * Constructs a new t_NextPosition.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_NextPosition);
+
+        /** t_NextPosition resNum. */
+        public resNum: number;
+
+        /** t_NextPosition encounterContent. */
+        public encounterContent: { [k: string]: number };
+
+        /** t_NextPosition eventId. */
+        public eventId: number;
+
+        /** t_NextPosition optionId. */
+        public optionId: number;
+
+        /**
+         * Creates a new t_NextPosition instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_NextPosition instance
+         */
+        public static create(properties?: pb.It_NextPosition): pb.t_NextPosition;
+
+        /**
+         * Encodes the specified t_NextPosition message. Does not implicitly {@link pb.t_NextPosition.verify|verify} messages.
+         * @param message t_NextPosition message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_NextPosition, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_NextPosition message, length delimited. Does not implicitly {@link pb.t_NextPosition.verify|verify} messages.
+         * @param message t_NextPosition message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_NextPosition, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_NextPosition message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_NextPosition
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_NextPosition;
+
+        /**
+         * Decodes a t_NextPosition message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_NextPosition
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_NextPosition;
+
+        /**
+         * Verifies a t_NextPosition message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_NextPosition message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_NextPosition
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_NextPosition;
+
+        /**
+         * Creates a plain object from a t_NextPosition message. Also converts values to other types if specified.
+         * @param message t_NextPosition
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_NextPosition, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_NextPosition to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_NextPosition
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_TerminalCrisisSystem. */
+    interface It_TerminalCrisisSystem {
+
+        /** t_TerminalCrisisSystem rank */
+        rank?: (pb.It_CrisisRank|null);
+
+        /** t_TerminalCrisisSystem crisisInfo */
+        crisisInfo?: (pb.It_CrisisInfo|null);
+
+        /** t_TerminalCrisisSystem bossList */
+        bossList?: ({ [k: string]: (number|Long) }|null);
+
+        /** t_TerminalCrisisSystem harmInfo */
+        harmInfo?: ({ [k: string]: pb.It_HarmInfo }|null);
+    }
+
+    /** Represents a t_TerminalCrisisSystem. */
+    class t_TerminalCrisisSystem implements It_TerminalCrisisSystem {
+
+        /**
+         * Constructs a new t_TerminalCrisisSystem.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_TerminalCrisisSystem);
+
+        /** t_TerminalCrisisSystem rank. */
+        public rank?: (pb.It_CrisisRank|null);
+
+        /** t_TerminalCrisisSystem crisisInfo. */
+        public crisisInfo?: (pb.It_CrisisInfo|null);
+
+        /** t_TerminalCrisisSystem bossList. */
+        public bossList: { [k: string]: (number|Long) };
+
+        /** t_TerminalCrisisSystem harmInfo. */
+        public harmInfo: { [k: string]: pb.It_HarmInfo };
+
+        /**
+         * Creates a new t_TerminalCrisisSystem instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_TerminalCrisisSystem instance
+         */
+        public static create(properties?: pb.It_TerminalCrisisSystem): pb.t_TerminalCrisisSystem;
+
+        /**
+         * Encodes the specified t_TerminalCrisisSystem message. Does not implicitly {@link pb.t_TerminalCrisisSystem.verify|verify} messages.
+         * @param message t_TerminalCrisisSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_TerminalCrisisSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_TerminalCrisisSystem message, length delimited. Does not implicitly {@link pb.t_TerminalCrisisSystem.verify|verify} messages.
+         * @param message t_TerminalCrisisSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_TerminalCrisisSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_TerminalCrisisSystem message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_TerminalCrisisSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_TerminalCrisisSystem;
+
+        /**
+         * Decodes a t_TerminalCrisisSystem message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_TerminalCrisisSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_TerminalCrisisSystem;
+
+        /**
+         * Verifies a t_TerminalCrisisSystem message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_TerminalCrisisSystem message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_TerminalCrisisSystem
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_TerminalCrisisSystem;
+
+        /**
+         * Creates a plain object from a t_TerminalCrisisSystem message. Also converts values to other types if specified.
+         * @param message t_TerminalCrisisSystem
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_TerminalCrisisSystem, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_TerminalCrisisSystem to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_TerminalCrisisSystem
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_CrisisRank. */
+    interface It_CrisisRank {
+
+        /** t_CrisisRank rank */
+        rank?: (number|null);
+
+        /** t_CrisisRank cumulative */
+        cumulative?: (number|Long|null);
+    }
+
+    /** Represents a t_CrisisRank. */
+    class t_CrisisRank implements It_CrisisRank {
+
+        /**
+         * Constructs a new t_CrisisRank.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_CrisisRank);
+
+        /** t_CrisisRank rank. */
+        public rank: number;
+
+        /** t_CrisisRank cumulative. */
+        public cumulative: (number|Long);
+
+        /**
+         * Creates a new t_CrisisRank instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_CrisisRank instance
+         */
+        public static create(properties?: pb.It_CrisisRank): pb.t_CrisisRank;
+
+        /**
+         * Encodes the specified t_CrisisRank message. Does not implicitly {@link pb.t_CrisisRank.verify|verify} messages.
+         * @param message t_CrisisRank message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_CrisisRank, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_CrisisRank message, length delimited. Does not implicitly {@link pb.t_CrisisRank.verify|verify} messages.
+         * @param message t_CrisisRank message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_CrisisRank, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_CrisisRank message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_CrisisRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_CrisisRank;
+
+        /**
+         * Decodes a t_CrisisRank message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_CrisisRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_CrisisRank;
+
+        /**
+         * Verifies a t_CrisisRank message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_CrisisRank message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_CrisisRank
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_CrisisRank;
+
+        /**
+         * Creates a plain object from a t_CrisisRank message. Also converts values to other types if specified.
+         * @param message t_CrisisRank
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_CrisisRank, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_CrisisRank to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_CrisisRank
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_CrisisInfo. */
+    interface It_CrisisInfo {
+
+        /** t_CrisisInfo tdFre */
+        tdFre?: (number|null);
+
+        /** t_CrisisInfo maxHarm */
+        maxHarm?: (number|Long|null);
+
+        /** t_CrisisInfo buyTimes */
+        buyTimes?: (number|null);
+    }
+
+    /** Represents a t_CrisisInfo. */
+    class t_CrisisInfo implements It_CrisisInfo {
+
+        /**
+         * Constructs a new t_CrisisInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_CrisisInfo);
+
+        /** t_CrisisInfo tdFre. */
+        public tdFre: number;
+
+        /** t_CrisisInfo maxHarm. */
+        public maxHarm: (number|Long);
+
+        /** t_CrisisInfo buyTimes. */
+        public buyTimes: number;
+
+        /**
+         * Creates a new t_CrisisInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_CrisisInfo instance
+         */
+        public static create(properties?: pb.It_CrisisInfo): pb.t_CrisisInfo;
+
+        /**
+         * Encodes the specified t_CrisisInfo message. Does not implicitly {@link pb.t_CrisisInfo.verify|verify} messages.
+         * @param message t_CrisisInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_CrisisInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_CrisisInfo message, length delimited. Does not implicitly {@link pb.t_CrisisInfo.verify|verify} messages.
+         * @param message t_CrisisInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_CrisisInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_CrisisInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_CrisisInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_CrisisInfo;
+
+        /**
+         * Decodes a t_CrisisInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_CrisisInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_CrisisInfo;
+
+        /**
+         * Verifies a t_CrisisInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_CrisisInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_CrisisInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_CrisisInfo;
+
+        /**
+         * Creates a plain object from a t_CrisisInfo message. Also converts values to other types if specified.
+         * @param message t_CrisisInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_CrisisInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_CrisisInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_CrisisInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_HarmInfo. */
+    interface It_HarmInfo {
+
+        /** t_HarmInfo name */
+        name?: (string|null);
+
+        /** t_HarmInfo harm */
+        harm?: (number|Long|null);
+
+        /** t_HarmInfo time */
+        time?: (number|Long|null);
+    }
+
+    /** Represents a t_HarmInfo. */
+    class t_HarmInfo implements It_HarmInfo {
+
+        /**
+         * Constructs a new t_HarmInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_HarmInfo);
+
+        /** t_HarmInfo name. */
+        public name: string;
+
+        /** t_HarmInfo harm. */
+        public harm: (number|Long);
+
+        /** t_HarmInfo time. */
+        public time: (number|Long);
+
+        /**
+         * Creates a new t_HarmInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_HarmInfo instance
+         */
+        public static create(properties?: pb.It_HarmInfo): pb.t_HarmInfo;
+
+        /**
+         * Encodes the specified t_HarmInfo message. Does not implicitly {@link pb.t_HarmInfo.verify|verify} messages.
+         * @param message t_HarmInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_HarmInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_HarmInfo message, length delimited. Does not implicitly {@link pb.t_HarmInfo.verify|verify} messages.
+         * @param message t_HarmInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_HarmInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_HarmInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_HarmInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_HarmInfo;
+
+        /**
+         * Decodes a t_HarmInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_HarmInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_HarmInfo;
+
+        /**
+         * Verifies a t_HarmInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_HarmInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_HarmInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_HarmInfo;
+
+        /**
+         * Creates a plain object from a t_HarmInfo message. Also converts values to other types if specified.
+         * @param message t_HarmInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_HarmInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_HarmInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_HarmInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_GlobalRescueSystem. */
+    interface It_GlobalRescueSystem {
+
+        /** t_GlobalRescueSystem rescueInfo */
+        rescueInfo?: (pb.It_RescueInfo|null);
+
+        /** t_GlobalRescueSystem ticket */
+        ticket?: (pb.It_Ticket|null);
+
+        /** t_GlobalRescueSystem rank */
+        rank?: (pb.It_RescueRank|null);
+
+        /** t_GlobalRescueSystem planInfo */
+        planInfo?: (pb.It_RescuePlan|null);
+
+        /** t_GlobalRescueSystem environment */
+        environment?: ({ [k: string]: number }|null);
+
+        /** t_GlobalRescueSystem taskInfo */
+        taskInfo?: ({ [k: string]: pb.It_TasksInfo }|null);
+    }
+
+    /** Represents a t_GlobalRescueSystem. */
+    class t_GlobalRescueSystem implements It_GlobalRescueSystem {
+
+        /**
+         * Constructs a new t_GlobalRescueSystem.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_GlobalRescueSystem);
+
+        /** t_GlobalRescueSystem rescueInfo. */
+        public rescueInfo?: (pb.It_RescueInfo|null);
+
+        /** t_GlobalRescueSystem ticket. */
+        public ticket?: (pb.It_Ticket|null);
+
+        /** t_GlobalRescueSystem rank. */
+        public rank?: (pb.It_RescueRank|null);
+
+        /** t_GlobalRescueSystem planInfo. */
+        public planInfo?: (pb.It_RescuePlan|null);
+
+        /** t_GlobalRescueSystem environment. */
+        public environment: { [k: string]: number };
+
+        /** t_GlobalRescueSystem taskInfo. */
+        public taskInfo: { [k: string]: pb.It_TasksInfo };
+
+        /**
+         * Creates a new t_GlobalRescueSystem instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_GlobalRescueSystem instance
+         */
+        public static create(properties?: pb.It_GlobalRescueSystem): pb.t_GlobalRescueSystem;
+
+        /**
+         * Encodes the specified t_GlobalRescueSystem message. Does not implicitly {@link pb.t_GlobalRescueSystem.verify|verify} messages.
+         * @param message t_GlobalRescueSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_GlobalRescueSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_GlobalRescueSystem message, length delimited. Does not implicitly {@link pb.t_GlobalRescueSystem.verify|verify} messages.
+         * @param message t_GlobalRescueSystem message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_GlobalRescueSystem, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_GlobalRescueSystem message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_GlobalRescueSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_GlobalRescueSystem;
+
+        /**
+         * Decodes a t_GlobalRescueSystem message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_GlobalRescueSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_GlobalRescueSystem;
+
+        /**
+         * Verifies a t_GlobalRescueSystem message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_GlobalRescueSystem message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_GlobalRescueSystem
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_GlobalRescueSystem;
+
+        /**
+         * Creates a plain object from a t_GlobalRescueSystem message. Also converts values to other types if specified.
+         * @param message t_GlobalRescueSystem
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_GlobalRescueSystem, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_GlobalRescueSystem to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_GlobalRescueSystem
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_RescueInfo. */
+    interface It_RescueInfo {
+
+        /** t_RescueInfo achLv */
+        achLv?: (number|null);
+
+        /** t_RescueInfo points */
+        points?: (number|Long|null);
+
+        /** t_RescueInfo later */
+        later?: (number|null);
+    }
+
+    /** Represents a t_RescueInfo. */
+    class t_RescueInfo implements It_RescueInfo {
+
+        /**
+         * Constructs a new t_RescueInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_RescueInfo);
+
+        /** t_RescueInfo achLv. */
+        public achLv: number;
+
+        /** t_RescueInfo points. */
+        public points: (number|Long);
+
+        /** t_RescueInfo later. */
+        public later: number;
+
+        /**
+         * Creates a new t_RescueInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_RescueInfo instance
+         */
+        public static create(properties?: pb.It_RescueInfo): pb.t_RescueInfo;
+
+        /**
+         * Encodes the specified t_RescueInfo message. Does not implicitly {@link pb.t_RescueInfo.verify|verify} messages.
+         * @param message t_RescueInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_RescueInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_RescueInfo message, length delimited. Does not implicitly {@link pb.t_RescueInfo.verify|verify} messages.
+         * @param message t_RescueInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_RescueInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_RescueInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_RescueInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_RescueInfo;
+
+        /**
+         * Decodes a t_RescueInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_RescueInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_RescueInfo;
+
+        /**
+         * Verifies a t_RescueInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_RescueInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_RescueInfo
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_RescueInfo;
+
+        /**
+         * Creates a plain object from a t_RescueInfo message. Also converts values to other types if specified.
+         * @param message t_RescueInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_RescueInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_RescueInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_RescueInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_Ticket. */
+    interface It_Ticket {
+
+        /** t_Ticket todayNum */
+        todayNum?: (number|null);
+
+        /** t_Ticket ticketTime */
+        ticketTime?: (number|Long|null);
+    }
+
+    /** Represents a t_Ticket. */
+    class t_Ticket implements It_Ticket {
+
+        /**
+         * Constructs a new t_Ticket.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_Ticket);
+
+        /** t_Ticket todayNum. */
+        public todayNum: number;
+
+        /** t_Ticket ticketTime. */
+        public ticketTime: (number|Long);
+
+        /**
+         * Creates a new t_Ticket instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_Ticket instance
+         */
+        public static create(properties?: pb.It_Ticket): pb.t_Ticket;
+
+        /**
+         * Encodes the specified t_Ticket message. Does not implicitly {@link pb.t_Ticket.verify|verify} messages.
+         * @param message t_Ticket message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_Ticket, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_Ticket message, length delimited. Does not implicitly {@link pb.t_Ticket.verify|verify} messages.
+         * @param message t_Ticket message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_Ticket, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_Ticket message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_Ticket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_Ticket;
+
+        /**
+         * Decodes a t_Ticket message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_Ticket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_Ticket;
+
+        /**
+         * Verifies a t_Ticket message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_Ticket message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_Ticket
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_Ticket;
+
+        /**
+         * Creates a plain object from a t_Ticket message. Also converts values to other types if specified.
+         * @param message t_Ticket
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_Ticket, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_Ticket to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_Ticket
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_RescueRank. */
+    interface It_RescueRank {
+
+        /** t_RescueRank rank */
+        rank?: (number|null);
+    }
+
+    /** Represents a t_RescueRank. */
+    class t_RescueRank implements It_RescueRank {
+
+        /**
+         * Constructs a new t_RescueRank.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_RescueRank);
+
+        /** t_RescueRank rank. */
+        public rank: number;
+
+        /**
+         * Creates a new t_RescueRank instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_RescueRank instance
+         */
+        public static create(properties?: pb.It_RescueRank): pb.t_RescueRank;
+
+        /**
+         * Encodes the specified t_RescueRank message. Does not implicitly {@link pb.t_RescueRank.verify|verify} messages.
+         * @param message t_RescueRank message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_RescueRank, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_RescueRank message, length delimited. Does not implicitly {@link pb.t_RescueRank.verify|verify} messages.
+         * @param message t_RescueRank message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_RescueRank, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_RescueRank message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_RescueRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_RescueRank;
+
+        /**
+         * Decodes a t_RescueRank message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_RescueRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_RescueRank;
+
+        /**
+         * Verifies a t_RescueRank message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_RescueRank message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_RescueRank
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_RescueRank;
+
+        /**
+         * Creates a plain object from a t_RescueRank message. Also converts values to other types if specified.
+         * @param message t_RescueRank
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_RescueRank, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_RescueRank to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_RescueRank
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a t_RescuePlan. */
+    interface It_RescuePlan {
+
+        /** t_RescuePlan sure */
+        sure?: (number|null);
+
+        /** t_RescuePlan plan */
+        plan?: ({ [k: string]: number }|null);
+    }
+
+    /** Represents a t_RescuePlan. */
+    class t_RescuePlan implements It_RescuePlan {
+
+        /**
+         * Constructs a new t_RescuePlan.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.It_RescuePlan);
+
+        /** t_RescuePlan sure. */
+        public sure: number;
+
+        /** t_RescuePlan plan. */
+        public plan: { [k: string]: number };
+
+        /**
+         * Creates a new t_RescuePlan instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns t_RescuePlan instance
+         */
+        public static create(properties?: pb.It_RescuePlan): pb.t_RescuePlan;
+
+        /**
+         * Encodes the specified t_RescuePlan message. Does not implicitly {@link pb.t_RescuePlan.verify|verify} messages.
+         * @param message t_RescuePlan message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.It_RescuePlan, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified t_RescuePlan message, length delimited. Does not implicitly {@link pb.t_RescuePlan.verify|verify} messages.
+         * @param message t_RescuePlan message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.It_RescuePlan, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a t_RescuePlan message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns t_RescuePlan
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.t_RescuePlan;
+
+        /**
+         * Decodes a t_RescuePlan message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns t_RescuePlan
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.t_RescuePlan;
+
+        /**
+         * Verifies a t_RescuePlan message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a t_RescuePlan message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns t_RescuePlan
+         */
+        public static fromObject(object: { [k: string]: any }): pb.t_RescuePlan;
+
+        /**
+         * Creates a plain object from a t_RescuePlan message. Also converts values to other types if specified.
+         * @param message t_RescuePlan
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.t_RescuePlan, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this t_RescuePlan to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for t_RescuePlan
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -10362,6 +12668,9 @@ export namespace pb {
         /** t_FightCore coreSkill */
         coreSkill?: ({ [k: string]: number }|null);
 
+        /** t_FightCore coreTrans */
+        coreTrans?: ({ [k: string]: number }|null);
+
         /** t_FightCore soldiers */
         soldiers?: ({ [k: string]: number }|null);
     }
@@ -10383,6 +12692,9 @@ export namespace pb {
 
         /** t_FightCore coreSkill. */
         public coreSkill: { [k: string]: number };
+
+        /** t_FightCore coreTrans. */
+        public coreTrans: { [k: string]: number };
 
         /** t_FightCore soldiers. */
         public soldiers: { [k: string]: number };
@@ -13777,6 +16089,103 @@ export namespace pb {
 
         /**
          * Gets the default type url for SCResourcePush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSHeartBeat. */
+    interface ICSHeartBeat {
+
+        /** CSHeartBeat ping */
+        ping?: (number|Long|null);
+    }
+
+    /** Represents a CSHeartBeat. */
+    class CSHeartBeat implements ICSHeartBeat {
+
+        /**
+         * Constructs a new CSHeartBeat.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSHeartBeat);
+
+        /** CSHeartBeat ping. */
+        public ping: (number|Long);
+
+        /**
+         * Creates a new CSHeartBeat instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSHeartBeat instance
+         */
+        public static create(properties?: pb.ICSHeartBeat): pb.CSHeartBeat;
+
+        /**
+         * Encodes the specified CSHeartBeat message. Does not implicitly {@link pb.CSHeartBeat.verify|verify} messages.
+         * @param message CSHeartBeat message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSHeartBeat, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSHeartBeat message, length delimited. Does not implicitly {@link pb.CSHeartBeat.verify|verify} messages.
+         * @param message CSHeartBeat message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSHeartBeat, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSHeartBeat message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSHeartBeat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSHeartBeat;
+
+        /**
+         * Decodes a CSHeartBeat message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSHeartBeat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSHeartBeat;
+
+        /**
+         * Verifies a CSHeartBeat message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSHeartBeat message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSHeartBeat
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSHeartBeat;
+
+        /**
+         * Creates a plain object from a CSHeartBeat message. Also converts values to other types if specified.
+         * @param message CSHeartBeat
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSHeartBeat, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSHeartBeat to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSHeartBeat
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -18240,11 +20649,11 @@ export namespace pb {
     /** Properties of a CSAddEquipment. */
     interface ICSAddEquipment {
 
-        /** CSAddEquipment csvId */
-        csvId?: (number|null);
+        /** CSAddEquipment posStage */
+        posStage?: (number|null);
 
-        /** CSAddEquipment equipIfUse */
-        equipIfUse?: (number|null);
+        /** CSAddEquipment quality */
+        quality?: (number|null);
     }
 
     /** Represents a CSAddEquipment. */
@@ -18256,11 +20665,11 @@ export namespace pb {
          */
         constructor(properties?: pb.ICSAddEquipment);
 
-        /** CSAddEquipment csvId. */
-        public csvId: number;
+        /** CSAddEquipment posStage. */
+        public posStage: number;
 
-        /** CSAddEquipment equipIfUse. */
-        public equipIfUse: number;
+        /** CSAddEquipment quality. */
+        public quality: number;
 
         /**
          * Creates a new CSAddEquipment instance using the specified properties.
@@ -23729,6 +26138,9 @@ export namespace pb {
 
     /** Properties of a CSFastOfflineAward. */
     interface ICSFastOfflineAward {
+
+        /** CSFastOfflineAward num */
+        num?: (number|null);
     }
 
     /** Represents a CSFastOfflineAward. */
@@ -23739,6 +26151,9 @@ export namespace pb {
          * @param [properties] Properties to set
          */
         constructor(properties?: pb.ICSFastOfflineAward);
+
+        /** CSFastOfflineAward num. */
+        public num: number;
 
         /**
          * Creates a new CSFastOfflineAward instance using the specified properties.
@@ -24551,6 +26966,103 @@ export namespace pb {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a CSPictureBook. */
+    interface ICSPictureBook {
+
+        /** CSPictureBook soldiers */
+        soldiers?: (number[]|null);
+    }
+
+    /** Represents a CSPictureBook. */
+    class CSPictureBook implements ICSPictureBook {
+
+        /**
+         * Constructs a new CSPictureBook.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSPictureBook);
+
+        /** CSPictureBook soldiers. */
+        public soldiers: number[];
+
+        /**
+         * Creates a new CSPictureBook instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSPictureBook instance
+         */
+        public static create(properties?: pb.ICSPictureBook): pb.CSPictureBook;
+
+        /**
+         * Encodes the specified CSPictureBook message. Does not implicitly {@link pb.CSPictureBook.verify|verify} messages.
+         * @param message CSPictureBook message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSPictureBook, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSPictureBook message, length delimited. Does not implicitly {@link pb.CSPictureBook.verify|verify} messages.
+         * @param message CSPictureBook message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSPictureBook, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSPictureBook message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSPictureBook
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSPictureBook;
+
+        /**
+         * Decodes a CSPictureBook message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSPictureBook
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSPictureBook;
+
+        /**
+         * Verifies a CSPictureBook message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSPictureBook message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSPictureBook
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSPictureBook;
+
+        /**
+         * Creates a plain object from a CSPictureBook message. Also converts values to other types if specified.
+         * @param message CSPictureBook
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSPictureBook, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSPictureBook to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSPictureBook
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of a CSCheckPoint. */
     interface ICSCheckPoint {
 
@@ -24574,6 +27086,9 @@ export namespace pb {
 
         /** CSCheckPoint killMonsterNum */
         killMonsterNum?: (number|null);
+
+        /** CSCheckPoint isExit */
+        isExit?: (number|null);
     }
 
     /** Represents a CSCheckPoint. */
@@ -24605,6 +27120,9 @@ export namespace pb {
 
         /** CSCheckPoint killMonsterNum. */
         public killMonsterNum: number;
+
+        /** CSCheckPoint isExit. */
+        public isExit: number;
 
         /**
          * Creates a new CSCheckPoint instance using the specified properties.
@@ -24904,6 +27422,9 @@ export namespace pb {
 
         /** t_partnerPush time */
         time?: (number|null);
+
+        /** t_partnerPush additionalGoldTimes */
+        additionalGoldTimes?: (number|null);
     }
 
     /** Represents a t_partnerPush. */
@@ -24926,6 +27447,9 @@ export namespace pb {
 
         /** t_partnerPush time. */
         public time: number;
+
+        /** t_partnerPush additionalGoldTimes. */
+        public additionalGoldTimes: number;
 
         /**
          * Creates a new t_partnerPush instance using the specified properties.
@@ -25116,6 +27640,15 @@ export namespace pb {
 
         /** SCCommonPush levelId */
         levelId?: (number|null);
+
+        /** SCCommonPush ownerUid */
+        ownerUid?: (number|null);
+
+        /** SCCommonPush seed */
+        seed?: (number|null);
+
+        /** SCCommonPush fightCount */
+        fightCount?: (number|null);
     }
 
     /** Represents a SCCommonPush. */
@@ -25144,6 +27677,15 @@ export namespace pb {
 
         /** SCCommonPush levelId. */
         public levelId: number;
+
+        /** SCCommonPush ownerUid. */
+        public ownerUid: number;
+
+        /** SCCommonPush seed. */
+        public seed: number;
+
+        /** SCCommonPush fightCount. */
+        public fightCount: number;
 
         /**
          * Creates a new SCCommonPush instance using the specified properties.
@@ -25355,6 +27897,9 @@ export namespace pb {
 
         /** SCPartner total */
         total?: (number|null);
+
+        /** SCPartner additionalGoldTimes */
+        additionalGoldTimes?: (number|null);
     }
 
     /** Represents a SCPartner. */
@@ -25386,6 +27931,9 @@ export namespace pb {
 
         /** SCPartner total. */
         public total: number;
+
+        /** SCPartner additionalGoldTimes. */
+        public additionalGoldTimes: number;
 
         /**
          * Creates a new SCPartner instance using the specified properties.
@@ -25685,6 +28233,12 @@ export namespace pb {
 
         /** CSPushRoomId levelId */
         levelId?: (number|null);
+
+        /** CSPushRoomId seed */
+        seed?: (number|null);
+
+        /** CSPushRoomId fightCount */
+        fightCount?: (number|null);
     }
 
     /** Represents a CSPushRoomId. */
@@ -25707,6 +28261,12 @@ export namespace pb {
 
         /** CSPushRoomId levelId. */
         public levelId: number;
+
+        /** CSPushRoomId seed. */
+        public seed: number;
+
+        /** CSPushRoomId fightCount. */
+        public fightCount: number;
 
         /**
          * Creates a new CSPushRoomId instance using the specified properties.
@@ -25877,6 +28437,400 @@ export namespace pb {
 
         /**
          * Gets the default type url for CSAbsoluteLeaveRoom
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSCheckPointStart. */
+    interface ICSCheckPointStart {
+
+        /** CSCheckPointStart stageId */
+        stageId?: (number|null);
+    }
+
+    /** Represents a CSCheckPointStart. */
+    class CSCheckPointStart implements ICSCheckPointStart {
+
+        /**
+         * Constructs a new CSCheckPointStart.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSCheckPointStart);
+
+        /** CSCheckPointStart stageId. */
+        public stageId: number;
+
+        /**
+         * Creates a new CSCheckPointStart instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSCheckPointStart instance
+         */
+        public static create(properties?: pb.ICSCheckPointStart): pb.CSCheckPointStart;
+
+        /**
+         * Encodes the specified CSCheckPointStart message. Does not implicitly {@link pb.CSCheckPointStart.verify|verify} messages.
+         * @param message CSCheckPointStart message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSCheckPointStart, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSCheckPointStart message, length delimited. Does not implicitly {@link pb.CSCheckPointStart.verify|verify} messages.
+         * @param message CSCheckPointStart message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSCheckPointStart, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSCheckPointStart message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSCheckPointStart
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSCheckPointStart;
+
+        /**
+         * Decodes a CSCheckPointStart message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSCheckPointStart
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSCheckPointStart;
+
+        /**
+         * Verifies a CSCheckPointStart message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSCheckPointStart message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSCheckPointStart
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSCheckPointStart;
+
+        /**
+         * Creates a plain object from a CSCheckPointStart message. Also converts values to other types if specified.
+         * @param message CSCheckPointStart
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSCheckPointStart, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSCheckPointStart to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSCheckPointStart
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSSyncPlayerLevel. */
+    interface ICSSyncPlayerLevel {
+
+        /** CSSyncPlayerLevel lv */
+        lv?: (number|null);
+    }
+
+    /** Represents a CSSyncPlayerLevel. */
+    class CSSyncPlayerLevel implements ICSSyncPlayerLevel {
+
+        /**
+         * Constructs a new CSSyncPlayerLevel.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSSyncPlayerLevel);
+
+        /** CSSyncPlayerLevel lv. */
+        public lv: number;
+
+        /**
+         * Creates a new CSSyncPlayerLevel instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSSyncPlayerLevel instance
+         */
+        public static create(properties?: pb.ICSSyncPlayerLevel): pb.CSSyncPlayerLevel;
+
+        /**
+         * Encodes the specified CSSyncPlayerLevel message. Does not implicitly {@link pb.CSSyncPlayerLevel.verify|verify} messages.
+         * @param message CSSyncPlayerLevel message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSSyncPlayerLevel, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSSyncPlayerLevel message, length delimited. Does not implicitly {@link pb.CSSyncPlayerLevel.verify|verify} messages.
+         * @param message CSSyncPlayerLevel message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSSyncPlayerLevel, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSSyncPlayerLevel message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSSyncPlayerLevel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSSyncPlayerLevel;
+
+        /**
+         * Decodes a CSSyncPlayerLevel message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSSyncPlayerLevel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSSyncPlayerLevel;
+
+        /**
+         * Verifies a CSSyncPlayerLevel message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSSyncPlayerLevel message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSSyncPlayerLevel
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSSyncPlayerLevel;
+
+        /**
+         * Creates a plain object from a CSSyncPlayerLevel message. Also converts values to other types if specified.
+         * @param message CSSyncPlayerLevel
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSSyncPlayerLevel, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSSyncPlayerLevel to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSSyncPlayerLevel
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSSyncFightType. */
+    interface ICSSyncFightType {
+
+        /** CSSyncFightType sceneType */
+        sceneType?: (number|null);
+
+        /** CSSyncFightType isTeamUp */
+        isTeamUp?: (number|null);
+    }
+
+    /** Represents a CSSyncFightType. */
+    class CSSyncFightType implements ICSSyncFightType {
+
+        /**
+         * Constructs a new CSSyncFightType.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSSyncFightType);
+
+        /** CSSyncFightType sceneType. */
+        public sceneType: number;
+
+        /** CSSyncFightType isTeamUp. */
+        public isTeamUp: number;
+
+        /**
+         * Creates a new CSSyncFightType instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSSyncFightType instance
+         */
+        public static create(properties?: pb.ICSSyncFightType): pb.CSSyncFightType;
+
+        /**
+         * Encodes the specified CSSyncFightType message. Does not implicitly {@link pb.CSSyncFightType.verify|verify} messages.
+         * @param message CSSyncFightType message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSSyncFightType, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSSyncFightType message, length delimited. Does not implicitly {@link pb.CSSyncFightType.verify|verify} messages.
+         * @param message CSSyncFightType message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSSyncFightType, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSSyncFightType message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSSyncFightType;
+
+        /**
+         * Decodes a CSSyncFightType message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSSyncFightType;
+
+        /**
+         * Verifies a CSSyncFightType message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSSyncFightType message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSSyncFightType
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSSyncFightType;
+
+        /**
+         * Creates a plain object from a CSSyncFightType message. Also converts values to other types if specified.
+         * @param message CSSyncFightType
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSSyncFightType, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSSyncFightType to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSSyncFightType
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a SCSyncFightType. */
+    interface ISCSyncFightType {
+
+        /** SCSyncFightType isok */
+        isok?: (number|null);
+    }
+
+    /** Represents a SCSyncFightType. */
+    class SCSyncFightType implements ISCSyncFightType {
+
+        /**
+         * Constructs a new SCSyncFightType.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ISCSyncFightType);
+
+        /** SCSyncFightType isok. */
+        public isok: number;
+
+        /**
+         * Creates a new SCSyncFightType instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns SCSyncFightType instance
+         */
+        public static create(properties?: pb.ISCSyncFightType): pb.SCSyncFightType;
+
+        /**
+         * Encodes the specified SCSyncFightType message. Does not implicitly {@link pb.SCSyncFightType.verify|verify} messages.
+         * @param message SCSyncFightType message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ISCSyncFightType, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified SCSyncFightType message, length delimited. Does not implicitly {@link pb.SCSyncFightType.verify|verify} messages.
+         * @param message SCSyncFightType message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ISCSyncFightType, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a SCSyncFightType message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns SCSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.SCSyncFightType;
+
+        /**
+         * Decodes a SCSyncFightType message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns SCSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.SCSyncFightType;
+
+        /**
+         * Verifies a SCSyncFightType message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a SCSyncFightType message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns SCSyncFightType
+         */
+        public static fromObject(object: { [k: string]: any }): pb.SCSyncFightType;
+
+        /**
+         * Creates a plain object from a SCSyncFightType message. Also converts values to other types if specified.
+         * @param message SCSyncFightType
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.SCSyncFightType, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this SCSyncFightType to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for SCSyncFightType
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -27474,7 +30428,7 @@ export namespace pb {
     interface ICSBlockPlayer {
 
         /** CSBlockPlayer uid */
-        uid?: (number|null);
+        uid?: (number[]|null);
 
         /** CSBlockPlayer operator */
         operator?: (number|null);
@@ -27490,7 +30444,7 @@ export namespace pb {
         constructor(properties?: pb.ICSBlockPlayer);
 
         /** CSBlockPlayer uid. */
-        public uid: number;
+        public uid: number[];
 
         /** CSBlockPlayer operator. */
         public operator: number;
@@ -28262,7 +31216,7 @@ export namespace pb {
     interface ICSDeleteFriend {
 
         /** CSDeleteFriend fUid */
-        fUid?: (number|null);
+        fUid?: (number[]|null);
     }
 
     /** Represents a CSDeleteFriend. */
@@ -28275,7 +31229,7 @@ export namespace pb {
         constructor(properties?: pb.ICSDeleteFriend);
 
         /** CSDeleteFriend fUid. */
-        public fUid: number;
+        public fUid: number[];
 
         /**
          * Creates a new CSDeleteFriend instance using the specified properties.
@@ -28883,7 +31837,9 @@ export namespace pb {
         RankTypeAbyssChallenge = 2,
         RankTypeTerminalCrisis = 3,
         RankTypeGlobalRescue = 4,
-        RankTypeGuildBoss = 5
+        RankTypeGuildBoss = 5,
+        RankTypeFogMaze = 6,
+        RankTypeBattleField = 7
     }
 
     /** Properties of a CSRankInfo. */
@@ -33988,6 +36944,3430 @@ export namespace pb {
 
         /**
          * Gets the default type url for CSFirstClick
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSSettleRescue. */
+    interface ICSSettleRescue {
+
+        /** CSSettleRescue stageId */
+        stageId?: (number|null);
+
+        /** CSSettleRescue lv */
+        lv?: (number|null);
+
+        /** CSSettleRescue killMonsterNum */
+        killMonsterNum?: (number|null);
+
+        /** CSSettleRescue bossId */
+        bossId?: (number|null);
+
+        /** CSSettleRescue isVictory */
+        isVictory?: (number|null);
+
+        /** CSSettleRescue progress */
+        progress?: (number|null);
+
+        /** CSSettleRescue useTime */
+        useTime?: (number|null);
+
+        /** CSSettleRescue deadSoldiers */
+        deadSoldiers?: (number|null);
+    }
+
+    /** Represents a CSSettleRescue. */
+    class CSSettleRescue implements ICSSettleRescue {
+
+        /**
+         * Constructs a new CSSettleRescue.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSSettleRescue);
+
+        /** CSSettleRescue stageId. */
+        public stageId: number;
+
+        /** CSSettleRescue lv. */
+        public lv: number;
+
+        /** CSSettleRescue killMonsterNum. */
+        public killMonsterNum: number;
+
+        /** CSSettleRescue bossId. */
+        public bossId: number;
+
+        /** CSSettleRescue isVictory. */
+        public isVictory: number;
+
+        /** CSSettleRescue progress. */
+        public progress: number;
+
+        /** CSSettleRescue useTime. */
+        public useTime: number;
+
+        /** CSSettleRescue deadSoldiers. */
+        public deadSoldiers: number;
+
+        /**
+         * Creates a new CSSettleRescue instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSSettleRescue instance
+         */
+        public static create(properties?: pb.ICSSettleRescue): pb.CSSettleRescue;
+
+        /**
+         * Encodes the specified CSSettleRescue message. Does not implicitly {@link pb.CSSettleRescue.verify|verify} messages.
+         * @param message CSSettleRescue message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSSettleRescue, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSSettleRescue message, length delimited. Does not implicitly {@link pb.CSSettleRescue.verify|verify} messages.
+         * @param message CSSettleRescue message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSSettleRescue, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSSettleRescue message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSSettleRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSSettleRescue;
+
+        /**
+         * Decodes a CSSettleRescue message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSSettleRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSSettleRescue;
+
+        /**
+         * Verifies a CSSettleRescue message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSSettleRescue message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSSettleRescue
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSSettleRescue;
+
+        /**
+         * Creates a plain object from a CSSettleRescue message. Also converts values to other types if specified.
+         * @param message CSSettleRescue
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSSettleRescue, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSSettleRescue to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSSettleRescue
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSCollectTicket. */
+    interface ICSCollectTicket {
+
+        /** CSCollectTicket uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSCollectTicket. */
+    class CSCollectTicket implements ICSCollectTicket {
+
+        /**
+         * Constructs a new CSCollectTicket.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSCollectTicket);
+
+        /** CSCollectTicket uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSCollectTicket instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSCollectTicket instance
+         */
+        public static create(properties?: pb.ICSCollectTicket): pb.CSCollectTicket;
+
+        /**
+         * Encodes the specified CSCollectTicket message. Does not implicitly {@link pb.CSCollectTicket.verify|verify} messages.
+         * @param message CSCollectTicket message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSCollectTicket, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSCollectTicket message, length delimited. Does not implicitly {@link pb.CSCollectTicket.verify|verify} messages.
+         * @param message CSCollectTicket message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSCollectTicket, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSCollectTicket message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSCollectTicket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSCollectTicket;
+
+        /**
+         * Decodes a CSCollectTicket message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSCollectTicket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSCollectTicket;
+
+        /**
+         * Verifies a CSCollectTicket message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSCollectTicket message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSCollectTicket
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSCollectTicket;
+
+        /**
+         * Creates a plain object from a CSCollectTicket message. Also converts values to other types if specified.
+         * @param message CSCollectTicket
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSCollectTicket, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSCollectTicket to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSCollectTicket
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSCollectTack. */
+    interface ICSCollectTack {
+
+        /** CSCollectTack taskId */
+        taskId?: (number[]|null);
+    }
+
+    /** Represents a CSCollectTack. */
+    class CSCollectTack implements ICSCollectTack {
+
+        /**
+         * Constructs a new CSCollectTack.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSCollectTack);
+
+        /** CSCollectTack taskId. */
+        public taskId: number[];
+
+        /**
+         * Creates a new CSCollectTack instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSCollectTack instance
+         */
+        public static create(properties?: pb.ICSCollectTack): pb.CSCollectTack;
+
+        /**
+         * Encodes the specified CSCollectTack message. Does not implicitly {@link pb.CSCollectTack.verify|verify} messages.
+         * @param message CSCollectTack message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSCollectTack, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSCollectTack message, length delimited. Does not implicitly {@link pb.CSCollectTack.verify|verify} messages.
+         * @param message CSCollectTack message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSCollectTack, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSCollectTack message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSCollectTack
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSCollectTack;
+
+        /**
+         * Decodes a CSCollectTack message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSCollectTack
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSCollectTack;
+
+        /**
+         * Verifies a CSCollectTack message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSCollectTack message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSCollectTack
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSCollectTack;
+
+        /**
+         * Creates a plain object from a CSCollectTack message. Also converts values to other types if specified.
+         * @param message CSCollectTack
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSCollectTack, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSCollectTack to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSCollectTack
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSCollectPoints. */
+    interface ICSCollectPoints {
+
+        /** CSCollectPoints lv */
+        lv?: (number|null);
+    }
+
+    /** Represents a CSCollectPoints. */
+    class CSCollectPoints implements ICSCollectPoints {
+
+        /**
+         * Constructs a new CSCollectPoints.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSCollectPoints);
+
+        /** CSCollectPoints lv. */
+        public lv: number;
+
+        /**
+         * Creates a new CSCollectPoints instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSCollectPoints instance
+         */
+        public static create(properties?: pb.ICSCollectPoints): pb.CSCollectPoints;
+
+        /**
+         * Encodes the specified CSCollectPoints message. Does not implicitly {@link pb.CSCollectPoints.verify|verify} messages.
+         * @param message CSCollectPoints message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSCollectPoints, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSCollectPoints message, length delimited. Does not implicitly {@link pb.CSCollectPoints.verify|verify} messages.
+         * @param message CSCollectPoints message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSCollectPoints, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSCollectPoints message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSCollectPoints
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSCollectPoints;
+
+        /**
+         * Decodes a CSCollectPoints message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSCollectPoints
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSCollectPoints;
+
+        /**
+         * Verifies a CSCollectPoints message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSCollectPoints message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSCollectPoints
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSCollectPoints;
+
+        /**
+         * Creates a plain object from a CSCollectPoints message. Also converts values to other types if specified.
+         * @param message CSCollectPoints
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSCollectPoints, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSCollectPoints to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSCollectPoints
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSCheckRescue. */
+    interface ICSCheckRescue {
+
+        /** CSCheckRescue stageId */
+        stageId?: (number|null);
+
+        /** CSCheckRescue teamId */
+        teamId?: (number|null);
+    }
+
+    /** Represents a CSCheckRescue. */
+    class CSCheckRescue implements ICSCheckRescue {
+
+        /**
+         * Constructs a new CSCheckRescue.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSCheckRescue);
+
+        /** CSCheckRescue stageId. */
+        public stageId: number;
+
+        /** CSCheckRescue teamId. */
+        public teamId: number;
+
+        /**
+         * Creates a new CSCheckRescue instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSCheckRescue instance
+         */
+        public static create(properties?: pb.ICSCheckRescue): pb.CSCheckRescue;
+
+        /**
+         * Encodes the specified CSCheckRescue message. Does not implicitly {@link pb.CSCheckRescue.verify|verify} messages.
+         * @param message CSCheckRescue message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSCheckRescue, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSCheckRescue message, length delimited. Does not implicitly {@link pb.CSCheckRescue.verify|verify} messages.
+         * @param message CSCheckRescue message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSCheckRescue, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSCheckRescue message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSCheckRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSCheckRescue;
+
+        /**
+         * Decodes a CSCheckRescue message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSCheckRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSCheckRescue;
+
+        /**
+         * Verifies a CSCheckRescue message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSCheckRescue message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSCheckRescue
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSCheckRescue;
+
+        /**
+         * Creates a plain object from a CSCheckRescue message. Also converts values to other types if specified.
+         * @param message CSCheckRescue
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSCheckRescue, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSCheckRescue to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSCheckRescue
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSCrisisSettle. */
+    interface ICSCrisisSettle {
+
+        /** CSCrisisSettle op */
+        op?: (number|null);
+
+        /** CSCrisisSettle harm */
+        harm?: (number|Long|null);
+    }
+
+    /** Represents a CSCrisisSettle. */
+    class CSCrisisSettle implements ICSCrisisSettle {
+
+        /**
+         * Constructs a new CSCrisisSettle.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSCrisisSettle);
+
+        /** CSCrisisSettle op. */
+        public op: number;
+
+        /** CSCrisisSettle harm. */
+        public harm: (number|Long);
+
+        /**
+         * Creates a new CSCrisisSettle instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSCrisisSettle instance
+         */
+        public static create(properties?: pb.ICSCrisisSettle): pb.CSCrisisSettle;
+
+        /**
+         * Encodes the specified CSCrisisSettle message. Does not implicitly {@link pb.CSCrisisSettle.verify|verify} messages.
+         * @param message CSCrisisSettle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSCrisisSettle, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSCrisisSettle message, length delimited. Does not implicitly {@link pb.CSCrisisSettle.verify|verify} messages.
+         * @param message CSCrisisSettle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSCrisisSettle, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSCrisisSettle message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSCrisisSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSCrisisSettle;
+
+        /**
+         * Decodes a CSCrisisSettle message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSCrisisSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSCrisisSettle;
+
+        /**
+         * Verifies a CSCrisisSettle message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSCrisisSettle message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSCrisisSettle
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSCrisisSettle;
+
+        /**
+         * Creates a plain object from a CSCrisisSettle message. Also converts values to other types if specified.
+         * @param message CSCrisisSettle
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSCrisisSettle, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSCrisisSettle to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSCrisisSettle
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSCrisisBuyTimes. */
+    interface ICSCrisisBuyTimes {
+
+        /** CSCrisisBuyTimes uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSCrisisBuyTimes. */
+    class CSCrisisBuyTimes implements ICSCrisisBuyTimes {
+
+        /**
+         * Constructs a new CSCrisisBuyTimes.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSCrisisBuyTimes);
+
+        /** CSCrisisBuyTimes uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSCrisisBuyTimes instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSCrisisBuyTimes instance
+         */
+        public static create(properties?: pb.ICSCrisisBuyTimes): pb.CSCrisisBuyTimes;
+
+        /**
+         * Encodes the specified CSCrisisBuyTimes message. Does not implicitly {@link pb.CSCrisisBuyTimes.verify|verify} messages.
+         * @param message CSCrisisBuyTimes message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSCrisisBuyTimes, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSCrisisBuyTimes message, length delimited. Does not implicitly {@link pb.CSCrisisBuyTimes.verify|verify} messages.
+         * @param message CSCrisisBuyTimes message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSCrisisBuyTimes, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSCrisisBuyTimes message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSCrisisBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSCrisisBuyTimes;
+
+        /**
+         * Decodes a CSCrisisBuyTimes message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSCrisisBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSCrisisBuyTimes;
+
+        /**
+         * Verifies a CSCrisisBuyTimes message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSCrisisBuyTimes message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSCrisisBuyTimes
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSCrisisBuyTimes;
+
+        /**
+         * Creates a plain object from a CSCrisisBuyTimes message. Also converts values to other types if specified.
+         * @param message CSCrisisBuyTimes
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSCrisisBuyTimes, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSCrisisBuyTimes to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSCrisisBuyTimes
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSFogMazeSelectPresent. */
+    interface ICSFogMazeSelectPresent {
+
+        /** CSFogMazeSelectPresent id */
+        id?: (number|null);
+
+        /** CSFogMazeSelectPresent optionId */
+        optionId?: (number|null);
+    }
+
+    /** Represents a CSFogMazeSelectPresent. */
+    class CSFogMazeSelectPresent implements ICSFogMazeSelectPresent {
+
+        /**
+         * Constructs a new CSFogMazeSelectPresent.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSFogMazeSelectPresent);
+
+        /** CSFogMazeSelectPresent id. */
+        public id: number;
+
+        /** CSFogMazeSelectPresent optionId. */
+        public optionId: number;
+
+        /**
+         * Creates a new CSFogMazeSelectPresent instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSFogMazeSelectPresent instance
+         */
+        public static create(properties?: pb.ICSFogMazeSelectPresent): pb.CSFogMazeSelectPresent;
+
+        /**
+         * Encodes the specified CSFogMazeSelectPresent message. Does not implicitly {@link pb.CSFogMazeSelectPresent.verify|verify} messages.
+         * @param message CSFogMazeSelectPresent message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSFogMazeSelectPresent, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSFogMazeSelectPresent message, length delimited. Does not implicitly {@link pb.CSFogMazeSelectPresent.verify|verify} messages.
+         * @param message CSFogMazeSelectPresent message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSFogMazeSelectPresent, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSFogMazeSelectPresent message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSFogMazeSelectPresent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSFogMazeSelectPresent;
+
+        /**
+         * Decodes a CSFogMazeSelectPresent message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSFogMazeSelectPresent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSFogMazeSelectPresent;
+
+        /**
+         * Verifies a CSFogMazeSelectPresent message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSFogMazeSelectPresent message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSFogMazeSelectPresent
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSFogMazeSelectPresent;
+
+        /**
+         * Creates a plain object from a CSFogMazeSelectPresent message. Also converts values to other types if specified.
+         * @param message CSFogMazeSelectPresent
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSFogMazeSelectPresent, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSFogMazeSelectPresent to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSFogMazeSelectPresent
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSFogMazeExecuteMonster. */
+    interface ICSFogMazeExecuteMonster {
+
+        /** CSFogMazeExecuteMonster killList */
+        killList?: (number[]|null);
+
+        /** CSFogMazeExecuteMonster currentHp */
+        currentHp?: (number|null);
+
+        /** CSFogMazeExecuteMonster maxHp */
+        maxHp?: (number|null);
+
+        /** CSFogMazeExecuteMonster defenseCount */
+        defenseCount?: (number|null);
+    }
+
+    /** Represents a CSFogMazeExecuteMonster. */
+    class CSFogMazeExecuteMonster implements ICSFogMazeExecuteMonster {
+
+        /**
+         * Constructs a new CSFogMazeExecuteMonster.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSFogMazeExecuteMonster);
+
+        /** CSFogMazeExecuteMonster killList. */
+        public killList: number[];
+
+        /** CSFogMazeExecuteMonster currentHp. */
+        public currentHp: number;
+
+        /** CSFogMazeExecuteMonster maxHp. */
+        public maxHp: number;
+
+        /** CSFogMazeExecuteMonster defenseCount. */
+        public defenseCount: number;
+
+        /**
+         * Creates a new CSFogMazeExecuteMonster instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSFogMazeExecuteMonster instance
+         */
+        public static create(properties?: pb.ICSFogMazeExecuteMonster): pb.CSFogMazeExecuteMonster;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteMonster message. Does not implicitly {@link pb.CSFogMazeExecuteMonster.verify|verify} messages.
+         * @param message CSFogMazeExecuteMonster message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSFogMazeExecuteMonster, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteMonster message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteMonster.verify|verify} messages.
+         * @param message CSFogMazeExecuteMonster message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSFogMazeExecuteMonster, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSFogMazeExecuteMonster message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSFogMazeExecuteMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSFogMazeExecuteMonster;
+
+        /**
+         * Decodes a CSFogMazeExecuteMonster message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSFogMazeExecuteMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSFogMazeExecuteMonster;
+
+        /**
+         * Verifies a CSFogMazeExecuteMonster message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSFogMazeExecuteMonster message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSFogMazeExecuteMonster
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSFogMazeExecuteMonster;
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteMonster message. Also converts values to other types if specified.
+         * @param message CSFogMazeExecuteMonster
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSFogMazeExecuteMonster, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSFogMazeExecuteMonster to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteMonster
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSFogMazeExecuteEvent. */
+    interface ICSFogMazeExecuteEvent {
+
+        /** CSFogMazeExecuteEvent optionId */
+        optionId?: (number|null);
+
+        /** CSFogMazeExecuteEvent itemId */
+        itemId?: (number|null);
+    }
+
+    /** Represents a CSFogMazeExecuteEvent. */
+    class CSFogMazeExecuteEvent implements ICSFogMazeExecuteEvent {
+
+        /**
+         * Constructs a new CSFogMazeExecuteEvent.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSFogMazeExecuteEvent);
+
+        /** CSFogMazeExecuteEvent optionId. */
+        public optionId: number;
+
+        /** CSFogMazeExecuteEvent itemId. */
+        public itemId: number;
+
+        /**
+         * Creates a new CSFogMazeExecuteEvent instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSFogMazeExecuteEvent instance
+         */
+        public static create(properties?: pb.ICSFogMazeExecuteEvent): pb.CSFogMazeExecuteEvent;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteEvent message. Does not implicitly {@link pb.CSFogMazeExecuteEvent.verify|verify} messages.
+         * @param message CSFogMazeExecuteEvent message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSFogMazeExecuteEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteEvent message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteEvent.verify|verify} messages.
+         * @param message CSFogMazeExecuteEvent message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSFogMazeExecuteEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSFogMazeExecuteEvent message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSFogMazeExecuteEvent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSFogMazeExecuteEvent;
+
+        /**
+         * Decodes a CSFogMazeExecuteEvent message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSFogMazeExecuteEvent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSFogMazeExecuteEvent;
+
+        /**
+         * Verifies a CSFogMazeExecuteEvent message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSFogMazeExecuteEvent message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSFogMazeExecuteEvent
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSFogMazeExecuteEvent;
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteEvent message. Also converts values to other types if specified.
+         * @param message CSFogMazeExecuteEvent
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSFogMazeExecuteEvent, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSFogMazeExecuteEvent to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteEvent
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSFogMazeExecuteBuyShop. */
+    interface ICSFogMazeExecuteBuyShop {
+
+        /** CSFogMazeExecuteBuyShop shopId */
+        shopId?: (number|null);
+    }
+
+    /** Represents a CSFogMazeExecuteBuyShop. */
+    class CSFogMazeExecuteBuyShop implements ICSFogMazeExecuteBuyShop {
+
+        /**
+         * Constructs a new CSFogMazeExecuteBuyShop.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSFogMazeExecuteBuyShop);
+
+        /** CSFogMazeExecuteBuyShop shopId. */
+        public shopId: number;
+
+        /**
+         * Creates a new CSFogMazeExecuteBuyShop instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSFogMazeExecuteBuyShop instance
+         */
+        public static create(properties?: pb.ICSFogMazeExecuteBuyShop): pb.CSFogMazeExecuteBuyShop;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteBuyShop message. Does not implicitly {@link pb.CSFogMazeExecuteBuyShop.verify|verify} messages.
+         * @param message CSFogMazeExecuteBuyShop message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSFogMazeExecuteBuyShop, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteBuyShop message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteBuyShop.verify|verify} messages.
+         * @param message CSFogMazeExecuteBuyShop message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSFogMazeExecuteBuyShop, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSFogMazeExecuteBuyShop message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSFogMazeExecuteBuyShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSFogMazeExecuteBuyShop;
+
+        /**
+         * Decodes a CSFogMazeExecuteBuyShop message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSFogMazeExecuteBuyShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSFogMazeExecuteBuyShop;
+
+        /**
+         * Verifies a CSFogMazeExecuteBuyShop message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSFogMazeExecuteBuyShop message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSFogMazeExecuteBuyShop
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSFogMazeExecuteBuyShop;
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteBuyShop message. Also converts values to other types if specified.
+         * @param message CSFogMazeExecuteBuyShop
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSFogMazeExecuteBuyShop, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSFogMazeExecuteBuyShop to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteBuyShop
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSFogMazeExecuteResetShop. */
+    interface ICSFogMazeExecuteResetShop {
+
+        /** CSFogMazeExecuteResetShop uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSFogMazeExecuteResetShop. */
+    class CSFogMazeExecuteResetShop implements ICSFogMazeExecuteResetShop {
+
+        /**
+         * Constructs a new CSFogMazeExecuteResetShop.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSFogMazeExecuteResetShop);
+
+        /** CSFogMazeExecuteResetShop uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSFogMazeExecuteResetShop instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSFogMazeExecuteResetShop instance
+         */
+        public static create(properties?: pb.ICSFogMazeExecuteResetShop): pb.CSFogMazeExecuteResetShop;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteResetShop message. Does not implicitly {@link pb.CSFogMazeExecuteResetShop.verify|verify} messages.
+         * @param message CSFogMazeExecuteResetShop message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSFogMazeExecuteResetShop, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSFogMazeExecuteResetShop message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteResetShop.verify|verify} messages.
+         * @param message CSFogMazeExecuteResetShop message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSFogMazeExecuteResetShop, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSFogMazeExecuteResetShop message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSFogMazeExecuteResetShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSFogMazeExecuteResetShop;
+
+        /**
+         * Decodes a CSFogMazeExecuteResetShop message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSFogMazeExecuteResetShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSFogMazeExecuteResetShop;
+
+        /**
+         * Verifies a CSFogMazeExecuteResetShop message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSFogMazeExecuteResetShop message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSFogMazeExecuteResetShop
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSFogMazeExecuteResetShop;
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteResetShop message. Also converts values to other types if specified.
+         * @param message CSFogMazeExecuteResetShop
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSFogMazeExecuteResetShop, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSFogMazeExecuteResetShop to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteResetShop
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSNextFogMazeFloor. */
+    interface ICSNextFogMazeFloor {
+
+        /** CSNextFogMazeFloor floor */
+        floor?: (number|null);
+    }
+
+    /** Represents a CSNextFogMazeFloor. */
+    class CSNextFogMazeFloor implements ICSNextFogMazeFloor {
+
+        /**
+         * Constructs a new CSNextFogMazeFloor.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSNextFogMazeFloor);
+
+        /** CSNextFogMazeFloor floor. */
+        public floor: number;
+
+        /**
+         * Creates a new CSNextFogMazeFloor instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSNextFogMazeFloor instance
+         */
+        public static create(properties?: pb.ICSNextFogMazeFloor): pb.CSNextFogMazeFloor;
+
+        /**
+         * Encodes the specified CSNextFogMazeFloor message. Does not implicitly {@link pb.CSNextFogMazeFloor.verify|verify} messages.
+         * @param message CSNextFogMazeFloor message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSNextFogMazeFloor, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSNextFogMazeFloor message, length delimited. Does not implicitly {@link pb.CSNextFogMazeFloor.verify|verify} messages.
+         * @param message CSNextFogMazeFloor message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSNextFogMazeFloor, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSNextFogMazeFloor message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSNextFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSNextFogMazeFloor;
+
+        /**
+         * Decodes a CSNextFogMazeFloor message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSNextFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSNextFogMazeFloor;
+
+        /**
+         * Verifies a CSNextFogMazeFloor message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSNextFogMazeFloor message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSNextFogMazeFloor
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSNextFogMazeFloor;
+
+        /**
+         * Creates a plain object from a CSNextFogMazeFloor message. Also converts values to other types if specified.
+         * @param message CSNextFogMazeFloor
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSNextFogMazeFloor, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSNextFogMazeFloor to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSNextFogMazeFloor
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSResetFogMazeFloor. */
+    interface ICSResetFogMazeFloor {
+
+        /** CSResetFogMazeFloor uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSResetFogMazeFloor. */
+    class CSResetFogMazeFloor implements ICSResetFogMazeFloor {
+
+        /**
+         * Constructs a new CSResetFogMazeFloor.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSResetFogMazeFloor);
+
+        /** CSResetFogMazeFloor uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSResetFogMazeFloor instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSResetFogMazeFloor instance
+         */
+        public static create(properties?: pb.ICSResetFogMazeFloor): pb.CSResetFogMazeFloor;
+
+        /**
+         * Encodes the specified CSResetFogMazeFloor message. Does not implicitly {@link pb.CSResetFogMazeFloor.verify|verify} messages.
+         * @param message CSResetFogMazeFloor message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSResetFogMazeFloor, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSResetFogMazeFloor message, length delimited. Does not implicitly {@link pb.CSResetFogMazeFloor.verify|verify} messages.
+         * @param message CSResetFogMazeFloor message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSResetFogMazeFloor, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSResetFogMazeFloor message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSResetFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSResetFogMazeFloor;
+
+        /**
+         * Decodes a CSResetFogMazeFloor message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSResetFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSResetFogMazeFloor;
+
+        /**
+         * Verifies a CSResetFogMazeFloor message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSResetFogMazeFloor message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSResetFogMazeFloor
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSResetFogMazeFloor;
+
+        /**
+         * Creates a plain object from a CSResetFogMazeFloor message. Also converts values to other types if specified.
+         * @param message CSResetFogMazeFloor
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSResetFogMazeFloor, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSResetFogMazeFloor to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSResetFogMazeFloor
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSGetFogMazeClaimed. */
+    interface ICSGetFogMazeClaimed {
+
+        /** CSGetFogMazeClaimed uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSGetFogMazeClaimed. */
+    class CSGetFogMazeClaimed implements ICSGetFogMazeClaimed {
+
+        /**
+         * Constructs a new CSGetFogMazeClaimed.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSGetFogMazeClaimed);
+
+        /** CSGetFogMazeClaimed uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSGetFogMazeClaimed instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSGetFogMazeClaimed instance
+         */
+        public static create(properties?: pb.ICSGetFogMazeClaimed): pb.CSGetFogMazeClaimed;
+
+        /**
+         * Encodes the specified CSGetFogMazeClaimed message. Does not implicitly {@link pb.CSGetFogMazeClaimed.verify|verify} messages.
+         * @param message CSGetFogMazeClaimed message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSGetFogMazeClaimed, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSGetFogMazeClaimed message, length delimited. Does not implicitly {@link pb.CSGetFogMazeClaimed.verify|verify} messages.
+         * @param message CSGetFogMazeClaimed message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSGetFogMazeClaimed, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSGetFogMazeClaimed message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSGetFogMazeClaimed
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSGetFogMazeClaimed;
+
+        /**
+         * Decodes a CSGetFogMazeClaimed message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSGetFogMazeClaimed
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSGetFogMazeClaimed;
+
+        /**
+         * Verifies a CSGetFogMazeClaimed message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSGetFogMazeClaimed message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSGetFogMazeClaimed
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSGetFogMazeClaimed;
+
+        /**
+         * Creates a plain object from a CSGetFogMazeClaimed message. Also converts values to other types if specified.
+         * @param message CSGetFogMazeClaimed
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSGetFogMazeClaimed, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSGetFogMazeClaimed to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSGetFogMazeClaimed
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFBuyTimes. */
+    interface ICSBFBuyTimes {
+
+        /** CSBFBuyTimes uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSBFBuyTimes. */
+    class CSBFBuyTimes implements ICSBFBuyTimes {
+
+        /**
+         * Constructs a new CSBFBuyTimes.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFBuyTimes);
+
+        /** CSBFBuyTimes uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSBFBuyTimes instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFBuyTimes instance
+         */
+        public static create(properties?: pb.ICSBFBuyTimes): pb.CSBFBuyTimes;
+
+        /**
+         * Encodes the specified CSBFBuyTimes message. Does not implicitly {@link pb.CSBFBuyTimes.verify|verify} messages.
+         * @param message CSBFBuyTimes message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFBuyTimes, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFBuyTimes message, length delimited. Does not implicitly {@link pb.CSBFBuyTimes.verify|verify} messages.
+         * @param message CSBFBuyTimes message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFBuyTimes, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFBuyTimes message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFBuyTimes;
+
+        /**
+         * Decodes a CSBFBuyTimes message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFBuyTimes;
+
+        /**
+         * Verifies a CSBFBuyTimes message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFBuyTimes message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFBuyTimes
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFBuyTimes;
+
+        /**
+         * Creates a plain object from a CSBFBuyTimes message. Also converts values to other types if specified.
+         * @param message CSBFBuyTimes
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFBuyTimes, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFBuyTimes to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFBuyTimes
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFGetProfit. */
+    interface ICSBFGetProfit {
+
+        /** CSBFGetProfit uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSBFGetProfit. */
+    class CSBFGetProfit implements ICSBFGetProfit {
+
+        /**
+         * Constructs a new CSBFGetProfit.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFGetProfit);
+
+        /** CSBFGetProfit uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSBFGetProfit instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFGetProfit instance
+         */
+        public static create(properties?: pb.ICSBFGetProfit): pb.CSBFGetProfit;
+
+        /**
+         * Encodes the specified CSBFGetProfit message. Does not implicitly {@link pb.CSBFGetProfit.verify|verify} messages.
+         * @param message CSBFGetProfit message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFGetProfit, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFGetProfit message, length delimited. Does not implicitly {@link pb.CSBFGetProfit.verify|verify} messages.
+         * @param message CSBFGetProfit message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFGetProfit, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFGetProfit message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFGetProfit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFGetProfit;
+
+        /**
+         * Decodes a CSBFGetProfit message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFGetProfit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFGetProfit;
+
+        /**
+         * Verifies a CSBFGetProfit message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFGetProfit message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFGetProfit
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFGetProfit;
+
+        /**
+         * Creates a plain object from a CSBFGetProfit message. Also converts values to other types if specified.
+         * @param message CSBFGetProfit
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFGetProfit, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFGetProfit to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFGetProfit
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFModifyLineup. */
+    interface ICSBFModifyLineup {
+
+        /** CSBFModifyLineup id */
+        id?: (number[]|null);
+    }
+
+    /** Represents a CSBFModifyLineup. */
+    class CSBFModifyLineup implements ICSBFModifyLineup {
+
+        /**
+         * Constructs a new CSBFModifyLineup.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFModifyLineup);
+
+        /** CSBFModifyLineup id. */
+        public id: number[];
+
+        /**
+         * Creates a new CSBFModifyLineup instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFModifyLineup instance
+         */
+        public static create(properties?: pb.ICSBFModifyLineup): pb.CSBFModifyLineup;
+
+        /**
+         * Encodes the specified CSBFModifyLineup message. Does not implicitly {@link pb.CSBFModifyLineup.verify|verify} messages.
+         * @param message CSBFModifyLineup message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFModifyLineup, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFModifyLineup message, length delimited. Does not implicitly {@link pb.CSBFModifyLineup.verify|verify} messages.
+         * @param message CSBFModifyLineup message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFModifyLineup, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFModifyLineup message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFModifyLineup
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFModifyLineup;
+
+        /**
+         * Decodes a CSBFModifyLineup message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFModifyLineup
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFModifyLineup;
+
+        /**
+         * Verifies a CSBFModifyLineup message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFModifyLineup message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFModifyLineup
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFModifyLineup;
+
+        /**
+         * Creates a plain object from a CSBFModifyLineup message. Also converts values to other types if specified.
+         * @param message CSBFModifyLineup
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFModifyLineup, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFModifyLineup to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFModifyLineup
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFUnlockMonster. */
+    interface ICSBFUnlockMonster {
+
+        /** CSBFUnlockMonster id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSBFUnlockMonster. */
+    class CSBFUnlockMonster implements ICSBFUnlockMonster {
+
+        /**
+         * Constructs a new CSBFUnlockMonster.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFUnlockMonster);
+
+        /** CSBFUnlockMonster id. */
+        public id: number;
+
+        /**
+         * Creates a new CSBFUnlockMonster instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFUnlockMonster instance
+         */
+        public static create(properties?: pb.ICSBFUnlockMonster): pb.CSBFUnlockMonster;
+
+        /**
+         * Encodes the specified CSBFUnlockMonster message. Does not implicitly {@link pb.CSBFUnlockMonster.verify|verify} messages.
+         * @param message CSBFUnlockMonster message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFUnlockMonster, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFUnlockMonster message, length delimited. Does not implicitly {@link pb.CSBFUnlockMonster.verify|verify} messages.
+         * @param message CSBFUnlockMonster message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFUnlockMonster, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFUnlockMonster message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFUnlockMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFUnlockMonster;
+
+        /**
+         * Decodes a CSBFUnlockMonster message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFUnlockMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFUnlockMonster;
+
+        /**
+         * Verifies a CSBFUnlockMonster message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFUnlockMonster message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFUnlockMonster
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFUnlockMonster;
+
+        /**
+         * Creates a plain object from a CSBFUnlockMonster message. Also converts values to other types if specified.
+         * @param message CSBFUnlockMonster
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFUnlockMonster, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFUnlockMonster to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFUnlockMonster
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFRefresh. */
+    interface ICSBFRefresh {
+
+        /** CSBFRefresh uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSBFRefresh. */
+    class CSBFRefresh implements ICSBFRefresh {
+
+        /**
+         * Constructs a new CSBFRefresh.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFRefresh);
+
+        /** CSBFRefresh uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSBFRefresh instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFRefresh instance
+         */
+        public static create(properties?: pb.ICSBFRefresh): pb.CSBFRefresh;
+
+        /**
+         * Encodes the specified CSBFRefresh message. Does not implicitly {@link pb.CSBFRefresh.verify|verify} messages.
+         * @param message CSBFRefresh message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFRefresh, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFRefresh message, length delimited. Does not implicitly {@link pb.CSBFRefresh.verify|verify} messages.
+         * @param message CSBFRefresh message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFRefresh, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFRefresh message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFRefresh
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFRefresh;
+
+        /**
+         * Decodes a CSBFRefresh message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFRefresh
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFRefresh;
+
+        /**
+         * Verifies a CSBFRefresh message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFRefresh message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFRefresh
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFRefresh;
+
+        /**
+         * Creates a plain object from a CSBFRefresh message. Also converts values to other types if specified.
+         * @param message CSBFRefresh
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFRefresh, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFRefresh to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFRefresh
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFGetBattle. */
+    interface ICSBFGetBattle {
+
+        /** CSBFGetBattle rankId */
+        rankId?: (number|null);
+    }
+
+    /** Represents a CSBFGetBattle. */
+    class CSBFGetBattle implements ICSBFGetBattle {
+
+        /**
+         * Constructs a new CSBFGetBattle.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFGetBattle);
+
+        /** CSBFGetBattle rankId. */
+        public rankId: number;
+
+        /**
+         * Creates a new CSBFGetBattle instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFGetBattle instance
+         */
+        public static create(properties?: pb.ICSBFGetBattle): pb.CSBFGetBattle;
+
+        /**
+         * Encodes the specified CSBFGetBattle message. Does not implicitly {@link pb.CSBFGetBattle.verify|verify} messages.
+         * @param message CSBFGetBattle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFGetBattle, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFGetBattle message, length delimited. Does not implicitly {@link pb.CSBFGetBattle.verify|verify} messages.
+         * @param message CSBFGetBattle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFGetBattle, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFGetBattle message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFGetBattle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFGetBattle;
+
+        /**
+         * Decodes a CSBFGetBattle message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFGetBattle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFGetBattle;
+
+        /**
+         * Verifies a CSBFGetBattle message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFGetBattle message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFGetBattle
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFGetBattle;
+
+        /**
+         * Creates a plain object from a CSBFGetBattle message. Also converts values to other types if specified.
+         * @param message CSBFGetBattle
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFGetBattle, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFGetBattle to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFGetBattle
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFChallenge. */
+    interface ICSBFChallenge {
+
+        /** CSBFChallenge rankId */
+        rankId?: (number|null);
+
+        /** CSBFChallenge result */
+        result?: (number|null);
+    }
+
+    /** Represents a CSBFChallenge. */
+    class CSBFChallenge implements ICSBFChallenge {
+
+        /**
+         * Constructs a new CSBFChallenge.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFChallenge);
+
+        /** CSBFChallenge rankId. */
+        public rankId: number;
+
+        /** CSBFChallenge result. */
+        public result: number;
+
+        /**
+         * Creates a new CSBFChallenge instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFChallenge instance
+         */
+        public static create(properties?: pb.ICSBFChallenge): pb.CSBFChallenge;
+
+        /**
+         * Encodes the specified CSBFChallenge message. Does not implicitly {@link pb.CSBFChallenge.verify|verify} messages.
+         * @param message CSBFChallenge message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFChallenge, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFChallenge message, length delimited. Does not implicitly {@link pb.CSBFChallenge.verify|verify} messages.
+         * @param message CSBFChallenge message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFChallenge, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFChallenge message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFChallenge
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFChallenge;
+
+        /**
+         * Decodes a CSBFChallenge message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFChallenge
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFChallenge;
+
+        /**
+         * Verifies a CSBFChallenge message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFChallenge message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFChallenge
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFChallenge;
+
+        /**
+         * Creates a plain object from a CSBFChallenge message. Also converts values to other types if specified.
+         * @param message CSBFChallenge
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFChallenge, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFChallenge to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFChallenge
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSBFRetrieveRecord. */
+    interface ICSBFRetrieveRecord {
+
+        /** CSBFRetrieveRecord uid */
+        uid?: (number|null);
+    }
+
+    /** Represents a CSBFRetrieveRecord. */
+    class CSBFRetrieveRecord implements ICSBFRetrieveRecord {
+
+        /**
+         * Constructs a new CSBFRetrieveRecord.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSBFRetrieveRecord);
+
+        /** CSBFRetrieveRecord uid. */
+        public uid: number;
+
+        /**
+         * Creates a new CSBFRetrieveRecord instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSBFRetrieveRecord instance
+         */
+        public static create(properties?: pb.ICSBFRetrieveRecord): pb.CSBFRetrieveRecord;
+
+        /**
+         * Encodes the specified CSBFRetrieveRecord message. Does not implicitly {@link pb.CSBFRetrieveRecord.verify|verify} messages.
+         * @param message CSBFRetrieveRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSBFRetrieveRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSBFRetrieveRecord message, length delimited. Does not implicitly {@link pb.CSBFRetrieveRecord.verify|verify} messages.
+         * @param message CSBFRetrieveRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSBFRetrieveRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSBFRetrieveRecord message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSBFRetrieveRecord;
+
+        /**
+         * Decodes a CSBFRetrieveRecord message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSBFRetrieveRecord;
+
+        /**
+         * Verifies a CSBFRetrieveRecord message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSBFRetrieveRecord message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSBFRetrieveRecord
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSBFRetrieveRecord;
+
+        /**
+         * Creates a plain object from a CSBFRetrieveRecord message. Also converts values to other types if specified.
+         * @param message CSBFRetrieveRecord
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSBFRetrieveRecord, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSBFRetrieveRecord to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSBFRetrieveRecord
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a SCBFRetrieveRecord. */
+    interface ISCBFRetrieveRecord {
+
+        /** SCBFRetrieveRecord recordMap */
+        recordMap?: ({ [k: string]: pb.IBFRecordInfo }|null);
+    }
+
+    /** Represents a SCBFRetrieveRecord. */
+    class SCBFRetrieveRecord implements ISCBFRetrieveRecord {
+
+        /**
+         * Constructs a new SCBFRetrieveRecord.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ISCBFRetrieveRecord);
+
+        /** SCBFRetrieveRecord recordMap. */
+        public recordMap: { [k: string]: pb.IBFRecordInfo };
+
+        /**
+         * Creates a new SCBFRetrieveRecord instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns SCBFRetrieveRecord instance
+         */
+        public static create(properties?: pb.ISCBFRetrieveRecord): pb.SCBFRetrieveRecord;
+
+        /**
+         * Encodes the specified SCBFRetrieveRecord message. Does not implicitly {@link pb.SCBFRetrieveRecord.verify|verify} messages.
+         * @param message SCBFRetrieveRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ISCBFRetrieveRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified SCBFRetrieveRecord message, length delimited. Does not implicitly {@link pb.SCBFRetrieveRecord.verify|verify} messages.
+         * @param message SCBFRetrieveRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ISCBFRetrieveRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a SCBFRetrieveRecord message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns SCBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.SCBFRetrieveRecord;
+
+        /**
+         * Decodes a SCBFRetrieveRecord message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns SCBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.SCBFRetrieveRecord;
+
+        /**
+         * Verifies a SCBFRetrieveRecord message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a SCBFRetrieveRecord message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns SCBFRetrieveRecord
+         */
+        public static fromObject(object: { [k: string]: any }): pb.SCBFRetrieveRecord;
+
+        /**
+         * Creates a plain object from a SCBFRetrieveRecord message. Also converts values to other types if specified.
+         * @param message SCBFRetrieveRecord
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.SCBFRetrieveRecord, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this SCBFRetrieveRecord to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for SCBFRetrieveRecord
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSActivateCoreSkin. */
+    interface ICSActivateCoreSkin {
+
+        /** CSActivateCoreSkin id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSActivateCoreSkin. */
+    class CSActivateCoreSkin implements ICSActivateCoreSkin {
+
+        /**
+         * Constructs a new CSActivateCoreSkin.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSActivateCoreSkin);
+
+        /** CSActivateCoreSkin id. */
+        public id: number;
+
+        /**
+         * Creates a new CSActivateCoreSkin instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSActivateCoreSkin instance
+         */
+        public static create(properties?: pb.ICSActivateCoreSkin): pb.CSActivateCoreSkin;
+
+        /**
+         * Encodes the specified CSActivateCoreSkin message. Does not implicitly {@link pb.CSActivateCoreSkin.verify|verify} messages.
+         * @param message CSActivateCoreSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSActivateCoreSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSActivateCoreSkin message, length delimited. Does not implicitly {@link pb.CSActivateCoreSkin.verify|verify} messages.
+         * @param message CSActivateCoreSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSActivateCoreSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSActivateCoreSkin message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSActivateCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSActivateCoreSkin;
+
+        /**
+         * Decodes a CSActivateCoreSkin message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSActivateCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSActivateCoreSkin;
+
+        /**
+         * Verifies a CSActivateCoreSkin message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSActivateCoreSkin message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSActivateCoreSkin
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSActivateCoreSkin;
+
+        /**
+         * Creates a plain object from a CSActivateCoreSkin message. Also converts values to other types if specified.
+         * @param message CSActivateCoreSkin
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSActivateCoreSkin, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSActivateCoreSkin to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSActivateCoreSkin
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSUpgradeFightCore. */
+    interface ICSUpgradeFightCore {
+
+        /** CSUpgradeFightCore id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSUpgradeFightCore. */
+    class CSUpgradeFightCore implements ICSUpgradeFightCore {
+
+        /**
+         * Constructs a new CSUpgradeFightCore.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSUpgradeFightCore);
+
+        /** CSUpgradeFightCore id. */
+        public id: number;
+
+        /**
+         * Creates a new CSUpgradeFightCore instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSUpgradeFightCore instance
+         */
+        public static create(properties?: pb.ICSUpgradeFightCore): pb.CSUpgradeFightCore;
+
+        /**
+         * Encodes the specified CSUpgradeFightCore message. Does not implicitly {@link pb.CSUpgradeFightCore.verify|verify} messages.
+         * @param message CSUpgradeFightCore message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSUpgradeFightCore, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSUpgradeFightCore message, length delimited. Does not implicitly {@link pb.CSUpgradeFightCore.verify|verify} messages.
+         * @param message CSUpgradeFightCore message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSUpgradeFightCore, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSUpgradeFightCore message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSUpgradeFightCore
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSUpgradeFightCore;
+
+        /**
+         * Decodes a CSUpgradeFightCore message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSUpgradeFightCore
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSUpgradeFightCore;
+
+        /**
+         * Verifies a CSUpgradeFightCore message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSUpgradeFightCore message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSUpgradeFightCore
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSUpgradeFightCore;
+
+        /**
+         * Creates a plain object from a CSUpgradeFightCore message. Also converts values to other types if specified.
+         * @param message CSUpgradeFightCore
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSUpgradeFightCore, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSUpgradeFightCore to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSUpgradeFightCore
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSUpgradeFightCoreSkin. */
+    interface ICSUpgradeFightCoreSkin {
+
+        /** CSUpgradeFightCoreSkin id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSUpgradeFightCoreSkin. */
+    class CSUpgradeFightCoreSkin implements ICSUpgradeFightCoreSkin {
+
+        /**
+         * Constructs a new CSUpgradeFightCoreSkin.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSUpgradeFightCoreSkin);
+
+        /** CSUpgradeFightCoreSkin id. */
+        public id: number;
+
+        /**
+         * Creates a new CSUpgradeFightCoreSkin instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSUpgradeFightCoreSkin instance
+         */
+        public static create(properties?: pb.ICSUpgradeFightCoreSkin): pb.CSUpgradeFightCoreSkin;
+
+        /**
+         * Encodes the specified CSUpgradeFightCoreSkin message. Does not implicitly {@link pb.CSUpgradeFightCoreSkin.verify|verify} messages.
+         * @param message CSUpgradeFightCoreSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSUpgradeFightCoreSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSUpgradeFightCoreSkin message, length delimited. Does not implicitly {@link pb.CSUpgradeFightCoreSkin.verify|verify} messages.
+         * @param message CSUpgradeFightCoreSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSUpgradeFightCoreSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSUpgradeFightCoreSkin message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSUpgradeFightCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSUpgradeFightCoreSkin;
+
+        /**
+         * Decodes a CSUpgradeFightCoreSkin message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSUpgradeFightCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSUpgradeFightCoreSkin;
+
+        /**
+         * Verifies a CSUpgradeFightCoreSkin message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSUpgradeFightCoreSkin message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSUpgradeFightCoreSkin
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSUpgradeFightCoreSkin;
+
+        /**
+         * Creates a plain object from a CSUpgradeFightCoreSkin message. Also converts values to other types if specified.
+         * @param message CSUpgradeFightCoreSkin
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSUpgradeFightCoreSkin, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSUpgradeFightCoreSkin to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSUpgradeFightCoreSkin
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSActivateCoreSkll. */
+    interface ICSActivateCoreSkll {
+
+        /** CSActivateCoreSkll id */
+        id?: (number|null);
+
+        /** CSActivateCoreSkll op1 */
+        op1?: (number|Long|null);
+
+        /** CSActivateCoreSkll op2 */
+        op2?: (number|Long|null);
+    }
+
+    /** Represents a CSActivateCoreSkll. */
+    class CSActivateCoreSkll implements ICSActivateCoreSkll {
+
+        /**
+         * Constructs a new CSActivateCoreSkll.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSActivateCoreSkll);
+
+        /** CSActivateCoreSkll id. */
+        public id: number;
+
+        /** CSActivateCoreSkll op1. */
+        public op1: (number|Long);
+
+        /** CSActivateCoreSkll op2. */
+        public op2: (number|Long);
+
+        /**
+         * Creates a new CSActivateCoreSkll instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSActivateCoreSkll instance
+         */
+        public static create(properties?: pb.ICSActivateCoreSkll): pb.CSActivateCoreSkll;
+
+        /**
+         * Encodes the specified CSActivateCoreSkll message. Does not implicitly {@link pb.CSActivateCoreSkll.verify|verify} messages.
+         * @param message CSActivateCoreSkll message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSActivateCoreSkll, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSActivateCoreSkll message, length delimited. Does not implicitly {@link pb.CSActivateCoreSkll.verify|verify} messages.
+         * @param message CSActivateCoreSkll message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSActivateCoreSkll, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSActivateCoreSkll message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSActivateCoreSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSActivateCoreSkll;
+
+        /**
+         * Decodes a CSActivateCoreSkll message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSActivateCoreSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSActivateCoreSkll;
+
+        /**
+         * Verifies a CSActivateCoreSkll message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSActivateCoreSkll message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSActivateCoreSkll
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSActivateCoreSkll;
+
+        /**
+         * Creates a plain object from a CSActivateCoreSkll message. Also converts values to other types if specified.
+         * @param message CSActivateCoreSkll
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSActivateCoreSkll, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSActivateCoreSkll to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSActivateCoreSkll
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSActivateUltra. */
+    interface ICSActivateUltra {
+
+        /** CSActivateUltra id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSActivateUltra. */
+    class CSActivateUltra implements ICSActivateUltra {
+
+        /**
+         * Constructs a new CSActivateUltra.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSActivateUltra);
+
+        /** CSActivateUltra id. */
+        public id: number;
+
+        /**
+         * Creates a new CSActivateUltra instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSActivateUltra instance
+         */
+        public static create(properties?: pb.ICSActivateUltra): pb.CSActivateUltra;
+
+        /**
+         * Encodes the specified CSActivateUltra message. Does not implicitly {@link pb.CSActivateUltra.verify|verify} messages.
+         * @param message CSActivateUltra message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSActivateUltra, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSActivateUltra message, length delimited. Does not implicitly {@link pb.CSActivateUltra.verify|verify} messages.
+         * @param message CSActivateUltra message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSActivateUltra, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSActivateUltra message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSActivateUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSActivateUltra;
+
+        /**
+         * Decodes a CSActivateUltra message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSActivateUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSActivateUltra;
+
+        /**
+         * Verifies a CSActivateUltra message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSActivateUltra message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSActivateUltra
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSActivateUltra;
+
+        /**
+         * Creates a plain object from a CSActivateUltra message. Also converts values to other types if specified.
+         * @param message CSActivateUltra
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSActivateUltra, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSActivateUltra to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSActivateUltra
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSUpgradeUltra. */
+    interface ICSUpgradeUltra {
+
+        /** CSUpgradeUltra id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSUpgradeUltra. */
+    class CSUpgradeUltra implements ICSUpgradeUltra {
+
+        /**
+         * Constructs a new CSUpgradeUltra.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSUpgradeUltra);
+
+        /** CSUpgradeUltra id. */
+        public id: number;
+
+        /**
+         * Creates a new CSUpgradeUltra instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSUpgradeUltra instance
+         */
+        public static create(properties?: pb.ICSUpgradeUltra): pb.CSUpgradeUltra;
+
+        /**
+         * Encodes the specified CSUpgradeUltra message. Does not implicitly {@link pb.CSUpgradeUltra.verify|verify} messages.
+         * @param message CSUpgradeUltra message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSUpgradeUltra, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSUpgradeUltra message, length delimited. Does not implicitly {@link pb.CSUpgradeUltra.verify|verify} messages.
+         * @param message CSUpgradeUltra message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSUpgradeUltra, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSUpgradeUltra message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSUpgradeUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSUpgradeUltra;
+
+        /**
+         * Decodes a CSUpgradeUltra message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSUpgradeUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSUpgradeUltra;
+
+        /**
+         * Verifies a CSUpgradeUltra message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSUpgradeUltra message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSUpgradeUltra
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSUpgradeUltra;
+
+        /**
+         * Creates a plain object from a CSUpgradeUltra message. Also converts values to other types if specified.
+         * @param message CSUpgradeUltra
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSUpgradeUltra, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSUpgradeUltra to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSUpgradeUltra
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSSwitchUltra. */
+    interface ICSSwitchUltra {
+
+        /** CSSwitchUltra op1 */
+        op1?: (number|null);
+
+        /** CSSwitchUltra op2 */
+        op2?: (number|null);
+
+        /** CSSwitchUltra id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSSwitchUltra. */
+    class CSSwitchUltra implements ICSSwitchUltra {
+
+        /**
+         * Constructs a new CSSwitchUltra.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSSwitchUltra);
+
+        /** CSSwitchUltra op1. */
+        public op1: number;
+
+        /** CSSwitchUltra op2. */
+        public op2: number;
+
+        /** CSSwitchUltra id. */
+        public id: number;
+
+        /**
+         * Creates a new CSSwitchUltra instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSSwitchUltra instance
+         */
+        public static create(properties?: pb.ICSSwitchUltra): pb.CSSwitchUltra;
+
+        /**
+         * Encodes the specified CSSwitchUltra message. Does not implicitly {@link pb.CSSwitchUltra.verify|verify} messages.
+         * @param message CSSwitchUltra message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSSwitchUltra, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSSwitchUltra message, length delimited. Does not implicitly {@link pb.CSSwitchUltra.verify|verify} messages.
+         * @param message CSSwitchUltra message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSSwitchUltra, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSSwitchUltra message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSSwitchUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSSwitchUltra;
+
+        /**
+         * Decodes a CSSwitchUltra message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSSwitchUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSSwitchUltra;
+
+        /**
+         * Verifies a CSSwitchUltra message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSSwitchUltra message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSSwitchUltra
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSSwitchUltra;
+
+        /**
+         * Creates a plain object from a CSSwitchUltra message. Also converts values to other types if specified.
+         * @param message CSSwitchUltra
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSSwitchUltra, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSSwitchUltra to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSSwitchUltra
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSActivateActorSkin. */
+    interface ICSActivateActorSkin {
+
+        /** CSActivateActorSkin id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSActivateActorSkin. */
+    class CSActivateActorSkin implements ICSActivateActorSkin {
+
+        /**
+         * Constructs a new CSActivateActorSkin.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSActivateActorSkin);
+
+        /** CSActivateActorSkin id. */
+        public id: number;
+
+        /**
+         * Creates a new CSActivateActorSkin instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSActivateActorSkin instance
+         */
+        public static create(properties?: pb.ICSActivateActorSkin): pb.CSActivateActorSkin;
+
+        /**
+         * Encodes the specified CSActivateActorSkin message. Does not implicitly {@link pb.CSActivateActorSkin.verify|verify} messages.
+         * @param message CSActivateActorSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSActivateActorSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSActivateActorSkin message, length delimited. Does not implicitly {@link pb.CSActivateActorSkin.verify|verify} messages.
+         * @param message CSActivateActorSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSActivateActorSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSActivateActorSkin message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSActivateActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSActivateActorSkin;
+
+        /**
+         * Decodes a CSActivateActorSkin message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSActivateActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSActivateActorSkin;
+
+        /**
+         * Verifies a CSActivateActorSkin message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSActivateActorSkin message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSActivateActorSkin
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSActivateActorSkin;
+
+        /**
+         * Creates a plain object from a CSActivateActorSkin message. Also converts values to other types if specified.
+         * @param message CSActivateActorSkin
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSActivateActorSkin, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSActivateActorSkin to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSActivateActorSkin
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSUpgradeActorSkin. */
+    interface ICSUpgradeActorSkin {
+
+        /** CSUpgradeActorSkin id */
+        id?: (number|null);
+    }
+
+    /** Represents a CSUpgradeActorSkin. */
+    class CSUpgradeActorSkin implements ICSUpgradeActorSkin {
+
+        /**
+         * Constructs a new CSUpgradeActorSkin.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSUpgradeActorSkin);
+
+        /** CSUpgradeActorSkin id. */
+        public id: number;
+
+        /**
+         * Creates a new CSUpgradeActorSkin instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSUpgradeActorSkin instance
+         */
+        public static create(properties?: pb.ICSUpgradeActorSkin): pb.CSUpgradeActorSkin;
+
+        /**
+         * Encodes the specified CSUpgradeActorSkin message. Does not implicitly {@link pb.CSUpgradeActorSkin.verify|verify} messages.
+         * @param message CSUpgradeActorSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSUpgradeActorSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSUpgradeActorSkin message, length delimited. Does not implicitly {@link pb.CSUpgradeActorSkin.verify|verify} messages.
+         * @param message CSUpgradeActorSkin message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSUpgradeActorSkin, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSUpgradeActorSkin message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSUpgradeActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSUpgradeActorSkin;
+
+        /**
+         * Decodes a CSUpgradeActorSkin message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSUpgradeActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSUpgradeActorSkin;
+
+        /**
+         * Verifies a CSUpgradeActorSkin message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSUpgradeActorSkin message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSUpgradeActorSkin
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSUpgradeActorSkin;
+
+        /**
+         * Creates a plain object from a CSUpgradeActorSkin message. Also converts values to other types if specified.
+         * @param message CSUpgradeActorSkin
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSUpgradeActorSkin, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSUpgradeActorSkin to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSUpgradeActorSkin
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CSActivateActorSkll. */
+    interface ICSActivateActorSkll {
+
+        /** CSActivateActorSkll id */
+        id?: (number|null);
+
+        /** CSActivateActorSkll op1 */
+        op1?: (number|Long|null);
+
+        /** CSActivateActorSkll op2 */
+        op2?: (number|Long|null);
+    }
+
+    /** Represents a CSActivateActorSkll. */
+    class CSActivateActorSkll implements ICSActivateActorSkll {
+
+        /**
+         * Constructs a new CSActivateActorSkll.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: pb.ICSActivateActorSkll);
+
+        /** CSActivateActorSkll id. */
+        public id: number;
+
+        /** CSActivateActorSkll op1. */
+        public op1: (number|Long);
+
+        /** CSActivateActorSkll op2. */
+        public op2: (number|Long);
+
+        /**
+         * Creates a new CSActivateActorSkll instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CSActivateActorSkll instance
+         */
+        public static create(properties?: pb.ICSActivateActorSkll): pb.CSActivateActorSkll;
+
+        /**
+         * Encodes the specified CSActivateActorSkll message. Does not implicitly {@link pb.CSActivateActorSkll.verify|verify} messages.
+         * @param message CSActivateActorSkll message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: pb.ICSActivateActorSkll, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CSActivateActorSkll message, length delimited. Does not implicitly {@link pb.CSActivateActorSkll.verify|verify} messages.
+         * @param message CSActivateActorSkll message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: pb.ICSActivateActorSkll, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CSActivateActorSkll message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CSActivateActorSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): pb.CSActivateActorSkll;
+
+        /**
+         * Decodes a CSActivateActorSkll message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CSActivateActorSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): pb.CSActivateActorSkll;
+
+        /**
+         * Verifies a CSActivateActorSkll message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CSActivateActorSkll message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CSActivateActorSkll
+         */
+        public static fromObject(object: { [k: string]: any }): pb.CSActivateActorSkll;
+
+        /**
+         * Creates a plain object from a CSActivateActorSkll message. Also converts values to other types if specified.
+         * @param message CSActivateActorSkll
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: pb.CSActivateActorSkll, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CSActivateActorSkll to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CSActivateActorSkll
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */

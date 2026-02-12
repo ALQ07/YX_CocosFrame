@@ -26,7 +26,7 @@ export class UIPlayerFuctionUnlock extends Component {
     private onClose: () => void;
     protected onLoad(): void {
         this.primePos = this.icon.getPosition();
-        this.onClose = this.node.getComponent(UIComponent).arg.onClose;
+        // this.onClose = this.node.getComponent(UIComponent).arg.onClose;
         this.functionRow = this.node.getComponent(UIComponent).arg.functionRow;
     }
     start() {
@@ -76,7 +76,7 @@ export class UIPlayerFuctionUnlock extends Component {
         if (this.begin >= this.functionRow.length) {
             //没有后续功能了
             GM.UIMgr.Close(this.node);
-            this.onClose();
+            // this.onClose();
             return;
         }
         this.icon.setPosition(this.primePos);

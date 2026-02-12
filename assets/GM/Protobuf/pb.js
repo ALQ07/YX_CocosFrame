@@ -118,6 +118,11 @@ $root.pb = (function() {
          * @property {pb.It_SevenDaysSystem|null} [sevenDaysSystem] t_Player sevenDaysSystem
          * @property {Object.<string,pb.It_int32List>|null} [upBag] t_Player upBag
          * @property {pb.It_AbyssChallenge|null} [abyss] t_Player abyss
+         * @property {pb.It_GlobalRescueSystem|null} [rescueSystem] t_Player rescueSystem
+         * @property {pb.It_TerminalCrisisSystem|null} [terminalCrisisSystem] t_Player terminalCrisisSystem
+         * @property {pb.It_FogMazeSystem|null} [fogMazeSystem] t_Player fogMazeSystem
+         * @property {pb.It_BattleFieldSystem|null} [battleFieldSystem] t_Player battleFieldSystem
+         * @property {pb.It_UltraWeapon|null} [ultraWeapon] t_Player ultraWeapon
          */
 
         /**
@@ -503,6 +508,46 @@ $root.pb = (function() {
         t_Player.prototype.abyss = null;
 
         /**
+         * t_Player rescueSystem.
+         * @member {pb.It_GlobalRescueSystem|null|undefined} rescueSystem
+         * @memberof pb.t_Player
+         * @instance
+         */
+        t_Player.prototype.rescueSystem = null;
+
+        /**
+         * t_Player terminalCrisisSystem.
+         * @member {pb.It_TerminalCrisisSystem|null|undefined} terminalCrisisSystem
+         * @memberof pb.t_Player
+         * @instance
+         */
+        t_Player.prototype.terminalCrisisSystem = null;
+
+        /**
+         * t_Player fogMazeSystem.
+         * @member {pb.It_FogMazeSystem|null|undefined} fogMazeSystem
+         * @memberof pb.t_Player
+         * @instance
+         */
+        t_Player.prototype.fogMazeSystem = null;
+
+        /**
+         * t_Player battleFieldSystem.
+         * @member {pb.It_BattleFieldSystem|null|undefined} battleFieldSystem
+         * @memberof pb.t_Player
+         * @instance
+         */
+        t_Player.prototype.battleFieldSystem = null;
+
+        /**
+         * t_Player ultraWeapon.
+         * @member {pb.It_UltraWeapon|null|undefined} ultraWeapon
+         * @memberof pb.t_Player
+         * @instance
+         */
+        t_Player.prototype.ultraWeapon = null;
+
+        /**
          * Creates a new t_Player instance using the specified properties.
          * @function create
          * @memberof pb.t_Player
@@ -651,6 +696,16 @@ $root.pb = (function() {
                 }
             if (message.abyss != null && Object.hasOwnProperty.call(message, "abyss"))
                 $root.pb.t_AbyssChallenge.encode(message.abyss, writer.uint32(/* id 44, wireType 2 =*/354).fork()).ldelim();
+            if (message.rescueSystem != null && Object.hasOwnProperty.call(message, "rescueSystem"))
+                $root.pb.t_GlobalRescueSystem.encode(message.rescueSystem, writer.uint32(/* id 45, wireType 2 =*/362).fork()).ldelim();
+            if (message.terminalCrisisSystem != null && Object.hasOwnProperty.call(message, "terminalCrisisSystem"))
+                $root.pb.t_TerminalCrisisSystem.encode(message.terminalCrisisSystem, writer.uint32(/* id 46, wireType 2 =*/370).fork()).ldelim();
+            if (message.fogMazeSystem != null && Object.hasOwnProperty.call(message, "fogMazeSystem"))
+                $root.pb.t_FogMazeSystem.encode(message.fogMazeSystem, writer.uint32(/* id 47, wireType 2 =*/378).fork()).ldelim();
+            if (message.battleFieldSystem != null && Object.hasOwnProperty.call(message, "battleFieldSystem"))
+                $root.pb.t_BattleFieldSystem.encode(message.battleFieldSystem, writer.uint32(/* id 48, wireType 2 =*/386).fork()).ldelim();
+            if (message.ultraWeapon != null && Object.hasOwnProperty.call(message, "ultraWeapon"))
+                $root.pb.t_UltraWeapon.encode(message.ultraWeapon, writer.uint32(/* id 49, wireType 2 =*/394).fork()).ldelim();
             return writer;
         };
 
@@ -1146,6 +1201,26 @@ $root.pb = (function() {
                         message.abyss = $root.pb.t_AbyssChallenge.decode(reader, reader.uint32());
                         break;
                     }
+                case 45: {
+                        message.rescueSystem = $root.pb.t_GlobalRescueSystem.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 46: {
+                        message.terminalCrisisSystem = $root.pb.t_TerminalCrisisSystem.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 47: {
+                        message.fogMazeSystem = $root.pb.t_FogMazeSystem.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 48: {
+                        message.battleFieldSystem = $root.pb.t_BattleFieldSystem.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 49: {
+                        message.ultraWeapon = $root.pb.t_UltraWeapon.decode(reader, reader.uint32());
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -1524,6 +1599,31 @@ $root.pb = (function() {
                 if (error)
                     return "abyss." + error;
             }
+            if (message.rescueSystem != null && message.hasOwnProperty("rescueSystem")) {
+                var error = $root.pb.t_GlobalRescueSystem.verify(message.rescueSystem);
+                if (error)
+                    return "rescueSystem." + error;
+            }
+            if (message.terminalCrisisSystem != null && message.hasOwnProperty("terminalCrisisSystem")) {
+                var error = $root.pb.t_TerminalCrisisSystem.verify(message.terminalCrisisSystem);
+                if (error)
+                    return "terminalCrisisSystem." + error;
+            }
+            if (message.fogMazeSystem != null && message.hasOwnProperty("fogMazeSystem")) {
+                var error = $root.pb.t_FogMazeSystem.verify(message.fogMazeSystem);
+                if (error)
+                    return "fogMazeSystem." + error;
+            }
+            if (message.battleFieldSystem != null && message.hasOwnProperty("battleFieldSystem")) {
+                var error = $root.pb.t_BattleFieldSystem.verify(message.battleFieldSystem);
+                if (error)
+                    return "battleFieldSystem." + error;
+            }
+            if (message.ultraWeapon != null && message.hasOwnProperty("ultraWeapon")) {
+                var error = $root.pb.t_UltraWeapon.verify(message.ultraWeapon);
+                if (error)
+                    return "ultraWeapon." + error;
+            }
             return null;
         };
 
@@ -1822,6 +1922,31 @@ $root.pb = (function() {
                     throw TypeError(".pb.t_Player.abyss: object expected");
                 message.abyss = $root.pb.t_AbyssChallenge.fromObject(object.abyss);
             }
+            if (object.rescueSystem != null) {
+                if (typeof object.rescueSystem !== "object")
+                    throw TypeError(".pb.t_Player.rescueSystem: object expected");
+                message.rescueSystem = $root.pb.t_GlobalRescueSystem.fromObject(object.rescueSystem);
+            }
+            if (object.terminalCrisisSystem != null) {
+                if (typeof object.terminalCrisisSystem !== "object")
+                    throw TypeError(".pb.t_Player.terminalCrisisSystem: object expected");
+                message.terminalCrisisSystem = $root.pb.t_TerminalCrisisSystem.fromObject(object.terminalCrisisSystem);
+            }
+            if (object.fogMazeSystem != null) {
+                if (typeof object.fogMazeSystem !== "object")
+                    throw TypeError(".pb.t_Player.fogMazeSystem: object expected");
+                message.fogMazeSystem = $root.pb.t_FogMazeSystem.fromObject(object.fogMazeSystem);
+            }
+            if (object.battleFieldSystem != null) {
+                if (typeof object.battleFieldSystem !== "object")
+                    throw TypeError(".pb.t_Player.battleFieldSystem: object expected");
+                message.battleFieldSystem = $root.pb.t_BattleFieldSystem.fromObject(object.battleFieldSystem);
+            }
+            if (object.ultraWeapon != null) {
+                if (typeof object.ultraWeapon !== "object")
+                    throw TypeError(".pb.t_Player.ultraWeapon: object expected");
+                message.ultraWeapon = $root.pb.t_UltraWeapon.fromObject(object.ultraWeapon);
+            }
             return message;
         };
 
@@ -1885,6 +2010,11 @@ $root.pb = (function() {
                 object.chapterRewardSystem = null;
                 object.sevenDaysSystem = null;
                 object.abyss = null;
+                object.rescueSystem = null;
+                object.terminalCrisisSystem = null;
+                object.fogMazeSystem = null;
+                object.battleFieldSystem = null;
+                object.ultraWeapon = null;
             }
             if (message.serverInfo != null && message.hasOwnProperty("serverInfo"))
                 object.serverInfo = $root.pb.t_ServerInfo.toObject(message.serverInfo, options);
@@ -2020,6 +2150,16 @@ $root.pb = (function() {
             }
             if (message.abyss != null && message.hasOwnProperty("abyss"))
                 object.abyss = $root.pb.t_AbyssChallenge.toObject(message.abyss, options);
+            if (message.rescueSystem != null && message.hasOwnProperty("rescueSystem"))
+                object.rescueSystem = $root.pb.t_GlobalRescueSystem.toObject(message.rescueSystem, options);
+            if (message.terminalCrisisSystem != null && message.hasOwnProperty("terminalCrisisSystem"))
+                object.terminalCrisisSystem = $root.pb.t_TerminalCrisisSystem.toObject(message.terminalCrisisSystem, options);
+            if (message.fogMazeSystem != null && message.hasOwnProperty("fogMazeSystem"))
+                object.fogMazeSystem = $root.pb.t_FogMazeSystem.toObject(message.fogMazeSystem, options);
+            if (message.battleFieldSystem != null && message.hasOwnProperty("battleFieldSystem"))
+                object.battleFieldSystem = $root.pb.t_BattleFieldSystem.toObject(message.battleFieldSystem, options);
+            if (message.ultraWeapon != null && message.hasOwnProperty("ultraWeapon"))
+                object.ultraWeapon = $root.pb.t_UltraWeapon.toObject(message.ultraWeapon, options);
             return object;
         };
 
@@ -2050,6 +2190,798 @@ $root.pb = (function() {
         };
 
         return t_Player;
+    })();
+
+    pb.t_UltraWeapon = (function() {
+
+        /**
+         * Properties of a t_UltraWeapon.
+         * @memberof pb
+         * @interface It_UltraWeapon
+         * @property {Object.<string,pb.It_ultraInfo>|null} [ultraInfo] t_UltraWeapon ultraInfo
+         * @property {Object.<string,number>|null} [option] t_UltraWeapon option
+         */
+
+        /**
+         * Constructs a new t_UltraWeapon.
+         * @memberof pb
+         * @classdesc Represents a t_UltraWeapon.
+         * @implements It_UltraWeapon
+         * @constructor
+         * @param {pb.It_UltraWeapon=} [properties] Properties to set
+         */
+        function t_UltraWeapon(properties) {
+            this.ultraInfo = {};
+            this.option = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_UltraWeapon ultraInfo.
+         * @member {Object.<string,pb.It_ultraInfo>} ultraInfo
+         * @memberof pb.t_UltraWeapon
+         * @instance
+         */
+        t_UltraWeapon.prototype.ultraInfo = $util.emptyObject;
+
+        /**
+         * t_UltraWeapon option.
+         * @member {Object.<string,number>} option
+         * @memberof pb.t_UltraWeapon
+         * @instance
+         */
+        t_UltraWeapon.prototype.option = $util.emptyObject;
+
+        /**
+         * Creates a new t_UltraWeapon instance using the specified properties.
+         * @function create
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {pb.It_UltraWeapon=} [properties] Properties to set
+         * @returns {pb.t_UltraWeapon} t_UltraWeapon instance
+         */
+        t_UltraWeapon.create = function create(properties) {
+            return new t_UltraWeapon(properties);
+        };
+
+        /**
+         * Encodes the specified t_UltraWeapon message. Does not implicitly {@link pb.t_UltraWeapon.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {pb.It_UltraWeapon} message t_UltraWeapon message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_UltraWeapon.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.ultraInfo != null && Object.hasOwnProperty.call(message, "ultraInfo"))
+                for (var keys = Object.keys(message.ultraInfo), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 1, wireType 2 =*/10).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]);
+                    $root.pb.t_ultraInfo.encode(message.ultraInfo[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                }
+            if (message.option != null && Object.hasOwnProperty.call(message, "option"))
+                for (var keys = Object.keys(message.option), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.option[keys[i]]).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_UltraWeapon message, length delimited. Does not implicitly {@link pb.t_UltraWeapon.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {pb.It_UltraWeapon} message t_UltraWeapon message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_UltraWeapon.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_UltraWeapon message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_UltraWeapon} t_UltraWeapon
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_UltraWeapon.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_UltraWeapon(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        if (message.ultraInfo === $util.emptyObject)
+                            message.ultraInfo = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = $root.pb.t_ultraInfo.decode(reader, reader.uint32());
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.ultraInfo[key] = value;
+                        break;
+                    }
+                case 2: {
+                        if (message.option === $util.emptyObject)
+                            message.option = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int32();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.option[key] = value;
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_UltraWeapon message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_UltraWeapon} t_UltraWeapon
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_UltraWeapon.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_UltraWeapon message.
+         * @function verify
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_UltraWeapon.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.ultraInfo != null && message.hasOwnProperty("ultraInfo")) {
+                if (!$util.isObject(message.ultraInfo))
+                    return "ultraInfo: object expected";
+                var key = Object.keys(message.ultraInfo);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "ultraInfo: integer key{k:int32} expected";
+                    {
+                        var error = $root.pb.t_ultraInfo.verify(message.ultraInfo[key[i]]);
+                        if (error)
+                            return "ultraInfo." + error;
+                    }
+                }
+            }
+            if (message.option != null && message.hasOwnProperty("option")) {
+                if (!$util.isObject(message.option))
+                    return "option: object expected";
+                var key = Object.keys(message.option);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "option: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.option[key[i]]))
+                        return "option: integer{k:int32} expected";
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a t_UltraWeapon message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_UltraWeapon} t_UltraWeapon
+         */
+        t_UltraWeapon.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_UltraWeapon)
+                return object;
+            var message = new $root.pb.t_UltraWeapon();
+            if (object.ultraInfo) {
+                if (typeof object.ultraInfo !== "object")
+                    throw TypeError(".pb.t_UltraWeapon.ultraInfo: object expected");
+                message.ultraInfo = {};
+                for (var keys = Object.keys(object.ultraInfo), i = 0; i < keys.length; ++i) {
+                    if (typeof object.ultraInfo[keys[i]] !== "object")
+                        throw TypeError(".pb.t_UltraWeapon.ultraInfo: object expected");
+                    message.ultraInfo[keys[i]] = $root.pb.t_ultraInfo.fromObject(object.ultraInfo[keys[i]]);
+                }
+            }
+            if (object.option) {
+                if (typeof object.option !== "object")
+                    throw TypeError(".pb.t_UltraWeapon.option: object expected");
+                message.option = {};
+                for (var keys = Object.keys(object.option), i = 0; i < keys.length; ++i)
+                    message.option[keys[i]] = object.option[keys[i]] | 0;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_UltraWeapon message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {pb.t_UltraWeapon} message t_UltraWeapon
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_UltraWeapon.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults) {
+                object.ultraInfo = {};
+                object.option = {};
+            }
+            var keys2;
+            if (message.ultraInfo && (keys2 = Object.keys(message.ultraInfo)).length) {
+                object.ultraInfo = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.ultraInfo[keys2[j]] = $root.pb.t_ultraInfo.toObject(message.ultraInfo[keys2[j]], options);
+            }
+            if (message.option && (keys2 = Object.keys(message.option)).length) {
+                object.option = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.option[keys2[j]] = message.option[keys2[j]];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this t_UltraWeapon to JSON.
+         * @function toJSON
+         * @memberof pb.t_UltraWeapon
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_UltraWeapon.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_UltraWeapon
+         * @function getTypeUrl
+         * @memberof pb.t_UltraWeapon
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_UltraWeapon.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_UltraWeapon";
+        };
+
+        return t_UltraWeapon;
+    })();
+
+    pb.t_ultraInfo = (function() {
+
+        /**
+         * Properties of a t_ultraInfo.
+         * @memberof pb
+         * @interface It_ultraInfo
+         * @property {number|null} [lv] t_ultraInfo lv
+         * @property {number|null} [star] t_ultraInfo star
+         * @property {number|null} [activate] t_ultraInfo activate
+         */
+
+        /**
+         * Constructs a new t_ultraInfo.
+         * @memberof pb
+         * @classdesc Represents a t_ultraInfo.
+         * @implements It_ultraInfo
+         * @constructor
+         * @param {pb.It_ultraInfo=} [properties] Properties to set
+         */
+        function t_ultraInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_ultraInfo lv.
+         * @member {number} lv
+         * @memberof pb.t_ultraInfo
+         * @instance
+         */
+        t_ultraInfo.prototype.lv = 0;
+
+        /**
+         * t_ultraInfo star.
+         * @member {number} star
+         * @memberof pb.t_ultraInfo
+         * @instance
+         */
+        t_ultraInfo.prototype.star = 0;
+
+        /**
+         * t_ultraInfo activate.
+         * @member {number} activate
+         * @memberof pb.t_ultraInfo
+         * @instance
+         */
+        t_ultraInfo.prototype.activate = 0;
+
+        /**
+         * Creates a new t_ultraInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {pb.It_ultraInfo=} [properties] Properties to set
+         * @returns {pb.t_ultraInfo} t_ultraInfo instance
+         */
+        t_ultraInfo.create = function create(properties) {
+            return new t_ultraInfo(properties);
+        };
+
+        /**
+         * Encodes the specified t_ultraInfo message. Does not implicitly {@link pb.t_ultraInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {pb.It_ultraInfo} message t_ultraInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_ultraInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.lv != null && Object.hasOwnProperty.call(message, "lv"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.lv);
+            if (message.star != null && Object.hasOwnProperty.call(message, "star"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.star);
+            if (message.activate != null && Object.hasOwnProperty.call(message, "activate"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.activate);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_ultraInfo message, length delimited. Does not implicitly {@link pb.t_ultraInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {pb.It_ultraInfo} message t_ultraInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_ultraInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_ultraInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_ultraInfo} t_ultraInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_ultraInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_ultraInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.lv = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.star = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.activate = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_ultraInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_ultraInfo} t_ultraInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_ultraInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_ultraInfo message.
+         * @function verify
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_ultraInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                if (!$util.isInteger(message.lv))
+                    return "lv: integer expected";
+            if (message.star != null && message.hasOwnProperty("star"))
+                if (!$util.isInteger(message.star))
+                    return "star: integer expected";
+            if (message.activate != null && message.hasOwnProperty("activate"))
+                if (!$util.isInteger(message.activate))
+                    return "activate: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_ultraInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_ultraInfo} t_ultraInfo
+         */
+        t_ultraInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_ultraInfo)
+                return object;
+            var message = new $root.pb.t_ultraInfo();
+            if (object.lv != null)
+                message.lv = object.lv | 0;
+            if (object.star != null)
+                message.star = object.star | 0;
+            if (object.activate != null)
+                message.activate = object.activate | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_ultraInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {pb.t_ultraInfo} message t_ultraInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_ultraInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.lv = 0;
+                object.star = 0;
+                object.activate = 0;
+            }
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                object.lv = message.lv;
+            if (message.star != null && message.hasOwnProperty("star"))
+                object.star = message.star;
+            if (message.activate != null && message.hasOwnProperty("activate"))
+                object.activate = message.activate;
+            return object;
+        };
+
+        /**
+         * Converts this t_ultraInfo to JSON.
+         * @function toJSON
+         * @memberof pb.t_ultraInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_ultraInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_ultraInfo
+         * @function getTypeUrl
+         * @memberof pb.t_ultraInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_ultraInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_ultraInfo";
+        };
+
+        return t_ultraInfo;
+    })();
+
+    pb.LocalServerPlayerBaseInfo = (function() {
+
+        /**
+         * Properties of a LocalServerPlayerBaseInfo.
+         * @memberof pb
+         * @interface ILocalServerPlayerBaseInfo
+         * @property {number|null} [errCode] LocalServerPlayerBaseInfo errCode
+         * @property {pb.It_PlayerInfo|null} [playerInfo] LocalServerPlayerBaseInfo playerInfo
+         */
+
+        /**
+         * Constructs a new LocalServerPlayerBaseInfo.
+         * @memberof pb
+         * @classdesc Represents a LocalServerPlayerBaseInfo.
+         * @implements ILocalServerPlayerBaseInfo
+         * @constructor
+         * @param {pb.ILocalServerPlayerBaseInfo=} [properties] Properties to set
+         */
+        function LocalServerPlayerBaseInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * LocalServerPlayerBaseInfo errCode.
+         * @member {number} errCode
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @instance
+         */
+        LocalServerPlayerBaseInfo.prototype.errCode = 0;
+
+        /**
+         * LocalServerPlayerBaseInfo playerInfo.
+         * @member {pb.It_PlayerInfo|null|undefined} playerInfo
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @instance
+         */
+        LocalServerPlayerBaseInfo.prototype.playerInfo = null;
+
+        /**
+         * Creates a new LocalServerPlayerBaseInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {pb.ILocalServerPlayerBaseInfo=} [properties] Properties to set
+         * @returns {pb.LocalServerPlayerBaseInfo} LocalServerPlayerBaseInfo instance
+         */
+        LocalServerPlayerBaseInfo.create = function create(properties) {
+            return new LocalServerPlayerBaseInfo(properties);
+        };
+
+        /**
+         * Encodes the specified LocalServerPlayerBaseInfo message. Does not implicitly {@link pb.LocalServerPlayerBaseInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {pb.ILocalServerPlayerBaseInfo} message LocalServerPlayerBaseInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        LocalServerPlayerBaseInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.errCode != null && Object.hasOwnProperty.call(message, "errCode"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.errCode);
+            if (message.playerInfo != null && Object.hasOwnProperty.call(message, "playerInfo"))
+                $root.pb.t_PlayerInfo.encode(message.playerInfo, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified LocalServerPlayerBaseInfo message, length delimited. Does not implicitly {@link pb.LocalServerPlayerBaseInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {pb.ILocalServerPlayerBaseInfo} message LocalServerPlayerBaseInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        LocalServerPlayerBaseInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a LocalServerPlayerBaseInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.LocalServerPlayerBaseInfo} LocalServerPlayerBaseInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        LocalServerPlayerBaseInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.LocalServerPlayerBaseInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.errCode = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.playerInfo = $root.pb.t_PlayerInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a LocalServerPlayerBaseInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.LocalServerPlayerBaseInfo} LocalServerPlayerBaseInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        LocalServerPlayerBaseInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a LocalServerPlayerBaseInfo message.
+         * @function verify
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        LocalServerPlayerBaseInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.errCode != null && message.hasOwnProperty("errCode"))
+                if (!$util.isInteger(message.errCode))
+                    return "errCode: integer expected";
+            if (message.playerInfo != null && message.hasOwnProperty("playerInfo")) {
+                var error = $root.pb.t_PlayerInfo.verify(message.playerInfo);
+                if (error)
+                    return "playerInfo." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a LocalServerPlayerBaseInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.LocalServerPlayerBaseInfo} LocalServerPlayerBaseInfo
+         */
+        LocalServerPlayerBaseInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.LocalServerPlayerBaseInfo)
+                return object;
+            var message = new $root.pb.LocalServerPlayerBaseInfo();
+            if (object.errCode != null)
+                message.errCode = object.errCode | 0;
+            if (object.playerInfo != null) {
+                if (typeof object.playerInfo !== "object")
+                    throw TypeError(".pb.LocalServerPlayerBaseInfo.playerInfo: object expected");
+                message.playerInfo = $root.pb.t_PlayerInfo.fromObject(object.playerInfo);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a LocalServerPlayerBaseInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {pb.LocalServerPlayerBaseInfo} message LocalServerPlayerBaseInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        LocalServerPlayerBaseInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.errCode = 0;
+                object.playerInfo = null;
+            }
+            if (message.errCode != null && message.hasOwnProperty("errCode"))
+                object.errCode = message.errCode;
+            if (message.playerInfo != null && message.hasOwnProperty("playerInfo"))
+                object.playerInfo = $root.pb.t_PlayerInfo.toObject(message.playerInfo, options);
+            return object;
+        };
+
+        /**
+         * Converts this LocalServerPlayerBaseInfo to JSON.
+         * @function toJSON
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        LocalServerPlayerBaseInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for LocalServerPlayerBaseInfo
+         * @function getTypeUrl
+         * @memberof pb.LocalServerPlayerBaseInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        LocalServerPlayerBaseInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.LocalServerPlayerBaseInfo";
+        };
+
+        return LocalServerPlayerBaseInfo;
     })();
 
     pb.t_myEnvelope = (function() {
@@ -12381,10 +13313,12 @@ $root.pb = (function() {
          * Properties of a t_EquipInfo.
          * @memberof pb
          * @interface It_EquipInfo
-         * @property {number|Long|null} [equipId] t_EquipInfo equipId
-         * @property {number|null} [initCsvId] t_EquipInfo initCsvId
-         * @property {number|null} [equipCsvId] t_EquipInfo equipCsvId
-         * @property {Object.<string,pb.It_ArrayAttr>|null} [refine] t_EquipInfo refine
+         * @property {number|Long|null} [uniteId] t_EquipInfo uniteId
+         * @property {number|null} [posStage] t_EquipInfo posStage
+         * @property {number|null} [qualityInitId] t_EquipInfo qualityInitId
+         * @property {number|null} [qualityNowId] t_EquipInfo qualityNowId
+         * @property {Object.<string,pb.It_ArrayAttr>|null} [baseAttr] t_EquipInfo baseAttr
+         * @property {Object.<string,pb.It_ArrayAttr>|null} [addAttr] t_EquipInfo addAttr
          * @property {number|null} [isUp] t_EquipInfo isUp
          */
 
@@ -12397,7 +13331,8 @@ $root.pb = (function() {
          * @param {pb.It_EquipInfo=} [properties] Properties to set
          */
         function t_EquipInfo(properties) {
-            this.refine = {};
+            this.baseAttr = {};
+            this.addAttr = {};
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -12405,36 +13340,52 @@ $root.pb = (function() {
         }
 
         /**
-         * t_EquipInfo equipId.
-         * @member {number|Long} equipId
+         * t_EquipInfo uniteId.
+         * @member {number|Long} uniteId
          * @memberof pb.t_EquipInfo
          * @instance
          */
-        t_EquipInfo.prototype.equipId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+        t_EquipInfo.prototype.uniteId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
 
         /**
-         * t_EquipInfo initCsvId.
-         * @member {number} initCsvId
+         * t_EquipInfo posStage.
+         * @member {number} posStage
          * @memberof pb.t_EquipInfo
          * @instance
          */
-        t_EquipInfo.prototype.initCsvId = 0;
+        t_EquipInfo.prototype.posStage = 0;
 
         /**
-         * t_EquipInfo equipCsvId.
-         * @member {number} equipCsvId
+         * t_EquipInfo qualityInitId.
+         * @member {number} qualityInitId
          * @memberof pb.t_EquipInfo
          * @instance
          */
-        t_EquipInfo.prototype.equipCsvId = 0;
+        t_EquipInfo.prototype.qualityInitId = 0;
 
         /**
-         * t_EquipInfo refine.
-         * @member {Object.<string,pb.It_ArrayAttr>} refine
+         * t_EquipInfo qualityNowId.
+         * @member {number} qualityNowId
          * @memberof pb.t_EquipInfo
          * @instance
          */
-        t_EquipInfo.prototype.refine = $util.emptyObject;
+        t_EquipInfo.prototype.qualityNowId = 0;
+
+        /**
+         * t_EquipInfo baseAttr.
+         * @member {Object.<string,pb.It_ArrayAttr>} baseAttr
+         * @memberof pb.t_EquipInfo
+         * @instance
+         */
+        t_EquipInfo.prototype.baseAttr = $util.emptyObject;
+
+        /**
+         * t_EquipInfo addAttr.
+         * @member {Object.<string,pb.It_ArrayAttr>} addAttr
+         * @memberof pb.t_EquipInfo
+         * @instance
+         */
+        t_EquipInfo.prototype.addAttr = $util.emptyObject;
 
         /**
          * t_EquipInfo isUp.
@@ -12468,19 +13419,26 @@ $root.pb = (function() {
         t_EquipInfo.encode = function encode(message, writer) {
             if (!writer)
                 writer = $Writer.create();
-            if (message.equipId != null && Object.hasOwnProperty.call(message, "equipId"))
-                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.equipId);
-            if (message.initCsvId != null && Object.hasOwnProperty.call(message, "initCsvId"))
-                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.initCsvId);
-            if (message.equipCsvId != null && Object.hasOwnProperty.call(message, "equipCsvId"))
-                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.equipCsvId);
-            if (message.refine != null && Object.hasOwnProperty.call(message, "refine"))
-                for (var keys = Object.keys(message.refine), i = 0; i < keys.length; ++i) {
-                    writer.uint32(/* id 4, wireType 2 =*/34).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]);
-                    $root.pb.t_ArrayAttr.encode(message.refine[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+            if (message.uniteId != null && Object.hasOwnProperty.call(message, "uniteId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.uniteId);
+            if (message.posStage != null && Object.hasOwnProperty.call(message, "posStage"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.posStage);
+            if (message.qualityInitId != null && Object.hasOwnProperty.call(message, "qualityInitId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.qualityInitId);
+            if (message.qualityNowId != null && Object.hasOwnProperty.call(message, "qualityNowId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.qualityNowId);
+            if (message.baseAttr != null && Object.hasOwnProperty.call(message, "baseAttr"))
+                for (var keys = Object.keys(message.baseAttr), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 5, wireType 2 =*/42).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]);
+                    $root.pb.t_ArrayAttr.encode(message.baseAttr[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                }
+            if (message.addAttr != null && Object.hasOwnProperty.call(message, "addAttr"))
+                for (var keys = Object.keys(message.addAttr), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 6, wireType 2 =*/50).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]);
+                    $root.pb.t_ArrayAttr.encode(message.addAttr[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
                 }
             if (message.isUp != null && Object.hasOwnProperty.call(message, "isUp"))
-                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.isUp);
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.isUp);
             return writer;
         };
 
@@ -12516,20 +13474,24 @@ $root.pb = (function() {
                 var tag = reader.uint32();
                 switch (tag >>> 3) {
                 case 1: {
-                        message.equipId = reader.int64();
+                        message.uniteId = reader.int64();
                         break;
                     }
                 case 2: {
-                        message.initCsvId = reader.int32();
+                        message.posStage = reader.int32();
                         break;
                     }
                 case 3: {
-                        message.equipCsvId = reader.int32();
+                        message.qualityInitId = reader.int32();
                         break;
                     }
                 case 4: {
-                        if (message.refine === $util.emptyObject)
-                            message.refine = {};
+                        message.qualityNowId = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        if (message.baseAttr === $util.emptyObject)
+                            message.baseAttr = {};
                         var end2 = reader.uint32() + reader.pos;
                         key = 0;
                         value = null;
@@ -12547,10 +13509,33 @@ $root.pb = (function() {
                                 break;
                             }
                         }
-                        message.refine[key] = value;
+                        message.baseAttr[key] = value;
                         break;
                     }
-                case 5: {
+                case 6: {
+                        if (message.addAttr === $util.emptyObject)
+                            message.addAttr = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = $root.pb.t_ArrayAttr.decode(reader, reader.uint32());
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.addAttr[key] = value;
+                        break;
+                    }
+                case 7: {
                         message.isUp = reader.int32();
                         break;
                     }
@@ -12589,26 +13574,43 @@ $root.pb = (function() {
         t_EquipInfo.verify = function verify(message) {
             if (typeof message !== "object" || message === null)
                 return "object expected";
-            if (message.equipId != null && message.hasOwnProperty("equipId"))
-                if (!$util.isInteger(message.equipId) && !(message.equipId && $util.isInteger(message.equipId.low) && $util.isInteger(message.equipId.high)))
-                    return "equipId: integer|Long expected";
-            if (message.initCsvId != null && message.hasOwnProperty("initCsvId"))
-                if (!$util.isInteger(message.initCsvId))
-                    return "initCsvId: integer expected";
-            if (message.equipCsvId != null && message.hasOwnProperty("equipCsvId"))
-                if (!$util.isInteger(message.equipCsvId))
-                    return "equipCsvId: integer expected";
-            if (message.refine != null && message.hasOwnProperty("refine")) {
-                if (!$util.isObject(message.refine))
-                    return "refine: object expected";
-                var key = Object.keys(message.refine);
+            if (message.uniteId != null && message.hasOwnProperty("uniteId"))
+                if (!$util.isInteger(message.uniteId) && !(message.uniteId && $util.isInteger(message.uniteId.low) && $util.isInteger(message.uniteId.high)))
+                    return "uniteId: integer|Long expected";
+            if (message.posStage != null && message.hasOwnProperty("posStage"))
+                if (!$util.isInteger(message.posStage))
+                    return "posStage: integer expected";
+            if (message.qualityInitId != null && message.hasOwnProperty("qualityInitId"))
+                if (!$util.isInteger(message.qualityInitId))
+                    return "qualityInitId: integer expected";
+            if (message.qualityNowId != null && message.hasOwnProperty("qualityNowId"))
+                if (!$util.isInteger(message.qualityNowId))
+                    return "qualityNowId: integer expected";
+            if (message.baseAttr != null && message.hasOwnProperty("baseAttr")) {
+                if (!$util.isObject(message.baseAttr))
+                    return "baseAttr: object expected";
+                var key = Object.keys(message.baseAttr);
                 for (var i = 0; i < key.length; ++i) {
                     if (!$util.key32Re.test(key[i]))
-                        return "refine: integer key{k:int32} expected";
+                        return "baseAttr: integer key{k:int32} expected";
                     {
-                        var error = $root.pb.t_ArrayAttr.verify(message.refine[key[i]]);
+                        var error = $root.pb.t_ArrayAttr.verify(message.baseAttr[key[i]]);
                         if (error)
-                            return "refine." + error;
+                            return "baseAttr." + error;
+                    }
+                }
+            }
+            if (message.addAttr != null && message.hasOwnProperty("addAttr")) {
+                if (!$util.isObject(message.addAttr))
+                    return "addAttr: object expected";
+                var key = Object.keys(message.addAttr);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "addAttr: integer key{k:int32} expected";
+                    {
+                        var error = $root.pb.t_ArrayAttr.verify(message.addAttr[key[i]]);
+                        if (error)
+                            return "addAttr." + error;
                     }
                 }
             }
@@ -12630,27 +13632,39 @@ $root.pb = (function() {
             if (object instanceof $root.pb.t_EquipInfo)
                 return object;
             var message = new $root.pb.t_EquipInfo();
-            if (object.equipId != null)
+            if (object.uniteId != null)
                 if ($util.Long)
-                    (message.equipId = $util.Long.fromValue(object.equipId)).unsigned = false;
-                else if (typeof object.equipId === "string")
-                    message.equipId = parseInt(object.equipId, 10);
-                else if (typeof object.equipId === "number")
-                    message.equipId = object.equipId;
-                else if (typeof object.equipId === "object")
-                    message.equipId = new $util.LongBits(object.equipId.low >>> 0, object.equipId.high >>> 0).toNumber();
-            if (object.initCsvId != null)
-                message.initCsvId = object.initCsvId | 0;
-            if (object.equipCsvId != null)
-                message.equipCsvId = object.equipCsvId | 0;
-            if (object.refine) {
-                if (typeof object.refine !== "object")
-                    throw TypeError(".pb.t_EquipInfo.refine: object expected");
-                message.refine = {};
-                for (var keys = Object.keys(object.refine), i = 0; i < keys.length; ++i) {
-                    if (typeof object.refine[keys[i]] !== "object")
-                        throw TypeError(".pb.t_EquipInfo.refine: object expected");
-                    message.refine[keys[i]] = $root.pb.t_ArrayAttr.fromObject(object.refine[keys[i]]);
+                    (message.uniteId = $util.Long.fromValue(object.uniteId)).unsigned = false;
+                else if (typeof object.uniteId === "string")
+                    message.uniteId = parseInt(object.uniteId, 10);
+                else if (typeof object.uniteId === "number")
+                    message.uniteId = object.uniteId;
+                else if (typeof object.uniteId === "object")
+                    message.uniteId = new $util.LongBits(object.uniteId.low >>> 0, object.uniteId.high >>> 0).toNumber();
+            if (object.posStage != null)
+                message.posStage = object.posStage | 0;
+            if (object.qualityInitId != null)
+                message.qualityInitId = object.qualityInitId | 0;
+            if (object.qualityNowId != null)
+                message.qualityNowId = object.qualityNowId | 0;
+            if (object.baseAttr) {
+                if (typeof object.baseAttr !== "object")
+                    throw TypeError(".pb.t_EquipInfo.baseAttr: object expected");
+                message.baseAttr = {};
+                for (var keys = Object.keys(object.baseAttr), i = 0; i < keys.length; ++i) {
+                    if (typeof object.baseAttr[keys[i]] !== "object")
+                        throw TypeError(".pb.t_EquipInfo.baseAttr: object expected");
+                    message.baseAttr[keys[i]] = $root.pb.t_ArrayAttr.fromObject(object.baseAttr[keys[i]]);
+                }
+            }
+            if (object.addAttr) {
+                if (typeof object.addAttr !== "object")
+                    throw TypeError(".pb.t_EquipInfo.addAttr: object expected");
+                message.addAttr = {};
+                for (var keys = Object.keys(object.addAttr), i = 0; i < keys.length; ++i) {
+                    if (typeof object.addAttr[keys[i]] !== "object")
+                        throw TypeError(".pb.t_EquipInfo.addAttr: object expected");
+                    message.addAttr[keys[i]] = $root.pb.t_ArrayAttr.fromObject(object.addAttr[keys[i]]);
                 }
             }
             if (object.isUp != null)
@@ -12671,32 +13685,42 @@ $root.pb = (function() {
             if (!options)
                 options = {};
             var object = {};
-            if (options.objects || options.defaults)
-                object.refine = {};
+            if (options.objects || options.defaults) {
+                object.baseAttr = {};
+                object.addAttr = {};
+            }
             if (options.defaults) {
                 if ($util.Long) {
                     var long = new $util.Long(0, 0, false);
-                    object.equipId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                    object.uniteId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                 } else
-                    object.equipId = options.longs === String ? "0" : 0;
-                object.initCsvId = 0;
-                object.equipCsvId = 0;
+                    object.uniteId = options.longs === String ? "0" : 0;
+                object.posStage = 0;
+                object.qualityInitId = 0;
+                object.qualityNowId = 0;
                 object.isUp = 0;
             }
-            if (message.equipId != null && message.hasOwnProperty("equipId"))
-                if (typeof message.equipId === "number")
-                    object.equipId = options.longs === String ? String(message.equipId) : message.equipId;
+            if (message.uniteId != null && message.hasOwnProperty("uniteId"))
+                if (typeof message.uniteId === "number")
+                    object.uniteId = options.longs === String ? String(message.uniteId) : message.uniteId;
                 else
-                    object.equipId = options.longs === String ? $util.Long.prototype.toString.call(message.equipId) : options.longs === Number ? new $util.LongBits(message.equipId.low >>> 0, message.equipId.high >>> 0).toNumber() : message.equipId;
-            if (message.initCsvId != null && message.hasOwnProperty("initCsvId"))
-                object.initCsvId = message.initCsvId;
-            if (message.equipCsvId != null && message.hasOwnProperty("equipCsvId"))
-                object.equipCsvId = message.equipCsvId;
+                    object.uniteId = options.longs === String ? $util.Long.prototype.toString.call(message.uniteId) : options.longs === Number ? new $util.LongBits(message.uniteId.low >>> 0, message.uniteId.high >>> 0).toNumber() : message.uniteId;
+            if (message.posStage != null && message.hasOwnProperty("posStage"))
+                object.posStage = message.posStage;
+            if (message.qualityInitId != null && message.hasOwnProperty("qualityInitId"))
+                object.qualityInitId = message.qualityInitId;
+            if (message.qualityNowId != null && message.hasOwnProperty("qualityNowId"))
+                object.qualityNowId = message.qualityNowId;
             var keys2;
-            if (message.refine && (keys2 = Object.keys(message.refine)).length) {
-                object.refine = {};
+            if (message.baseAttr && (keys2 = Object.keys(message.baseAttr)).length) {
+                object.baseAttr = {};
                 for (var j = 0; j < keys2.length; ++j)
-                    object.refine[keys2[j]] = $root.pb.t_ArrayAttr.toObject(message.refine[keys2[j]], options);
+                    object.baseAttr[keys2[j]] = $root.pb.t_ArrayAttr.toObject(message.baseAttr[keys2[j]], options);
+            }
+            if (message.addAttr && (keys2 = Object.keys(message.addAttr)).length) {
+                object.addAttr = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.addAttr[keys2[j]] = $root.pb.t_ArrayAttr.toObject(message.addAttr[keys2[j]], options);
             }
             if (message.isUp != null && message.hasOwnProperty("isUp"))
                 object.isUp = message.isUp;
@@ -16061,6 +17085,5280 @@ $root.pb = (function() {
         };
 
         return t_SevenDaysSystem;
+    })();
+
+    pb.t_BattleFieldSystem = (function() {
+
+        /**
+         * Properties of a t_BattleFieldSystem.
+         * @memberof pb
+         * @interface It_BattleFieldSystem
+         * @property {pb.It_BFInfo|null} [bfInfo] t_BattleFieldSystem bfInfo
+         * @property {Object.<string,number>|null} [lineup] t_BattleFieldSystem lineup
+         * @property {Object.<string,number>|null} [blameHave] t_BattleFieldSystem blameHave
+         */
+
+        /**
+         * Constructs a new t_BattleFieldSystem.
+         * @memberof pb
+         * @classdesc Represents a t_BattleFieldSystem.
+         * @implements It_BattleFieldSystem
+         * @constructor
+         * @param {pb.It_BattleFieldSystem=} [properties] Properties to set
+         */
+        function t_BattleFieldSystem(properties) {
+            this.lineup = {};
+            this.blameHave = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_BattleFieldSystem bfInfo.
+         * @member {pb.It_BFInfo|null|undefined} bfInfo
+         * @memberof pb.t_BattleFieldSystem
+         * @instance
+         */
+        t_BattleFieldSystem.prototype.bfInfo = null;
+
+        /**
+         * t_BattleFieldSystem lineup.
+         * @member {Object.<string,number>} lineup
+         * @memberof pb.t_BattleFieldSystem
+         * @instance
+         */
+        t_BattleFieldSystem.prototype.lineup = $util.emptyObject;
+
+        /**
+         * t_BattleFieldSystem blameHave.
+         * @member {Object.<string,number>} blameHave
+         * @memberof pb.t_BattleFieldSystem
+         * @instance
+         */
+        t_BattleFieldSystem.prototype.blameHave = $util.emptyObject;
+
+        /**
+         * Creates a new t_BattleFieldSystem instance using the specified properties.
+         * @function create
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {pb.It_BattleFieldSystem=} [properties] Properties to set
+         * @returns {pb.t_BattleFieldSystem} t_BattleFieldSystem instance
+         */
+        t_BattleFieldSystem.create = function create(properties) {
+            return new t_BattleFieldSystem(properties);
+        };
+
+        /**
+         * Encodes the specified t_BattleFieldSystem message. Does not implicitly {@link pb.t_BattleFieldSystem.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {pb.It_BattleFieldSystem} message t_BattleFieldSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_BattleFieldSystem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.bfInfo != null && Object.hasOwnProperty.call(message, "bfInfo"))
+                $root.pb.t_BFInfo.encode(message.bfInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.lineup != null && Object.hasOwnProperty.call(message, "lineup"))
+                for (var keys = Object.keys(message.lineup), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.lineup[keys[i]]).ldelim();
+            if (message.blameHave != null && Object.hasOwnProperty.call(message, "blameHave"))
+                for (var keys = Object.keys(message.blameHave), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.blameHave[keys[i]]).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_BattleFieldSystem message, length delimited. Does not implicitly {@link pb.t_BattleFieldSystem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {pb.It_BattleFieldSystem} message t_BattleFieldSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_BattleFieldSystem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_BattleFieldSystem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_BattleFieldSystem} t_BattleFieldSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_BattleFieldSystem.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_BattleFieldSystem(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.bfInfo = $root.pb.t_BFInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        if (message.lineup === $util.emptyObject)
+                            message.lineup = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int32();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.lineup[key] = value;
+                        break;
+                    }
+                case 3: {
+                        if (message.blameHave === $util.emptyObject)
+                            message.blameHave = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int32();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.blameHave[key] = value;
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_BattleFieldSystem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_BattleFieldSystem} t_BattleFieldSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_BattleFieldSystem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_BattleFieldSystem message.
+         * @function verify
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_BattleFieldSystem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.bfInfo != null && message.hasOwnProperty("bfInfo")) {
+                var error = $root.pb.t_BFInfo.verify(message.bfInfo);
+                if (error)
+                    return "bfInfo." + error;
+            }
+            if (message.lineup != null && message.hasOwnProperty("lineup")) {
+                if (!$util.isObject(message.lineup))
+                    return "lineup: object expected";
+                var key = Object.keys(message.lineup);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "lineup: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.lineup[key[i]]))
+                        return "lineup: integer{k:int32} expected";
+                }
+            }
+            if (message.blameHave != null && message.hasOwnProperty("blameHave")) {
+                if (!$util.isObject(message.blameHave))
+                    return "blameHave: object expected";
+                var key = Object.keys(message.blameHave);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "blameHave: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.blameHave[key[i]]))
+                        return "blameHave: integer{k:int32} expected";
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a t_BattleFieldSystem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_BattleFieldSystem} t_BattleFieldSystem
+         */
+        t_BattleFieldSystem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_BattleFieldSystem)
+                return object;
+            var message = new $root.pb.t_BattleFieldSystem();
+            if (object.bfInfo != null) {
+                if (typeof object.bfInfo !== "object")
+                    throw TypeError(".pb.t_BattleFieldSystem.bfInfo: object expected");
+                message.bfInfo = $root.pb.t_BFInfo.fromObject(object.bfInfo);
+            }
+            if (object.lineup) {
+                if (typeof object.lineup !== "object")
+                    throw TypeError(".pb.t_BattleFieldSystem.lineup: object expected");
+                message.lineup = {};
+                for (var keys = Object.keys(object.lineup), i = 0; i < keys.length; ++i)
+                    message.lineup[keys[i]] = object.lineup[keys[i]] | 0;
+            }
+            if (object.blameHave) {
+                if (typeof object.blameHave !== "object")
+                    throw TypeError(".pb.t_BattleFieldSystem.blameHave: object expected");
+                message.blameHave = {};
+                for (var keys = Object.keys(object.blameHave), i = 0; i < keys.length; ++i)
+                    message.blameHave[keys[i]] = object.blameHave[keys[i]] | 0;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_BattleFieldSystem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {pb.t_BattleFieldSystem} message t_BattleFieldSystem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_BattleFieldSystem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults) {
+                object.lineup = {};
+                object.blameHave = {};
+            }
+            if (options.defaults)
+                object.bfInfo = null;
+            if (message.bfInfo != null && message.hasOwnProperty("bfInfo"))
+                object.bfInfo = $root.pb.t_BFInfo.toObject(message.bfInfo, options);
+            var keys2;
+            if (message.lineup && (keys2 = Object.keys(message.lineup)).length) {
+                object.lineup = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.lineup[keys2[j]] = message.lineup[keys2[j]];
+            }
+            if (message.blameHave && (keys2 = Object.keys(message.blameHave)).length) {
+                object.blameHave = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.blameHave[keys2[j]] = message.blameHave[keys2[j]];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this t_BattleFieldSystem to JSON.
+         * @function toJSON
+         * @memberof pb.t_BattleFieldSystem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_BattleFieldSystem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_BattleFieldSystem
+         * @function getTypeUrl
+         * @memberof pb.t_BattleFieldSystem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_BattleFieldSystem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_BattleFieldSystem";
+        };
+
+        return t_BattleFieldSystem;
+    })();
+
+    pb.t_BFInfo = (function() {
+
+        /**
+         * Properties of a t_BFInfo.
+         * @memberof pb
+         * @interface It_BFInfo
+         * @property {number|null} [rank] t_BFInfo rank
+         * @property {number|null} [challengeTimes] t_BFInfo challengeTimes
+         * @property {number|null} [buyTimes] t_BFInfo buyTimes
+         * @property {number|Long|null} [hangUpTime] t_BFInfo hangUpTime
+         * @property {number|null} [cumulative] t_BFInfo cumulative
+         * @property {number|null} [restLine] t_BFInfo restLine
+         */
+
+        /**
+         * Constructs a new t_BFInfo.
+         * @memberof pb
+         * @classdesc Represents a t_BFInfo.
+         * @implements It_BFInfo
+         * @constructor
+         * @param {pb.It_BFInfo=} [properties] Properties to set
+         */
+        function t_BFInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_BFInfo rank.
+         * @member {number} rank
+         * @memberof pb.t_BFInfo
+         * @instance
+         */
+        t_BFInfo.prototype.rank = 0;
+
+        /**
+         * t_BFInfo challengeTimes.
+         * @member {number} challengeTimes
+         * @memberof pb.t_BFInfo
+         * @instance
+         */
+        t_BFInfo.prototype.challengeTimes = 0;
+
+        /**
+         * t_BFInfo buyTimes.
+         * @member {number} buyTimes
+         * @memberof pb.t_BFInfo
+         * @instance
+         */
+        t_BFInfo.prototype.buyTimes = 0;
+
+        /**
+         * t_BFInfo hangUpTime.
+         * @member {number|Long} hangUpTime
+         * @memberof pb.t_BFInfo
+         * @instance
+         */
+        t_BFInfo.prototype.hangUpTime = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * t_BFInfo cumulative.
+         * @member {number} cumulative
+         * @memberof pb.t_BFInfo
+         * @instance
+         */
+        t_BFInfo.prototype.cumulative = 0;
+
+        /**
+         * t_BFInfo restLine.
+         * @member {number} restLine
+         * @memberof pb.t_BFInfo
+         * @instance
+         */
+        t_BFInfo.prototype.restLine = 0;
+
+        /**
+         * Creates a new t_BFInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {pb.It_BFInfo=} [properties] Properties to set
+         * @returns {pb.t_BFInfo} t_BFInfo instance
+         */
+        t_BFInfo.create = function create(properties) {
+            return new t_BFInfo(properties);
+        };
+
+        /**
+         * Encodes the specified t_BFInfo message. Does not implicitly {@link pb.t_BFInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {pb.It_BFInfo} message t_BFInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_BFInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.rank);
+            if (message.challengeTimes != null && Object.hasOwnProperty.call(message, "challengeTimes"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.challengeTimes);
+            if (message.buyTimes != null && Object.hasOwnProperty.call(message, "buyTimes"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.buyTimes);
+            if (message.hangUpTime != null && Object.hasOwnProperty.call(message, "hangUpTime"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.hangUpTime);
+            if (message.cumulative != null && Object.hasOwnProperty.call(message, "cumulative"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.cumulative);
+            if (message.restLine != null && Object.hasOwnProperty.call(message, "restLine"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.restLine);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_BFInfo message, length delimited. Does not implicitly {@link pb.t_BFInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {pb.It_BFInfo} message t_BFInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_BFInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_BFInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_BFInfo} t_BFInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_BFInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_BFInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.rank = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.challengeTimes = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.buyTimes = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.hangUpTime = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.cumulative = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.restLine = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_BFInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_BFInfo} t_BFInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_BFInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_BFInfo message.
+         * @function verify
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_BFInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                if (!$util.isInteger(message.rank))
+                    return "rank: integer expected";
+            if (message.challengeTimes != null && message.hasOwnProperty("challengeTimes"))
+                if (!$util.isInteger(message.challengeTimes))
+                    return "challengeTimes: integer expected";
+            if (message.buyTimes != null && message.hasOwnProperty("buyTimes"))
+                if (!$util.isInteger(message.buyTimes))
+                    return "buyTimes: integer expected";
+            if (message.hangUpTime != null && message.hasOwnProperty("hangUpTime"))
+                if (!$util.isInteger(message.hangUpTime) && !(message.hangUpTime && $util.isInteger(message.hangUpTime.low) && $util.isInteger(message.hangUpTime.high)))
+                    return "hangUpTime: integer|Long expected";
+            if (message.cumulative != null && message.hasOwnProperty("cumulative"))
+                if (!$util.isInteger(message.cumulative))
+                    return "cumulative: integer expected";
+            if (message.restLine != null && message.hasOwnProperty("restLine"))
+                if (!$util.isInteger(message.restLine))
+                    return "restLine: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_BFInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_BFInfo} t_BFInfo
+         */
+        t_BFInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_BFInfo)
+                return object;
+            var message = new $root.pb.t_BFInfo();
+            if (object.rank != null)
+                message.rank = object.rank | 0;
+            if (object.challengeTimes != null)
+                message.challengeTimes = object.challengeTimes | 0;
+            if (object.buyTimes != null)
+                message.buyTimes = object.buyTimes | 0;
+            if (object.hangUpTime != null)
+                if ($util.Long)
+                    (message.hangUpTime = $util.Long.fromValue(object.hangUpTime)).unsigned = false;
+                else if (typeof object.hangUpTime === "string")
+                    message.hangUpTime = parseInt(object.hangUpTime, 10);
+                else if (typeof object.hangUpTime === "number")
+                    message.hangUpTime = object.hangUpTime;
+                else if (typeof object.hangUpTime === "object")
+                    message.hangUpTime = new $util.LongBits(object.hangUpTime.low >>> 0, object.hangUpTime.high >>> 0).toNumber();
+            if (object.cumulative != null)
+                message.cumulative = object.cumulative | 0;
+            if (object.restLine != null)
+                message.restLine = object.restLine | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_BFInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {pb.t_BFInfo} message t_BFInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_BFInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.rank = 0;
+                object.challengeTimes = 0;
+                object.buyTimes = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.hangUpTime = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.hangUpTime = options.longs === String ? "0" : 0;
+                object.cumulative = 0;
+                object.restLine = 0;
+            }
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                object.rank = message.rank;
+            if (message.challengeTimes != null && message.hasOwnProperty("challengeTimes"))
+                object.challengeTimes = message.challengeTimes;
+            if (message.buyTimes != null && message.hasOwnProperty("buyTimes"))
+                object.buyTimes = message.buyTimes;
+            if (message.hangUpTime != null && message.hasOwnProperty("hangUpTime"))
+                if (typeof message.hangUpTime === "number")
+                    object.hangUpTime = options.longs === String ? String(message.hangUpTime) : message.hangUpTime;
+                else
+                    object.hangUpTime = options.longs === String ? $util.Long.prototype.toString.call(message.hangUpTime) : options.longs === Number ? new $util.LongBits(message.hangUpTime.low >>> 0, message.hangUpTime.high >>> 0).toNumber() : message.hangUpTime;
+            if (message.cumulative != null && message.hasOwnProperty("cumulative"))
+                object.cumulative = message.cumulative;
+            if (message.restLine != null && message.hasOwnProperty("restLine"))
+                object.restLine = message.restLine;
+            return object;
+        };
+
+        /**
+         * Converts this t_BFInfo to JSON.
+         * @function toJSON
+         * @memberof pb.t_BFInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_BFInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_BFInfo
+         * @function getTypeUrl
+         * @memberof pb.t_BFInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_BFInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_BFInfo";
+        };
+
+        return t_BFInfo;
+    })();
+
+    pb.BFRecordInfo = (function() {
+
+        /**
+         * Properties of a BFRecordInfo.
+         * @memberof pb
+         * @interface IBFRecordInfo
+         * @property {number|null} [Uid] BFRecordInfo Uid
+         * @property {string|null} [Name] BFRecordInfo Name
+         * @property {string|null} [Head] BFRecordInfo Head
+         * @property {number|null} [HeadFrame] BFRecordInfo HeadFrame
+         * @property {number|null} [Lv] BFRecordInfo Lv
+         * @property {number|Long|null} [Power] BFRecordInfo Power
+         * @property {number|null} [Victory] BFRecordInfo Victory
+         * @property {number|null} [Attack] BFRecordInfo Attack
+         */
+
+        /**
+         * Constructs a new BFRecordInfo.
+         * @memberof pb
+         * @classdesc Represents a BFRecordInfo.
+         * @implements IBFRecordInfo
+         * @constructor
+         * @param {pb.IBFRecordInfo=} [properties] Properties to set
+         */
+        function BFRecordInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * BFRecordInfo Uid.
+         * @member {number} Uid
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.Uid = 0;
+
+        /**
+         * BFRecordInfo Name.
+         * @member {string} Name
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.Name = "";
+
+        /**
+         * BFRecordInfo Head.
+         * @member {string} Head
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.Head = "";
+
+        /**
+         * BFRecordInfo HeadFrame.
+         * @member {number} HeadFrame
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.HeadFrame = 0;
+
+        /**
+         * BFRecordInfo Lv.
+         * @member {number} Lv
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.Lv = 0;
+
+        /**
+         * BFRecordInfo Power.
+         * @member {number|Long} Power
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.Power = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * BFRecordInfo Victory.
+         * @member {number} Victory
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.Victory = 0;
+
+        /**
+         * BFRecordInfo Attack.
+         * @member {number} Attack
+         * @memberof pb.BFRecordInfo
+         * @instance
+         */
+        BFRecordInfo.prototype.Attack = 0;
+
+        /**
+         * Creates a new BFRecordInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {pb.IBFRecordInfo=} [properties] Properties to set
+         * @returns {pb.BFRecordInfo} BFRecordInfo instance
+         */
+        BFRecordInfo.create = function create(properties) {
+            return new BFRecordInfo(properties);
+        };
+
+        /**
+         * Encodes the specified BFRecordInfo message. Does not implicitly {@link pb.BFRecordInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {pb.IBFRecordInfo} message BFRecordInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BFRecordInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.Uid != null && Object.hasOwnProperty.call(message, "Uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.Uid);
+            if (message.Name != null && Object.hasOwnProperty.call(message, "Name"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.Name);
+            if (message.Head != null && Object.hasOwnProperty.call(message, "Head"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.Head);
+            if (message.HeadFrame != null && Object.hasOwnProperty.call(message, "HeadFrame"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.HeadFrame);
+            if (message.Lv != null && Object.hasOwnProperty.call(message, "Lv"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.Lv);
+            if (message.Power != null && Object.hasOwnProperty.call(message, "Power"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int64(message.Power);
+            if (message.Victory != null && Object.hasOwnProperty.call(message, "Victory"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.Victory);
+            if (message.Attack != null && Object.hasOwnProperty.call(message, "Attack"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.Attack);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified BFRecordInfo message, length delimited. Does not implicitly {@link pb.BFRecordInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {pb.IBFRecordInfo} message BFRecordInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BFRecordInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a BFRecordInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.BFRecordInfo} BFRecordInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BFRecordInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.BFRecordInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.Uid = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.Name = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.Head = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.HeadFrame = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.Lv = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.Power = reader.int64();
+                        break;
+                    }
+                case 7: {
+                        message.Victory = reader.int32();
+                        break;
+                    }
+                case 8: {
+                        message.Attack = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a BFRecordInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.BFRecordInfo} BFRecordInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BFRecordInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a BFRecordInfo message.
+         * @function verify
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        BFRecordInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.Uid != null && message.hasOwnProperty("Uid"))
+                if (!$util.isInteger(message.Uid))
+                    return "Uid: integer expected";
+            if (message.Name != null && message.hasOwnProperty("Name"))
+                if (!$util.isString(message.Name))
+                    return "Name: string expected";
+            if (message.Head != null && message.hasOwnProperty("Head"))
+                if (!$util.isString(message.Head))
+                    return "Head: string expected";
+            if (message.HeadFrame != null && message.hasOwnProperty("HeadFrame"))
+                if (!$util.isInteger(message.HeadFrame))
+                    return "HeadFrame: integer expected";
+            if (message.Lv != null && message.hasOwnProperty("Lv"))
+                if (!$util.isInteger(message.Lv))
+                    return "Lv: integer expected";
+            if (message.Power != null && message.hasOwnProperty("Power"))
+                if (!$util.isInteger(message.Power) && !(message.Power && $util.isInteger(message.Power.low) && $util.isInteger(message.Power.high)))
+                    return "Power: integer|Long expected";
+            if (message.Victory != null && message.hasOwnProperty("Victory"))
+                if (!$util.isInteger(message.Victory))
+                    return "Victory: integer expected";
+            if (message.Attack != null && message.hasOwnProperty("Attack"))
+                if (!$util.isInteger(message.Attack))
+                    return "Attack: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a BFRecordInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.BFRecordInfo} BFRecordInfo
+         */
+        BFRecordInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.BFRecordInfo)
+                return object;
+            var message = new $root.pb.BFRecordInfo();
+            if (object.Uid != null)
+                message.Uid = object.Uid | 0;
+            if (object.Name != null)
+                message.Name = String(object.Name);
+            if (object.Head != null)
+                message.Head = String(object.Head);
+            if (object.HeadFrame != null)
+                message.HeadFrame = object.HeadFrame | 0;
+            if (object.Lv != null)
+                message.Lv = object.Lv | 0;
+            if (object.Power != null)
+                if ($util.Long)
+                    (message.Power = $util.Long.fromValue(object.Power)).unsigned = false;
+                else if (typeof object.Power === "string")
+                    message.Power = parseInt(object.Power, 10);
+                else if (typeof object.Power === "number")
+                    message.Power = object.Power;
+                else if (typeof object.Power === "object")
+                    message.Power = new $util.LongBits(object.Power.low >>> 0, object.Power.high >>> 0).toNumber();
+            if (object.Victory != null)
+                message.Victory = object.Victory | 0;
+            if (object.Attack != null)
+                message.Attack = object.Attack | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a BFRecordInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {pb.BFRecordInfo} message BFRecordInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        BFRecordInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.Uid = 0;
+                object.Name = "";
+                object.Head = "";
+                object.HeadFrame = 0;
+                object.Lv = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.Power = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.Power = options.longs === String ? "0" : 0;
+                object.Victory = 0;
+                object.Attack = 0;
+            }
+            if (message.Uid != null && message.hasOwnProperty("Uid"))
+                object.Uid = message.Uid;
+            if (message.Name != null && message.hasOwnProperty("Name"))
+                object.Name = message.Name;
+            if (message.Head != null && message.hasOwnProperty("Head"))
+                object.Head = message.Head;
+            if (message.HeadFrame != null && message.hasOwnProperty("HeadFrame"))
+                object.HeadFrame = message.HeadFrame;
+            if (message.Lv != null && message.hasOwnProperty("Lv"))
+                object.Lv = message.Lv;
+            if (message.Power != null && message.hasOwnProperty("Power"))
+                if (typeof message.Power === "number")
+                    object.Power = options.longs === String ? String(message.Power) : message.Power;
+                else
+                    object.Power = options.longs === String ? $util.Long.prototype.toString.call(message.Power) : options.longs === Number ? new $util.LongBits(message.Power.low >>> 0, message.Power.high >>> 0).toNumber() : message.Power;
+            if (message.Victory != null && message.hasOwnProperty("Victory"))
+                object.Victory = message.Victory;
+            if (message.Attack != null && message.hasOwnProperty("Attack"))
+                object.Attack = message.Attack;
+            return object;
+        };
+
+        /**
+         * Converts this BFRecordInfo to JSON.
+         * @function toJSON
+         * @memberof pb.BFRecordInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        BFRecordInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for BFRecordInfo
+         * @function getTypeUrl
+         * @memberof pb.BFRecordInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        BFRecordInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.BFRecordInfo";
+        };
+
+        return BFRecordInfo;
+    })();
+
+    pb.t_FogMazeSystem = (function() {
+
+        /**
+         * Properties of a t_FogMazeSystem.
+         * @memberof pb
+         * @interface It_FogMazeSystem
+         * @property {pb.It_FogMazeInfo|null} [fogMazeInfo] t_FogMazeSystem fogMazeInfo
+         * @property {Object.<string,pb.It_NextPosition>|null} [nextPositions] t_FogMazeSystem nextPositions
+         * @property {Array.<number>|null} [availableSkills] t_FogMazeSystem availableSkills
+         * @property {Array.<number>|null} [collectedCapsules] t_FogMazeSystem collectedCapsules
+         * @property {Array.<number>|null} [medicineInventory] t_FogMazeSystem medicineInventory
+         * @property {pb.It_HealthStatus|null} [healthStatus] t_FogMazeSystem healthStatus
+         * @property {Object.<string,pb.It_SnacksStatus>|null} [snacksStatus] t_FogMazeSystem snacksStatus
+         */
+
+        /**
+         * Constructs a new t_FogMazeSystem.
+         * @memberof pb
+         * @classdesc Represents a t_FogMazeSystem.
+         * @implements It_FogMazeSystem
+         * @constructor
+         * @param {pb.It_FogMazeSystem=} [properties] Properties to set
+         */
+        function t_FogMazeSystem(properties) {
+            this.nextPositions = {};
+            this.availableSkills = [];
+            this.collectedCapsules = [];
+            this.medicineInventory = [];
+            this.snacksStatus = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_FogMazeSystem fogMazeInfo.
+         * @member {pb.It_FogMazeInfo|null|undefined} fogMazeInfo
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         */
+        t_FogMazeSystem.prototype.fogMazeInfo = null;
+
+        /**
+         * t_FogMazeSystem nextPositions.
+         * @member {Object.<string,pb.It_NextPosition>} nextPositions
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         */
+        t_FogMazeSystem.prototype.nextPositions = $util.emptyObject;
+
+        /**
+         * t_FogMazeSystem availableSkills.
+         * @member {Array.<number>} availableSkills
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         */
+        t_FogMazeSystem.prototype.availableSkills = $util.emptyArray;
+
+        /**
+         * t_FogMazeSystem collectedCapsules.
+         * @member {Array.<number>} collectedCapsules
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         */
+        t_FogMazeSystem.prototype.collectedCapsules = $util.emptyArray;
+
+        /**
+         * t_FogMazeSystem medicineInventory.
+         * @member {Array.<number>} medicineInventory
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         */
+        t_FogMazeSystem.prototype.medicineInventory = $util.emptyArray;
+
+        /**
+         * t_FogMazeSystem healthStatus.
+         * @member {pb.It_HealthStatus|null|undefined} healthStatus
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         */
+        t_FogMazeSystem.prototype.healthStatus = null;
+
+        /**
+         * t_FogMazeSystem snacksStatus.
+         * @member {Object.<string,pb.It_SnacksStatus>} snacksStatus
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         */
+        t_FogMazeSystem.prototype.snacksStatus = $util.emptyObject;
+
+        /**
+         * Creates a new t_FogMazeSystem instance using the specified properties.
+         * @function create
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {pb.It_FogMazeSystem=} [properties] Properties to set
+         * @returns {pb.t_FogMazeSystem} t_FogMazeSystem instance
+         */
+        t_FogMazeSystem.create = function create(properties) {
+            return new t_FogMazeSystem(properties);
+        };
+
+        /**
+         * Encodes the specified t_FogMazeSystem message. Does not implicitly {@link pb.t_FogMazeSystem.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {pb.It_FogMazeSystem} message t_FogMazeSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_FogMazeSystem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.fogMazeInfo != null && Object.hasOwnProperty.call(message, "fogMazeInfo"))
+                $root.pb.t_FogMazeInfo.encode(message.fogMazeInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.nextPositions != null && Object.hasOwnProperty.call(message, "nextPositions"))
+                for (var keys = Object.keys(message.nextPositions), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]);
+                    $root.pb.t_NextPosition.encode(message.nextPositions[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                }
+            if (message.availableSkills != null && message.availableSkills.length) {
+                writer.uint32(/* id 3, wireType 2 =*/26).fork();
+                for (var i = 0; i < message.availableSkills.length; ++i)
+                    writer.int32(message.availableSkills[i]);
+                writer.ldelim();
+            }
+            if (message.collectedCapsules != null && message.collectedCapsules.length) {
+                writer.uint32(/* id 4, wireType 2 =*/34).fork();
+                for (var i = 0; i < message.collectedCapsules.length; ++i)
+                    writer.int32(message.collectedCapsules[i]);
+                writer.ldelim();
+            }
+            if (message.medicineInventory != null && message.medicineInventory.length) {
+                writer.uint32(/* id 5, wireType 2 =*/42).fork();
+                for (var i = 0; i < message.medicineInventory.length; ++i)
+                    writer.int32(message.medicineInventory[i]);
+                writer.ldelim();
+            }
+            if (message.healthStatus != null && Object.hasOwnProperty.call(message, "healthStatus"))
+                $root.pb.t_HealthStatus.encode(message.healthStatus, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+            if (message.snacksStatus != null && Object.hasOwnProperty.call(message, "snacksStatus"))
+                for (var keys = Object.keys(message.snacksStatus), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 7, wireType 2 =*/58).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]);
+                    $root.pb.t_SnacksStatus.encode(message.snacksStatus[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_FogMazeSystem message, length delimited. Does not implicitly {@link pb.t_FogMazeSystem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {pb.It_FogMazeSystem} message t_FogMazeSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_FogMazeSystem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_FogMazeSystem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_FogMazeSystem} t_FogMazeSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_FogMazeSystem.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_FogMazeSystem(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.fogMazeInfo = $root.pb.t_FogMazeInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        if (message.nextPositions === $util.emptyObject)
+                            message.nextPositions = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = $root.pb.t_NextPosition.decode(reader, reader.uint32());
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.nextPositions[key] = value;
+                        break;
+                    }
+                case 3: {
+                        if (!(message.availableSkills && message.availableSkills.length))
+                            message.availableSkills = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.availableSkills.push(reader.int32());
+                        } else
+                            message.availableSkills.push(reader.int32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.collectedCapsules && message.collectedCapsules.length))
+                            message.collectedCapsules = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.collectedCapsules.push(reader.int32());
+                        } else
+                            message.collectedCapsules.push(reader.int32());
+                        break;
+                    }
+                case 5: {
+                        if (!(message.medicineInventory && message.medicineInventory.length))
+                            message.medicineInventory = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.medicineInventory.push(reader.int32());
+                        } else
+                            message.medicineInventory.push(reader.int32());
+                        break;
+                    }
+                case 6: {
+                        message.healthStatus = $root.pb.t_HealthStatus.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 7: {
+                        if (message.snacksStatus === $util.emptyObject)
+                            message.snacksStatus = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = $root.pb.t_SnacksStatus.decode(reader, reader.uint32());
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.snacksStatus[key] = value;
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_FogMazeSystem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_FogMazeSystem} t_FogMazeSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_FogMazeSystem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_FogMazeSystem message.
+         * @function verify
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_FogMazeSystem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.fogMazeInfo != null && message.hasOwnProperty("fogMazeInfo")) {
+                var error = $root.pb.t_FogMazeInfo.verify(message.fogMazeInfo);
+                if (error)
+                    return "fogMazeInfo." + error;
+            }
+            if (message.nextPositions != null && message.hasOwnProperty("nextPositions")) {
+                if (!$util.isObject(message.nextPositions))
+                    return "nextPositions: object expected";
+                var key = Object.keys(message.nextPositions);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "nextPositions: integer key{k:int32} expected";
+                    {
+                        var error = $root.pb.t_NextPosition.verify(message.nextPositions[key[i]]);
+                        if (error)
+                            return "nextPositions." + error;
+                    }
+                }
+            }
+            if (message.availableSkills != null && message.hasOwnProperty("availableSkills")) {
+                if (!Array.isArray(message.availableSkills))
+                    return "availableSkills: array expected";
+                for (var i = 0; i < message.availableSkills.length; ++i)
+                    if (!$util.isInteger(message.availableSkills[i]))
+                        return "availableSkills: integer[] expected";
+            }
+            if (message.collectedCapsules != null && message.hasOwnProperty("collectedCapsules")) {
+                if (!Array.isArray(message.collectedCapsules))
+                    return "collectedCapsules: array expected";
+                for (var i = 0; i < message.collectedCapsules.length; ++i)
+                    if (!$util.isInteger(message.collectedCapsules[i]))
+                        return "collectedCapsules: integer[] expected";
+            }
+            if (message.medicineInventory != null && message.hasOwnProperty("medicineInventory")) {
+                if (!Array.isArray(message.medicineInventory))
+                    return "medicineInventory: array expected";
+                for (var i = 0; i < message.medicineInventory.length; ++i)
+                    if (!$util.isInteger(message.medicineInventory[i]))
+                        return "medicineInventory: integer[] expected";
+            }
+            if (message.healthStatus != null && message.hasOwnProperty("healthStatus")) {
+                var error = $root.pb.t_HealthStatus.verify(message.healthStatus);
+                if (error)
+                    return "healthStatus." + error;
+            }
+            if (message.snacksStatus != null && message.hasOwnProperty("snacksStatus")) {
+                if (!$util.isObject(message.snacksStatus))
+                    return "snacksStatus: object expected";
+                var key = Object.keys(message.snacksStatus);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "snacksStatus: integer key{k:int32} expected";
+                    {
+                        var error = $root.pb.t_SnacksStatus.verify(message.snacksStatus[key[i]]);
+                        if (error)
+                            return "snacksStatus." + error;
+                    }
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a t_FogMazeSystem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_FogMazeSystem} t_FogMazeSystem
+         */
+        t_FogMazeSystem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_FogMazeSystem)
+                return object;
+            var message = new $root.pb.t_FogMazeSystem();
+            if (object.fogMazeInfo != null) {
+                if (typeof object.fogMazeInfo !== "object")
+                    throw TypeError(".pb.t_FogMazeSystem.fogMazeInfo: object expected");
+                message.fogMazeInfo = $root.pb.t_FogMazeInfo.fromObject(object.fogMazeInfo);
+            }
+            if (object.nextPositions) {
+                if (typeof object.nextPositions !== "object")
+                    throw TypeError(".pb.t_FogMazeSystem.nextPositions: object expected");
+                message.nextPositions = {};
+                for (var keys = Object.keys(object.nextPositions), i = 0; i < keys.length; ++i) {
+                    if (typeof object.nextPositions[keys[i]] !== "object")
+                        throw TypeError(".pb.t_FogMazeSystem.nextPositions: object expected");
+                    message.nextPositions[keys[i]] = $root.pb.t_NextPosition.fromObject(object.nextPositions[keys[i]]);
+                }
+            }
+            if (object.availableSkills) {
+                if (!Array.isArray(object.availableSkills))
+                    throw TypeError(".pb.t_FogMazeSystem.availableSkills: array expected");
+                message.availableSkills = [];
+                for (var i = 0; i < object.availableSkills.length; ++i)
+                    message.availableSkills[i] = object.availableSkills[i] | 0;
+            }
+            if (object.collectedCapsules) {
+                if (!Array.isArray(object.collectedCapsules))
+                    throw TypeError(".pb.t_FogMazeSystem.collectedCapsules: array expected");
+                message.collectedCapsules = [];
+                for (var i = 0; i < object.collectedCapsules.length; ++i)
+                    message.collectedCapsules[i] = object.collectedCapsules[i] | 0;
+            }
+            if (object.medicineInventory) {
+                if (!Array.isArray(object.medicineInventory))
+                    throw TypeError(".pb.t_FogMazeSystem.medicineInventory: array expected");
+                message.medicineInventory = [];
+                for (var i = 0; i < object.medicineInventory.length; ++i)
+                    message.medicineInventory[i] = object.medicineInventory[i] | 0;
+            }
+            if (object.healthStatus != null) {
+                if (typeof object.healthStatus !== "object")
+                    throw TypeError(".pb.t_FogMazeSystem.healthStatus: object expected");
+                message.healthStatus = $root.pb.t_HealthStatus.fromObject(object.healthStatus);
+            }
+            if (object.snacksStatus) {
+                if (typeof object.snacksStatus !== "object")
+                    throw TypeError(".pb.t_FogMazeSystem.snacksStatus: object expected");
+                message.snacksStatus = {};
+                for (var keys = Object.keys(object.snacksStatus), i = 0; i < keys.length; ++i) {
+                    if (typeof object.snacksStatus[keys[i]] !== "object")
+                        throw TypeError(".pb.t_FogMazeSystem.snacksStatus: object expected");
+                    message.snacksStatus[keys[i]] = $root.pb.t_SnacksStatus.fromObject(object.snacksStatus[keys[i]]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_FogMazeSystem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {pb.t_FogMazeSystem} message t_FogMazeSystem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_FogMazeSystem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults) {
+                object.availableSkills = [];
+                object.collectedCapsules = [];
+                object.medicineInventory = [];
+            }
+            if (options.objects || options.defaults) {
+                object.nextPositions = {};
+                object.snacksStatus = {};
+            }
+            if (options.defaults) {
+                object.fogMazeInfo = null;
+                object.healthStatus = null;
+            }
+            if (message.fogMazeInfo != null && message.hasOwnProperty("fogMazeInfo"))
+                object.fogMazeInfo = $root.pb.t_FogMazeInfo.toObject(message.fogMazeInfo, options);
+            var keys2;
+            if (message.nextPositions && (keys2 = Object.keys(message.nextPositions)).length) {
+                object.nextPositions = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.nextPositions[keys2[j]] = $root.pb.t_NextPosition.toObject(message.nextPositions[keys2[j]], options);
+            }
+            if (message.availableSkills && message.availableSkills.length) {
+                object.availableSkills = [];
+                for (var j = 0; j < message.availableSkills.length; ++j)
+                    object.availableSkills[j] = message.availableSkills[j];
+            }
+            if (message.collectedCapsules && message.collectedCapsules.length) {
+                object.collectedCapsules = [];
+                for (var j = 0; j < message.collectedCapsules.length; ++j)
+                    object.collectedCapsules[j] = message.collectedCapsules[j];
+            }
+            if (message.medicineInventory && message.medicineInventory.length) {
+                object.medicineInventory = [];
+                for (var j = 0; j < message.medicineInventory.length; ++j)
+                    object.medicineInventory[j] = message.medicineInventory[j];
+            }
+            if (message.healthStatus != null && message.hasOwnProperty("healthStatus"))
+                object.healthStatus = $root.pb.t_HealthStatus.toObject(message.healthStatus, options);
+            if (message.snacksStatus && (keys2 = Object.keys(message.snacksStatus)).length) {
+                object.snacksStatus = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.snacksStatus[keys2[j]] = $root.pb.t_SnacksStatus.toObject(message.snacksStatus[keys2[j]], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this t_FogMazeSystem to JSON.
+         * @function toJSON
+         * @memberof pb.t_FogMazeSystem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_FogMazeSystem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_FogMazeSystem
+         * @function getTypeUrl
+         * @memberof pb.t_FogMazeSystem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_FogMazeSystem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_FogMazeSystem";
+        };
+
+        return t_FogMazeSystem;
+    })();
+
+    pb.t_SnacksStatus = (function() {
+
+        /**
+         * Properties of a t_SnacksStatus.
+         * @memberof pb
+         * @interface It_SnacksStatus
+         * @property {number|null} [geId] t_SnacksStatus geId
+         * @property {number|null} [snacks] t_SnacksStatus snacks
+         */
+
+        /**
+         * Constructs a new t_SnacksStatus.
+         * @memberof pb
+         * @classdesc Represents a t_SnacksStatus.
+         * @implements It_SnacksStatus
+         * @constructor
+         * @param {pb.It_SnacksStatus=} [properties] Properties to set
+         */
+        function t_SnacksStatus(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_SnacksStatus geId.
+         * @member {number} geId
+         * @memberof pb.t_SnacksStatus
+         * @instance
+         */
+        t_SnacksStatus.prototype.geId = 0;
+
+        /**
+         * t_SnacksStatus snacks.
+         * @member {number} snacks
+         * @memberof pb.t_SnacksStatus
+         * @instance
+         */
+        t_SnacksStatus.prototype.snacks = 0;
+
+        /**
+         * Creates a new t_SnacksStatus instance using the specified properties.
+         * @function create
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {pb.It_SnacksStatus=} [properties] Properties to set
+         * @returns {pb.t_SnacksStatus} t_SnacksStatus instance
+         */
+        t_SnacksStatus.create = function create(properties) {
+            return new t_SnacksStatus(properties);
+        };
+
+        /**
+         * Encodes the specified t_SnacksStatus message. Does not implicitly {@link pb.t_SnacksStatus.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {pb.It_SnacksStatus} message t_SnacksStatus message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_SnacksStatus.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.geId != null && Object.hasOwnProperty.call(message, "geId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.geId);
+            if (message.snacks != null && Object.hasOwnProperty.call(message, "snacks"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.snacks);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_SnacksStatus message, length delimited. Does not implicitly {@link pb.t_SnacksStatus.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {pb.It_SnacksStatus} message t_SnacksStatus message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_SnacksStatus.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_SnacksStatus message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_SnacksStatus} t_SnacksStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_SnacksStatus.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_SnacksStatus();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.geId = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.snacks = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_SnacksStatus message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_SnacksStatus} t_SnacksStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_SnacksStatus.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_SnacksStatus message.
+         * @function verify
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_SnacksStatus.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.geId != null && message.hasOwnProperty("geId"))
+                if (!$util.isInteger(message.geId))
+                    return "geId: integer expected";
+            if (message.snacks != null && message.hasOwnProperty("snacks"))
+                if (!$util.isInteger(message.snacks))
+                    return "snacks: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_SnacksStatus message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_SnacksStatus} t_SnacksStatus
+         */
+        t_SnacksStatus.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_SnacksStatus)
+                return object;
+            var message = new $root.pb.t_SnacksStatus();
+            if (object.geId != null)
+                message.geId = object.geId | 0;
+            if (object.snacks != null)
+                message.snacks = object.snacks | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_SnacksStatus message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {pb.t_SnacksStatus} message t_SnacksStatus
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_SnacksStatus.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.geId = 0;
+                object.snacks = 0;
+            }
+            if (message.geId != null && message.hasOwnProperty("geId"))
+                object.geId = message.geId;
+            if (message.snacks != null && message.hasOwnProperty("snacks"))
+                object.snacks = message.snacks;
+            return object;
+        };
+
+        /**
+         * Converts this t_SnacksStatus to JSON.
+         * @function toJSON
+         * @memberof pb.t_SnacksStatus
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_SnacksStatus.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_SnacksStatus
+         * @function getTypeUrl
+         * @memberof pb.t_SnacksStatus
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_SnacksStatus.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_SnacksStatus";
+        };
+
+        return t_SnacksStatus;
+    })();
+
+    pb.t_FogMazeInfo = (function() {
+
+        /**
+         * Properties of a t_FogMazeInfo.
+         * @memberof pb
+         * @interface It_FogMazeInfo
+         * @property {number|null} [currentFloor] t_FogMazeInfo currentFloor
+         * @property {number|null} [currentPosition] t_FogMazeInfo currentPosition
+         * @property {number|null} [selectedPosition] t_FogMazeInfo selectedPosition
+         * @property {number|null} [resetNum] t_FogMazeInfo resetNum
+         * @property {number|null} [claimed] t_FogMazeInfo claimed
+         * @property {number|null} [points] t_FogMazeInfo points
+         * @property {number|null} [maxPoints] t_FogMazeInfo maxPoints
+         * @property {number|null} [coin] t_FogMazeInfo coin
+         */
+
+        /**
+         * Constructs a new t_FogMazeInfo.
+         * @memberof pb
+         * @classdesc Represents a t_FogMazeInfo.
+         * @implements It_FogMazeInfo
+         * @constructor
+         * @param {pb.It_FogMazeInfo=} [properties] Properties to set
+         */
+        function t_FogMazeInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_FogMazeInfo currentFloor.
+         * @member {number} currentFloor
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.currentFloor = 0;
+
+        /**
+         * t_FogMazeInfo currentPosition.
+         * @member {number} currentPosition
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.currentPosition = 0;
+
+        /**
+         * t_FogMazeInfo selectedPosition.
+         * @member {number} selectedPosition
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.selectedPosition = 0;
+
+        /**
+         * t_FogMazeInfo resetNum.
+         * @member {number} resetNum
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.resetNum = 0;
+
+        /**
+         * t_FogMazeInfo claimed.
+         * @member {number} claimed
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.claimed = 0;
+
+        /**
+         * t_FogMazeInfo points.
+         * @member {number} points
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.points = 0;
+
+        /**
+         * t_FogMazeInfo maxPoints.
+         * @member {number} maxPoints
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.maxPoints = 0;
+
+        /**
+         * t_FogMazeInfo coin.
+         * @member {number} coin
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         */
+        t_FogMazeInfo.prototype.coin = 0;
+
+        /**
+         * Creates a new t_FogMazeInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {pb.It_FogMazeInfo=} [properties] Properties to set
+         * @returns {pb.t_FogMazeInfo} t_FogMazeInfo instance
+         */
+        t_FogMazeInfo.create = function create(properties) {
+            return new t_FogMazeInfo(properties);
+        };
+
+        /**
+         * Encodes the specified t_FogMazeInfo message. Does not implicitly {@link pb.t_FogMazeInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {pb.It_FogMazeInfo} message t_FogMazeInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_FogMazeInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.currentFloor != null && Object.hasOwnProperty.call(message, "currentFloor"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.currentFloor);
+            if (message.currentPosition != null && Object.hasOwnProperty.call(message, "currentPosition"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.currentPosition);
+            if (message.selectedPosition != null && Object.hasOwnProperty.call(message, "selectedPosition"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.selectedPosition);
+            if (message.resetNum != null && Object.hasOwnProperty.call(message, "resetNum"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.resetNum);
+            if (message.claimed != null && Object.hasOwnProperty.call(message, "claimed"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.claimed);
+            if (message.points != null && Object.hasOwnProperty.call(message, "points"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.points);
+            if (message.maxPoints != null && Object.hasOwnProperty.call(message, "maxPoints"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.maxPoints);
+            if (message.coin != null && Object.hasOwnProperty.call(message, "coin"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.coin);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_FogMazeInfo message, length delimited. Does not implicitly {@link pb.t_FogMazeInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {pb.It_FogMazeInfo} message t_FogMazeInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_FogMazeInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_FogMazeInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_FogMazeInfo} t_FogMazeInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_FogMazeInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_FogMazeInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.currentFloor = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.currentPosition = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.selectedPosition = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.resetNum = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.claimed = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.points = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        message.maxPoints = reader.int32();
+                        break;
+                    }
+                case 8: {
+                        message.coin = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_FogMazeInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_FogMazeInfo} t_FogMazeInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_FogMazeInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_FogMazeInfo message.
+         * @function verify
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_FogMazeInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.currentFloor != null && message.hasOwnProperty("currentFloor"))
+                if (!$util.isInteger(message.currentFloor))
+                    return "currentFloor: integer expected";
+            if (message.currentPosition != null && message.hasOwnProperty("currentPosition"))
+                if (!$util.isInteger(message.currentPosition))
+                    return "currentPosition: integer expected";
+            if (message.selectedPosition != null && message.hasOwnProperty("selectedPosition"))
+                if (!$util.isInteger(message.selectedPosition))
+                    return "selectedPosition: integer expected";
+            if (message.resetNum != null && message.hasOwnProperty("resetNum"))
+                if (!$util.isInteger(message.resetNum))
+                    return "resetNum: integer expected";
+            if (message.claimed != null && message.hasOwnProperty("claimed"))
+                if (!$util.isInteger(message.claimed))
+                    return "claimed: integer expected";
+            if (message.points != null && message.hasOwnProperty("points"))
+                if (!$util.isInteger(message.points))
+                    return "points: integer expected";
+            if (message.maxPoints != null && message.hasOwnProperty("maxPoints"))
+                if (!$util.isInteger(message.maxPoints))
+                    return "maxPoints: integer expected";
+            if (message.coin != null && message.hasOwnProperty("coin"))
+                if (!$util.isInteger(message.coin))
+                    return "coin: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_FogMazeInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_FogMazeInfo} t_FogMazeInfo
+         */
+        t_FogMazeInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_FogMazeInfo)
+                return object;
+            var message = new $root.pb.t_FogMazeInfo();
+            if (object.currentFloor != null)
+                message.currentFloor = object.currentFloor | 0;
+            if (object.currentPosition != null)
+                message.currentPosition = object.currentPosition | 0;
+            if (object.selectedPosition != null)
+                message.selectedPosition = object.selectedPosition | 0;
+            if (object.resetNum != null)
+                message.resetNum = object.resetNum | 0;
+            if (object.claimed != null)
+                message.claimed = object.claimed | 0;
+            if (object.points != null)
+                message.points = object.points | 0;
+            if (object.maxPoints != null)
+                message.maxPoints = object.maxPoints | 0;
+            if (object.coin != null)
+                message.coin = object.coin | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_FogMazeInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {pb.t_FogMazeInfo} message t_FogMazeInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_FogMazeInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.currentFloor = 0;
+                object.currentPosition = 0;
+                object.selectedPosition = 0;
+                object.resetNum = 0;
+                object.claimed = 0;
+                object.points = 0;
+                object.maxPoints = 0;
+                object.coin = 0;
+            }
+            if (message.currentFloor != null && message.hasOwnProperty("currentFloor"))
+                object.currentFloor = message.currentFloor;
+            if (message.currentPosition != null && message.hasOwnProperty("currentPosition"))
+                object.currentPosition = message.currentPosition;
+            if (message.selectedPosition != null && message.hasOwnProperty("selectedPosition"))
+                object.selectedPosition = message.selectedPosition;
+            if (message.resetNum != null && message.hasOwnProperty("resetNum"))
+                object.resetNum = message.resetNum;
+            if (message.claimed != null && message.hasOwnProperty("claimed"))
+                object.claimed = message.claimed;
+            if (message.points != null && message.hasOwnProperty("points"))
+                object.points = message.points;
+            if (message.maxPoints != null && message.hasOwnProperty("maxPoints"))
+                object.maxPoints = message.maxPoints;
+            if (message.coin != null && message.hasOwnProperty("coin"))
+                object.coin = message.coin;
+            return object;
+        };
+
+        /**
+         * Converts this t_FogMazeInfo to JSON.
+         * @function toJSON
+         * @memberof pb.t_FogMazeInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_FogMazeInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_FogMazeInfo
+         * @function getTypeUrl
+         * @memberof pb.t_FogMazeInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_FogMazeInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_FogMazeInfo";
+        };
+
+        return t_FogMazeInfo;
+    })();
+
+    pb.t_HealthStatus = (function() {
+
+        /**
+         * Properties of a t_HealthStatus.
+         * @memberof pb
+         * @interface It_HealthStatus
+         * @property {number|null} [currentHp] t_HealthStatus currentHp
+         * @property {number|null} [maxHp] t_HealthStatus maxHp
+         * @property {number|null} [defenseCount] t_HealthStatus defenseCount
+         */
+
+        /**
+         * Constructs a new t_HealthStatus.
+         * @memberof pb
+         * @classdesc Represents a t_HealthStatus.
+         * @implements It_HealthStatus
+         * @constructor
+         * @param {pb.It_HealthStatus=} [properties] Properties to set
+         */
+        function t_HealthStatus(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_HealthStatus currentHp.
+         * @member {number} currentHp
+         * @memberof pb.t_HealthStatus
+         * @instance
+         */
+        t_HealthStatus.prototype.currentHp = 0;
+
+        /**
+         * t_HealthStatus maxHp.
+         * @member {number} maxHp
+         * @memberof pb.t_HealthStatus
+         * @instance
+         */
+        t_HealthStatus.prototype.maxHp = 0;
+
+        /**
+         * t_HealthStatus defenseCount.
+         * @member {number} defenseCount
+         * @memberof pb.t_HealthStatus
+         * @instance
+         */
+        t_HealthStatus.prototype.defenseCount = 0;
+
+        /**
+         * Creates a new t_HealthStatus instance using the specified properties.
+         * @function create
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {pb.It_HealthStatus=} [properties] Properties to set
+         * @returns {pb.t_HealthStatus} t_HealthStatus instance
+         */
+        t_HealthStatus.create = function create(properties) {
+            return new t_HealthStatus(properties);
+        };
+
+        /**
+         * Encodes the specified t_HealthStatus message. Does not implicitly {@link pb.t_HealthStatus.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {pb.It_HealthStatus} message t_HealthStatus message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_HealthStatus.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.currentHp != null && Object.hasOwnProperty.call(message, "currentHp"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.currentHp);
+            if (message.maxHp != null && Object.hasOwnProperty.call(message, "maxHp"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.maxHp);
+            if (message.defenseCount != null && Object.hasOwnProperty.call(message, "defenseCount"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.defenseCount);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_HealthStatus message, length delimited. Does not implicitly {@link pb.t_HealthStatus.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {pb.It_HealthStatus} message t_HealthStatus message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_HealthStatus.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_HealthStatus message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_HealthStatus} t_HealthStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_HealthStatus.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_HealthStatus();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.currentHp = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.maxHp = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.defenseCount = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_HealthStatus message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_HealthStatus} t_HealthStatus
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_HealthStatus.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_HealthStatus message.
+         * @function verify
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_HealthStatus.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.currentHp != null && message.hasOwnProperty("currentHp"))
+                if (!$util.isInteger(message.currentHp))
+                    return "currentHp: integer expected";
+            if (message.maxHp != null && message.hasOwnProperty("maxHp"))
+                if (!$util.isInteger(message.maxHp))
+                    return "maxHp: integer expected";
+            if (message.defenseCount != null && message.hasOwnProperty("defenseCount"))
+                if (!$util.isInteger(message.defenseCount))
+                    return "defenseCount: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_HealthStatus message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_HealthStatus} t_HealthStatus
+         */
+        t_HealthStatus.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_HealthStatus)
+                return object;
+            var message = new $root.pb.t_HealthStatus();
+            if (object.currentHp != null)
+                message.currentHp = object.currentHp | 0;
+            if (object.maxHp != null)
+                message.maxHp = object.maxHp | 0;
+            if (object.defenseCount != null)
+                message.defenseCount = object.defenseCount | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_HealthStatus message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {pb.t_HealthStatus} message t_HealthStatus
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_HealthStatus.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.currentHp = 0;
+                object.maxHp = 0;
+                object.defenseCount = 0;
+            }
+            if (message.currentHp != null && message.hasOwnProperty("currentHp"))
+                object.currentHp = message.currentHp;
+            if (message.maxHp != null && message.hasOwnProperty("maxHp"))
+                object.maxHp = message.maxHp;
+            if (message.defenseCount != null && message.hasOwnProperty("defenseCount"))
+                object.defenseCount = message.defenseCount;
+            return object;
+        };
+
+        /**
+         * Converts this t_HealthStatus to JSON.
+         * @function toJSON
+         * @memberof pb.t_HealthStatus
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_HealthStatus.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_HealthStatus
+         * @function getTypeUrl
+         * @memberof pb.t_HealthStatus
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_HealthStatus.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_HealthStatus";
+        };
+
+        return t_HealthStatus;
+    })();
+
+    pb.t_NextPosition = (function() {
+
+        /**
+         * Properties of a t_NextPosition.
+         * @memberof pb
+         * @interface It_NextPosition
+         * @property {number|null} [resNum] t_NextPosition resNum
+         * @property {Object.<string,number>|null} [encounterContent] t_NextPosition encounterContent
+         * @property {number|null} [eventId] t_NextPosition eventId
+         * @property {number|null} [optionId] t_NextPosition optionId
+         */
+
+        /**
+         * Constructs a new t_NextPosition.
+         * @memberof pb
+         * @classdesc Represents a t_NextPosition.
+         * @implements It_NextPosition
+         * @constructor
+         * @param {pb.It_NextPosition=} [properties] Properties to set
+         */
+        function t_NextPosition(properties) {
+            this.encounterContent = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_NextPosition resNum.
+         * @member {number} resNum
+         * @memberof pb.t_NextPosition
+         * @instance
+         */
+        t_NextPosition.prototype.resNum = 0;
+
+        /**
+         * t_NextPosition encounterContent.
+         * @member {Object.<string,number>} encounterContent
+         * @memberof pb.t_NextPosition
+         * @instance
+         */
+        t_NextPosition.prototype.encounterContent = $util.emptyObject;
+
+        /**
+         * t_NextPosition eventId.
+         * @member {number} eventId
+         * @memberof pb.t_NextPosition
+         * @instance
+         */
+        t_NextPosition.prototype.eventId = 0;
+
+        /**
+         * t_NextPosition optionId.
+         * @member {number} optionId
+         * @memberof pb.t_NextPosition
+         * @instance
+         */
+        t_NextPosition.prototype.optionId = 0;
+
+        /**
+         * Creates a new t_NextPosition instance using the specified properties.
+         * @function create
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {pb.It_NextPosition=} [properties] Properties to set
+         * @returns {pb.t_NextPosition} t_NextPosition instance
+         */
+        t_NextPosition.create = function create(properties) {
+            return new t_NextPosition(properties);
+        };
+
+        /**
+         * Encodes the specified t_NextPosition message. Does not implicitly {@link pb.t_NextPosition.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {pb.It_NextPosition} message t_NextPosition message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_NextPosition.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.resNum != null && Object.hasOwnProperty.call(message, "resNum"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.resNum);
+            if (message.encounterContent != null && Object.hasOwnProperty.call(message, "encounterContent"))
+                for (var keys = Object.keys(message.encounterContent), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.encounterContent[keys[i]]).ldelim();
+            if (message.eventId != null && Object.hasOwnProperty.call(message, "eventId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.eventId);
+            if (message.optionId != null && Object.hasOwnProperty.call(message, "optionId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.optionId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_NextPosition message, length delimited. Does not implicitly {@link pb.t_NextPosition.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {pb.It_NextPosition} message t_NextPosition message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_NextPosition.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_NextPosition message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_NextPosition} t_NextPosition
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_NextPosition.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_NextPosition(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.resNum = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        if (message.encounterContent === $util.emptyObject)
+                            message.encounterContent = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int32();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.encounterContent[key] = value;
+                        break;
+                    }
+                case 3: {
+                        message.eventId = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.optionId = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_NextPosition message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_NextPosition} t_NextPosition
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_NextPosition.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_NextPosition message.
+         * @function verify
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_NextPosition.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.resNum != null && message.hasOwnProperty("resNum"))
+                if (!$util.isInteger(message.resNum))
+                    return "resNum: integer expected";
+            if (message.encounterContent != null && message.hasOwnProperty("encounterContent")) {
+                if (!$util.isObject(message.encounterContent))
+                    return "encounterContent: object expected";
+                var key = Object.keys(message.encounterContent);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "encounterContent: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.encounterContent[key[i]]))
+                        return "encounterContent: integer{k:int32} expected";
+                }
+            }
+            if (message.eventId != null && message.hasOwnProperty("eventId"))
+                if (!$util.isInteger(message.eventId))
+                    return "eventId: integer expected";
+            if (message.optionId != null && message.hasOwnProperty("optionId"))
+                if (!$util.isInteger(message.optionId))
+                    return "optionId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_NextPosition message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_NextPosition} t_NextPosition
+         */
+        t_NextPosition.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_NextPosition)
+                return object;
+            var message = new $root.pb.t_NextPosition();
+            if (object.resNum != null)
+                message.resNum = object.resNum | 0;
+            if (object.encounterContent) {
+                if (typeof object.encounterContent !== "object")
+                    throw TypeError(".pb.t_NextPosition.encounterContent: object expected");
+                message.encounterContent = {};
+                for (var keys = Object.keys(object.encounterContent), i = 0; i < keys.length; ++i)
+                    message.encounterContent[keys[i]] = object.encounterContent[keys[i]] | 0;
+            }
+            if (object.eventId != null)
+                message.eventId = object.eventId | 0;
+            if (object.optionId != null)
+                message.optionId = object.optionId | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_NextPosition message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {pb.t_NextPosition} message t_NextPosition
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_NextPosition.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults)
+                object.encounterContent = {};
+            if (options.defaults) {
+                object.resNum = 0;
+                object.eventId = 0;
+                object.optionId = 0;
+            }
+            if (message.resNum != null && message.hasOwnProperty("resNum"))
+                object.resNum = message.resNum;
+            var keys2;
+            if (message.encounterContent && (keys2 = Object.keys(message.encounterContent)).length) {
+                object.encounterContent = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.encounterContent[keys2[j]] = message.encounterContent[keys2[j]];
+            }
+            if (message.eventId != null && message.hasOwnProperty("eventId"))
+                object.eventId = message.eventId;
+            if (message.optionId != null && message.hasOwnProperty("optionId"))
+                object.optionId = message.optionId;
+            return object;
+        };
+
+        /**
+         * Converts this t_NextPosition to JSON.
+         * @function toJSON
+         * @memberof pb.t_NextPosition
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_NextPosition.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_NextPosition
+         * @function getTypeUrl
+         * @memberof pb.t_NextPosition
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_NextPosition.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_NextPosition";
+        };
+
+        return t_NextPosition;
+    })();
+
+    pb.t_TerminalCrisisSystem = (function() {
+
+        /**
+         * Properties of a t_TerminalCrisisSystem.
+         * @memberof pb
+         * @interface It_TerminalCrisisSystem
+         * @property {pb.It_CrisisRank|null} [rank] t_TerminalCrisisSystem rank
+         * @property {pb.It_CrisisInfo|null} [crisisInfo] t_TerminalCrisisSystem crisisInfo
+         * @property {Object.<string,number|Long>|null} [bossList] t_TerminalCrisisSystem bossList
+         * @property {Object.<string,pb.It_HarmInfo>|null} [harmInfo] t_TerminalCrisisSystem harmInfo
+         */
+
+        /**
+         * Constructs a new t_TerminalCrisisSystem.
+         * @memberof pb
+         * @classdesc Represents a t_TerminalCrisisSystem.
+         * @implements It_TerminalCrisisSystem
+         * @constructor
+         * @param {pb.It_TerminalCrisisSystem=} [properties] Properties to set
+         */
+        function t_TerminalCrisisSystem(properties) {
+            this.bossList = {};
+            this.harmInfo = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_TerminalCrisisSystem rank.
+         * @member {pb.It_CrisisRank|null|undefined} rank
+         * @memberof pb.t_TerminalCrisisSystem
+         * @instance
+         */
+        t_TerminalCrisisSystem.prototype.rank = null;
+
+        /**
+         * t_TerminalCrisisSystem crisisInfo.
+         * @member {pb.It_CrisisInfo|null|undefined} crisisInfo
+         * @memberof pb.t_TerminalCrisisSystem
+         * @instance
+         */
+        t_TerminalCrisisSystem.prototype.crisisInfo = null;
+
+        /**
+         * t_TerminalCrisisSystem bossList.
+         * @member {Object.<string,number|Long>} bossList
+         * @memberof pb.t_TerminalCrisisSystem
+         * @instance
+         */
+        t_TerminalCrisisSystem.prototype.bossList = $util.emptyObject;
+
+        /**
+         * t_TerminalCrisisSystem harmInfo.
+         * @member {Object.<string,pb.It_HarmInfo>} harmInfo
+         * @memberof pb.t_TerminalCrisisSystem
+         * @instance
+         */
+        t_TerminalCrisisSystem.prototype.harmInfo = $util.emptyObject;
+
+        /**
+         * Creates a new t_TerminalCrisisSystem instance using the specified properties.
+         * @function create
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {pb.It_TerminalCrisisSystem=} [properties] Properties to set
+         * @returns {pb.t_TerminalCrisisSystem} t_TerminalCrisisSystem instance
+         */
+        t_TerminalCrisisSystem.create = function create(properties) {
+            return new t_TerminalCrisisSystem(properties);
+        };
+
+        /**
+         * Encodes the specified t_TerminalCrisisSystem message. Does not implicitly {@link pb.t_TerminalCrisisSystem.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {pb.It_TerminalCrisisSystem} message t_TerminalCrisisSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_TerminalCrisisSystem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
+                $root.pb.t_CrisisRank.encode(message.rank, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.crisisInfo != null && Object.hasOwnProperty.call(message, "crisisInfo"))
+                $root.pb.t_CrisisInfo.encode(message.crisisInfo, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+            if (message.bossList != null && Object.hasOwnProperty.call(message, "bossList"))
+                for (var keys = Object.keys(message.bossList), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int64(message.bossList[keys[i]]).ldelim();
+            if (message.harmInfo != null && Object.hasOwnProperty.call(message, "harmInfo"))
+                for (var keys = Object.keys(message.harmInfo), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 4, wireType 2 =*/34).fork().uint32(/* id 1, wireType 0 =*/8).int64(keys[i]);
+                    $root.pb.t_HarmInfo.encode(message.harmInfo[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_TerminalCrisisSystem message, length delimited. Does not implicitly {@link pb.t_TerminalCrisisSystem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {pb.It_TerminalCrisisSystem} message t_TerminalCrisisSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_TerminalCrisisSystem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_TerminalCrisisSystem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_TerminalCrisisSystem} t_TerminalCrisisSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_TerminalCrisisSystem.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_TerminalCrisisSystem(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.rank = $root.pb.t_CrisisRank.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.crisisInfo = $root.pb.t_CrisisInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 3: {
+                        if (message.bossList === $util.emptyObject)
+                            message.bossList = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int64();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.bossList[key] = value;
+                        break;
+                    }
+                case 4: {
+                        if (message.harmInfo === $util.emptyObject)
+                            message.harmInfo = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int64();
+                                break;
+                            case 2:
+                                value = $root.pb.t_HarmInfo.decode(reader, reader.uint32());
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.harmInfo[typeof key === "object" ? $util.longToHash(key) : key] = value;
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_TerminalCrisisSystem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_TerminalCrisisSystem} t_TerminalCrisisSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_TerminalCrisisSystem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_TerminalCrisisSystem message.
+         * @function verify
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_TerminalCrisisSystem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.rank != null && message.hasOwnProperty("rank")) {
+                var error = $root.pb.t_CrisisRank.verify(message.rank);
+                if (error)
+                    return "rank." + error;
+            }
+            if (message.crisisInfo != null && message.hasOwnProperty("crisisInfo")) {
+                var error = $root.pb.t_CrisisInfo.verify(message.crisisInfo);
+                if (error)
+                    return "crisisInfo." + error;
+            }
+            if (message.bossList != null && message.hasOwnProperty("bossList")) {
+                if (!$util.isObject(message.bossList))
+                    return "bossList: object expected";
+                var key = Object.keys(message.bossList);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "bossList: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.bossList[key[i]]) && !(message.bossList[key[i]] && $util.isInteger(message.bossList[key[i]].low) && $util.isInteger(message.bossList[key[i]].high)))
+                        return "bossList: integer|Long{k:int32} expected";
+                }
+            }
+            if (message.harmInfo != null && message.hasOwnProperty("harmInfo")) {
+                if (!$util.isObject(message.harmInfo))
+                    return "harmInfo: object expected";
+                var key = Object.keys(message.harmInfo);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key64Re.test(key[i]))
+                        return "harmInfo: integer|Long key{k:int64} expected";
+                    {
+                        var error = $root.pb.t_HarmInfo.verify(message.harmInfo[key[i]]);
+                        if (error)
+                            return "harmInfo." + error;
+                    }
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a t_TerminalCrisisSystem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_TerminalCrisisSystem} t_TerminalCrisisSystem
+         */
+        t_TerminalCrisisSystem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_TerminalCrisisSystem)
+                return object;
+            var message = new $root.pb.t_TerminalCrisisSystem();
+            if (object.rank != null) {
+                if (typeof object.rank !== "object")
+                    throw TypeError(".pb.t_TerminalCrisisSystem.rank: object expected");
+                message.rank = $root.pb.t_CrisisRank.fromObject(object.rank);
+            }
+            if (object.crisisInfo != null) {
+                if (typeof object.crisisInfo !== "object")
+                    throw TypeError(".pb.t_TerminalCrisisSystem.crisisInfo: object expected");
+                message.crisisInfo = $root.pb.t_CrisisInfo.fromObject(object.crisisInfo);
+            }
+            if (object.bossList) {
+                if (typeof object.bossList !== "object")
+                    throw TypeError(".pb.t_TerminalCrisisSystem.bossList: object expected");
+                message.bossList = {};
+                for (var keys = Object.keys(object.bossList), i = 0; i < keys.length; ++i)
+                    if ($util.Long)
+                        (message.bossList[keys[i]] = $util.Long.fromValue(object.bossList[keys[i]])).unsigned = false;
+                    else if (typeof object.bossList[keys[i]] === "string")
+                        message.bossList[keys[i]] = parseInt(object.bossList[keys[i]], 10);
+                    else if (typeof object.bossList[keys[i]] === "number")
+                        message.bossList[keys[i]] = object.bossList[keys[i]];
+                    else if (typeof object.bossList[keys[i]] === "object")
+                        message.bossList[keys[i]] = new $util.LongBits(object.bossList[keys[i]].low >>> 0, object.bossList[keys[i]].high >>> 0).toNumber();
+            }
+            if (object.harmInfo) {
+                if (typeof object.harmInfo !== "object")
+                    throw TypeError(".pb.t_TerminalCrisisSystem.harmInfo: object expected");
+                message.harmInfo = {};
+                for (var keys = Object.keys(object.harmInfo), i = 0; i < keys.length; ++i) {
+                    if (typeof object.harmInfo[keys[i]] !== "object")
+                        throw TypeError(".pb.t_TerminalCrisisSystem.harmInfo: object expected");
+                    message.harmInfo[keys[i]] = $root.pb.t_HarmInfo.fromObject(object.harmInfo[keys[i]]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_TerminalCrisisSystem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {pb.t_TerminalCrisisSystem} message t_TerminalCrisisSystem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_TerminalCrisisSystem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults) {
+                object.bossList = {};
+                object.harmInfo = {};
+            }
+            if (options.defaults) {
+                object.rank = null;
+                object.crisisInfo = null;
+            }
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                object.rank = $root.pb.t_CrisisRank.toObject(message.rank, options);
+            if (message.crisisInfo != null && message.hasOwnProperty("crisisInfo"))
+                object.crisisInfo = $root.pb.t_CrisisInfo.toObject(message.crisisInfo, options);
+            var keys2;
+            if (message.bossList && (keys2 = Object.keys(message.bossList)).length) {
+                object.bossList = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    if (typeof message.bossList[keys2[j]] === "number")
+                        object.bossList[keys2[j]] = options.longs === String ? String(message.bossList[keys2[j]]) : message.bossList[keys2[j]];
+                    else
+                        object.bossList[keys2[j]] = options.longs === String ? $util.Long.prototype.toString.call(message.bossList[keys2[j]]) : options.longs === Number ? new $util.LongBits(message.bossList[keys2[j]].low >>> 0, message.bossList[keys2[j]].high >>> 0).toNumber() : message.bossList[keys2[j]];
+            }
+            if (message.harmInfo && (keys2 = Object.keys(message.harmInfo)).length) {
+                object.harmInfo = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.harmInfo[keys2[j]] = $root.pb.t_HarmInfo.toObject(message.harmInfo[keys2[j]], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this t_TerminalCrisisSystem to JSON.
+         * @function toJSON
+         * @memberof pb.t_TerminalCrisisSystem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_TerminalCrisisSystem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_TerminalCrisisSystem
+         * @function getTypeUrl
+         * @memberof pb.t_TerminalCrisisSystem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_TerminalCrisisSystem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_TerminalCrisisSystem";
+        };
+
+        return t_TerminalCrisisSystem;
+    })();
+
+    pb.t_CrisisRank = (function() {
+
+        /**
+         * Properties of a t_CrisisRank.
+         * @memberof pb
+         * @interface It_CrisisRank
+         * @property {number|null} [rank] t_CrisisRank rank
+         * @property {number|Long|null} [cumulative] t_CrisisRank cumulative
+         */
+
+        /**
+         * Constructs a new t_CrisisRank.
+         * @memberof pb
+         * @classdesc Represents a t_CrisisRank.
+         * @implements It_CrisisRank
+         * @constructor
+         * @param {pb.It_CrisisRank=} [properties] Properties to set
+         */
+        function t_CrisisRank(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_CrisisRank rank.
+         * @member {number} rank
+         * @memberof pb.t_CrisisRank
+         * @instance
+         */
+        t_CrisisRank.prototype.rank = 0;
+
+        /**
+         * t_CrisisRank cumulative.
+         * @member {number|Long} cumulative
+         * @memberof pb.t_CrisisRank
+         * @instance
+         */
+        t_CrisisRank.prototype.cumulative = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new t_CrisisRank instance using the specified properties.
+         * @function create
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {pb.It_CrisisRank=} [properties] Properties to set
+         * @returns {pb.t_CrisisRank} t_CrisisRank instance
+         */
+        t_CrisisRank.create = function create(properties) {
+            return new t_CrisisRank(properties);
+        };
+
+        /**
+         * Encodes the specified t_CrisisRank message. Does not implicitly {@link pb.t_CrisisRank.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {pb.It_CrisisRank} message t_CrisisRank message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_CrisisRank.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.rank);
+            if (message.cumulative != null && Object.hasOwnProperty.call(message, "cumulative"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.cumulative);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_CrisisRank message, length delimited. Does not implicitly {@link pb.t_CrisisRank.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {pb.It_CrisisRank} message t_CrisisRank message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_CrisisRank.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_CrisisRank message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_CrisisRank} t_CrisisRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_CrisisRank.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_CrisisRank();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.rank = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.cumulative = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_CrisisRank message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_CrisisRank} t_CrisisRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_CrisisRank.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_CrisisRank message.
+         * @function verify
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_CrisisRank.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                if (!$util.isInteger(message.rank))
+                    return "rank: integer expected";
+            if (message.cumulative != null && message.hasOwnProperty("cumulative"))
+                if (!$util.isInteger(message.cumulative) && !(message.cumulative && $util.isInteger(message.cumulative.low) && $util.isInteger(message.cumulative.high)))
+                    return "cumulative: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_CrisisRank message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_CrisisRank} t_CrisisRank
+         */
+        t_CrisisRank.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_CrisisRank)
+                return object;
+            var message = new $root.pb.t_CrisisRank();
+            if (object.rank != null)
+                message.rank = object.rank | 0;
+            if (object.cumulative != null)
+                if ($util.Long)
+                    (message.cumulative = $util.Long.fromValue(object.cumulative)).unsigned = false;
+                else if (typeof object.cumulative === "string")
+                    message.cumulative = parseInt(object.cumulative, 10);
+                else if (typeof object.cumulative === "number")
+                    message.cumulative = object.cumulative;
+                else if (typeof object.cumulative === "object")
+                    message.cumulative = new $util.LongBits(object.cumulative.low >>> 0, object.cumulative.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_CrisisRank message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {pb.t_CrisisRank} message t_CrisisRank
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_CrisisRank.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.rank = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.cumulative = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.cumulative = options.longs === String ? "0" : 0;
+            }
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                object.rank = message.rank;
+            if (message.cumulative != null && message.hasOwnProperty("cumulative"))
+                if (typeof message.cumulative === "number")
+                    object.cumulative = options.longs === String ? String(message.cumulative) : message.cumulative;
+                else
+                    object.cumulative = options.longs === String ? $util.Long.prototype.toString.call(message.cumulative) : options.longs === Number ? new $util.LongBits(message.cumulative.low >>> 0, message.cumulative.high >>> 0).toNumber() : message.cumulative;
+            return object;
+        };
+
+        /**
+         * Converts this t_CrisisRank to JSON.
+         * @function toJSON
+         * @memberof pb.t_CrisisRank
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_CrisisRank.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_CrisisRank
+         * @function getTypeUrl
+         * @memberof pb.t_CrisisRank
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_CrisisRank.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_CrisisRank";
+        };
+
+        return t_CrisisRank;
+    })();
+
+    pb.t_CrisisInfo = (function() {
+
+        /**
+         * Properties of a t_CrisisInfo.
+         * @memberof pb
+         * @interface It_CrisisInfo
+         * @property {number|null} [tdFre] t_CrisisInfo tdFre
+         * @property {number|Long|null} [maxHarm] t_CrisisInfo maxHarm
+         * @property {number|null} [buyTimes] t_CrisisInfo buyTimes
+         */
+
+        /**
+         * Constructs a new t_CrisisInfo.
+         * @memberof pb
+         * @classdesc Represents a t_CrisisInfo.
+         * @implements It_CrisisInfo
+         * @constructor
+         * @param {pb.It_CrisisInfo=} [properties] Properties to set
+         */
+        function t_CrisisInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_CrisisInfo tdFre.
+         * @member {number} tdFre
+         * @memberof pb.t_CrisisInfo
+         * @instance
+         */
+        t_CrisisInfo.prototype.tdFre = 0;
+
+        /**
+         * t_CrisisInfo maxHarm.
+         * @member {number|Long} maxHarm
+         * @memberof pb.t_CrisisInfo
+         * @instance
+         */
+        t_CrisisInfo.prototype.maxHarm = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * t_CrisisInfo buyTimes.
+         * @member {number} buyTimes
+         * @memberof pb.t_CrisisInfo
+         * @instance
+         */
+        t_CrisisInfo.prototype.buyTimes = 0;
+
+        /**
+         * Creates a new t_CrisisInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {pb.It_CrisisInfo=} [properties] Properties to set
+         * @returns {pb.t_CrisisInfo} t_CrisisInfo instance
+         */
+        t_CrisisInfo.create = function create(properties) {
+            return new t_CrisisInfo(properties);
+        };
+
+        /**
+         * Encodes the specified t_CrisisInfo message. Does not implicitly {@link pb.t_CrisisInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {pb.It_CrisisInfo} message t_CrisisInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_CrisisInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.tdFre != null && Object.hasOwnProperty.call(message, "tdFre"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.tdFre);
+            if (message.maxHarm != null && Object.hasOwnProperty.call(message, "maxHarm"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.maxHarm);
+            if (message.buyTimes != null && Object.hasOwnProperty.call(message, "buyTimes"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.buyTimes);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_CrisisInfo message, length delimited. Does not implicitly {@link pb.t_CrisisInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {pb.It_CrisisInfo} message t_CrisisInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_CrisisInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_CrisisInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_CrisisInfo} t_CrisisInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_CrisisInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_CrisisInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.tdFre = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.maxHarm = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.buyTimes = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_CrisisInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_CrisisInfo} t_CrisisInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_CrisisInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_CrisisInfo message.
+         * @function verify
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_CrisisInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.tdFre != null && message.hasOwnProperty("tdFre"))
+                if (!$util.isInteger(message.tdFre))
+                    return "tdFre: integer expected";
+            if (message.maxHarm != null && message.hasOwnProperty("maxHarm"))
+                if (!$util.isInteger(message.maxHarm) && !(message.maxHarm && $util.isInteger(message.maxHarm.low) && $util.isInteger(message.maxHarm.high)))
+                    return "maxHarm: integer|Long expected";
+            if (message.buyTimes != null && message.hasOwnProperty("buyTimes"))
+                if (!$util.isInteger(message.buyTimes))
+                    return "buyTimes: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_CrisisInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_CrisisInfo} t_CrisisInfo
+         */
+        t_CrisisInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_CrisisInfo)
+                return object;
+            var message = new $root.pb.t_CrisisInfo();
+            if (object.tdFre != null)
+                message.tdFre = object.tdFre | 0;
+            if (object.maxHarm != null)
+                if ($util.Long)
+                    (message.maxHarm = $util.Long.fromValue(object.maxHarm)).unsigned = false;
+                else if (typeof object.maxHarm === "string")
+                    message.maxHarm = parseInt(object.maxHarm, 10);
+                else if (typeof object.maxHarm === "number")
+                    message.maxHarm = object.maxHarm;
+                else if (typeof object.maxHarm === "object")
+                    message.maxHarm = new $util.LongBits(object.maxHarm.low >>> 0, object.maxHarm.high >>> 0).toNumber();
+            if (object.buyTimes != null)
+                message.buyTimes = object.buyTimes | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_CrisisInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {pb.t_CrisisInfo} message t_CrisisInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_CrisisInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.tdFre = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.maxHarm = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.maxHarm = options.longs === String ? "0" : 0;
+                object.buyTimes = 0;
+            }
+            if (message.tdFre != null && message.hasOwnProperty("tdFre"))
+                object.tdFre = message.tdFre;
+            if (message.maxHarm != null && message.hasOwnProperty("maxHarm"))
+                if (typeof message.maxHarm === "number")
+                    object.maxHarm = options.longs === String ? String(message.maxHarm) : message.maxHarm;
+                else
+                    object.maxHarm = options.longs === String ? $util.Long.prototype.toString.call(message.maxHarm) : options.longs === Number ? new $util.LongBits(message.maxHarm.low >>> 0, message.maxHarm.high >>> 0).toNumber() : message.maxHarm;
+            if (message.buyTimes != null && message.hasOwnProperty("buyTimes"))
+                object.buyTimes = message.buyTimes;
+            return object;
+        };
+
+        /**
+         * Converts this t_CrisisInfo to JSON.
+         * @function toJSON
+         * @memberof pb.t_CrisisInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_CrisisInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_CrisisInfo
+         * @function getTypeUrl
+         * @memberof pb.t_CrisisInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_CrisisInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_CrisisInfo";
+        };
+
+        return t_CrisisInfo;
+    })();
+
+    pb.t_HarmInfo = (function() {
+
+        /**
+         * Properties of a t_HarmInfo.
+         * @memberof pb
+         * @interface It_HarmInfo
+         * @property {string|null} [name] t_HarmInfo name
+         * @property {number|Long|null} [harm] t_HarmInfo harm
+         * @property {number|Long|null} [time] t_HarmInfo time
+         */
+
+        /**
+         * Constructs a new t_HarmInfo.
+         * @memberof pb
+         * @classdesc Represents a t_HarmInfo.
+         * @implements It_HarmInfo
+         * @constructor
+         * @param {pb.It_HarmInfo=} [properties] Properties to set
+         */
+        function t_HarmInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_HarmInfo name.
+         * @member {string} name
+         * @memberof pb.t_HarmInfo
+         * @instance
+         */
+        t_HarmInfo.prototype.name = "";
+
+        /**
+         * t_HarmInfo harm.
+         * @member {number|Long} harm
+         * @memberof pb.t_HarmInfo
+         * @instance
+         */
+        t_HarmInfo.prototype.harm = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * t_HarmInfo time.
+         * @member {number|Long} time
+         * @memberof pb.t_HarmInfo
+         * @instance
+         */
+        t_HarmInfo.prototype.time = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new t_HarmInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {pb.It_HarmInfo=} [properties] Properties to set
+         * @returns {pb.t_HarmInfo} t_HarmInfo instance
+         */
+        t_HarmInfo.create = function create(properties) {
+            return new t_HarmInfo(properties);
+        };
+
+        /**
+         * Encodes the specified t_HarmInfo message. Does not implicitly {@link pb.t_HarmInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {pb.It_HarmInfo} message t_HarmInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_HarmInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+            if (message.harm != null && Object.hasOwnProperty.call(message, "harm"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.harm);
+            if (message.time != null && Object.hasOwnProperty.call(message, "time"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.time);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_HarmInfo message, length delimited. Does not implicitly {@link pb.t_HarmInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {pb.It_HarmInfo} message t_HarmInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_HarmInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_HarmInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_HarmInfo} t_HarmInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_HarmInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_HarmInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.name = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.harm = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.time = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_HarmInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_HarmInfo} t_HarmInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_HarmInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_HarmInfo message.
+         * @function verify
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_HarmInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.name != null && message.hasOwnProperty("name"))
+                if (!$util.isString(message.name))
+                    return "name: string expected";
+            if (message.harm != null && message.hasOwnProperty("harm"))
+                if (!$util.isInteger(message.harm) && !(message.harm && $util.isInteger(message.harm.low) && $util.isInteger(message.harm.high)))
+                    return "harm: integer|Long expected";
+            if (message.time != null && message.hasOwnProperty("time"))
+                if (!$util.isInteger(message.time) && !(message.time && $util.isInteger(message.time.low) && $util.isInteger(message.time.high)))
+                    return "time: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_HarmInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_HarmInfo} t_HarmInfo
+         */
+        t_HarmInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_HarmInfo)
+                return object;
+            var message = new $root.pb.t_HarmInfo();
+            if (object.name != null)
+                message.name = String(object.name);
+            if (object.harm != null)
+                if ($util.Long)
+                    (message.harm = $util.Long.fromValue(object.harm)).unsigned = false;
+                else if (typeof object.harm === "string")
+                    message.harm = parseInt(object.harm, 10);
+                else if (typeof object.harm === "number")
+                    message.harm = object.harm;
+                else if (typeof object.harm === "object")
+                    message.harm = new $util.LongBits(object.harm.low >>> 0, object.harm.high >>> 0).toNumber();
+            if (object.time != null)
+                if ($util.Long)
+                    (message.time = $util.Long.fromValue(object.time)).unsigned = false;
+                else if (typeof object.time === "string")
+                    message.time = parseInt(object.time, 10);
+                else if (typeof object.time === "number")
+                    message.time = object.time;
+                else if (typeof object.time === "object")
+                    message.time = new $util.LongBits(object.time.low >>> 0, object.time.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_HarmInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {pb.t_HarmInfo} message t_HarmInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_HarmInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.name = "";
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.harm = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.harm = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.time = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.time = options.longs === String ? "0" : 0;
+            }
+            if (message.name != null && message.hasOwnProperty("name"))
+                object.name = message.name;
+            if (message.harm != null && message.hasOwnProperty("harm"))
+                if (typeof message.harm === "number")
+                    object.harm = options.longs === String ? String(message.harm) : message.harm;
+                else
+                    object.harm = options.longs === String ? $util.Long.prototype.toString.call(message.harm) : options.longs === Number ? new $util.LongBits(message.harm.low >>> 0, message.harm.high >>> 0).toNumber() : message.harm;
+            if (message.time != null && message.hasOwnProperty("time"))
+                if (typeof message.time === "number")
+                    object.time = options.longs === String ? String(message.time) : message.time;
+                else
+                    object.time = options.longs === String ? $util.Long.prototype.toString.call(message.time) : options.longs === Number ? new $util.LongBits(message.time.low >>> 0, message.time.high >>> 0).toNumber() : message.time;
+            return object;
+        };
+
+        /**
+         * Converts this t_HarmInfo to JSON.
+         * @function toJSON
+         * @memberof pb.t_HarmInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_HarmInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_HarmInfo
+         * @function getTypeUrl
+         * @memberof pb.t_HarmInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_HarmInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_HarmInfo";
+        };
+
+        return t_HarmInfo;
+    })();
+
+    pb.t_GlobalRescueSystem = (function() {
+
+        /**
+         * Properties of a t_GlobalRescueSystem.
+         * @memberof pb
+         * @interface It_GlobalRescueSystem
+         * @property {pb.It_RescueInfo|null} [rescueInfo] t_GlobalRescueSystem rescueInfo
+         * @property {pb.It_Ticket|null} [ticket] t_GlobalRescueSystem ticket
+         * @property {pb.It_RescueRank|null} [rank] t_GlobalRescueSystem rank
+         * @property {pb.It_RescuePlan|null} [planInfo] t_GlobalRescueSystem planInfo
+         * @property {Object.<string,number>|null} [environment] t_GlobalRescueSystem environment
+         * @property {Object.<string,pb.It_TasksInfo>|null} [taskInfo] t_GlobalRescueSystem taskInfo
+         */
+
+        /**
+         * Constructs a new t_GlobalRescueSystem.
+         * @memberof pb
+         * @classdesc Represents a t_GlobalRescueSystem.
+         * @implements It_GlobalRescueSystem
+         * @constructor
+         * @param {pb.It_GlobalRescueSystem=} [properties] Properties to set
+         */
+        function t_GlobalRescueSystem(properties) {
+            this.environment = {};
+            this.taskInfo = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_GlobalRescueSystem rescueInfo.
+         * @member {pb.It_RescueInfo|null|undefined} rescueInfo
+         * @memberof pb.t_GlobalRescueSystem
+         * @instance
+         */
+        t_GlobalRescueSystem.prototype.rescueInfo = null;
+
+        /**
+         * t_GlobalRescueSystem ticket.
+         * @member {pb.It_Ticket|null|undefined} ticket
+         * @memberof pb.t_GlobalRescueSystem
+         * @instance
+         */
+        t_GlobalRescueSystem.prototype.ticket = null;
+
+        /**
+         * t_GlobalRescueSystem rank.
+         * @member {pb.It_RescueRank|null|undefined} rank
+         * @memberof pb.t_GlobalRescueSystem
+         * @instance
+         */
+        t_GlobalRescueSystem.prototype.rank = null;
+
+        /**
+         * t_GlobalRescueSystem planInfo.
+         * @member {pb.It_RescuePlan|null|undefined} planInfo
+         * @memberof pb.t_GlobalRescueSystem
+         * @instance
+         */
+        t_GlobalRescueSystem.prototype.planInfo = null;
+
+        /**
+         * t_GlobalRescueSystem environment.
+         * @member {Object.<string,number>} environment
+         * @memberof pb.t_GlobalRescueSystem
+         * @instance
+         */
+        t_GlobalRescueSystem.prototype.environment = $util.emptyObject;
+
+        /**
+         * t_GlobalRescueSystem taskInfo.
+         * @member {Object.<string,pb.It_TasksInfo>} taskInfo
+         * @memberof pb.t_GlobalRescueSystem
+         * @instance
+         */
+        t_GlobalRescueSystem.prototype.taskInfo = $util.emptyObject;
+
+        /**
+         * Creates a new t_GlobalRescueSystem instance using the specified properties.
+         * @function create
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {pb.It_GlobalRescueSystem=} [properties] Properties to set
+         * @returns {pb.t_GlobalRescueSystem} t_GlobalRescueSystem instance
+         */
+        t_GlobalRescueSystem.create = function create(properties) {
+            return new t_GlobalRescueSystem(properties);
+        };
+
+        /**
+         * Encodes the specified t_GlobalRescueSystem message. Does not implicitly {@link pb.t_GlobalRescueSystem.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {pb.It_GlobalRescueSystem} message t_GlobalRescueSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_GlobalRescueSystem.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.rescueInfo != null && Object.hasOwnProperty.call(message, "rescueInfo"))
+                $root.pb.t_RescueInfo.encode(message.rescueInfo, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+            if (message.ticket != null && Object.hasOwnProperty.call(message, "ticket"))
+                $root.pb.t_Ticket.encode(message.ticket, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+            if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
+                $root.pb.t_RescueRank.encode(message.rank, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            if (message.planInfo != null && Object.hasOwnProperty.call(message, "planInfo"))
+                $root.pb.t_RescuePlan.encode(message.planInfo, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+            if (message.environment != null && Object.hasOwnProperty.call(message, "environment"))
+                for (var keys = Object.keys(message.environment), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 5, wireType 2 =*/42).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.environment[keys[i]]).ldelim();
+            if (message.taskInfo != null && Object.hasOwnProperty.call(message, "taskInfo"))
+                for (var keys = Object.keys(message.taskInfo), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 6, wireType 2 =*/50).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]);
+                    $root.pb.t_TasksInfo.encode(message.taskInfo[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_GlobalRescueSystem message, length delimited. Does not implicitly {@link pb.t_GlobalRescueSystem.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {pb.It_GlobalRescueSystem} message t_GlobalRescueSystem message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_GlobalRescueSystem.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_GlobalRescueSystem message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_GlobalRescueSystem} t_GlobalRescueSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_GlobalRescueSystem.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_GlobalRescueSystem(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.rescueInfo = $root.pb.t_RescueInfo.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 2: {
+                        message.ticket = $root.pb.t_Ticket.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 3: {
+                        message.rank = $root.pb.t_RescueRank.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 4: {
+                        message.planInfo = $root.pb.t_RescuePlan.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 5: {
+                        if (message.environment === $util.emptyObject)
+                            message.environment = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int32();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.environment[key] = value;
+                        break;
+                    }
+                case 6: {
+                        if (message.taskInfo === $util.emptyObject)
+                            message.taskInfo = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = $root.pb.t_TasksInfo.decode(reader, reader.uint32());
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.taskInfo[key] = value;
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_GlobalRescueSystem message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_GlobalRescueSystem} t_GlobalRescueSystem
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_GlobalRescueSystem.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_GlobalRescueSystem message.
+         * @function verify
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_GlobalRescueSystem.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.rescueInfo != null && message.hasOwnProperty("rescueInfo")) {
+                var error = $root.pb.t_RescueInfo.verify(message.rescueInfo);
+                if (error)
+                    return "rescueInfo." + error;
+            }
+            if (message.ticket != null && message.hasOwnProperty("ticket")) {
+                var error = $root.pb.t_Ticket.verify(message.ticket);
+                if (error)
+                    return "ticket." + error;
+            }
+            if (message.rank != null && message.hasOwnProperty("rank")) {
+                var error = $root.pb.t_RescueRank.verify(message.rank);
+                if (error)
+                    return "rank." + error;
+            }
+            if (message.planInfo != null && message.hasOwnProperty("planInfo")) {
+                var error = $root.pb.t_RescuePlan.verify(message.planInfo);
+                if (error)
+                    return "planInfo." + error;
+            }
+            if (message.environment != null && message.hasOwnProperty("environment")) {
+                if (!$util.isObject(message.environment))
+                    return "environment: object expected";
+                var key = Object.keys(message.environment);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "environment: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.environment[key[i]]))
+                        return "environment: integer{k:int32} expected";
+                }
+            }
+            if (message.taskInfo != null && message.hasOwnProperty("taskInfo")) {
+                if (!$util.isObject(message.taskInfo))
+                    return "taskInfo: object expected";
+                var key = Object.keys(message.taskInfo);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "taskInfo: integer key{k:int32} expected";
+                    {
+                        var error = $root.pb.t_TasksInfo.verify(message.taskInfo[key[i]]);
+                        if (error)
+                            return "taskInfo." + error;
+                    }
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a t_GlobalRescueSystem message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_GlobalRescueSystem} t_GlobalRescueSystem
+         */
+        t_GlobalRescueSystem.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_GlobalRescueSystem)
+                return object;
+            var message = new $root.pb.t_GlobalRescueSystem();
+            if (object.rescueInfo != null) {
+                if (typeof object.rescueInfo !== "object")
+                    throw TypeError(".pb.t_GlobalRescueSystem.rescueInfo: object expected");
+                message.rescueInfo = $root.pb.t_RescueInfo.fromObject(object.rescueInfo);
+            }
+            if (object.ticket != null) {
+                if (typeof object.ticket !== "object")
+                    throw TypeError(".pb.t_GlobalRescueSystem.ticket: object expected");
+                message.ticket = $root.pb.t_Ticket.fromObject(object.ticket);
+            }
+            if (object.rank != null) {
+                if (typeof object.rank !== "object")
+                    throw TypeError(".pb.t_GlobalRescueSystem.rank: object expected");
+                message.rank = $root.pb.t_RescueRank.fromObject(object.rank);
+            }
+            if (object.planInfo != null) {
+                if (typeof object.planInfo !== "object")
+                    throw TypeError(".pb.t_GlobalRescueSystem.planInfo: object expected");
+                message.planInfo = $root.pb.t_RescuePlan.fromObject(object.planInfo);
+            }
+            if (object.environment) {
+                if (typeof object.environment !== "object")
+                    throw TypeError(".pb.t_GlobalRescueSystem.environment: object expected");
+                message.environment = {};
+                for (var keys = Object.keys(object.environment), i = 0; i < keys.length; ++i)
+                    message.environment[keys[i]] = object.environment[keys[i]] | 0;
+            }
+            if (object.taskInfo) {
+                if (typeof object.taskInfo !== "object")
+                    throw TypeError(".pb.t_GlobalRescueSystem.taskInfo: object expected");
+                message.taskInfo = {};
+                for (var keys = Object.keys(object.taskInfo), i = 0; i < keys.length; ++i) {
+                    if (typeof object.taskInfo[keys[i]] !== "object")
+                        throw TypeError(".pb.t_GlobalRescueSystem.taskInfo: object expected");
+                    message.taskInfo[keys[i]] = $root.pb.t_TasksInfo.fromObject(object.taskInfo[keys[i]]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_GlobalRescueSystem message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {pb.t_GlobalRescueSystem} message t_GlobalRescueSystem
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_GlobalRescueSystem.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults) {
+                object.environment = {};
+                object.taskInfo = {};
+            }
+            if (options.defaults) {
+                object.rescueInfo = null;
+                object.ticket = null;
+                object.rank = null;
+                object.planInfo = null;
+            }
+            if (message.rescueInfo != null && message.hasOwnProperty("rescueInfo"))
+                object.rescueInfo = $root.pb.t_RescueInfo.toObject(message.rescueInfo, options);
+            if (message.ticket != null && message.hasOwnProperty("ticket"))
+                object.ticket = $root.pb.t_Ticket.toObject(message.ticket, options);
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                object.rank = $root.pb.t_RescueRank.toObject(message.rank, options);
+            if (message.planInfo != null && message.hasOwnProperty("planInfo"))
+                object.planInfo = $root.pb.t_RescuePlan.toObject(message.planInfo, options);
+            var keys2;
+            if (message.environment && (keys2 = Object.keys(message.environment)).length) {
+                object.environment = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.environment[keys2[j]] = message.environment[keys2[j]];
+            }
+            if (message.taskInfo && (keys2 = Object.keys(message.taskInfo)).length) {
+                object.taskInfo = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.taskInfo[keys2[j]] = $root.pb.t_TasksInfo.toObject(message.taskInfo[keys2[j]], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this t_GlobalRescueSystem to JSON.
+         * @function toJSON
+         * @memberof pb.t_GlobalRescueSystem
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_GlobalRescueSystem.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_GlobalRescueSystem
+         * @function getTypeUrl
+         * @memberof pb.t_GlobalRescueSystem
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_GlobalRescueSystem.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_GlobalRescueSystem";
+        };
+
+        return t_GlobalRescueSystem;
+    })();
+
+    pb.t_RescueInfo = (function() {
+
+        /**
+         * Properties of a t_RescueInfo.
+         * @memberof pb
+         * @interface It_RescueInfo
+         * @property {number|null} [achLv] t_RescueInfo achLv
+         * @property {number|Long|null} [points] t_RescueInfo points
+         * @property {number|null} [later] t_RescueInfo later
+         */
+
+        /**
+         * Constructs a new t_RescueInfo.
+         * @memberof pb
+         * @classdesc Represents a t_RescueInfo.
+         * @implements It_RescueInfo
+         * @constructor
+         * @param {pb.It_RescueInfo=} [properties] Properties to set
+         */
+        function t_RescueInfo(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_RescueInfo achLv.
+         * @member {number} achLv
+         * @memberof pb.t_RescueInfo
+         * @instance
+         */
+        t_RescueInfo.prototype.achLv = 0;
+
+        /**
+         * t_RescueInfo points.
+         * @member {number|Long} points
+         * @memberof pb.t_RescueInfo
+         * @instance
+         */
+        t_RescueInfo.prototype.points = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * t_RescueInfo later.
+         * @member {number} later
+         * @memberof pb.t_RescueInfo
+         * @instance
+         */
+        t_RescueInfo.prototype.later = 0;
+
+        /**
+         * Creates a new t_RescueInfo instance using the specified properties.
+         * @function create
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {pb.It_RescueInfo=} [properties] Properties to set
+         * @returns {pb.t_RescueInfo} t_RescueInfo instance
+         */
+        t_RescueInfo.create = function create(properties) {
+            return new t_RescueInfo(properties);
+        };
+
+        /**
+         * Encodes the specified t_RescueInfo message. Does not implicitly {@link pb.t_RescueInfo.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {pb.It_RescueInfo} message t_RescueInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_RescueInfo.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.achLv != null && Object.hasOwnProperty.call(message, "achLv"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.achLv);
+            if (message.points != null && Object.hasOwnProperty.call(message, "points"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.points);
+            if (message.later != null && Object.hasOwnProperty.call(message, "later"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.later);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_RescueInfo message, length delimited. Does not implicitly {@link pb.t_RescueInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {pb.It_RescueInfo} message t_RescueInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_RescueInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_RescueInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_RescueInfo} t_RescueInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_RescueInfo.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_RescueInfo();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.achLv = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.points = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.later = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_RescueInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_RescueInfo} t_RescueInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_RescueInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_RescueInfo message.
+         * @function verify
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_RescueInfo.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.achLv != null && message.hasOwnProperty("achLv"))
+                if (!$util.isInteger(message.achLv))
+                    return "achLv: integer expected";
+            if (message.points != null && message.hasOwnProperty("points"))
+                if (!$util.isInteger(message.points) && !(message.points && $util.isInteger(message.points.low) && $util.isInteger(message.points.high)))
+                    return "points: integer|Long expected";
+            if (message.later != null && message.hasOwnProperty("later"))
+                if (!$util.isInteger(message.later))
+                    return "later: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_RescueInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_RescueInfo} t_RescueInfo
+         */
+        t_RescueInfo.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_RescueInfo)
+                return object;
+            var message = new $root.pb.t_RescueInfo();
+            if (object.achLv != null)
+                message.achLv = object.achLv | 0;
+            if (object.points != null)
+                if ($util.Long)
+                    (message.points = $util.Long.fromValue(object.points)).unsigned = false;
+                else if (typeof object.points === "string")
+                    message.points = parseInt(object.points, 10);
+                else if (typeof object.points === "number")
+                    message.points = object.points;
+                else if (typeof object.points === "object")
+                    message.points = new $util.LongBits(object.points.low >>> 0, object.points.high >>> 0).toNumber();
+            if (object.later != null)
+                message.later = object.later | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_RescueInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {pb.t_RescueInfo} message t_RescueInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_RescueInfo.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.achLv = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.points = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.points = options.longs === String ? "0" : 0;
+                object.later = 0;
+            }
+            if (message.achLv != null && message.hasOwnProperty("achLv"))
+                object.achLv = message.achLv;
+            if (message.points != null && message.hasOwnProperty("points"))
+                if (typeof message.points === "number")
+                    object.points = options.longs === String ? String(message.points) : message.points;
+                else
+                    object.points = options.longs === String ? $util.Long.prototype.toString.call(message.points) : options.longs === Number ? new $util.LongBits(message.points.low >>> 0, message.points.high >>> 0).toNumber() : message.points;
+            if (message.later != null && message.hasOwnProperty("later"))
+                object.later = message.later;
+            return object;
+        };
+
+        /**
+         * Converts this t_RescueInfo to JSON.
+         * @function toJSON
+         * @memberof pb.t_RescueInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_RescueInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_RescueInfo
+         * @function getTypeUrl
+         * @memberof pb.t_RescueInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_RescueInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_RescueInfo";
+        };
+
+        return t_RescueInfo;
+    })();
+
+    pb.t_Ticket = (function() {
+
+        /**
+         * Properties of a t_Ticket.
+         * @memberof pb
+         * @interface It_Ticket
+         * @property {number|null} [todayNum] t_Ticket todayNum
+         * @property {number|Long|null} [ticketTime] t_Ticket ticketTime
+         */
+
+        /**
+         * Constructs a new t_Ticket.
+         * @memberof pb
+         * @classdesc Represents a t_Ticket.
+         * @implements It_Ticket
+         * @constructor
+         * @param {pb.It_Ticket=} [properties] Properties to set
+         */
+        function t_Ticket(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_Ticket todayNum.
+         * @member {number} todayNum
+         * @memberof pb.t_Ticket
+         * @instance
+         */
+        t_Ticket.prototype.todayNum = 0;
+
+        /**
+         * t_Ticket ticketTime.
+         * @member {number|Long} ticketTime
+         * @memberof pb.t_Ticket
+         * @instance
+         */
+        t_Ticket.prototype.ticketTime = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new t_Ticket instance using the specified properties.
+         * @function create
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {pb.It_Ticket=} [properties] Properties to set
+         * @returns {pb.t_Ticket} t_Ticket instance
+         */
+        t_Ticket.create = function create(properties) {
+            return new t_Ticket(properties);
+        };
+
+        /**
+         * Encodes the specified t_Ticket message. Does not implicitly {@link pb.t_Ticket.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {pb.It_Ticket} message t_Ticket message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_Ticket.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.todayNum != null && Object.hasOwnProperty.call(message, "todayNum"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.todayNum);
+            if (message.ticketTime != null && Object.hasOwnProperty.call(message, "ticketTime"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.ticketTime);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_Ticket message, length delimited. Does not implicitly {@link pb.t_Ticket.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {pb.It_Ticket} message t_Ticket message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_Ticket.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_Ticket message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_Ticket} t_Ticket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_Ticket.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_Ticket();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.todayNum = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.ticketTime = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_Ticket message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_Ticket} t_Ticket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_Ticket.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_Ticket message.
+         * @function verify
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_Ticket.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.todayNum != null && message.hasOwnProperty("todayNum"))
+                if (!$util.isInteger(message.todayNum))
+                    return "todayNum: integer expected";
+            if (message.ticketTime != null && message.hasOwnProperty("ticketTime"))
+                if (!$util.isInteger(message.ticketTime) && !(message.ticketTime && $util.isInteger(message.ticketTime.low) && $util.isInteger(message.ticketTime.high)))
+                    return "ticketTime: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_Ticket message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_Ticket} t_Ticket
+         */
+        t_Ticket.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_Ticket)
+                return object;
+            var message = new $root.pb.t_Ticket();
+            if (object.todayNum != null)
+                message.todayNum = object.todayNum | 0;
+            if (object.ticketTime != null)
+                if ($util.Long)
+                    (message.ticketTime = $util.Long.fromValue(object.ticketTime)).unsigned = false;
+                else if (typeof object.ticketTime === "string")
+                    message.ticketTime = parseInt(object.ticketTime, 10);
+                else if (typeof object.ticketTime === "number")
+                    message.ticketTime = object.ticketTime;
+                else if (typeof object.ticketTime === "object")
+                    message.ticketTime = new $util.LongBits(object.ticketTime.low >>> 0, object.ticketTime.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_Ticket message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {pb.t_Ticket} message t_Ticket
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_Ticket.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.todayNum = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.ticketTime = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.ticketTime = options.longs === String ? "0" : 0;
+            }
+            if (message.todayNum != null && message.hasOwnProperty("todayNum"))
+                object.todayNum = message.todayNum;
+            if (message.ticketTime != null && message.hasOwnProperty("ticketTime"))
+                if (typeof message.ticketTime === "number")
+                    object.ticketTime = options.longs === String ? String(message.ticketTime) : message.ticketTime;
+                else
+                    object.ticketTime = options.longs === String ? $util.Long.prototype.toString.call(message.ticketTime) : options.longs === Number ? new $util.LongBits(message.ticketTime.low >>> 0, message.ticketTime.high >>> 0).toNumber() : message.ticketTime;
+            return object;
+        };
+
+        /**
+         * Converts this t_Ticket to JSON.
+         * @function toJSON
+         * @memberof pb.t_Ticket
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_Ticket.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_Ticket
+         * @function getTypeUrl
+         * @memberof pb.t_Ticket
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_Ticket.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_Ticket";
+        };
+
+        return t_Ticket;
+    })();
+
+    pb.t_RescueRank = (function() {
+
+        /**
+         * Properties of a t_RescueRank.
+         * @memberof pb
+         * @interface It_RescueRank
+         * @property {number|null} [rank] t_RescueRank rank
+         */
+
+        /**
+         * Constructs a new t_RescueRank.
+         * @memberof pb
+         * @classdesc Represents a t_RescueRank.
+         * @implements It_RescueRank
+         * @constructor
+         * @param {pb.It_RescueRank=} [properties] Properties to set
+         */
+        function t_RescueRank(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_RescueRank rank.
+         * @member {number} rank
+         * @memberof pb.t_RescueRank
+         * @instance
+         */
+        t_RescueRank.prototype.rank = 0;
+
+        /**
+         * Creates a new t_RescueRank instance using the specified properties.
+         * @function create
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {pb.It_RescueRank=} [properties] Properties to set
+         * @returns {pb.t_RescueRank} t_RescueRank instance
+         */
+        t_RescueRank.create = function create(properties) {
+            return new t_RescueRank(properties);
+        };
+
+        /**
+         * Encodes the specified t_RescueRank message. Does not implicitly {@link pb.t_RescueRank.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {pb.It_RescueRank} message t_RescueRank message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_RescueRank.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.rank != null && Object.hasOwnProperty.call(message, "rank"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.rank);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_RescueRank message, length delimited. Does not implicitly {@link pb.t_RescueRank.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {pb.It_RescueRank} message t_RescueRank message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_RescueRank.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_RescueRank message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_RescueRank} t_RescueRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_RescueRank.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_RescueRank();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.rank = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_RescueRank message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_RescueRank} t_RescueRank
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_RescueRank.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_RescueRank message.
+         * @function verify
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_RescueRank.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                if (!$util.isInteger(message.rank))
+                    return "rank: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a t_RescueRank message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_RescueRank} t_RescueRank
+         */
+        t_RescueRank.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_RescueRank)
+                return object;
+            var message = new $root.pb.t_RescueRank();
+            if (object.rank != null)
+                message.rank = object.rank | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_RescueRank message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {pb.t_RescueRank} message t_RescueRank
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_RescueRank.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.rank = 0;
+            if (message.rank != null && message.hasOwnProperty("rank"))
+                object.rank = message.rank;
+            return object;
+        };
+
+        /**
+         * Converts this t_RescueRank to JSON.
+         * @function toJSON
+         * @memberof pb.t_RescueRank
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_RescueRank.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_RescueRank
+         * @function getTypeUrl
+         * @memberof pb.t_RescueRank
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_RescueRank.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_RescueRank";
+        };
+
+        return t_RescueRank;
+    })();
+
+    pb.t_RescuePlan = (function() {
+
+        /**
+         * Properties of a t_RescuePlan.
+         * @memberof pb
+         * @interface It_RescuePlan
+         * @property {number|null} [sure] t_RescuePlan sure
+         * @property {Object.<string,number>|null} [plan] t_RescuePlan plan
+         */
+
+        /**
+         * Constructs a new t_RescuePlan.
+         * @memberof pb
+         * @classdesc Represents a t_RescuePlan.
+         * @implements It_RescuePlan
+         * @constructor
+         * @param {pb.It_RescuePlan=} [properties] Properties to set
+         */
+        function t_RescuePlan(properties) {
+            this.plan = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * t_RescuePlan sure.
+         * @member {number} sure
+         * @memberof pb.t_RescuePlan
+         * @instance
+         */
+        t_RescuePlan.prototype.sure = 0;
+
+        /**
+         * t_RescuePlan plan.
+         * @member {Object.<string,number>} plan
+         * @memberof pb.t_RescuePlan
+         * @instance
+         */
+        t_RescuePlan.prototype.plan = $util.emptyObject;
+
+        /**
+         * Creates a new t_RescuePlan instance using the specified properties.
+         * @function create
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {pb.It_RescuePlan=} [properties] Properties to set
+         * @returns {pb.t_RescuePlan} t_RescuePlan instance
+         */
+        t_RescuePlan.create = function create(properties) {
+            return new t_RescuePlan(properties);
+        };
+
+        /**
+         * Encodes the specified t_RescuePlan message. Does not implicitly {@link pb.t_RescuePlan.verify|verify} messages.
+         * @function encode
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {pb.It_RescuePlan} message t_RescuePlan message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_RescuePlan.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.sure != null && Object.hasOwnProperty.call(message, "sure"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.sure);
+            if (message.plan != null && Object.hasOwnProperty.call(message, "plan"))
+                for (var keys = Object.keys(message.plan), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.plan[keys[i]]).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified t_RescuePlan message, length delimited. Does not implicitly {@link pb.t_RescuePlan.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {pb.It_RescuePlan} message t_RescuePlan message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        t_RescuePlan.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a t_RescuePlan message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.t_RescuePlan} t_RescuePlan
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_RescuePlan.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.t_RescuePlan(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.sure = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        if (message.plan === $util.emptyObject)
+                            message.plan = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int32();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.plan[key] = value;
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a t_RescuePlan message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.t_RescuePlan} t_RescuePlan
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        t_RescuePlan.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a t_RescuePlan message.
+         * @function verify
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        t_RescuePlan.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.sure != null && message.hasOwnProperty("sure"))
+                if (!$util.isInteger(message.sure))
+                    return "sure: integer expected";
+            if (message.plan != null && message.hasOwnProperty("plan")) {
+                if (!$util.isObject(message.plan))
+                    return "plan: object expected";
+                var key = Object.keys(message.plan);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "plan: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.plan[key[i]]))
+                        return "plan: integer{k:int32} expected";
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a t_RescuePlan message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.t_RescuePlan} t_RescuePlan
+         */
+        t_RescuePlan.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.t_RescuePlan)
+                return object;
+            var message = new $root.pb.t_RescuePlan();
+            if (object.sure != null)
+                message.sure = object.sure | 0;
+            if (object.plan) {
+                if (typeof object.plan !== "object")
+                    throw TypeError(".pb.t_RescuePlan.plan: object expected");
+                message.plan = {};
+                for (var keys = Object.keys(object.plan), i = 0; i < keys.length; ++i)
+                    message.plan[keys[i]] = object.plan[keys[i]] | 0;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a t_RescuePlan message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {pb.t_RescuePlan} message t_RescuePlan
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        t_RescuePlan.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults)
+                object.plan = {};
+            if (options.defaults)
+                object.sure = 0;
+            if (message.sure != null && message.hasOwnProperty("sure"))
+                object.sure = message.sure;
+            var keys2;
+            if (message.plan && (keys2 = Object.keys(message.plan)).length) {
+                object.plan = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.plan[keys2[j]] = message.plan[keys2[j]];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this t_RescuePlan to JSON.
+         * @function toJSON
+         * @memberof pb.t_RescuePlan
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        t_RescuePlan.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for t_RescuePlan
+         * @function getTypeUrl
+         * @memberof pb.t_RescuePlan
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        t_RescuePlan.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.t_RescuePlan";
+        };
+
+        return t_RescuePlan;
     })();
 
     pb.t_SevenDInfo = (function() {
@@ -29668,6 +35966,7 @@ $root.pb = (function() {
          * @property {Object.<string,number>|null} [coreAttr] t_FightCore coreAttr
          * @property {Object.<string,number>|null} [coreSkin] t_FightCore coreSkin
          * @property {Object.<string,number>|null} [coreSkill] t_FightCore coreSkill
+         * @property {Object.<string,number>|null} [coreTrans] t_FightCore coreTrans
          * @property {Object.<string,number>|null} [soldiers] t_FightCore soldiers
          */
 
@@ -29683,6 +35982,7 @@ $root.pb = (function() {
             this.coreAttr = {};
             this.coreSkin = {};
             this.coreSkill = {};
+            this.coreTrans = {};
             this.soldiers = {};
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
@@ -29713,6 +36013,14 @@ $root.pb = (function() {
          * @instance
          */
         t_FightCore.prototype.coreSkill = $util.emptyObject;
+
+        /**
+         * t_FightCore coreTrans.
+         * @member {Object.<string,number>} coreTrans
+         * @memberof pb.t_FightCore
+         * @instance
+         */
+        t_FightCore.prototype.coreTrans = $util.emptyObject;
 
         /**
          * t_FightCore soldiers.
@@ -29755,9 +36063,12 @@ $root.pb = (function() {
             if (message.coreSkill != null && Object.hasOwnProperty.call(message, "coreSkill"))
                 for (var keys = Object.keys(message.coreSkill), i = 0; i < keys.length; ++i)
                     writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.coreSkill[keys[i]]).ldelim();
+            if (message.coreTrans != null && Object.hasOwnProperty.call(message, "coreTrans"))
+                for (var keys = Object.keys(message.coreTrans), i = 0; i < keys.length; ++i)
+                    writer.uint32(/* id 4, wireType 2 =*/34).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.coreTrans[keys[i]]).ldelim();
             if (message.soldiers != null && Object.hasOwnProperty.call(message, "soldiers"))
                 for (var keys = Object.keys(message.soldiers), i = 0; i < keys.length; ++i)
-                    writer.uint32(/* id 4, wireType 2 =*/34).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.soldiers[keys[i]]).ldelim();
+                    writer.uint32(/* id 5, wireType 2 =*/42).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.soldiers[keys[i]]).ldelim();
             return writer;
         };
 
@@ -29862,6 +36173,29 @@ $root.pb = (function() {
                         break;
                     }
                 case 4: {
+                        if (message.coreTrans === $util.emptyObject)
+                            message.coreTrans = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = 0;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int32();
+                                break;
+                            case 2:
+                                value = reader.int32();
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.coreTrans[key] = value;
+                        break;
+                    }
+                case 5: {
                         if (message.soldiers === $util.emptyObject)
                             message.soldiers = {};
                         var end2 = reader.uint32() + reader.pos;
@@ -29952,6 +36286,17 @@ $root.pb = (function() {
                         return "coreSkill: integer{k:int32} expected";
                 }
             }
+            if (message.coreTrans != null && message.hasOwnProperty("coreTrans")) {
+                if (!$util.isObject(message.coreTrans))
+                    return "coreTrans: object expected";
+                var key = Object.keys(message.coreTrans);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key32Re.test(key[i]))
+                        return "coreTrans: integer key{k:int32} expected";
+                    if (!$util.isInteger(message.coreTrans[key[i]]))
+                        return "coreTrans: integer{k:int32} expected";
+                }
+            }
             if (message.soldiers != null && message.hasOwnProperty("soldiers")) {
                 if (!$util.isObject(message.soldiers))
                     return "soldiers: object expected";
@@ -29999,6 +36344,13 @@ $root.pb = (function() {
                 for (var keys = Object.keys(object.coreSkill), i = 0; i < keys.length; ++i)
                     message.coreSkill[keys[i]] = object.coreSkill[keys[i]] | 0;
             }
+            if (object.coreTrans) {
+                if (typeof object.coreTrans !== "object")
+                    throw TypeError(".pb.t_FightCore.coreTrans: object expected");
+                message.coreTrans = {};
+                for (var keys = Object.keys(object.coreTrans), i = 0; i < keys.length; ++i)
+                    message.coreTrans[keys[i]] = object.coreTrans[keys[i]] | 0;
+            }
             if (object.soldiers) {
                 if (typeof object.soldiers !== "object")
                     throw TypeError(".pb.t_FightCore.soldiers: object expected");
@@ -30026,6 +36378,7 @@ $root.pb = (function() {
                 object.coreAttr = {};
                 object.coreSkin = {};
                 object.coreSkill = {};
+                object.coreTrans = {};
                 object.soldiers = {};
             }
             var keys2;
@@ -30043,6 +36396,11 @@ $root.pb = (function() {
                 object.coreSkill = {};
                 for (var j = 0; j < keys2.length; ++j)
                     object.coreSkill[keys2[j]] = message.coreSkill[keys2[j]];
+            }
+            if (message.coreTrans && (keys2 = Object.keys(message.coreTrans)).length) {
+                object.coreTrans = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.coreTrans[keys2[j]] = message.coreTrans[keys2[j]];
             }
             if (message.soldiers && (keys2 = Object.keys(message.soldiers)).length) {
                 object.soldiers = {};
@@ -38700,6 +45058,223 @@ $root.pb = (function() {
         };
 
         return SCResourcePush;
+    })();
+
+    pb.CSHeartBeat = (function() {
+
+        /**
+         * Properties of a CSHeartBeat.
+         * @memberof pb
+         * @interface ICSHeartBeat
+         * @property {number|Long|null} [ping] CSHeartBeat ping
+         */
+
+        /**
+         * Constructs a new CSHeartBeat.
+         * @memberof pb
+         * @classdesc Represents a CSHeartBeat.
+         * @implements ICSHeartBeat
+         * @constructor
+         * @param {pb.ICSHeartBeat=} [properties] Properties to set
+         */
+        function CSHeartBeat(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSHeartBeat ping.
+         * @member {number|Long} ping
+         * @memberof pb.CSHeartBeat
+         * @instance
+         */
+        CSHeartBeat.prototype.ping = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new CSHeartBeat instance using the specified properties.
+         * @function create
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {pb.ICSHeartBeat=} [properties] Properties to set
+         * @returns {pb.CSHeartBeat} CSHeartBeat instance
+         */
+        CSHeartBeat.create = function create(properties) {
+            return new CSHeartBeat(properties);
+        };
+
+        /**
+         * Encodes the specified CSHeartBeat message. Does not implicitly {@link pb.CSHeartBeat.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {pb.ICSHeartBeat} message CSHeartBeat message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSHeartBeat.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.ping != null && Object.hasOwnProperty.call(message, "ping"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.ping);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSHeartBeat message, length delimited. Does not implicitly {@link pb.CSHeartBeat.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {pb.ICSHeartBeat} message CSHeartBeat message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSHeartBeat.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSHeartBeat message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSHeartBeat} CSHeartBeat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSHeartBeat.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSHeartBeat();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.ping = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSHeartBeat message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSHeartBeat} CSHeartBeat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSHeartBeat.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSHeartBeat message.
+         * @function verify
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSHeartBeat.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.ping != null && message.hasOwnProperty("ping"))
+                if (!$util.isInteger(message.ping) && !(message.ping && $util.isInteger(message.ping.low) && $util.isInteger(message.ping.high)))
+                    return "ping: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSHeartBeat message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSHeartBeat} CSHeartBeat
+         */
+        CSHeartBeat.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSHeartBeat)
+                return object;
+            var message = new $root.pb.CSHeartBeat();
+            if (object.ping != null)
+                if ($util.Long)
+                    (message.ping = $util.Long.fromValue(object.ping)).unsigned = false;
+                else if (typeof object.ping === "string")
+                    message.ping = parseInt(object.ping, 10);
+                else if (typeof object.ping === "number")
+                    message.ping = object.ping;
+                else if (typeof object.ping === "object")
+                    message.ping = new $util.LongBits(object.ping.low >>> 0, object.ping.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSHeartBeat message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {pb.CSHeartBeat} message CSHeartBeat
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSHeartBeat.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.ping = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.ping = options.longs === String ? "0" : 0;
+            if (message.ping != null && message.hasOwnProperty("ping"))
+                if (typeof message.ping === "number")
+                    object.ping = options.longs === String ? String(message.ping) : message.ping;
+                else
+                    object.ping = options.longs === String ? $util.Long.prototype.toString.call(message.ping) : options.longs === Number ? new $util.LongBits(message.ping.low >>> 0, message.ping.high >>> 0).toNumber() : message.ping;
+            return object;
+        };
+
+        /**
+         * Converts this CSHeartBeat to JSON.
+         * @function toJSON
+         * @memberof pb.CSHeartBeat
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSHeartBeat.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSHeartBeat
+         * @function getTypeUrl
+         * @memberof pb.CSHeartBeat
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSHeartBeat.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSHeartBeat";
+        };
+
+        return CSHeartBeat;
     })();
 
     pb.CSCommonShopBuy = (function() {
@@ -48843,8 +55418,8 @@ $root.pb = (function() {
          * Properties of a CSAddEquipment.
          * @memberof pb
          * @interface ICSAddEquipment
-         * @property {number|null} [csvId] CSAddEquipment csvId
-         * @property {number|null} [equipIfUse] CSAddEquipment equipIfUse
+         * @property {number|null} [posStage] CSAddEquipment posStage
+         * @property {number|null} [quality] CSAddEquipment quality
          */
 
         /**
@@ -48863,20 +55438,20 @@ $root.pb = (function() {
         }
 
         /**
-         * CSAddEquipment csvId.
-         * @member {number} csvId
+         * CSAddEquipment posStage.
+         * @member {number} posStage
          * @memberof pb.CSAddEquipment
          * @instance
          */
-        CSAddEquipment.prototype.csvId = 0;
+        CSAddEquipment.prototype.posStage = 0;
 
         /**
-         * CSAddEquipment equipIfUse.
-         * @member {number} equipIfUse
+         * CSAddEquipment quality.
+         * @member {number} quality
          * @memberof pb.CSAddEquipment
          * @instance
          */
-        CSAddEquipment.prototype.equipIfUse = 0;
+        CSAddEquipment.prototype.quality = 0;
 
         /**
          * Creates a new CSAddEquipment instance using the specified properties.
@@ -48902,10 +55477,10 @@ $root.pb = (function() {
         CSAddEquipment.encode = function encode(message, writer) {
             if (!writer)
                 writer = $Writer.create();
-            if (message.csvId != null && Object.hasOwnProperty.call(message, "csvId"))
-                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.csvId);
-            if (message.equipIfUse != null && Object.hasOwnProperty.call(message, "equipIfUse"))
-                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.equipIfUse);
+            if (message.posStage != null && Object.hasOwnProperty.call(message, "posStage"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.posStage);
+            if (message.quality != null && Object.hasOwnProperty.call(message, "quality"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.quality);
             return writer;
         };
 
@@ -48941,11 +55516,11 @@ $root.pb = (function() {
                 var tag = reader.uint32();
                 switch (tag >>> 3) {
                 case 1: {
-                        message.csvId = reader.int32();
+                        message.posStage = reader.int32();
                         break;
                     }
                 case 2: {
-                        message.equipIfUse = reader.int32();
+                        message.quality = reader.int32();
                         break;
                     }
                 default:
@@ -48983,12 +55558,12 @@ $root.pb = (function() {
         CSAddEquipment.verify = function verify(message) {
             if (typeof message !== "object" || message === null)
                 return "object expected";
-            if (message.csvId != null && message.hasOwnProperty("csvId"))
-                if (!$util.isInteger(message.csvId))
-                    return "csvId: integer expected";
-            if (message.equipIfUse != null && message.hasOwnProperty("equipIfUse"))
-                if (!$util.isInteger(message.equipIfUse))
-                    return "equipIfUse: integer expected";
+            if (message.posStage != null && message.hasOwnProperty("posStage"))
+                if (!$util.isInteger(message.posStage))
+                    return "posStage: integer expected";
+            if (message.quality != null && message.hasOwnProperty("quality"))
+                if (!$util.isInteger(message.quality))
+                    return "quality: integer expected";
             return null;
         };
 
@@ -49004,10 +55579,10 @@ $root.pb = (function() {
             if (object instanceof $root.pb.CSAddEquipment)
                 return object;
             var message = new $root.pb.CSAddEquipment();
-            if (object.csvId != null)
-                message.csvId = object.csvId | 0;
-            if (object.equipIfUse != null)
-                message.equipIfUse = object.equipIfUse | 0;
+            if (object.posStage != null)
+                message.posStage = object.posStage | 0;
+            if (object.quality != null)
+                message.quality = object.quality | 0;
             return message;
         };
 
@@ -49025,13 +55600,13 @@ $root.pb = (function() {
                 options = {};
             var object = {};
             if (options.defaults) {
-                object.csvId = 0;
-                object.equipIfUse = 0;
+                object.posStage = 0;
+                object.quality = 0;
             }
-            if (message.csvId != null && message.hasOwnProperty("csvId"))
-                object.csvId = message.csvId;
-            if (message.equipIfUse != null && message.hasOwnProperty("equipIfUse"))
-                object.equipIfUse = message.equipIfUse;
+            if (message.posStage != null && message.hasOwnProperty("posStage"))
+                object.posStage = message.posStage;
+            if (message.quality != null && message.hasOwnProperty("quality"))
+                object.quality = message.quality;
             return object;
         };
 
@@ -61301,6 +67876,7 @@ $root.pb = (function() {
          * Properties of a CSFastOfflineAward.
          * @memberof pb
          * @interface ICSFastOfflineAward
+         * @property {number|null} [num] CSFastOfflineAward num
          */
 
         /**
@@ -61317,6 +67893,14 @@ $root.pb = (function() {
                     if (properties[keys[i]] != null)
                         this[keys[i]] = properties[keys[i]];
         }
+
+        /**
+         * CSFastOfflineAward num.
+         * @member {number} num
+         * @memberof pb.CSFastOfflineAward
+         * @instance
+         */
+        CSFastOfflineAward.prototype.num = 0;
 
         /**
          * Creates a new CSFastOfflineAward instance using the specified properties.
@@ -61342,6 +67926,8 @@ $root.pb = (function() {
         CSFastOfflineAward.encode = function encode(message, writer) {
             if (!writer)
                 writer = $Writer.create();
+            if (message.num != null && Object.hasOwnProperty.call(message, "num"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.num);
             return writer;
         };
 
@@ -61376,6 +67962,10 @@ $root.pb = (function() {
             while (reader.pos < end) {
                 var tag = reader.uint32();
                 switch (tag >>> 3) {
+                case 1: {
+                        message.num = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -61411,6 +68001,9 @@ $root.pb = (function() {
         CSFastOfflineAward.verify = function verify(message) {
             if (typeof message !== "object" || message === null)
                 return "object expected";
+            if (message.num != null && message.hasOwnProperty("num"))
+                if (!$util.isInteger(message.num))
+                    return "num: integer expected";
             return null;
         };
 
@@ -61425,7 +68018,10 @@ $root.pb = (function() {
         CSFastOfflineAward.fromObject = function fromObject(object) {
             if (object instanceof $root.pb.CSFastOfflineAward)
                 return object;
-            return new $root.pb.CSFastOfflineAward();
+            var message = new $root.pb.CSFastOfflineAward();
+            if (object.num != null)
+                message.num = object.num | 0;
+            return message;
         };
 
         /**
@@ -61437,8 +68033,15 @@ $root.pb = (function() {
          * @param {$protobuf.IConversionOptions} [options] Conversion options
          * @returns {Object.<string,*>} Plain object
          */
-        CSFastOfflineAward.toObject = function toObject() {
-            return {};
+        CSFastOfflineAward.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.num = 0;
+            if (message.num != null && message.hasOwnProperty("num"))
+                object.num = message.num;
+            return object;
         };
 
         /**
@@ -63218,6 +69821,233 @@ $root.pb = (function() {
         return SCEnergy;
     })();
 
+    pb.CSPictureBook = (function() {
+
+        /**
+         * Properties of a CSPictureBook.
+         * @memberof pb
+         * @interface ICSPictureBook
+         * @property {Array.<number>|null} [soldiers] CSPictureBook soldiers
+         */
+
+        /**
+         * Constructs a new CSPictureBook.
+         * @memberof pb
+         * @classdesc Represents a CSPictureBook.
+         * @implements ICSPictureBook
+         * @constructor
+         * @param {pb.ICSPictureBook=} [properties] Properties to set
+         */
+        function CSPictureBook(properties) {
+            this.soldiers = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSPictureBook soldiers.
+         * @member {Array.<number>} soldiers
+         * @memberof pb.CSPictureBook
+         * @instance
+         */
+        CSPictureBook.prototype.soldiers = $util.emptyArray;
+
+        /**
+         * Creates a new CSPictureBook instance using the specified properties.
+         * @function create
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {pb.ICSPictureBook=} [properties] Properties to set
+         * @returns {pb.CSPictureBook} CSPictureBook instance
+         */
+        CSPictureBook.create = function create(properties) {
+            return new CSPictureBook(properties);
+        };
+
+        /**
+         * Encodes the specified CSPictureBook message. Does not implicitly {@link pb.CSPictureBook.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {pb.ICSPictureBook} message CSPictureBook message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSPictureBook.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.soldiers != null && message.soldiers.length) {
+                writer.uint32(/* id 1, wireType 2 =*/10).fork();
+                for (var i = 0; i < message.soldiers.length; ++i)
+                    writer.int32(message.soldiers[i]);
+                writer.ldelim();
+            }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSPictureBook message, length delimited. Does not implicitly {@link pb.CSPictureBook.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {pb.ICSPictureBook} message CSPictureBook message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSPictureBook.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSPictureBook message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSPictureBook} CSPictureBook
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSPictureBook.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSPictureBook();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        if (!(message.soldiers && message.soldiers.length))
+                            message.soldiers = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.soldiers.push(reader.int32());
+                        } else
+                            message.soldiers.push(reader.int32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSPictureBook message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSPictureBook} CSPictureBook
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSPictureBook.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSPictureBook message.
+         * @function verify
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSPictureBook.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.soldiers != null && message.hasOwnProperty("soldiers")) {
+                if (!Array.isArray(message.soldiers))
+                    return "soldiers: array expected";
+                for (var i = 0; i < message.soldiers.length; ++i)
+                    if (!$util.isInteger(message.soldiers[i]))
+                        return "soldiers: integer[] expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CSPictureBook message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSPictureBook} CSPictureBook
+         */
+        CSPictureBook.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSPictureBook)
+                return object;
+            var message = new $root.pb.CSPictureBook();
+            if (object.soldiers) {
+                if (!Array.isArray(object.soldiers))
+                    throw TypeError(".pb.CSPictureBook.soldiers: array expected");
+                message.soldiers = [];
+                for (var i = 0; i < object.soldiers.length; ++i)
+                    message.soldiers[i] = object.soldiers[i] | 0;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSPictureBook message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {pb.CSPictureBook} message CSPictureBook
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSPictureBook.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.soldiers = [];
+            if (message.soldiers && message.soldiers.length) {
+                object.soldiers = [];
+                for (var j = 0; j < message.soldiers.length; ++j)
+                    object.soldiers[j] = message.soldiers[j];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this CSPictureBook to JSON.
+         * @function toJSON
+         * @memberof pb.CSPictureBook
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSPictureBook.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSPictureBook
+         * @function getTypeUrl
+         * @memberof pb.CSPictureBook
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSPictureBook.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSPictureBook";
+        };
+
+        return CSPictureBook;
+    })();
+
     pb.CSCheckPoint = (function() {
 
         /**
@@ -63231,6 +70061,7 @@ $root.pb = (function() {
          * @property {number|null} [useTime] CSCheckPoint useTime
          * @property {number|null} [deadSoldiers] CSCheckPoint deadSoldiers
          * @property {number|null} [killMonsterNum] CSCheckPoint killMonsterNum
+         * @property {number|null} [isExit] CSCheckPoint isExit
          */
 
         /**
@@ -63305,6 +70136,14 @@ $root.pb = (function() {
         CSCheckPoint.prototype.killMonsterNum = 0;
 
         /**
+         * CSCheckPoint isExit.
+         * @member {number} isExit
+         * @memberof pb.CSCheckPoint
+         * @instance
+         */
+        CSCheckPoint.prototype.isExit = 0;
+
+        /**
          * Creates a new CSCheckPoint instance using the specified properties.
          * @function create
          * @memberof pb.CSCheckPoint
@@ -63342,6 +70181,8 @@ $root.pb = (function() {
                 writer.uint32(/* id 6, wireType 0 =*/48).int32(message.deadSoldiers);
             if (message.killMonsterNum != null && Object.hasOwnProperty.call(message, "killMonsterNum"))
                 writer.uint32(/* id 7, wireType 0 =*/56).int32(message.killMonsterNum);
+            if (message.isExit != null && Object.hasOwnProperty.call(message, "isExit"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.isExit);
             return writer;
         };
 
@@ -63404,6 +70245,10 @@ $root.pb = (function() {
                         message.killMonsterNum = reader.int32();
                         break;
                     }
+                case 8: {
+                        message.isExit = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -63460,6 +70305,9 @@ $root.pb = (function() {
             if (message.killMonsterNum != null && message.hasOwnProperty("killMonsterNum"))
                 if (!$util.isInteger(message.killMonsterNum))
                     return "killMonsterNum: integer expected";
+            if (message.isExit != null && message.hasOwnProperty("isExit"))
+                if (!$util.isInteger(message.isExit))
+                    return "isExit: integer expected";
             return null;
         };
 
@@ -63489,6 +70337,8 @@ $root.pb = (function() {
                 message.deadSoldiers = object.deadSoldiers | 0;
             if (object.killMonsterNum != null)
                 message.killMonsterNum = object.killMonsterNum | 0;
+            if (object.isExit != null)
+                message.isExit = object.isExit | 0;
             return message;
         };
 
@@ -63513,6 +70363,7 @@ $root.pb = (function() {
                 object.useTime = 0;
                 object.deadSoldiers = 0;
                 object.killMonsterNum = 0;
+                object.isExit = 0;
             }
             if (message.stageId != null && message.hasOwnProperty("stageId"))
                 object.stageId = message.stageId;
@@ -63528,6 +70379,8 @@ $root.pb = (function() {
                 object.deadSoldiers = message.deadSoldiers;
             if (message.killMonsterNum != null && message.hasOwnProperty("killMonsterNum"))
                 object.killMonsterNum = message.killMonsterNum;
+            if (message.isExit != null && message.hasOwnProperty("isExit"))
+                object.isExit = message.isExit;
             return object;
         };
 
@@ -64062,6 +70915,7 @@ $root.pb = (function() {
          * @property {pb.It_FriendNormal|null} [partner] t_partnerPush partner
          * @property {number|null} [isOk] t_partnerPush isOk
          * @property {number|null} [time] t_partnerPush time
+         * @property {number|null} [additionalGoldTimes] t_partnerPush additionalGoldTimes
          */
 
         /**
@@ -64112,6 +70966,14 @@ $root.pb = (function() {
         t_partnerPush.prototype.time = 0;
 
         /**
+         * t_partnerPush additionalGoldTimes.
+         * @member {number} additionalGoldTimes
+         * @memberof pb.t_partnerPush
+         * @instance
+         */
+        t_partnerPush.prototype.additionalGoldTimes = 0;
+
+        /**
          * Creates a new t_partnerPush instance using the specified properties.
          * @function create
          * @memberof pb.t_partnerPush
@@ -64143,6 +71005,8 @@ $root.pb = (function() {
                 writer.uint32(/* id 3, wireType 0 =*/24).int32(message.isOk);
             if (message.time != null && Object.hasOwnProperty.call(message, "time"))
                 writer.uint32(/* id 4, wireType 0 =*/32).int32(message.time);
+            if (message.additionalGoldTimes != null && Object.hasOwnProperty.call(message, "additionalGoldTimes"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.additionalGoldTimes);
             return writer;
         };
 
@@ -64191,6 +71055,10 @@ $root.pb = (function() {
                     }
                 case 4: {
                         message.time = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.additionalGoldTimes = reader.int32();
                         break;
                     }
                 default:
@@ -64242,6 +71110,9 @@ $root.pb = (function() {
             if (message.time != null && message.hasOwnProperty("time"))
                 if (!$util.isInteger(message.time))
                     return "time: integer expected";
+            if (message.additionalGoldTimes != null && message.hasOwnProperty("additionalGoldTimes"))
+                if (!$util.isInteger(message.additionalGoldTimes))
+                    return "additionalGoldTimes: integer expected";
             return null;
         };
 
@@ -64268,6 +71139,8 @@ $root.pb = (function() {
                 message.isOk = object.isOk | 0;
             if (object.time != null)
                 message.time = object.time | 0;
+            if (object.additionalGoldTimes != null)
+                message.additionalGoldTimes = object.additionalGoldTimes | 0;
             return message;
         };
 
@@ -64289,6 +71162,7 @@ $root.pb = (function() {
                 object.partner = null;
                 object.isOk = 0;
                 object.time = 0;
+                object.additionalGoldTimes = 0;
             }
             if (message.stageId != null && message.hasOwnProperty("stageId"))
                 object.stageId = message.stageId;
@@ -64298,6 +71172,8 @@ $root.pb = (function() {
                 object.isOk = message.isOk;
             if (message.time != null && message.hasOwnProperty("time"))
                 object.time = message.time;
+            if (message.additionalGoldTimes != null && message.hasOwnProperty("additionalGoldTimes"))
+                object.additionalGoldTimes = message.additionalGoldTimes;
             return object;
         };
 
@@ -64517,6 +71393,9 @@ $root.pb = (function() {
          * @property {string|null} [roomId] SCCommonPush roomId
          * @property {string|null} [ip] SCCommonPush ip
          * @property {number|null} [levelId] SCCommonPush levelId
+         * @property {number|null} [ownerUid] SCCommonPush ownerUid
+         * @property {number|null} [seed] SCCommonPush seed
+         * @property {number|null} [fightCount] SCCommonPush fightCount
          */
 
         /**
@@ -64583,6 +71462,30 @@ $root.pb = (function() {
         SCCommonPush.prototype.levelId = 0;
 
         /**
+         * SCCommonPush ownerUid.
+         * @member {number} ownerUid
+         * @memberof pb.SCCommonPush
+         * @instance
+         */
+        SCCommonPush.prototype.ownerUid = 0;
+
+        /**
+         * SCCommonPush seed.
+         * @member {number} seed
+         * @memberof pb.SCCommonPush
+         * @instance
+         */
+        SCCommonPush.prototype.seed = 0;
+
+        /**
+         * SCCommonPush fightCount.
+         * @member {number} fightCount
+         * @memberof pb.SCCommonPush
+         * @instance
+         */
+        SCCommonPush.prototype.fightCount = 0;
+
+        /**
          * Creates a new SCCommonPush instance using the specified properties.
          * @function create
          * @memberof pb.SCCommonPush
@@ -64618,6 +71521,12 @@ $root.pb = (function() {
                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.ip);
             if (message.levelId != null && Object.hasOwnProperty.call(message, "levelId"))
                 writer.uint32(/* id 6, wireType 0 =*/48).int32(message.levelId);
+            if (message.ownerUid != null && Object.hasOwnProperty.call(message, "ownerUid"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.ownerUid);
+            if (message.seed != null && Object.hasOwnProperty.call(message, "seed"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.seed);
+            if (message.fightCount != null && Object.hasOwnProperty.call(message, "fightCount"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.fightCount);
             return writer;
         };
 
@@ -64674,6 +71583,18 @@ $root.pb = (function() {
                     }
                 case 6: {
                         message.levelId = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        message.ownerUid = reader.int32();
+                        break;
+                    }
+                case 8: {
+                        message.seed = reader.int32();
+                        break;
+                    }
+                case 9: {
+                        message.fightCount = reader.int32();
                         break;
                     }
                 default:
@@ -64733,6 +71654,15 @@ $root.pb = (function() {
             if (message.levelId != null && message.hasOwnProperty("levelId"))
                 if (!$util.isInteger(message.levelId))
                     return "levelId: integer expected";
+            if (message.ownerUid != null && message.hasOwnProperty("ownerUid"))
+                if (!$util.isInteger(message.ownerUid))
+                    return "ownerUid: integer expected";
+            if (message.seed != null && message.hasOwnProperty("seed"))
+                if (!$util.isInteger(message.seed))
+                    return "seed: integer expected";
+            if (message.fightCount != null && message.hasOwnProperty("fightCount"))
+                if (!$util.isInteger(message.fightCount))
+                    return "fightCount: integer expected";
             return null;
         };
 
@@ -64766,6 +71696,12 @@ $root.pb = (function() {
                 message.ip = String(object.ip);
             if (object.levelId != null)
                 message.levelId = object.levelId | 0;
+            if (object.ownerUid != null)
+                message.ownerUid = object.ownerUid | 0;
+            if (object.seed != null)
+                message.seed = object.seed | 0;
+            if (object.fightCount != null)
+                message.fightCount = object.fightCount | 0;
             return message;
         };
 
@@ -64789,6 +71725,9 @@ $root.pb = (function() {
                 object.roomId = "";
                 object.ip = "";
                 object.levelId = 0;
+                object.ownerUid = 0;
+                object.seed = 0;
+                object.fightCount = 0;
             }
             if (message.op != null && message.hasOwnProperty("op"))
                 object.op = message.op;
@@ -64802,6 +71741,12 @@ $root.pb = (function() {
                 object.ip = message.ip;
             if (message.levelId != null && message.hasOwnProperty("levelId"))
                 object.levelId = message.levelId;
+            if (message.ownerUid != null && message.hasOwnProperty("ownerUid"))
+                object.ownerUid = message.ownerUid;
+            if (message.seed != null && message.hasOwnProperty("seed"))
+                object.seed = message.seed;
+            if (message.fightCount != null && message.hasOwnProperty("fightCount"))
+                object.fightCount = message.fightCount;
             return object;
         };
 
@@ -65122,6 +72067,7 @@ $root.pb = (function() {
          * @property {number|null} [time] SCPartner time
          * @property {Object.<string,number>|null} [checkPoint] SCPartner checkPoint
          * @property {number|null} [total] SCPartner total
+         * @property {number|null} [additionalGoldTimes] SCPartner additionalGoldTimes
          */
 
         /**
@@ -65198,6 +72144,14 @@ $root.pb = (function() {
         SCPartner.prototype.total = 0;
 
         /**
+         * SCPartner additionalGoldTimes.
+         * @member {number} additionalGoldTimes
+         * @memberof pb.SCPartner
+         * @instance
+         */
+        SCPartner.prototype.additionalGoldTimes = 0;
+
+        /**
          * Creates a new SCPartner instance using the specified properties.
          * @function create
          * @memberof pb.SCPartner
@@ -65237,6 +72191,8 @@ $root.pb = (function() {
                     writer.uint32(/* id 6, wireType 2 =*/50).fork().uint32(/* id 1, wireType 0 =*/8).int32(keys[i]).uint32(/* id 2, wireType 0 =*/16).int32(message.checkPoint[keys[i]]).ldelim();
             if (message.total != null && Object.hasOwnProperty.call(message, "total"))
                 writer.uint32(/* id 7, wireType 0 =*/56).int32(message.total);
+            if (message.additionalGoldTimes != null && Object.hasOwnProperty.call(message, "additionalGoldTimes"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.additionalGoldTimes);
             return writer;
         };
 
@@ -65320,6 +72276,10 @@ $root.pb = (function() {
                         message.total = reader.int32();
                         break;
                     }
+                case 8: {
+                        message.additionalGoldTimes = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -65392,6 +72352,9 @@ $root.pb = (function() {
             if (message.total != null && message.hasOwnProperty("total"))
                 if (!$util.isInteger(message.total))
                     return "total: integer expected";
+            if (message.additionalGoldTimes != null && message.hasOwnProperty("additionalGoldTimes"))
+                if (!$util.isInteger(message.additionalGoldTimes))
+                    return "additionalGoldTimes: integer expected";
             return null;
         };
 
@@ -65437,6 +72400,8 @@ $root.pb = (function() {
             }
             if (object.total != null)
                 message.total = object.total | 0;
+            if (object.additionalGoldTimes != null)
+                message.additionalGoldTimes = object.additionalGoldTimes | 0;
             return message;
         };
 
@@ -65463,6 +72428,7 @@ $root.pb = (function() {
                 object.player = null;
                 object.time = 0;
                 object.total = 0;
+                object.additionalGoldTimes = 0;
             }
             if (message.code != null && message.hasOwnProperty("code"))
                 object.code = message.code;
@@ -65485,6 +72451,8 @@ $root.pb = (function() {
             }
             if (message.total != null && message.hasOwnProperty("total"))
                 object.total = message.total;
+            if (message.additionalGoldTimes != null && message.hasOwnProperty("additionalGoldTimes"))
+                object.additionalGoldTimes = message.additionalGoldTimes;
             return object;
         };
 
@@ -65981,6 +72949,8 @@ $root.pb = (function() {
          * @property {string|null} [roomId] CSPushRoomId roomId
          * @property {string|null} [ip] CSPushRoomId ip
          * @property {number|null} [levelId] CSPushRoomId levelId
+         * @property {number|null} [seed] CSPushRoomId seed
+         * @property {number|null} [fightCount] CSPushRoomId fightCount
          */
 
         /**
@@ -66031,6 +73001,22 @@ $root.pb = (function() {
         CSPushRoomId.prototype.levelId = 0;
 
         /**
+         * CSPushRoomId seed.
+         * @member {number} seed
+         * @memberof pb.CSPushRoomId
+         * @instance
+         */
+        CSPushRoomId.prototype.seed = 0;
+
+        /**
+         * CSPushRoomId fightCount.
+         * @member {number} fightCount
+         * @memberof pb.CSPushRoomId
+         * @instance
+         */
+        CSPushRoomId.prototype.fightCount = 0;
+
+        /**
          * Creates a new CSPushRoomId instance using the specified properties.
          * @function create
          * @memberof pb.CSPushRoomId
@@ -66062,6 +73048,10 @@ $root.pb = (function() {
                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.ip);
             if (message.levelId != null && Object.hasOwnProperty.call(message, "levelId"))
                 writer.uint32(/* id 4, wireType 0 =*/32).int32(message.levelId);
+            if (message.seed != null && Object.hasOwnProperty.call(message, "seed"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.seed);
+            if (message.fightCount != null && Object.hasOwnProperty.call(message, "fightCount"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.fightCount);
             return writer;
         };
 
@@ -66112,6 +73102,14 @@ $root.pb = (function() {
                         message.levelId = reader.int32();
                         break;
                     }
+                case 5: {
+                        message.seed = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.fightCount = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7);
                     break;
@@ -66159,6 +73157,12 @@ $root.pb = (function() {
             if (message.levelId != null && message.hasOwnProperty("levelId"))
                 if (!$util.isInteger(message.levelId))
                     return "levelId: integer expected";
+            if (message.seed != null && message.hasOwnProperty("seed"))
+                if (!$util.isInteger(message.seed))
+                    return "seed: integer expected";
+            if (message.fightCount != null && message.hasOwnProperty("fightCount"))
+                if (!$util.isInteger(message.fightCount))
+                    return "fightCount: integer expected";
             return null;
         };
 
@@ -66182,6 +73186,10 @@ $root.pb = (function() {
                 message.ip = String(object.ip);
             if (object.levelId != null)
                 message.levelId = object.levelId | 0;
+            if (object.seed != null)
+                message.seed = object.seed | 0;
+            if (object.fightCount != null)
+                message.fightCount = object.fightCount | 0;
             return message;
         };
 
@@ -66203,6 +73211,8 @@ $root.pb = (function() {
                 object.roomId = "";
                 object.ip = "";
                 object.levelId = 0;
+                object.seed = 0;
+                object.fightCount = 0;
             }
             if (message.objuid != null && message.hasOwnProperty("objuid"))
                 object.objuid = message.objuid;
@@ -66212,6 +73222,10 @@ $root.pb = (function() {
                 object.ip = message.ip;
             if (message.levelId != null && message.hasOwnProperty("levelId"))
                 object.levelId = message.levelId;
+            if (message.seed != null && message.hasOwnProperty("seed"))
+                object.seed = message.seed;
+            if (message.fightCount != null && message.hasOwnProperty("fightCount"))
+                object.fightCount = message.fightCount;
             return object;
         };
 
@@ -66445,6 +73459,842 @@ $root.pb = (function() {
         };
 
         return CSAbsoluteLeaveRoom;
+    })();
+
+    pb.CSCheckPointStart = (function() {
+
+        /**
+         * Properties of a CSCheckPointStart.
+         * @memberof pb
+         * @interface ICSCheckPointStart
+         * @property {number|null} [stageId] CSCheckPointStart stageId
+         */
+
+        /**
+         * Constructs a new CSCheckPointStart.
+         * @memberof pb
+         * @classdesc Represents a CSCheckPointStart.
+         * @implements ICSCheckPointStart
+         * @constructor
+         * @param {pb.ICSCheckPointStart=} [properties] Properties to set
+         */
+        function CSCheckPointStart(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSCheckPointStart stageId.
+         * @member {number} stageId
+         * @memberof pb.CSCheckPointStart
+         * @instance
+         */
+        CSCheckPointStart.prototype.stageId = 0;
+
+        /**
+         * Creates a new CSCheckPointStart instance using the specified properties.
+         * @function create
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {pb.ICSCheckPointStart=} [properties] Properties to set
+         * @returns {pb.CSCheckPointStart} CSCheckPointStart instance
+         */
+        CSCheckPointStart.create = function create(properties) {
+            return new CSCheckPointStart(properties);
+        };
+
+        /**
+         * Encodes the specified CSCheckPointStart message. Does not implicitly {@link pb.CSCheckPointStart.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {pb.ICSCheckPointStart} message CSCheckPointStart message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCheckPointStart.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.stageId != null && Object.hasOwnProperty.call(message, "stageId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.stageId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSCheckPointStart message, length delimited. Does not implicitly {@link pb.CSCheckPointStart.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {pb.ICSCheckPointStart} message CSCheckPointStart message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCheckPointStart.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSCheckPointStart message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSCheckPointStart} CSCheckPointStart
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCheckPointStart.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSCheckPointStart();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.stageId = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSCheckPointStart message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSCheckPointStart} CSCheckPointStart
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCheckPointStart.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSCheckPointStart message.
+         * @function verify
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSCheckPointStart.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.stageId != null && message.hasOwnProperty("stageId"))
+                if (!$util.isInteger(message.stageId))
+                    return "stageId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSCheckPointStart message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSCheckPointStart} CSCheckPointStart
+         */
+        CSCheckPointStart.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSCheckPointStart)
+                return object;
+            var message = new $root.pb.CSCheckPointStart();
+            if (object.stageId != null)
+                message.stageId = object.stageId | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSCheckPointStart message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {pb.CSCheckPointStart} message CSCheckPointStart
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSCheckPointStart.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.stageId = 0;
+            if (message.stageId != null && message.hasOwnProperty("stageId"))
+                object.stageId = message.stageId;
+            return object;
+        };
+
+        /**
+         * Converts this CSCheckPointStart to JSON.
+         * @function toJSON
+         * @memberof pb.CSCheckPointStart
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSCheckPointStart.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSCheckPointStart
+         * @function getTypeUrl
+         * @memberof pb.CSCheckPointStart
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSCheckPointStart.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSCheckPointStart";
+        };
+
+        return CSCheckPointStart;
+    })();
+
+    pb.CSSyncPlayerLevel = (function() {
+
+        /**
+         * Properties of a CSSyncPlayerLevel.
+         * @memberof pb
+         * @interface ICSSyncPlayerLevel
+         * @property {number|null} [lv] CSSyncPlayerLevel lv
+         */
+
+        /**
+         * Constructs a new CSSyncPlayerLevel.
+         * @memberof pb
+         * @classdesc Represents a CSSyncPlayerLevel.
+         * @implements ICSSyncPlayerLevel
+         * @constructor
+         * @param {pb.ICSSyncPlayerLevel=} [properties] Properties to set
+         */
+        function CSSyncPlayerLevel(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSSyncPlayerLevel lv.
+         * @member {number} lv
+         * @memberof pb.CSSyncPlayerLevel
+         * @instance
+         */
+        CSSyncPlayerLevel.prototype.lv = 0;
+
+        /**
+         * Creates a new CSSyncPlayerLevel instance using the specified properties.
+         * @function create
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {pb.ICSSyncPlayerLevel=} [properties] Properties to set
+         * @returns {pb.CSSyncPlayerLevel} CSSyncPlayerLevel instance
+         */
+        CSSyncPlayerLevel.create = function create(properties) {
+            return new CSSyncPlayerLevel(properties);
+        };
+
+        /**
+         * Encodes the specified CSSyncPlayerLevel message. Does not implicitly {@link pb.CSSyncPlayerLevel.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {pb.ICSSyncPlayerLevel} message CSSyncPlayerLevel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSyncPlayerLevel.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.lv != null && Object.hasOwnProperty.call(message, "lv"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.lv);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSSyncPlayerLevel message, length delimited. Does not implicitly {@link pb.CSSyncPlayerLevel.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {pb.ICSSyncPlayerLevel} message CSSyncPlayerLevel message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSyncPlayerLevel.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSSyncPlayerLevel message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSSyncPlayerLevel} CSSyncPlayerLevel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSyncPlayerLevel.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSSyncPlayerLevel();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.lv = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSSyncPlayerLevel message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSSyncPlayerLevel} CSSyncPlayerLevel
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSyncPlayerLevel.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSSyncPlayerLevel message.
+         * @function verify
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSSyncPlayerLevel.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                if (!$util.isInteger(message.lv))
+                    return "lv: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSSyncPlayerLevel message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSSyncPlayerLevel} CSSyncPlayerLevel
+         */
+        CSSyncPlayerLevel.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSSyncPlayerLevel)
+                return object;
+            var message = new $root.pb.CSSyncPlayerLevel();
+            if (object.lv != null)
+                message.lv = object.lv | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSSyncPlayerLevel message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {pb.CSSyncPlayerLevel} message CSSyncPlayerLevel
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSSyncPlayerLevel.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.lv = 0;
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                object.lv = message.lv;
+            return object;
+        };
+
+        /**
+         * Converts this CSSyncPlayerLevel to JSON.
+         * @function toJSON
+         * @memberof pb.CSSyncPlayerLevel
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSSyncPlayerLevel.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSSyncPlayerLevel
+         * @function getTypeUrl
+         * @memberof pb.CSSyncPlayerLevel
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSSyncPlayerLevel.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSSyncPlayerLevel";
+        };
+
+        return CSSyncPlayerLevel;
+    })();
+
+    pb.CSSyncFightType = (function() {
+
+        /**
+         * Properties of a CSSyncFightType.
+         * @memberof pb
+         * @interface ICSSyncFightType
+         * @property {number|null} [sceneType] CSSyncFightType sceneType
+         * @property {number|null} [isTeamUp] CSSyncFightType isTeamUp
+         */
+
+        /**
+         * Constructs a new CSSyncFightType.
+         * @memberof pb
+         * @classdesc Represents a CSSyncFightType.
+         * @implements ICSSyncFightType
+         * @constructor
+         * @param {pb.ICSSyncFightType=} [properties] Properties to set
+         */
+        function CSSyncFightType(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSSyncFightType sceneType.
+         * @member {number} sceneType
+         * @memberof pb.CSSyncFightType
+         * @instance
+         */
+        CSSyncFightType.prototype.sceneType = 0;
+
+        /**
+         * CSSyncFightType isTeamUp.
+         * @member {number} isTeamUp
+         * @memberof pb.CSSyncFightType
+         * @instance
+         */
+        CSSyncFightType.prototype.isTeamUp = 0;
+
+        /**
+         * Creates a new CSSyncFightType instance using the specified properties.
+         * @function create
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {pb.ICSSyncFightType=} [properties] Properties to set
+         * @returns {pb.CSSyncFightType} CSSyncFightType instance
+         */
+        CSSyncFightType.create = function create(properties) {
+            return new CSSyncFightType(properties);
+        };
+
+        /**
+         * Encodes the specified CSSyncFightType message. Does not implicitly {@link pb.CSSyncFightType.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {pb.ICSSyncFightType} message CSSyncFightType message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSyncFightType.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.sceneType != null && Object.hasOwnProperty.call(message, "sceneType"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.sceneType);
+            if (message.isTeamUp != null && Object.hasOwnProperty.call(message, "isTeamUp"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.isTeamUp);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSSyncFightType message, length delimited. Does not implicitly {@link pb.CSSyncFightType.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {pb.ICSSyncFightType} message CSSyncFightType message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSyncFightType.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSSyncFightType message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSSyncFightType} CSSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSyncFightType.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSSyncFightType();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.sceneType = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.isTeamUp = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSSyncFightType message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSSyncFightType} CSSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSyncFightType.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSSyncFightType message.
+         * @function verify
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSSyncFightType.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.sceneType != null && message.hasOwnProperty("sceneType"))
+                if (!$util.isInteger(message.sceneType))
+                    return "sceneType: integer expected";
+            if (message.isTeamUp != null && message.hasOwnProperty("isTeamUp"))
+                if (!$util.isInteger(message.isTeamUp))
+                    return "isTeamUp: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSSyncFightType message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSSyncFightType} CSSyncFightType
+         */
+        CSSyncFightType.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSSyncFightType)
+                return object;
+            var message = new $root.pb.CSSyncFightType();
+            if (object.sceneType != null)
+                message.sceneType = object.sceneType | 0;
+            if (object.isTeamUp != null)
+                message.isTeamUp = object.isTeamUp | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSSyncFightType message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {pb.CSSyncFightType} message CSSyncFightType
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSSyncFightType.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.sceneType = 0;
+                object.isTeamUp = 0;
+            }
+            if (message.sceneType != null && message.hasOwnProperty("sceneType"))
+                object.sceneType = message.sceneType;
+            if (message.isTeamUp != null && message.hasOwnProperty("isTeamUp"))
+                object.isTeamUp = message.isTeamUp;
+            return object;
+        };
+
+        /**
+         * Converts this CSSyncFightType to JSON.
+         * @function toJSON
+         * @memberof pb.CSSyncFightType
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSSyncFightType.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSSyncFightType
+         * @function getTypeUrl
+         * @memberof pb.CSSyncFightType
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSSyncFightType.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSSyncFightType";
+        };
+
+        return CSSyncFightType;
+    })();
+
+    pb.SCSyncFightType = (function() {
+
+        /**
+         * Properties of a SCSyncFightType.
+         * @memberof pb
+         * @interface ISCSyncFightType
+         * @property {number|null} [isok] SCSyncFightType isok
+         */
+
+        /**
+         * Constructs a new SCSyncFightType.
+         * @memberof pb
+         * @classdesc Represents a SCSyncFightType.
+         * @implements ISCSyncFightType
+         * @constructor
+         * @param {pb.ISCSyncFightType=} [properties] Properties to set
+         */
+        function SCSyncFightType(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SCSyncFightType isok.
+         * @member {number} isok
+         * @memberof pb.SCSyncFightType
+         * @instance
+         */
+        SCSyncFightType.prototype.isok = 0;
+
+        /**
+         * Creates a new SCSyncFightType instance using the specified properties.
+         * @function create
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {pb.ISCSyncFightType=} [properties] Properties to set
+         * @returns {pb.SCSyncFightType} SCSyncFightType instance
+         */
+        SCSyncFightType.create = function create(properties) {
+            return new SCSyncFightType(properties);
+        };
+
+        /**
+         * Encodes the specified SCSyncFightType message. Does not implicitly {@link pb.SCSyncFightType.verify|verify} messages.
+         * @function encode
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {pb.ISCSyncFightType} message SCSyncFightType message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SCSyncFightType.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.isok != null && Object.hasOwnProperty.call(message, "isok"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.isok);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SCSyncFightType message, length delimited. Does not implicitly {@link pb.SCSyncFightType.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {pb.ISCSyncFightType} message SCSyncFightType message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SCSyncFightType.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SCSyncFightType message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.SCSyncFightType} SCSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SCSyncFightType.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.SCSyncFightType();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.isok = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SCSyncFightType message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.SCSyncFightType} SCSyncFightType
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SCSyncFightType.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SCSyncFightType message.
+         * @function verify
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SCSyncFightType.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.isok != null && message.hasOwnProperty("isok"))
+                if (!$util.isInteger(message.isok))
+                    return "isok: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a SCSyncFightType message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.SCSyncFightType} SCSyncFightType
+         */
+        SCSyncFightType.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.SCSyncFightType)
+                return object;
+            var message = new $root.pb.SCSyncFightType();
+            if (object.isok != null)
+                message.isok = object.isok | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SCSyncFightType message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {pb.SCSyncFightType} message SCSyncFightType
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SCSyncFightType.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.isok = 0;
+            if (message.isok != null && message.hasOwnProperty("isok"))
+                object.isok = message.isok;
+            return object;
+        };
+
+        /**
+         * Converts this SCSyncFightType to JSON.
+         * @function toJSON
+         * @memberof pb.SCSyncFightType
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SCSyncFightType.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SCSyncFightType
+         * @function getTypeUrl
+         * @memberof pb.SCSyncFightType
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SCSyncFightType.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.SCSyncFightType";
+        };
+
+        return SCSyncFightType;
     })();
 
     pb.CSTrainingHall = (function() {
@@ -70162,7 +78012,7 @@ $root.pb = (function() {
          * Properties of a CSBlockPlayer.
          * @memberof pb
          * @interface ICSBlockPlayer
-         * @property {number|null} [uid] CSBlockPlayer uid
+         * @property {Array.<number>|null} [uid] CSBlockPlayer uid
          * @property {number|null} [operator] CSBlockPlayer operator
          */
 
@@ -70175,6 +78025,7 @@ $root.pb = (function() {
          * @param {pb.ICSBlockPlayer=} [properties] Properties to set
          */
         function CSBlockPlayer(properties) {
+            this.uid = [];
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -70183,11 +78034,11 @@ $root.pb = (function() {
 
         /**
          * CSBlockPlayer uid.
-         * @member {number} uid
+         * @member {Array.<number>} uid
          * @memberof pb.CSBlockPlayer
          * @instance
          */
-        CSBlockPlayer.prototype.uid = 0;
+        CSBlockPlayer.prototype.uid = $util.emptyArray;
 
         /**
          * CSBlockPlayer operator.
@@ -70221,8 +78072,12 @@ $root.pb = (function() {
         CSBlockPlayer.encode = function encode(message, writer) {
             if (!writer)
                 writer = $Writer.create();
-            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
-                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            if (message.uid != null && message.uid.length) {
+                writer.uint32(/* id 1, wireType 2 =*/10).fork();
+                for (var i = 0; i < message.uid.length; ++i)
+                    writer.int32(message.uid[i]);
+                writer.ldelim();
+            }
             if (message.operator != null && Object.hasOwnProperty.call(message, "operator"))
                 writer.uint32(/* id 2, wireType 0 =*/16).int32(message.operator);
             return writer;
@@ -70260,7 +78115,14 @@ $root.pb = (function() {
                 var tag = reader.uint32();
                 switch (tag >>> 3) {
                 case 1: {
-                        message.uid = reader.int32();
+                        if (!(message.uid && message.uid.length))
+                            message.uid = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.uid.push(reader.int32());
+                        } else
+                            message.uid.push(reader.int32());
                         break;
                     }
                 case 2: {
@@ -70302,9 +78164,13 @@ $root.pb = (function() {
         CSBlockPlayer.verify = function verify(message) {
             if (typeof message !== "object" || message === null)
                 return "object expected";
-            if (message.uid != null && message.hasOwnProperty("uid"))
-                if (!$util.isInteger(message.uid))
-                    return "uid: integer expected";
+            if (message.uid != null && message.hasOwnProperty("uid")) {
+                if (!Array.isArray(message.uid))
+                    return "uid: array expected";
+                for (var i = 0; i < message.uid.length; ++i)
+                    if (!$util.isInteger(message.uid[i]))
+                        return "uid: integer[] expected";
+            }
             if (message.operator != null && message.hasOwnProperty("operator"))
                 if (!$util.isInteger(message.operator))
                     return "operator: integer expected";
@@ -70323,8 +78189,13 @@ $root.pb = (function() {
             if (object instanceof $root.pb.CSBlockPlayer)
                 return object;
             var message = new $root.pb.CSBlockPlayer();
-            if (object.uid != null)
-                message.uid = object.uid | 0;
+            if (object.uid) {
+                if (!Array.isArray(object.uid))
+                    throw TypeError(".pb.CSBlockPlayer.uid: array expected");
+                message.uid = [];
+                for (var i = 0; i < object.uid.length; ++i)
+                    message.uid[i] = object.uid[i] | 0;
+            }
             if (object.operator != null)
                 message.operator = object.operator | 0;
             return message;
@@ -70343,12 +78214,15 @@ $root.pb = (function() {
             if (!options)
                 options = {};
             var object = {};
-            if (options.defaults) {
-                object.uid = 0;
+            if (options.arrays || options.defaults)
+                object.uid = [];
+            if (options.defaults)
                 object.operator = 0;
+            if (message.uid && message.uid.length) {
+                object.uid = [];
+                for (var j = 0; j < message.uid.length; ++j)
+                    object.uid[j] = message.uid[j];
             }
-            if (message.uid != null && message.hasOwnProperty("uid"))
-                object.uid = message.uid;
             if (message.operator != null && message.hasOwnProperty("operator"))
                 object.operator = message.operator;
             return object;
@@ -71952,7 +79826,7 @@ $root.pb = (function() {
          * Properties of a CSDeleteFriend.
          * @memberof pb
          * @interface ICSDeleteFriend
-         * @property {number|null} [fUid] CSDeleteFriend fUid
+         * @property {Array.<number>|null} [fUid] CSDeleteFriend fUid
          */
 
         /**
@@ -71964,6 +79838,7 @@ $root.pb = (function() {
          * @param {pb.ICSDeleteFriend=} [properties] Properties to set
          */
         function CSDeleteFriend(properties) {
+            this.fUid = [];
             if (properties)
                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null)
@@ -71972,11 +79847,11 @@ $root.pb = (function() {
 
         /**
          * CSDeleteFriend fUid.
-         * @member {number} fUid
+         * @member {Array.<number>} fUid
          * @memberof pb.CSDeleteFriend
          * @instance
          */
-        CSDeleteFriend.prototype.fUid = 0;
+        CSDeleteFriend.prototype.fUid = $util.emptyArray;
 
         /**
          * Creates a new CSDeleteFriend instance using the specified properties.
@@ -72002,8 +79877,12 @@ $root.pb = (function() {
         CSDeleteFriend.encode = function encode(message, writer) {
             if (!writer)
                 writer = $Writer.create();
-            if (message.fUid != null && Object.hasOwnProperty.call(message, "fUid"))
-                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.fUid);
+            if (message.fUid != null && message.fUid.length) {
+                writer.uint32(/* id 1, wireType 2 =*/10).fork();
+                for (var i = 0; i < message.fUid.length; ++i)
+                    writer.int32(message.fUid[i]);
+                writer.ldelim();
+            }
             return writer;
         };
 
@@ -72039,7 +79918,14 @@ $root.pb = (function() {
                 var tag = reader.uint32();
                 switch (tag >>> 3) {
                 case 1: {
-                        message.fUid = reader.int32();
+                        if (!(message.fUid && message.fUid.length))
+                            message.fUid = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.fUid.push(reader.int32());
+                        } else
+                            message.fUid.push(reader.int32());
                         break;
                     }
                 default:
@@ -72077,9 +79963,13 @@ $root.pb = (function() {
         CSDeleteFriend.verify = function verify(message) {
             if (typeof message !== "object" || message === null)
                 return "object expected";
-            if (message.fUid != null && message.hasOwnProperty("fUid"))
-                if (!$util.isInteger(message.fUid))
-                    return "fUid: integer expected";
+            if (message.fUid != null && message.hasOwnProperty("fUid")) {
+                if (!Array.isArray(message.fUid))
+                    return "fUid: array expected";
+                for (var i = 0; i < message.fUid.length; ++i)
+                    if (!$util.isInteger(message.fUid[i]))
+                        return "fUid: integer[] expected";
+            }
             return null;
         };
 
@@ -72095,8 +79985,13 @@ $root.pb = (function() {
             if (object instanceof $root.pb.CSDeleteFriend)
                 return object;
             var message = new $root.pb.CSDeleteFriend();
-            if (object.fUid != null)
-                message.fUid = object.fUid | 0;
+            if (object.fUid) {
+                if (!Array.isArray(object.fUid))
+                    throw TypeError(".pb.CSDeleteFriend.fUid: array expected");
+                message.fUid = [];
+                for (var i = 0; i < object.fUid.length; ++i)
+                    message.fUid[i] = object.fUid[i] | 0;
+            }
             return message;
         };
 
@@ -72113,10 +80008,13 @@ $root.pb = (function() {
             if (!options)
                 options = {};
             var object = {};
-            if (options.defaults)
-                object.fUid = 0;
-            if (message.fUid != null && message.hasOwnProperty("fUid"))
-                object.fUid = message.fUid;
+            if (options.arrays || options.defaults)
+                object.fUid = [];
+            if (message.fUid && message.fUid.length) {
+                object.fUid = [];
+                for (var j = 0; j < message.fUid.length; ++j)
+                    object.fUid[j] = message.fUid[j];
+            }
             return object;
         };
 
@@ -73325,6 +81223,8 @@ $root.pb = (function() {
      * @property {number} RankTypeTerminalCrisis=3 RankTypeTerminalCrisis value
      * @property {number} RankTypeGlobalRescue=4 RankTypeGlobalRescue value
      * @property {number} RankTypeGuildBoss=5 RankTypeGuildBoss value
+     * @property {number} RankTypeFogMaze=6 RankTypeFogMaze value
+     * @property {number} RankTypeBattleField=7 RankTypeBattleField value
      */
     pb.RankType12100Const = (function() {
         var valuesById = {}, values = Object.create(valuesById);
@@ -73334,6 +81234,8 @@ $root.pb = (function() {
         values[valuesById[3] = "RankTypeTerminalCrisis"] = 3;
         values[valuesById[4] = "RankTypeGlobalRescue"] = 4;
         values[valuesById[5] = "RankTypeGuildBoss"] = 5;
+        values[valuesById[6] = "RankTypeFogMaze"] = 6;
+        values[valuesById[7] = "RankTypeBattleField"] = 7;
         return values;
     })();
 
@@ -73508,6 +81410,8 @@ $root.pb = (function() {
                 case 3:
                 case 4:
                 case 5:
+                case 6:
+                case 7:
                     break;
                 }
             if (message.beginRank != null && message.hasOwnProperty("beginRank"))
@@ -73561,6 +81465,14 @@ $root.pb = (function() {
             case "RankTypeGuildBoss":
             case 5:
                 message.rankType = 5;
+                break;
+            case "RankTypeFogMaze":
+            case 6:
+                message.rankType = 6;
+                break;
+            case "RankTypeBattleField":
+            case 7:
+                message.rankType = 7;
                 break;
             }
             if (object.beginRank != null)
@@ -73846,6 +81758,8 @@ $root.pb = (function() {
                 case 3:
                 case 4:
                 case 5:
+                case 6:
+                case 7:
                     break;
                 }
             if (message.rankList != null && message.hasOwnProperty("rankList")) {
@@ -73916,6 +81830,14 @@ $root.pb = (function() {
             case "RankTypeGuildBoss":
             case 5:
                 message.rankType = 5;
+                break;
+            case "RankTypeFogMaze":
+            case 6:
+                message.rankType = 6;
+                break;
+            case "RankTypeBattleField":
+            case 7:
+                message.rankType = 7;
                 break;
             }
             if (object.rankList) {
@@ -74166,6 +82088,8 @@ $root.pb = (function() {
                 case 3:
                 case 4:
                 case 5:
+                case 6:
+                case 7:
                     break;
                 }
             return null;
@@ -74213,6 +82137,14 @@ $root.pb = (function() {
             case "RankTypeGuildBoss":
             case 5:
                 message.rankType = 5;
+                break;
+            case "RankTypeFogMaze":
+            case 6:
+                message.rankType = 6;
+                break;
+            case "RankTypeBattleField":
+            case 7:
+                message.rankType = 7;
                 break;
             }
             return message;
@@ -75079,6 +83011,8 @@ $root.pb = (function() {
                 case 3:
                 case 4:
                 case 5:
+                case 6:
+                case 7:
                     break;
                 }
             if (message.awardProgress != null && message.hasOwnProperty("awardProgress"))
@@ -75146,6 +83080,14 @@ $root.pb = (function() {
             case "RankTypeGuildBoss":
             case 5:
                 message.rankType = 5;
+                break;
+            case "RankTypeFogMaze":
+            case 6:
+                message.rankType = 6;
+                break;
+            case "RankTypeBattleField":
+            case 7:
+                message.rankType = 7;
                 break;
             }
             if (object.awardProgress != null)
@@ -75370,6 +83312,8 @@ $root.pb = (function() {
                 case 3:
                 case 4:
                 case 5:
+                case 6:
+                case 7:
                     break;
                 }
             return null;
@@ -75417,6 +83361,14 @@ $root.pb = (function() {
             case "RankTypeGuildBoss":
             case 5:
                 message.rankType = 5;
+                break;
+            case "RankTypeFogMaze":
+            case 6:
+                message.rankType = 6;
+                break;
+            case "RankTypeBattleField":
+            case 7:
+                message.rankType = 7;
                 break;
             }
             return message;
@@ -75657,6 +83609,8 @@ $root.pb = (function() {
                 case 3:
                 case 4:
                 case 5:
+                case 6:
+                case 7:
                     break;
                 }
             if (message.code != null && message.hasOwnProperty("code"))
@@ -75715,6 +83669,14 @@ $root.pb = (function() {
             case "RankTypeGuildBoss":
             case 5:
                 message.rankType = 5;
+                break;
+            case "RankTypeFogMaze":
+            case 6:
+                message.rankType = 6;
+                break;
+            case "RankTypeBattleField":
+            case 7:
+                message.rankType = 7;
                 break;
             }
             if (object.code != null)
@@ -85200,6 +93162,7590 @@ $root.pb = (function() {
         };
 
         return CSFirstClick;
+    })();
+
+    pb.CSSettleRescue = (function() {
+
+        /**
+         * Properties of a CSSettleRescue.
+         * @memberof pb
+         * @interface ICSSettleRescue
+         * @property {number|null} [stageId] CSSettleRescue stageId
+         * @property {number|null} [lv] CSSettleRescue lv
+         * @property {number|null} [killMonsterNum] CSSettleRescue killMonsterNum
+         * @property {number|null} [bossId] CSSettleRescue bossId
+         * @property {number|null} [isVictory] CSSettleRescue isVictory
+         * @property {number|null} [progress] CSSettleRescue progress
+         * @property {number|null} [useTime] CSSettleRescue useTime
+         * @property {number|null} [deadSoldiers] CSSettleRescue deadSoldiers
+         */
+
+        /**
+         * Constructs a new CSSettleRescue.
+         * @memberof pb
+         * @classdesc Represents a CSSettleRescue.
+         * @implements ICSSettleRescue
+         * @constructor
+         * @param {pb.ICSSettleRescue=} [properties] Properties to set
+         */
+        function CSSettleRescue(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSSettleRescue stageId.
+         * @member {number} stageId
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.stageId = 0;
+
+        /**
+         * CSSettleRescue lv.
+         * @member {number} lv
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.lv = 0;
+
+        /**
+         * CSSettleRescue killMonsterNum.
+         * @member {number} killMonsterNum
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.killMonsterNum = 0;
+
+        /**
+         * CSSettleRescue bossId.
+         * @member {number} bossId
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.bossId = 0;
+
+        /**
+         * CSSettleRescue isVictory.
+         * @member {number} isVictory
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.isVictory = 0;
+
+        /**
+         * CSSettleRescue progress.
+         * @member {number} progress
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.progress = 0;
+
+        /**
+         * CSSettleRescue useTime.
+         * @member {number} useTime
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.useTime = 0;
+
+        /**
+         * CSSettleRescue deadSoldiers.
+         * @member {number} deadSoldiers
+         * @memberof pb.CSSettleRescue
+         * @instance
+         */
+        CSSettleRescue.prototype.deadSoldiers = 0;
+
+        /**
+         * Creates a new CSSettleRescue instance using the specified properties.
+         * @function create
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {pb.ICSSettleRescue=} [properties] Properties to set
+         * @returns {pb.CSSettleRescue} CSSettleRescue instance
+         */
+        CSSettleRescue.create = function create(properties) {
+            return new CSSettleRescue(properties);
+        };
+
+        /**
+         * Encodes the specified CSSettleRescue message. Does not implicitly {@link pb.CSSettleRescue.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {pb.ICSSettleRescue} message CSSettleRescue message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSettleRescue.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.stageId != null && Object.hasOwnProperty.call(message, "stageId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.stageId);
+            if (message.lv != null && Object.hasOwnProperty.call(message, "lv"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.lv);
+            if (message.killMonsterNum != null && Object.hasOwnProperty.call(message, "killMonsterNum"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.killMonsterNum);
+            if (message.bossId != null && Object.hasOwnProperty.call(message, "bossId"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.bossId);
+            if (message.isVictory != null && Object.hasOwnProperty.call(message, "isVictory"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.isVictory);
+            if (message.progress != null && Object.hasOwnProperty.call(message, "progress"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.progress);
+            if (message.useTime != null && Object.hasOwnProperty.call(message, "useTime"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.useTime);
+            if (message.deadSoldiers != null && Object.hasOwnProperty.call(message, "deadSoldiers"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.deadSoldiers);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSSettleRescue message, length delimited. Does not implicitly {@link pb.CSSettleRescue.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {pb.ICSSettleRescue} message CSSettleRescue message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSettleRescue.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSSettleRescue message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSSettleRescue} CSSettleRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSettleRescue.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSSettleRescue();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.stageId = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.lv = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.killMonsterNum = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.bossId = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.isVictory = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        message.progress = reader.int32();
+                        break;
+                    }
+                case 8: {
+                        message.useTime = reader.int32();
+                        break;
+                    }
+                case 9: {
+                        message.deadSoldiers = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSSettleRescue message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSSettleRescue} CSSettleRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSettleRescue.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSSettleRescue message.
+         * @function verify
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSSettleRescue.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.stageId != null && message.hasOwnProperty("stageId"))
+                if (!$util.isInteger(message.stageId))
+                    return "stageId: integer expected";
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                if (!$util.isInteger(message.lv))
+                    return "lv: integer expected";
+            if (message.killMonsterNum != null && message.hasOwnProperty("killMonsterNum"))
+                if (!$util.isInteger(message.killMonsterNum))
+                    return "killMonsterNum: integer expected";
+            if (message.bossId != null && message.hasOwnProperty("bossId"))
+                if (!$util.isInteger(message.bossId))
+                    return "bossId: integer expected";
+            if (message.isVictory != null && message.hasOwnProperty("isVictory"))
+                if (!$util.isInteger(message.isVictory))
+                    return "isVictory: integer expected";
+            if (message.progress != null && message.hasOwnProperty("progress"))
+                if (!$util.isInteger(message.progress))
+                    return "progress: integer expected";
+            if (message.useTime != null && message.hasOwnProperty("useTime"))
+                if (!$util.isInteger(message.useTime))
+                    return "useTime: integer expected";
+            if (message.deadSoldiers != null && message.hasOwnProperty("deadSoldiers"))
+                if (!$util.isInteger(message.deadSoldiers))
+                    return "deadSoldiers: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSSettleRescue message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSSettleRescue} CSSettleRescue
+         */
+        CSSettleRescue.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSSettleRescue)
+                return object;
+            var message = new $root.pb.CSSettleRescue();
+            if (object.stageId != null)
+                message.stageId = object.stageId | 0;
+            if (object.lv != null)
+                message.lv = object.lv | 0;
+            if (object.killMonsterNum != null)
+                message.killMonsterNum = object.killMonsterNum | 0;
+            if (object.bossId != null)
+                message.bossId = object.bossId | 0;
+            if (object.isVictory != null)
+                message.isVictory = object.isVictory | 0;
+            if (object.progress != null)
+                message.progress = object.progress | 0;
+            if (object.useTime != null)
+                message.useTime = object.useTime | 0;
+            if (object.deadSoldiers != null)
+                message.deadSoldiers = object.deadSoldiers | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSSettleRescue message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {pb.CSSettleRescue} message CSSettleRescue
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSSettleRescue.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.stageId = 0;
+                object.lv = 0;
+                object.killMonsterNum = 0;
+                object.bossId = 0;
+                object.isVictory = 0;
+                object.progress = 0;
+                object.useTime = 0;
+                object.deadSoldiers = 0;
+            }
+            if (message.stageId != null && message.hasOwnProperty("stageId"))
+                object.stageId = message.stageId;
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                object.lv = message.lv;
+            if (message.killMonsterNum != null && message.hasOwnProperty("killMonsterNum"))
+                object.killMonsterNum = message.killMonsterNum;
+            if (message.bossId != null && message.hasOwnProperty("bossId"))
+                object.bossId = message.bossId;
+            if (message.isVictory != null && message.hasOwnProperty("isVictory"))
+                object.isVictory = message.isVictory;
+            if (message.progress != null && message.hasOwnProperty("progress"))
+                object.progress = message.progress;
+            if (message.useTime != null && message.hasOwnProperty("useTime"))
+                object.useTime = message.useTime;
+            if (message.deadSoldiers != null && message.hasOwnProperty("deadSoldiers"))
+                object.deadSoldiers = message.deadSoldiers;
+            return object;
+        };
+
+        /**
+         * Converts this CSSettleRescue to JSON.
+         * @function toJSON
+         * @memberof pb.CSSettleRescue
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSSettleRescue.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSSettleRescue
+         * @function getTypeUrl
+         * @memberof pb.CSSettleRescue
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSSettleRescue.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSSettleRescue";
+        };
+
+        return CSSettleRescue;
+    })();
+
+    pb.CSCollectTicket = (function() {
+
+        /**
+         * Properties of a CSCollectTicket.
+         * @memberof pb
+         * @interface ICSCollectTicket
+         * @property {number|null} [uid] CSCollectTicket uid
+         */
+
+        /**
+         * Constructs a new CSCollectTicket.
+         * @memberof pb
+         * @classdesc Represents a CSCollectTicket.
+         * @implements ICSCollectTicket
+         * @constructor
+         * @param {pb.ICSCollectTicket=} [properties] Properties to set
+         */
+        function CSCollectTicket(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSCollectTicket uid.
+         * @member {number} uid
+         * @memberof pb.CSCollectTicket
+         * @instance
+         */
+        CSCollectTicket.prototype.uid = 0;
+
+        /**
+         * Creates a new CSCollectTicket instance using the specified properties.
+         * @function create
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {pb.ICSCollectTicket=} [properties] Properties to set
+         * @returns {pb.CSCollectTicket} CSCollectTicket instance
+         */
+        CSCollectTicket.create = function create(properties) {
+            return new CSCollectTicket(properties);
+        };
+
+        /**
+         * Encodes the specified CSCollectTicket message. Does not implicitly {@link pb.CSCollectTicket.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {pb.ICSCollectTicket} message CSCollectTicket message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCollectTicket.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSCollectTicket message, length delimited. Does not implicitly {@link pb.CSCollectTicket.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {pb.ICSCollectTicket} message CSCollectTicket message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCollectTicket.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSCollectTicket message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSCollectTicket} CSCollectTicket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCollectTicket.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSCollectTicket();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSCollectTicket message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSCollectTicket} CSCollectTicket
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCollectTicket.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSCollectTicket message.
+         * @function verify
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSCollectTicket.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSCollectTicket message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSCollectTicket} CSCollectTicket
+         */
+        CSCollectTicket.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSCollectTicket)
+                return object;
+            var message = new $root.pb.CSCollectTicket();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSCollectTicket message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {pb.CSCollectTicket} message CSCollectTicket
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSCollectTicket.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSCollectTicket to JSON.
+         * @function toJSON
+         * @memberof pb.CSCollectTicket
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSCollectTicket.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSCollectTicket
+         * @function getTypeUrl
+         * @memberof pb.CSCollectTicket
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSCollectTicket.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSCollectTicket";
+        };
+
+        return CSCollectTicket;
+    })();
+
+    pb.CSCollectTack = (function() {
+
+        /**
+         * Properties of a CSCollectTack.
+         * @memberof pb
+         * @interface ICSCollectTack
+         * @property {Array.<number>|null} [taskId] CSCollectTack taskId
+         */
+
+        /**
+         * Constructs a new CSCollectTack.
+         * @memberof pb
+         * @classdesc Represents a CSCollectTack.
+         * @implements ICSCollectTack
+         * @constructor
+         * @param {pb.ICSCollectTack=} [properties] Properties to set
+         */
+        function CSCollectTack(properties) {
+            this.taskId = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSCollectTack taskId.
+         * @member {Array.<number>} taskId
+         * @memberof pb.CSCollectTack
+         * @instance
+         */
+        CSCollectTack.prototype.taskId = $util.emptyArray;
+
+        /**
+         * Creates a new CSCollectTack instance using the specified properties.
+         * @function create
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {pb.ICSCollectTack=} [properties] Properties to set
+         * @returns {pb.CSCollectTack} CSCollectTack instance
+         */
+        CSCollectTack.create = function create(properties) {
+            return new CSCollectTack(properties);
+        };
+
+        /**
+         * Encodes the specified CSCollectTack message. Does not implicitly {@link pb.CSCollectTack.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {pb.ICSCollectTack} message CSCollectTack message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCollectTack.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.taskId != null && message.taskId.length) {
+                writer.uint32(/* id 1, wireType 2 =*/10).fork();
+                for (var i = 0; i < message.taskId.length; ++i)
+                    writer.int32(message.taskId[i]);
+                writer.ldelim();
+            }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSCollectTack message, length delimited. Does not implicitly {@link pb.CSCollectTack.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {pb.ICSCollectTack} message CSCollectTack message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCollectTack.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSCollectTack message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSCollectTack} CSCollectTack
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCollectTack.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSCollectTack();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        if (!(message.taskId && message.taskId.length))
+                            message.taskId = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.taskId.push(reader.int32());
+                        } else
+                            message.taskId.push(reader.int32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSCollectTack message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSCollectTack} CSCollectTack
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCollectTack.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSCollectTack message.
+         * @function verify
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSCollectTack.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.taskId != null && message.hasOwnProperty("taskId")) {
+                if (!Array.isArray(message.taskId))
+                    return "taskId: array expected";
+                for (var i = 0; i < message.taskId.length; ++i)
+                    if (!$util.isInteger(message.taskId[i]))
+                        return "taskId: integer[] expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CSCollectTack message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSCollectTack} CSCollectTack
+         */
+        CSCollectTack.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSCollectTack)
+                return object;
+            var message = new $root.pb.CSCollectTack();
+            if (object.taskId) {
+                if (!Array.isArray(object.taskId))
+                    throw TypeError(".pb.CSCollectTack.taskId: array expected");
+                message.taskId = [];
+                for (var i = 0; i < object.taskId.length; ++i)
+                    message.taskId[i] = object.taskId[i] | 0;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSCollectTack message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {pb.CSCollectTack} message CSCollectTack
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSCollectTack.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.taskId = [];
+            if (message.taskId && message.taskId.length) {
+                object.taskId = [];
+                for (var j = 0; j < message.taskId.length; ++j)
+                    object.taskId[j] = message.taskId[j];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this CSCollectTack to JSON.
+         * @function toJSON
+         * @memberof pb.CSCollectTack
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSCollectTack.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSCollectTack
+         * @function getTypeUrl
+         * @memberof pb.CSCollectTack
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSCollectTack.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSCollectTack";
+        };
+
+        return CSCollectTack;
+    })();
+
+    pb.CSCollectPoints = (function() {
+
+        /**
+         * Properties of a CSCollectPoints.
+         * @memberof pb
+         * @interface ICSCollectPoints
+         * @property {number|null} [lv] CSCollectPoints lv
+         */
+
+        /**
+         * Constructs a new CSCollectPoints.
+         * @memberof pb
+         * @classdesc Represents a CSCollectPoints.
+         * @implements ICSCollectPoints
+         * @constructor
+         * @param {pb.ICSCollectPoints=} [properties] Properties to set
+         */
+        function CSCollectPoints(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSCollectPoints lv.
+         * @member {number} lv
+         * @memberof pb.CSCollectPoints
+         * @instance
+         */
+        CSCollectPoints.prototype.lv = 0;
+
+        /**
+         * Creates a new CSCollectPoints instance using the specified properties.
+         * @function create
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {pb.ICSCollectPoints=} [properties] Properties to set
+         * @returns {pb.CSCollectPoints} CSCollectPoints instance
+         */
+        CSCollectPoints.create = function create(properties) {
+            return new CSCollectPoints(properties);
+        };
+
+        /**
+         * Encodes the specified CSCollectPoints message. Does not implicitly {@link pb.CSCollectPoints.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {pb.ICSCollectPoints} message CSCollectPoints message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCollectPoints.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.lv != null && Object.hasOwnProperty.call(message, "lv"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.lv);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSCollectPoints message, length delimited. Does not implicitly {@link pb.CSCollectPoints.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {pb.ICSCollectPoints} message CSCollectPoints message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCollectPoints.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSCollectPoints message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSCollectPoints} CSCollectPoints
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCollectPoints.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSCollectPoints();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.lv = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSCollectPoints message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSCollectPoints} CSCollectPoints
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCollectPoints.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSCollectPoints message.
+         * @function verify
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSCollectPoints.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                if (!$util.isInteger(message.lv))
+                    return "lv: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSCollectPoints message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSCollectPoints} CSCollectPoints
+         */
+        CSCollectPoints.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSCollectPoints)
+                return object;
+            var message = new $root.pb.CSCollectPoints();
+            if (object.lv != null)
+                message.lv = object.lv | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSCollectPoints message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {pb.CSCollectPoints} message CSCollectPoints
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSCollectPoints.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.lv = 0;
+            if (message.lv != null && message.hasOwnProperty("lv"))
+                object.lv = message.lv;
+            return object;
+        };
+
+        /**
+         * Converts this CSCollectPoints to JSON.
+         * @function toJSON
+         * @memberof pb.CSCollectPoints
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSCollectPoints.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSCollectPoints
+         * @function getTypeUrl
+         * @memberof pb.CSCollectPoints
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSCollectPoints.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSCollectPoints";
+        };
+
+        return CSCollectPoints;
+    })();
+
+    pb.CSCheckRescue = (function() {
+
+        /**
+         * Properties of a CSCheckRescue.
+         * @memberof pb
+         * @interface ICSCheckRescue
+         * @property {number|null} [stageId] CSCheckRescue stageId
+         * @property {number|null} [teamId] CSCheckRescue teamId
+         */
+
+        /**
+         * Constructs a new CSCheckRescue.
+         * @memberof pb
+         * @classdesc Represents a CSCheckRescue.
+         * @implements ICSCheckRescue
+         * @constructor
+         * @param {pb.ICSCheckRescue=} [properties] Properties to set
+         */
+        function CSCheckRescue(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSCheckRescue stageId.
+         * @member {number} stageId
+         * @memberof pb.CSCheckRescue
+         * @instance
+         */
+        CSCheckRescue.prototype.stageId = 0;
+
+        /**
+         * CSCheckRescue teamId.
+         * @member {number} teamId
+         * @memberof pb.CSCheckRescue
+         * @instance
+         */
+        CSCheckRescue.prototype.teamId = 0;
+
+        /**
+         * Creates a new CSCheckRescue instance using the specified properties.
+         * @function create
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {pb.ICSCheckRescue=} [properties] Properties to set
+         * @returns {pb.CSCheckRescue} CSCheckRescue instance
+         */
+        CSCheckRescue.create = function create(properties) {
+            return new CSCheckRescue(properties);
+        };
+
+        /**
+         * Encodes the specified CSCheckRescue message. Does not implicitly {@link pb.CSCheckRescue.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {pb.ICSCheckRescue} message CSCheckRescue message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCheckRescue.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.stageId != null && Object.hasOwnProperty.call(message, "stageId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.stageId);
+            if (message.teamId != null && Object.hasOwnProperty.call(message, "teamId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.teamId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSCheckRescue message, length delimited. Does not implicitly {@link pb.CSCheckRescue.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {pb.ICSCheckRescue} message CSCheckRescue message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCheckRescue.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSCheckRescue message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSCheckRescue} CSCheckRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCheckRescue.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSCheckRescue();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.stageId = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.teamId = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSCheckRescue message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSCheckRescue} CSCheckRescue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCheckRescue.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSCheckRescue message.
+         * @function verify
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSCheckRescue.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.stageId != null && message.hasOwnProperty("stageId"))
+                if (!$util.isInteger(message.stageId))
+                    return "stageId: integer expected";
+            if (message.teamId != null && message.hasOwnProperty("teamId"))
+                if (!$util.isInteger(message.teamId))
+                    return "teamId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSCheckRescue message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSCheckRescue} CSCheckRescue
+         */
+        CSCheckRescue.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSCheckRescue)
+                return object;
+            var message = new $root.pb.CSCheckRescue();
+            if (object.stageId != null)
+                message.stageId = object.stageId | 0;
+            if (object.teamId != null)
+                message.teamId = object.teamId | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSCheckRescue message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {pb.CSCheckRescue} message CSCheckRescue
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSCheckRescue.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.stageId = 0;
+                object.teamId = 0;
+            }
+            if (message.stageId != null && message.hasOwnProperty("stageId"))
+                object.stageId = message.stageId;
+            if (message.teamId != null && message.hasOwnProperty("teamId"))
+                object.teamId = message.teamId;
+            return object;
+        };
+
+        /**
+         * Converts this CSCheckRescue to JSON.
+         * @function toJSON
+         * @memberof pb.CSCheckRescue
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSCheckRescue.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSCheckRescue
+         * @function getTypeUrl
+         * @memberof pb.CSCheckRescue
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSCheckRescue.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSCheckRescue";
+        };
+
+        return CSCheckRescue;
+    })();
+
+    pb.CSCrisisSettle = (function() {
+
+        /**
+         * Properties of a CSCrisisSettle.
+         * @memberof pb
+         * @interface ICSCrisisSettle
+         * @property {number|null} [op] CSCrisisSettle op
+         * @property {number|Long|null} [harm] CSCrisisSettle harm
+         */
+
+        /**
+         * Constructs a new CSCrisisSettle.
+         * @memberof pb
+         * @classdesc Represents a CSCrisisSettle.
+         * @implements ICSCrisisSettle
+         * @constructor
+         * @param {pb.ICSCrisisSettle=} [properties] Properties to set
+         */
+        function CSCrisisSettle(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSCrisisSettle op.
+         * @member {number} op
+         * @memberof pb.CSCrisisSettle
+         * @instance
+         */
+        CSCrisisSettle.prototype.op = 0;
+
+        /**
+         * CSCrisisSettle harm.
+         * @member {number|Long} harm
+         * @memberof pb.CSCrisisSettle
+         * @instance
+         */
+        CSCrisisSettle.prototype.harm = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new CSCrisisSettle instance using the specified properties.
+         * @function create
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {pb.ICSCrisisSettle=} [properties] Properties to set
+         * @returns {pb.CSCrisisSettle} CSCrisisSettle instance
+         */
+        CSCrisisSettle.create = function create(properties) {
+            return new CSCrisisSettle(properties);
+        };
+
+        /**
+         * Encodes the specified CSCrisisSettle message. Does not implicitly {@link pb.CSCrisisSettle.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {pb.ICSCrisisSettle} message CSCrisisSettle message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCrisisSettle.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.op != null && Object.hasOwnProperty.call(message, "op"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.op);
+            if (message.harm != null && Object.hasOwnProperty.call(message, "harm"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.harm);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSCrisisSettle message, length delimited. Does not implicitly {@link pb.CSCrisisSettle.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {pb.ICSCrisisSettle} message CSCrisisSettle message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCrisisSettle.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSCrisisSettle message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSCrisisSettle} CSCrisisSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCrisisSettle.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSCrisisSettle();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.op = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.harm = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSCrisisSettle message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSCrisisSettle} CSCrisisSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCrisisSettle.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSCrisisSettle message.
+         * @function verify
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSCrisisSettle.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.op != null && message.hasOwnProperty("op"))
+                if (!$util.isInteger(message.op))
+                    return "op: integer expected";
+            if (message.harm != null && message.hasOwnProperty("harm"))
+                if (!$util.isInteger(message.harm) && !(message.harm && $util.isInteger(message.harm.low) && $util.isInteger(message.harm.high)))
+                    return "harm: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSCrisisSettle message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSCrisisSettle} CSCrisisSettle
+         */
+        CSCrisisSettle.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSCrisisSettle)
+                return object;
+            var message = new $root.pb.CSCrisisSettle();
+            if (object.op != null)
+                message.op = object.op | 0;
+            if (object.harm != null)
+                if ($util.Long)
+                    (message.harm = $util.Long.fromValue(object.harm)).unsigned = false;
+                else if (typeof object.harm === "string")
+                    message.harm = parseInt(object.harm, 10);
+                else if (typeof object.harm === "number")
+                    message.harm = object.harm;
+                else if (typeof object.harm === "object")
+                    message.harm = new $util.LongBits(object.harm.low >>> 0, object.harm.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSCrisisSettle message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {pb.CSCrisisSettle} message CSCrisisSettle
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSCrisisSettle.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.op = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.harm = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.harm = options.longs === String ? "0" : 0;
+            }
+            if (message.op != null && message.hasOwnProperty("op"))
+                object.op = message.op;
+            if (message.harm != null && message.hasOwnProperty("harm"))
+                if (typeof message.harm === "number")
+                    object.harm = options.longs === String ? String(message.harm) : message.harm;
+                else
+                    object.harm = options.longs === String ? $util.Long.prototype.toString.call(message.harm) : options.longs === Number ? new $util.LongBits(message.harm.low >>> 0, message.harm.high >>> 0).toNumber() : message.harm;
+            return object;
+        };
+
+        /**
+         * Converts this CSCrisisSettle to JSON.
+         * @function toJSON
+         * @memberof pb.CSCrisisSettle
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSCrisisSettle.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSCrisisSettle
+         * @function getTypeUrl
+         * @memberof pb.CSCrisisSettle
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSCrisisSettle.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSCrisisSettle";
+        };
+
+        return CSCrisisSettle;
+    })();
+
+    pb.CSCrisisBuyTimes = (function() {
+
+        /**
+         * Properties of a CSCrisisBuyTimes.
+         * @memberof pb
+         * @interface ICSCrisisBuyTimes
+         * @property {number|null} [uid] CSCrisisBuyTimes uid
+         */
+
+        /**
+         * Constructs a new CSCrisisBuyTimes.
+         * @memberof pb
+         * @classdesc Represents a CSCrisisBuyTimes.
+         * @implements ICSCrisisBuyTimes
+         * @constructor
+         * @param {pb.ICSCrisisBuyTimes=} [properties] Properties to set
+         */
+        function CSCrisisBuyTimes(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSCrisisBuyTimes uid.
+         * @member {number} uid
+         * @memberof pb.CSCrisisBuyTimes
+         * @instance
+         */
+        CSCrisisBuyTimes.prototype.uid = 0;
+
+        /**
+         * Creates a new CSCrisisBuyTimes instance using the specified properties.
+         * @function create
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {pb.ICSCrisisBuyTimes=} [properties] Properties to set
+         * @returns {pb.CSCrisisBuyTimes} CSCrisisBuyTimes instance
+         */
+        CSCrisisBuyTimes.create = function create(properties) {
+            return new CSCrisisBuyTimes(properties);
+        };
+
+        /**
+         * Encodes the specified CSCrisisBuyTimes message. Does not implicitly {@link pb.CSCrisisBuyTimes.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {pb.ICSCrisisBuyTimes} message CSCrisisBuyTimes message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCrisisBuyTimes.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSCrisisBuyTimes message, length delimited. Does not implicitly {@link pb.CSCrisisBuyTimes.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {pb.ICSCrisisBuyTimes} message CSCrisisBuyTimes message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSCrisisBuyTimes.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSCrisisBuyTimes message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSCrisisBuyTimes} CSCrisisBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCrisisBuyTimes.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSCrisisBuyTimes();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSCrisisBuyTimes message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSCrisisBuyTimes} CSCrisisBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSCrisisBuyTimes.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSCrisisBuyTimes message.
+         * @function verify
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSCrisisBuyTimes.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSCrisisBuyTimes message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSCrisisBuyTimes} CSCrisisBuyTimes
+         */
+        CSCrisisBuyTimes.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSCrisisBuyTimes)
+                return object;
+            var message = new $root.pb.CSCrisisBuyTimes();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSCrisisBuyTimes message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {pb.CSCrisisBuyTimes} message CSCrisisBuyTimes
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSCrisisBuyTimes.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSCrisisBuyTimes to JSON.
+         * @function toJSON
+         * @memberof pb.CSCrisisBuyTimes
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSCrisisBuyTimes.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSCrisisBuyTimes
+         * @function getTypeUrl
+         * @memberof pb.CSCrisisBuyTimes
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSCrisisBuyTimes.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSCrisisBuyTimes";
+        };
+
+        return CSCrisisBuyTimes;
+    })();
+
+    pb.CSFogMazeSelectPresent = (function() {
+
+        /**
+         * Properties of a CSFogMazeSelectPresent.
+         * @memberof pb
+         * @interface ICSFogMazeSelectPresent
+         * @property {number|null} [id] CSFogMazeSelectPresent id
+         * @property {number|null} [optionId] CSFogMazeSelectPresent optionId
+         */
+
+        /**
+         * Constructs a new CSFogMazeSelectPresent.
+         * @memberof pb
+         * @classdesc Represents a CSFogMazeSelectPresent.
+         * @implements ICSFogMazeSelectPresent
+         * @constructor
+         * @param {pb.ICSFogMazeSelectPresent=} [properties] Properties to set
+         */
+        function CSFogMazeSelectPresent(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSFogMazeSelectPresent id.
+         * @member {number} id
+         * @memberof pb.CSFogMazeSelectPresent
+         * @instance
+         */
+        CSFogMazeSelectPresent.prototype.id = 0;
+
+        /**
+         * CSFogMazeSelectPresent optionId.
+         * @member {number} optionId
+         * @memberof pb.CSFogMazeSelectPresent
+         * @instance
+         */
+        CSFogMazeSelectPresent.prototype.optionId = 0;
+
+        /**
+         * Creates a new CSFogMazeSelectPresent instance using the specified properties.
+         * @function create
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {pb.ICSFogMazeSelectPresent=} [properties] Properties to set
+         * @returns {pb.CSFogMazeSelectPresent} CSFogMazeSelectPresent instance
+         */
+        CSFogMazeSelectPresent.create = function create(properties) {
+            return new CSFogMazeSelectPresent(properties);
+        };
+
+        /**
+         * Encodes the specified CSFogMazeSelectPresent message. Does not implicitly {@link pb.CSFogMazeSelectPresent.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {pb.ICSFogMazeSelectPresent} message CSFogMazeSelectPresent message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeSelectPresent.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            if (message.optionId != null && Object.hasOwnProperty.call(message, "optionId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.optionId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSFogMazeSelectPresent message, length delimited. Does not implicitly {@link pb.CSFogMazeSelectPresent.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {pb.ICSFogMazeSelectPresent} message CSFogMazeSelectPresent message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeSelectPresent.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSFogMazeSelectPresent message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSFogMazeSelectPresent} CSFogMazeSelectPresent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeSelectPresent.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSFogMazeSelectPresent();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.optionId = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSFogMazeSelectPresent message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSFogMazeSelectPresent} CSFogMazeSelectPresent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeSelectPresent.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSFogMazeSelectPresent message.
+         * @function verify
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSFogMazeSelectPresent.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            if (message.optionId != null && message.hasOwnProperty("optionId"))
+                if (!$util.isInteger(message.optionId))
+                    return "optionId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSFogMazeSelectPresent message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSFogMazeSelectPresent} CSFogMazeSelectPresent
+         */
+        CSFogMazeSelectPresent.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSFogMazeSelectPresent)
+                return object;
+            var message = new $root.pb.CSFogMazeSelectPresent();
+            if (object.id != null)
+                message.id = object.id | 0;
+            if (object.optionId != null)
+                message.optionId = object.optionId | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSFogMazeSelectPresent message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {pb.CSFogMazeSelectPresent} message CSFogMazeSelectPresent
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSFogMazeSelectPresent.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.id = 0;
+                object.optionId = 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            if (message.optionId != null && message.hasOwnProperty("optionId"))
+                object.optionId = message.optionId;
+            return object;
+        };
+
+        /**
+         * Converts this CSFogMazeSelectPresent to JSON.
+         * @function toJSON
+         * @memberof pb.CSFogMazeSelectPresent
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSFogMazeSelectPresent.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSFogMazeSelectPresent
+         * @function getTypeUrl
+         * @memberof pb.CSFogMazeSelectPresent
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSFogMazeSelectPresent.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSFogMazeSelectPresent";
+        };
+
+        return CSFogMazeSelectPresent;
+    })();
+
+    pb.CSFogMazeExecuteMonster = (function() {
+
+        /**
+         * Properties of a CSFogMazeExecuteMonster.
+         * @memberof pb
+         * @interface ICSFogMazeExecuteMonster
+         * @property {Array.<number>|null} [killList] CSFogMazeExecuteMonster killList
+         * @property {number|null} [currentHp] CSFogMazeExecuteMonster currentHp
+         * @property {number|null} [maxHp] CSFogMazeExecuteMonster maxHp
+         * @property {number|null} [defenseCount] CSFogMazeExecuteMonster defenseCount
+         */
+
+        /**
+         * Constructs a new CSFogMazeExecuteMonster.
+         * @memberof pb
+         * @classdesc Represents a CSFogMazeExecuteMonster.
+         * @implements ICSFogMazeExecuteMonster
+         * @constructor
+         * @param {pb.ICSFogMazeExecuteMonster=} [properties] Properties to set
+         */
+        function CSFogMazeExecuteMonster(properties) {
+            this.killList = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSFogMazeExecuteMonster killList.
+         * @member {Array.<number>} killList
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @instance
+         */
+        CSFogMazeExecuteMonster.prototype.killList = $util.emptyArray;
+
+        /**
+         * CSFogMazeExecuteMonster currentHp.
+         * @member {number} currentHp
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @instance
+         */
+        CSFogMazeExecuteMonster.prototype.currentHp = 0;
+
+        /**
+         * CSFogMazeExecuteMonster maxHp.
+         * @member {number} maxHp
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @instance
+         */
+        CSFogMazeExecuteMonster.prototype.maxHp = 0;
+
+        /**
+         * CSFogMazeExecuteMonster defenseCount.
+         * @member {number} defenseCount
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @instance
+         */
+        CSFogMazeExecuteMonster.prototype.defenseCount = 0;
+
+        /**
+         * Creates a new CSFogMazeExecuteMonster instance using the specified properties.
+         * @function create
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {pb.ICSFogMazeExecuteMonster=} [properties] Properties to set
+         * @returns {pb.CSFogMazeExecuteMonster} CSFogMazeExecuteMonster instance
+         */
+        CSFogMazeExecuteMonster.create = function create(properties) {
+            return new CSFogMazeExecuteMonster(properties);
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteMonster message. Does not implicitly {@link pb.CSFogMazeExecuteMonster.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {pb.ICSFogMazeExecuteMonster} message CSFogMazeExecuteMonster message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteMonster.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.killList != null && message.killList.length) {
+                writer.uint32(/* id 1, wireType 2 =*/10).fork();
+                for (var i = 0; i < message.killList.length; ++i)
+                    writer.int32(message.killList[i]);
+                writer.ldelim();
+            }
+            if (message.currentHp != null && Object.hasOwnProperty.call(message, "currentHp"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.currentHp);
+            if (message.maxHp != null && Object.hasOwnProperty.call(message, "maxHp"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.maxHp);
+            if (message.defenseCount != null && Object.hasOwnProperty.call(message, "defenseCount"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.defenseCount);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteMonster message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteMonster.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {pb.ICSFogMazeExecuteMonster} message CSFogMazeExecuteMonster message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteMonster.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteMonster message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSFogMazeExecuteMonster} CSFogMazeExecuteMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteMonster.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSFogMazeExecuteMonster();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        if (!(message.killList && message.killList.length))
+                            message.killList = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.killList.push(reader.int32());
+                        } else
+                            message.killList.push(reader.int32());
+                        break;
+                    }
+                case 2: {
+                        message.currentHp = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.maxHp = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.defenseCount = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteMonster message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSFogMazeExecuteMonster} CSFogMazeExecuteMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteMonster.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSFogMazeExecuteMonster message.
+         * @function verify
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSFogMazeExecuteMonster.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.killList != null && message.hasOwnProperty("killList")) {
+                if (!Array.isArray(message.killList))
+                    return "killList: array expected";
+                for (var i = 0; i < message.killList.length; ++i)
+                    if (!$util.isInteger(message.killList[i]))
+                        return "killList: integer[] expected";
+            }
+            if (message.currentHp != null && message.hasOwnProperty("currentHp"))
+                if (!$util.isInteger(message.currentHp))
+                    return "currentHp: integer expected";
+            if (message.maxHp != null && message.hasOwnProperty("maxHp"))
+                if (!$util.isInteger(message.maxHp))
+                    return "maxHp: integer expected";
+            if (message.defenseCount != null && message.hasOwnProperty("defenseCount"))
+                if (!$util.isInteger(message.defenseCount))
+                    return "defenseCount: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSFogMazeExecuteMonster message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSFogMazeExecuteMonster} CSFogMazeExecuteMonster
+         */
+        CSFogMazeExecuteMonster.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSFogMazeExecuteMonster)
+                return object;
+            var message = new $root.pb.CSFogMazeExecuteMonster();
+            if (object.killList) {
+                if (!Array.isArray(object.killList))
+                    throw TypeError(".pb.CSFogMazeExecuteMonster.killList: array expected");
+                message.killList = [];
+                for (var i = 0; i < object.killList.length; ++i)
+                    message.killList[i] = object.killList[i] | 0;
+            }
+            if (object.currentHp != null)
+                message.currentHp = object.currentHp | 0;
+            if (object.maxHp != null)
+                message.maxHp = object.maxHp | 0;
+            if (object.defenseCount != null)
+                message.defenseCount = object.defenseCount | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteMonster message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {pb.CSFogMazeExecuteMonster} message CSFogMazeExecuteMonster
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSFogMazeExecuteMonster.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.killList = [];
+            if (options.defaults) {
+                object.currentHp = 0;
+                object.maxHp = 0;
+                object.defenseCount = 0;
+            }
+            if (message.killList && message.killList.length) {
+                object.killList = [];
+                for (var j = 0; j < message.killList.length; ++j)
+                    object.killList[j] = message.killList[j];
+            }
+            if (message.currentHp != null && message.hasOwnProperty("currentHp"))
+                object.currentHp = message.currentHp;
+            if (message.maxHp != null && message.hasOwnProperty("maxHp"))
+                object.maxHp = message.maxHp;
+            if (message.defenseCount != null && message.hasOwnProperty("defenseCount"))
+                object.defenseCount = message.defenseCount;
+            return object;
+        };
+
+        /**
+         * Converts this CSFogMazeExecuteMonster to JSON.
+         * @function toJSON
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSFogMazeExecuteMonster.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteMonster
+         * @function getTypeUrl
+         * @memberof pb.CSFogMazeExecuteMonster
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSFogMazeExecuteMonster.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSFogMazeExecuteMonster";
+        };
+
+        return CSFogMazeExecuteMonster;
+    })();
+
+    pb.CSFogMazeExecuteEvent = (function() {
+
+        /**
+         * Properties of a CSFogMazeExecuteEvent.
+         * @memberof pb
+         * @interface ICSFogMazeExecuteEvent
+         * @property {number|null} [optionId] CSFogMazeExecuteEvent optionId
+         * @property {number|null} [itemId] CSFogMazeExecuteEvent itemId
+         */
+
+        /**
+         * Constructs a new CSFogMazeExecuteEvent.
+         * @memberof pb
+         * @classdesc Represents a CSFogMazeExecuteEvent.
+         * @implements ICSFogMazeExecuteEvent
+         * @constructor
+         * @param {pb.ICSFogMazeExecuteEvent=} [properties] Properties to set
+         */
+        function CSFogMazeExecuteEvent(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSFogMazeExecuteEvent optionId.
+         * @member {number} optionId
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @instance
+         */
+        CSFogMazeExecuteEvent.prototype.optionId = 0;
+
+        /**
+         * CSFogMazeExecuteEvent itemId.
+         * @member {number} itemId
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @instance
+         */
+        CSFogMazeExecuteEvent.prototype.itemId = 0;
+
+        /**
+         * Creates a new CSFogMazeExecuteEvent instance using the specified properties.
+         * @function create
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {pb.ICSFogMazeExecuteEvent=} [properties] Properties to set
+         * @returns {pb.CSFogMazeExecuteEvent} CSFogMazeExecuteEvent instance
+         */
+        CSFogMazeExecuteEvent.create = function create(properties) {
+            return new CSFogMazeExecuteEvent(properties);
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteEvent message. Does not implicitly {@link pb.CSFogMazeExecuteEvent.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {pb.ICSFogMazeExecuteEvent} message CSFogMazeExecuteEvent message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteEvent.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.optionId != null && Object.hasOwnProperty.call(message, "optionId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.optionId);
+            if (message.itemId != null && Object.hasOwnProperty.call(message, "itemId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.itemId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteEvent message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteEvent.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {pb.ICSFogMazeExecuteEvent} message CSFogMazeExecuteEvent message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteEvent.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteEvent message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSFogMazeExecuteEvent} CSFogMazeExecuteEvent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteEvent.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSFogMazeExecuteEvent();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.optionId = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.itemId = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteEvent message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSFogMazeExecuteEvent} CSFogMazeExecuteEvent
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteEvent.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSFogMazeExecuteEvent message.
+         * @function verify
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSFogMazeExecuteEvent.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.optionId != null && message.hasOwnProperty("optionId"))
+                if (!$util.isInteger(message.optionId))
+                    return "optionId: integer expected";
+            if (message.itemId != null && message.hasOwnProperty("itemId"))
+                if (!$util.isInteger(message.itemId))
+                    return "itemId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSFogMazeExecuteEvent message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSFogMazeExecuteEvent} CSFogMazeExecuteEvent
+         */
+        CSFogMazeExecuteEvent.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSFogMazeExecuteEvent)
+                return object;
+            var message = new $root.pb.CSFogMazeExecuteEvent();
+            if (object.optionId != null)
+                message.optionId = object.optionId | 0;
+            if (object.itemId != null)
+                message.itemId = object.itemId | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteEvent message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {pb.CSFogMazeExecuteEvent} message CSFogMazeExecuteEvent
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSFogMazeExecuteEvent.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.optionId = 0;
+                object.itemId = 0;
+            }
+            if (message.optionId != null && message.hasOwnProperty("optionId"))
+                object.optionId = message.optionId;
+            if (message.itemId != null && message.hasOwnProperty("itemId"))
+                object.itemId = message.itemId;
+            return object;
+        };
+
+        /**
+         * Converts this CSFogMazeExecuteEvent to JSON.
+         * @function toJSON
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSFogMazeExecuteEvent.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteEvent
+         * @function getTypeUrl
+         * @memberof pb.CSFogMazeExecuteEvent
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSFogMazeExecuteEvent.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSFogMazeExecuteEvent";
+        };
+
+        return CSFogMazeExecuteEvent;
+    })();
+
+    pb.CSFogMazeExecuteBuyShop = (function() {
+
+        /**
+         * Properties of a CSFogMazeExecuteBuyShop.
+         * @memberof pb
+         * @interface ICSFogMazeExecuteBuyShop
+         * @property {number|null} [shopId] CSFogMazeExecuteBuyShop shopId
+         */
+
+        /**
+         * Constructs a new CSFogMazeExecuteBuyShop.
+         * @memberof pb
+         * @classdesc Represents a CSFogMazeExecuteBuyShop.
+         * @implements ICSFogMazeExecuteBuyShop
+         * @constructor
+         * @param {pb.ICSFogMazeExecuteBuyShop=} [properties] Properties to set
+         */
+        function CSFogMazeExecuteBuyShop(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSFogMazeExecuteBuyShop shopId.
+         * @member {number} shopId
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @instance
+         */
+        CSFogMazeExecuteBuyShop.prototype.shopId = 0;
+
+        /**
+         * Creates a new CSFogMazeExecuteBuyShop instance using the specified properties.
+         * @function create
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {pb.ICSFogMazeExecuteBuyShop=} [properties] Properties to set
+         * @returns {pb.CSFogMazeExecuteBuyShop} CSFogMazeExecuteBuyShop instance
+         */
+        CSFogMazeExecuteBuyShop.create = function create(properties) {
+            return new CSFogMazeExecuteBuyShop(properties);
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteBuyShop message. Does not implicitly {@link pb.CSFogMazeExecuteBuyShop.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {pb.ICSFogMazeExecuteBuyShop} message CSFogMazeExecuteBuyShop message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteBuyShop.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.shopId != null && Object.hasOwnProperty.call(message, "shopId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.shopId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteBuyShop message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteBuyShop.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {pb.ICSFogMazeExecuteBuyShop} message CSFogMazeExecuteBuyShop message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteBuyShop.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteBuyShop message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSFogMazeExecuteBuyShop} CSFogMazeExecuteBuyShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteBuyShop.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSFogMazeExecuteBuyShop();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.shopId = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteBuyShop message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSFogMazeExecuteBuyShop} CSFogMazeExecuteBuyShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteBuyShop.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSFogMazeExecuteBuyShop message.
+         * @function verify
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSFogMazeExecuteBuyShop.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.shopId != null && message.hasOwnProperty("shopId"))
+                if (!$util.isInteger(message.shopId))
+                    return "shopId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSFogMazeExecuteBuyShop message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSFogMazeExecuteBuyShop} CSFogMazeExecuteBuyShop
+         */
+        CSFogMazeExecuteBuyShop.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSFogMazeExecuteBuyShop)
+                return object;
+            var message = new $root.pb.CSFogMazeExecuteBuyShop();
+            if (object.shopId != null)
+                message.shopId = object.shopId | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteBuyShop message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {pb.CSFogMazeExecuteBuyShop} message CSFogMazeExecuteBuyShop
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSFogMazeExecuteBuyShop.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.shopId = 0;
+            if (message.shopId != null && message.hasOwnProperty("shopId"))
+                object.shopId = message.shopId;
+            return object;
+        };
+
+        /**
+         * Converts this CSFogMazeExecuteBuyShop to JSON.
+         * @function toJSON
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSFogMazeExecuteBuyShop.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteBuyShop
+         * @function getTypeUrl
+         * @memberof pb.CSFogMazeExecuteBuyShop
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSFogMazeExecuteBuyShop.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSFogMazeExecuteBuyShop";
+        };
+
+        return CSFogMazeExecuteBuyShop;
+    })();
+
+    pb.CSFogMazeExecuteResetShop = (function() {
+
+        /**
+         * Properties of a CSFogMazeExecuteResetShop.
+         * @memberof pb
+         * @interface ICSFogMazeExecuteResetShop
+         * @property {number|null} [uid] CSFogMazeExecuteResetShop uid
+         */
+
+        /**
+         * Constructs a new CSFogMazeExecuteResetShop.
+         * @memberof pb
+         * @classdesc Represents a CSFogMazeExecuteResetShop.
+         * @implements ICSFogMazeExecuteResetShop
+         * @constructor
+         * @param {pb.ICSFogMazeExecuteResetShop=} [properties] Properties to set
+         */
+        function CSFogMazeExecuteResetShop(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSFogMazeExecuteResetShop uid.
+         * @member {number} uid
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @instance
+         */
+        CSFogMazeExecuteResetShop.prototype.uid = 0;
+
+        /**
+         * Creates a new CSFogMazeExecuteResetShop instance using the specified properties.
+         * @function create
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {pb.ICSFogMazeExecuteResetShop=} [properties] Properties to set
+         * @returns {pb.CSFogMazeExecuteResetShop} CSFogMazeExecuteResetShop instance
+         */
+        CSFogMazeExecuteResetShop.create = function create(properties) {
+            return new CSFogMazeExecuteResetShop(properties);
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteResetShop message. Does not implicitly {@link pb.CSFogMazeExecuteResetShop.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {pb.ICSFogMazeExecuteResetShop} message CSFogMazeExecuteResetShop message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteResetShop.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSFogMazeExecuteResetShop message, length delimited. Does not implicitly {@link pb.CSFogMazeExecuteResetShop.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {pb.ICSFogMazeExecuteResetShop} message CSFogMazeExecuteResetShop message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSFogMazeExecuteResetShop.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteResetShop message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSFogMazeExecuteResetShop} CSFogMazeExecuteResetShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteResetShop.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSFogMazeExecuteResetShop();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSFogMazeExecuteResetShop message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSFogMazeExecuteResetShop} CSFogMazeExecuteResetShop
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSFogMazeExecuteResetShop.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSFogMazeExecuteResetShop message.
+         * @function verify
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSFogMazeExecuteResetShop.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSFogMazeExecuteResetShop message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSFogMazeExecuteResetShop} CSFogMazeExecuteResetShop
+         */
+        CSFogMazeExecuteResetShop.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSFogMazeExecuteResetShop)
+                return object;
+            var message = new $root.pb.CSFogMazeExecuteResetShop();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSFogMazeExecuteResetShop message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {pb.CSFogMazeExecuteResetShop} message CSFogMazeExecuteResetShop
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSFogMazeExecuteResetShop.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSFogMazeExecuteResetShop to JSON.
+         * @function toJSON
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSFogMazeExecuteResetShop.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSFogMazeExecuteResetShop
+         * @function getTypeUrl
+         * @memberof pb.CSFogMazeExecuteResetShop
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSFogMazeExecuteResetShop.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSFogMazeExecuteResetShop";
+        };
+
+        return CSFogMazeExecuteResetShop;
+    })();
+
+    pb.CSNextFogMazeFloor = (function() {
+
+        /**
+         * Properties of a CSNextFogMazeFloor.
+         * @memberof pb
+         * @interface ICSNextFogMazeFloor
+         * @property {number|null} [floor] CSNextFogMazeFloor floor
+         */
+
+        /**
+         * Constructs a new CSNextFogMazeFloor.
+         * @memberof pb
+         * @classdesc Represents a CSNextFogMazeFloor.
+         * @implements ICSNextFogMazeFloor
+         * @constructor
+         * @param {pb.ICSNextFogMazeFloor=} [properties] Properties to set
+         */
+        function CSNextFogMazeFloor(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSNextFogMazeFloor floor.
+         * @member {number} floor
+         * @memberof pb.CSNextFogMazeFloor
+         * @instance
+         */
+        CSNextFogMazeFloor.prototype.floor = 0;
+
+        /**
+         * Creates a new CSNextFogMazeFloor instance using the specified properties.
+         * @function create
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {pb.ICSNextFogMazeFloor=} [properties] Properties to set
+         * @returns {pb.CSNextFogMazeFloor} CSNextFogMazeFloor instance
+         */
+        CSNextFogMazeFloor.create = function create(properties) {
+            return new CSNextFogMazeFloor(properties);
+        };
+
+        /**
+         * Encodes the specified CSNextFogMazeFloor message. Does not implicitly {@link pb.CSNextFogMazeFloor.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {pb.ICSNextFogMazeFloor} message CSNextFogMazeFloor message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSNextFogMazeFloor.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.floor != null && Object.hasOwnProperty.call(message, "floor"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.floor);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSNextFogMazeFloor message, length delimited. Does not implicitly {@link pb.CSNextFogMazeFloor.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {pb.ICSNextFogMazeFloor} message CSNextFogMazeFloor message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSNextFogMazeFloor.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSNextFogMazeFloor message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSNextFogMazeFloor} CSNextFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSNextFogMazeFloor.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSNextFogMazeFloor();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.floor = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSNextFogMazeFloor message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSNextFogMazeFloor} CSNextFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSNextFogMazeFloor.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSNextFogMazeFloor message.
+         * @function verify
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSNextFogMazeFloor.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.floor != null && message.hasOwnProperty("floor"))
+                if (!$util.isInteger(message.floor))
+                    return "floor: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSNextFogMazeFloor message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSNextFogMazeFloor} CSNextFogMazeFloor
+         */
+        CSNextFogMazeFloor.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSNextFogMazeFloor)
+                return object;
+            var message = new $root.pb.CSNextFogMazeFloor();
+            if (object.floor != null)
+                message.floor = object.floor | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSNextFogMazeFloor message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {pb.CSNextFogMazeFloor} message CSNextFogMazeFloor
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSNextFogMazeFloor.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.floor = 0;
+            if (message.floor != null && message.hasOwnProperty("floor"))
+                object.floor = message.floor;
+            return object;
+        };
+
+        /**
+         * Converts this CSNextFogMazeFloor to JSON.
+         * @function toJSON
+         * @memberof pb.CSNextFogMazeFloor
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSNextFogMazeFloor.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSNextFogMazeFloor
+         * @function getTypeUrl
+         * @memberof pb.CSNextFogMazeFloor
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSNextFogMazeFloor.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSNextFogMazeFloor";
+        };
+
+        return CSNextFogMazeFloor;
+    })();
+
+    pb.CSResetFogMazeFloor = (function() {
+
+        /**
+         * Properties of a CSResetFogMazeFloor.
+         * @memberof pb
+         * @interface ICSResetFogMazeFloor
+         * @property {number|null} [uid] CSResetFogMazeFloor uid
+         */
+
+        /**
+         * Constructs a new CSResetFogMazeFloor.
+         * @memberof pb
+         * @classdesc Represents a CSResetFogMazeFloor.
+         * @implements ICSResetFogMazeFloor
+         * @constructor
+         * @param {pb.ICSResetFogMazeFloor=} [properties] Properties to set
+         */
+        function CSResetFogMazeFloor(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSResetFogMazeFloor uid.
+         * @member {number} uid
+         * @memberof pb.CSResetFogMazeFloor
+         * @instance
+         */
+        CSResetFogMazeFloor.prototype.uid = 0;
+
+        /**
+         * Creates a new CSResetFogMazeFloor instance using the specified properties.
+         * @function create
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {pb.ICSResetFogMazeFloor=} [properties] Properties to set
+         * @returns {pb.CSResetFogMazeFloor} CSResetFogMazeFloor instance
+         */
+        CSResetFogMazeFloor.create = function create(properties) {
+            return new CSResetFogMazeFloor(properties);
+        };
+
+        /**
+         * Encodes the specified CSResetFogMazeFloor message. Does not implicitly {@link pb.CSResetFogMazeFloor.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {pb.ICSResetFogMazeFloor} message CSResetFogMazeFloor message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSResetFogMazeFloor.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSResetFogMazeFloor message, length delimited. Does not implicitly {@link pb.CSResetFogMazeFloor.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {pb.ICSResetFogMazeFloor} message CSResetFogMazeFloor message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSResetFogMazeFloor.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSResetFogMazeFloor message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSResetFogMazeFloor} CSResetFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSResetFogMazeFloor.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSResetFogMazeFloor();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSResetFogMazeFloor message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSResetFogMazeFloor} CSResetFogMazeFloor
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSResetFogMazeFloor.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSResetFogMazeFloor message.
+         * @function verify
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSResetFogMazeFloor.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSResetFogMazeFloor message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSResetFogMazeFloor} CSResetFogMazeFloor
+         */
+        CSResetFogMazeFloor.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSResetFogMazeFloor)
+                return object;
+            var message = new $root.pb.CSResetFogMazeFloor();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSResetFogMazeFloor message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {pb.CSResetFogMazeFloor} message CSResetFogMazeFloor
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSResetFogMazeFloor.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSResetFogMazeFloor to JSON.
+         * @function toJSON
+         * @memberof pb.CSResetFogMazeFloor
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSResetFogMazeFloor.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSResetFogMazeFloor
+         * @function getTypeUrl
+         * @memberof pb.CSResetFogMazeFloor
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSResetFogMazeFloor.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSResetFogMazeFloor";
+        };
+
+        return CSResetFogMazeFloor;
+    })();
+
+    pb.CSGetFogMazeClaimed = (function() {
+
+        /**
+         * Properties of a CSGetFogMazeClaimed.
+         * @memberof pb
+         * @interface ICSGetFogMazeClaimed
+         * @property {number|null} [uid] CSGetFogMazeClaimed uid
+         */
+
+        /**
+         * Constructs a new CSGetFogMazeClaimed.
+         * @memberof pb
+         * @classdesc Represents a CSGetFogMazeClaimed.
+         * @implements ICSGetFogMazeClaimed
+         * @constructor
+         * @param {pb.ICSGetFogMazeClaimed=} [properties] Properties to set
+         */
+        function CSGetFogMazeClaimed(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSGetFogMazeClaimed uid.
+         * @member {number} uid
+         * @memberof pb.CSGetFogMazeClaimed
+         * @instance
+         */
+        CSGetFogMazeClaimed.prototype.uid = 0;
+
+        /**
+         * Creates a new CSGetFogMazeClaimed instance using the specified properties.
+         * @function create
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {pb.ICSGetFogMazeClaimed=} [properties] Properties to set
+         * @returns {pb.CSGetFogMazeClaimed} CSGetFogMazeClaimed instance
+         */
+        CSGetFogMazeClaimed.create = function create(properties) {
+            return new CSGetFogMazeClaimed(properties);
+        };
+
+        /**
+         * Encodes the specified CSGetFogMazeClaimed message. Does not implicitly {@link pb.CSGetFogMazeClaimed.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {pb.ICSGetFogMazeClaimed} message CSGetFogMazeClaimed message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSGetFogMazeClaimed.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSGetFogMazeClaimed message, length delimited. Does not implicitly {@link pb.CSGetFogMazeClaimed.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {pb.ICSGetFogMazeClaimed} message CSGetFogMazeClaimed message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSGetFogMazeClaimed.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSGetFogMazeClaimed message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSGetFogMazeClaimed} CSGetFogMazeClaimed
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSGetFogMazeClaimed.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSGetFogMazeClaimed();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSGetFogMazeClaimed message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSGetFogMazeClaimed} CSGetFogMazeClaimed
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSGetFogMazeClaimed.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSGetFogMazeClaimed message.
+         * @function verify
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSGetFogMazeClaimed.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSGetFogMazeClaimed message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSGetFogMazeClaimed} CSGetFogMazeClaimed
+         */
+        CSGetFogMazeClaimed.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSGetFogMazeClaimed)
+                return object;
+            var message = new $root.pb.CSGetFogMazeClaimed();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSGetFogMazeClaimed message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {pb.CSGetFogMazeClaimed} message CSGetFogMazeClaimed
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSGetFogMazeClaimed.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSGetFogMazeClaimed to JSON.
+         * @function toJSON
+         * @memberof pb.CSGetFogMazeClaimed
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSGetFogMazeClaimed.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSGetFogMazeClaimed
+         * @function getTypeUrl
+         * @memberof pb.CSGetFogMazeClaimed
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSGetFogMazeClaimed.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSGetFogMazeClaimed";
+        };
+
+        return CSGetFogMazeClaimed;
+    })();
+
+    pb.CSBFBuyTimes = (function() {
+
+        /**
+         * Properties of a CSBFBuyTimes.
+         * @memberof pb
+         * @interface ICSBFBuyTimes
+         * @property {number|null} [uid] CSBFBuyTimes uid
+         */
+
+        /**
+         * Constructs a new CSBFBuyTimes.
+         * @memberof pb
+         * @classdesc Represents a CSBFBuyTimes.
+         * @implements ICSBFBuyTimes
+         * @constructor
+         * @param {pb.ICSBFBuyTimes=} [properties] Properties to set
+         */
+        function CSBFBuyTimes(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFBuyTimes uid.
+         * @member {number} uid
+         * @memberof pb.CSBFBuyTimes
+         * @instance
+         */
+        CSBFBuyTimes.prototype.uid = 0;
+
+        /**
+         * Creates a new CSBFBuyTimes instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {pb.ICSBFBuyTimes=} [properties] Properties to set
+         * @returns {pb.CSBFBuyTimes} CSBFBuyTimes instance
+         */
+        CSBFBuyTimes.create = function create(properties) {
+            return new CSBFBuyTimes(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFBuyTimes message. Does not implicitly {@link pb.CSBFBuyTimes.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {pb.ICSBFBuyTimes} message CSBFBuyTimes message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFBuyTimes.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFBuyTimes message, length delimited. Does not implicitly {@link pb.CSBFBuyTimes.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {pb.ICSBFBuyTimes} message CSBFBuyTimes message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFBuyTimes.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFBuyTimes message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFBuyTimes} CSBFBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFBuyTimes.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFBuyTimes();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFBuyTimes message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFBuyTimes} CSBFBuyTimes
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFBuyTimes.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFBuyTimes message.
+         * @function verify
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFBuyTimes.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSBFBuyTimes message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFBuyTimes} CSBFBuyTimes
+         */
+        CSBFBuyTimes.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFBuyTimes)
+                return object;
+            var message = new $root.pb.CSBFBuyTimes();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFBuyTimes message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {pb.CSBFBuyTimes} message CSBFBuyTimes
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFBuyTimes.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSBFBuyTimes to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFBuyTimes
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFBuyTimes.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFBuyTimes
+         * @function getTypeUrl
+         * @memberof pb.CSBFBuyTimes
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFBuyTimes.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFBuyTimes";
+        };
+
+        return CSBFBuyTimes;
+    })();
+
+    pb.CSBFGetProfit = (function() {
+
+        /**
+         * Properties of a CSBFGetProfit.
+         * @memberof pb
+         * @interface ICSBFGetProfit
+         * @property {number|null} [uid] CSBFGetProfit uid
+         */
+
+        /**
+         * Constructs a new CSBFGetProfit.
+         * @memberof pb
+         * @classdesc Represents a CSBFGetProfit.
+         * @implements ICSBFGetProfit
+         * @constructor
+         * @param {pb.ICSBFGetProfit=} [properties] Properties to set
+         */
+        function CSBFGetProfit(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFGetProfit uid.
+         * @member {number} uid
+         * @memberof pb.CSBFGetProfit
+         * @instance
+         */
+        CSBFGetProfit.prototype.uid = 0;
+
+        /**
+         * Creates a new CSBFGetProfit instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {pb.ICSBFGetProfit=} [properties] Properties to set
+         * @returns {pb.CSBFGetProfit} CSBFGetProfit instance
+         */
+        CSBFGetProfit.create = function create(properties) {
+            return new CSBFGetProfit(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFGetProfit message. Does not implicitly {@link pb.CSBFGetProfit.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {pb.ICSBFGetProfit} message CSBFGetProfit message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFGetProfit.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFGetProfit message, length delimited. Does not implicitly {@link pb.CSBFGetProfit.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {pb.ICSBFGetProfit} message CSBFGetProfit message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFGetProfit.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFGetProfit message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFGetProfit} CSBFGetProfit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFGetProfit.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFGetProfit();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFGetProfit message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFGetProfit} CSBFGetProfit
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFGetProfit.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFGetProfit message.
+         * @function verify
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFGetProfit.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSBFGetProfit message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFGetProfit} CSBFGetProfit
+         */
+        CSBFGetProfit.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFGetProfit)
+                return object;
+            var message = new $root.pb.CSBFGetProfit();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFGetProfit message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {pb.CSBFGetProfit} message CSBFGetProfit
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFGetProfit.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSBFGetProfit to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFGetProfit
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFGetProfit.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFGetProfit
+         * @function getTypeUrl
+         * @memberof pb.CSBFGetProfit
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFGetProfit.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFGetProfit";
+        };
+
+        return CSBFGetProfit;
+    })();
+
+    pb.CSBFModifyLineup = (function() {
+
+        /**
+         * Properties of a CSBFModifyLineup.
+         * @memberof pb
+         * @interface ICSBFModifyLineup
+         * @property {Array.<number>|null} [id] CSBFModifyLineup id
+         */
+
+        /**
+         * Constructs a new CSBFModifyLineup.
+         * @memberof pb
+         * @classdesc Represents a CSBFModifyLineup.
+         * @implements ICSBFModifyLineup
+         * @constructor
+         * @param {pb.ICSBFModifyLineup=} [properties] Properties to set
+         */
+        function CSBFModifyLineup(properties) {
+            this.id = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFModifyLineup id.
+         * @member {Array.<number>} id
+         * @memberof pb.CSBFModifyLineup
+         * @instance
+         */
+        CSBFModifyLineup.prototype.id = $util.emptyArray;
+
+        /**
+         * Creates a new CSBFModifyLineup instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {pb.ICSBFModifyLineup=} [properties] Properties to set
+         * @returns {pb.CSBFModifyLineup} CSBFModifyLineup instance
+         */
+        CSBFModifyLineup.create = function create(properties) {
+            return new CSBFModifyLineup(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFModifyLineup message. Does not implicitly {@link pb.CSBFModifyLineup.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {pb.ICSBFModifyLineup} message CSBFModifyLineup message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFModifyLineup.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && message.id.length) {
+                writer.uint32(/* id 1, wireType 2 =*/10).fork();
+                for (var i = 0; i < message.id.length; ++i)
+                    writer.int32(message.id[i]);
+                writer.ldelim();
+            }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFModifyLineup message, length delimited. Does not implicitly {@link pb.CSBFModifyLineup.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {pb.ICSBFModifyLineup} message CSBFModifyLineup message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFModifyLineup.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFModifyLineup message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFModifyLineup} CSBFModifyLineup
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFModifyLineup.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFModifyLineup();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        if (!(message.id && message.id.length))
+                            message.id = [];
+                        if ((tag & 7) === 2) {
+                            var end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2)
+                                message.id.push(reader.int32());
+                        } else
+                            message.id.push(reader.int32());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFModifyLineup message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFModifyLineup} CSBFModifyLineup
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFModifyLineup.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFModifyLineup message.
+         * @function verify
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFModifyLineup.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id")) {
+                if (!Array.isArray(message.id))
+                    return "id: array expected";
+                for (var i = 0; i < message.id.length; ++i)
+                    if (!$util.isInteger(message.id[i]))
+                        return "id: integer[] expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a CSBFModifyLineup message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFModifyLineup} CSBFModifyLineup
+         */
+        CSBFModifyLineup.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFModifyLineup)
+                return object;
+            var message = new $root.pb.CSBFModifyLineup();
+            if (object.id) {
+                if (!Array.isArray(object.id))
+                    throw TypeError(".pb.CSBFModifyLineup.id: array expected");
+                message.id = [];
+                for (var i = 0; i < object.id.length; ++i)
+                    message.id[i] = object.id[i] | 0;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFModifyLineup message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {pb.CSBFModifyLineup} message CSBFModifyLineup
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFModifyLineup.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.id = [];
+            if (message.id && message.id.length) {
+                object.id = [];
+                for (var j = 0; j < message.id.length; ++j)
+                    object.id[j] = message.id[j];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this CSBFModifyLineup to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFModifyLineup
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFModifyLineup.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFModifyLineup
+         * @function getTypeUrl
+         * @memberof pb.CSBFModifyLineup
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFModifyLineup.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFModifyLineup";
+        };
+
+        return CSBFModifyLineup;
+    })();
+
+    pb.CSBFUnlockMonster = (function() {
+
+        /**
+         * Properties of a CSBFUnlockMonster.
+         * @memberof pb
+         * @interface ICSBFUnlockMonster
+         * @property {number|null} [id] CSBFUnlockMonster id
+         */
+
+        /**
+         * Constructs a new CSBFUnlockMonster.
+         * @memberof pb
+         * @classdesc Represents a CSBFUnlockMonster.
+         * @implements ICSBFUnlockMonster
+         * @constructor
+         * @param {pb.ICSBFUnlockMonster=} [properties] Properties to set
+         */
+        function CSBFUnlockMonster(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFUnlockMonster id.
+         * @member {number} id
+         * @memberof pb.CSBFUnlockMonster
+         * @instance
+         */
+        CSBFUnlockMonster.prototype.id = 0;
+
+        /**
+         * Creates a new CSBFUnlockMonster instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {pb.ICSBFUnlockMonster=} [properties] Properties to set
+         * @returns {pb.CSBFUnlockMonster} CSBFUnlockMonster instance
+         */
+        CSBFUnlockMonster.create = function create(properties) {
+            return new CSBFUnlockMonster(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFUnlockMonster message. Does not implicitly {@link pb.CSBFUnlockMonster.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {pb.ICSBFUnlockMonster} message CSBFUnlockMonster message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFUnlockMonster.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFUnlockMonster message, length delimited. Does not implicitly {@link pb.CSBFUnlockMonster.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {pb.ICSBFUnlockMonster} message CSBFUnlockMonster message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFUnlockMonster.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFUnlockMonster message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFUnlockMonster} CSBFUnlockMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFUnlockMonster.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFUnlockMonster();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFUnlockMonster message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFUnlockMonster} CSBFUnlockMonster
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFUnlockMonster.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFUnlockMonster message.
+         * @function verify
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFUnlockMonster.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSBFUnlockMonster message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFUnlockMonster} CSBFUnlockMonster
+         */
+        CSBFUnlockMonster.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFUnlockMonster)
+                return object;
+            var message = new $root.pb.CSBFUnlockMonster();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFUnlockMonster message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {pb.CSBFUnlockMonster} message CSBFUnlockMonster
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFUnlockMonster.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSBFUnlockMonster to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFUnlockMonster
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFUnlockMonster.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFUnlockMonster
+         * @function getTypeUrl
+         * @memberof pb.CSBFUnlockMonster
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFUnlockMonster.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFUnlockMonster";
+        };
+
+        return CSBFUnlockMonster;
+    })();
+
+    pb.CSBFRefresh = (function() {
+
+        /**
+         * Properties of a CSBFRefresh.
+         * @memberof pb
+         * @interface ICSBFRefresh
+         * @property {number|null} [uid] CSBFRefresh uid
+         */
+
+        /**
+         * Constructs a new CSBFRefresh.
+         * @memberof pb
+         * @classdesc Represents a CSBFRefresh.
+         * @implements ICSBFRefresh
+         * @constructor
+         * @param {pb.ICSBFRefresh=} [properties] Properties to set
+         */
+        function CSBFRefresh(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFRefresh uid.
+         * @member {number} uid
+         * @memberof pb.CSBFRefresh
+         * @instance
+         */
+        CSBFRefresh.prototype.uid = 0;
+
+        /**
+         * Creates a new CSBFRefresh instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {pb.ICSBFRefresh=} [properties] Properties to set
+         * @returns {pb.CSBFRefresh} CSBFRefresh instance
+         */
+        CSBFRefresh.create = function create(properties) {
+            return new CSBFRefresh(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFRefresh message. Does not implicitly {@link pb.CSBFRefresh.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {pb.ICSBFRefresh} message CSBFRefresh message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFRefresh.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFRefresh message, length delimited. Does not implicitly {@link pb.CSBFRefresh.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {pb.ICSBFRefresh} message CSBFRefresh message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFRefresh.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFRefresh message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFRefresh} CSBFRefresh
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFRefresh.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFRefresh();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFRefresh message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFRefresh} CSBFRefresh
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFRefresh.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFRefresh message.
+         * @function verify
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFRefresh.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSBFRefresh message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFRefresh} CSBFRefresh
+         */
+        CSBFRefresh.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFRefresh)
+                return object;
+            var message = new $root.pb.CSBFRefresh();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFRefresh message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {pb.CSBFRefresh} message CSBFRefresh
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFRefresh.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSBFRefresh to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFRefresh
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFRefresh.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFRefresh
+         * @function getTypeUrl
+         * @memberof pb.CSBFRefresh
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFRefresh.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFRefresh";
+        };
+
+        return CSBFRefresh;
+    })();
+
+    pb.CSBFGetBattle = (function() {
+
+        /**
+         * Properties of a CSBFGetBattle.
+         * @memberof pb
+         * @interface ICSBFGetBattle
+         * @property {number|null} [rankId] CSBFGetBattle rankId
+         */
+
+        /**
+         * Constructs a new CSBFGetBattle.
+         * @memberof pb
+         * @classdesc Represents a CSBFGetBattle.
+         * @implements ICSBFGetBattle
+         * @constructor
+         * @param {pb.ICSBFGetBattle=} [properties] Properties to set
+         */
+        function CSBFGetBattle(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFGetBattle rankId.
+         * @member {number} rankId
+         * @memberof pb.CSBFGetBattle
+         * @instance
+         */
+        CSBFGetBattle.prototype.rankId = 0;
+
+        /**
+         * Creates a new CSBFGetBattle instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {pb.ICSBFGetBattle=} [properties] Properties to set
+         * @returns {pb.CSBFGetBattle} CSBFGetBattle instance
+         */
+        CSBFGetBattle.create = function create(properties) {
+            return new CSBFGetBattle(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFGetBattle message. Does not implicitly {@link pb.CSBFGetBattle.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {pb.ICSBFGetBattle} message CSBFGetBattle message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFGetBattle.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.rankId != null && Object.hasOwnProperty.call(message, "rankId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.rankId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFGetBattle message, length delimited. Does not implicitly {@link pb.CSBFGetBattle.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {pb.ICSBFGetBattle} message CSBFGetBattle message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFGetBattle.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFGetBattle message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFGetBattle} CSBFGetBattle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFGetBattle.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFGetBattle();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.rankId = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFGetBattle message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFGetBattle} CSBFGetBattle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFGetBattle.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFGetBattle message.
+         * @function verify
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFGetBattle.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.rankId != null && message.hasOwnProperty("rankId"))
+                if (!$util.isInteger(message.rankId))
+                    return "rankId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSBFGetBattle message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFGetBattle} CSBFGetBattle
+         */
+        CSBFGetBattle.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFGetBattle)
+                return object;
+            var message = new $root.pb.CSBFGetBattle();
+            if (object.rankId != null)
+                message.rankId = object.rankId | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFGetBattle message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {pb.CSBFGetBattle} message CSBFGetBattle
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFGetBattle.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.rankId = 0;
+            if (message.rankId != null && message.hasOwnProperty("rankId"))
+                object.rankId = message.rankId;
+            return object;
+        };
+
+        /**
+         * Converts this CSBFGetBattle to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFGetBattle
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFGetBattle.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFGetBattle
+         * @function getTypeUrl
+         * @memberof pb.CSBFGetBattle
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFGetBattle.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFGetBattle";
+        };
+
+        return CSBFGetBattle;
+    })();
+
+    pb.CSBFChallenge = (function() {
+
+        /**
+         * Properties of a CSBFChallenge.
+         * @memberof pb
+         * @interface ICSBFChallenge
+         * @property {number|null} [rankId] CSBFChallenge rankId
+         * @property {number|null} [result] CSBFChallenge result
+         */
+
+        /**
+         * Constructs a new CSBFChallenge.
+         * @memberof pb
+         * @classdesc Represents a CSBFChallenge.
+         * @implements ICSBFChallenge
+         * @constructor
+         * @param {pb.ICSBFChallenge=} [properties] Properties to set
+         */
+        function CSBFChallenge(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFChallenge rankId.
+         * @member {number} rankId
+         * @memberof pb.CSBFChallenge
+         * @instance
+         */
+        CSBFChallenge.prototype.rankId = 0;
+
+        /**
+         * CSBFChallenge result.
+         * @member {number} result
+         * @memberof pb.CSBFChallenge
+         * @instance
+         */
+        CSBFChallenge.prototype.result = 0;
+
+        /**
+         * Creates a new CSBFChallenge instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {pb.ICSBFChallenge=} [properties] Properties to set
+         * @returns {pb.CSBFChallenge} CSBFChallenge instance
+         */
+        CSBFChallenge.create = function create(properties) {
+            return new CSBFChallenge(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFChallenge message. Does not implicitly {@link pb.CSBFChallenge.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {pb.ICSBFChallenge} message CSBFChallenge message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFChallenge.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.rankId != null && Object.hasOwnProperty.call(message, "rankId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.rankId);
+            if (message.result != null && Object.hasOwnProperty.call(message, "result"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.result);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFChallenge message, length delimited. Does not implicitly {@link pb.CSBFChallenge.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {pb.ICSBFChallenge} message CSBFChallenge message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFChallenge.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFChallenge message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFChallenge} CSBFChallenge
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFChallenge.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFChallenge();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.rankId = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.result = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFChallenge message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFChallenge} CSBFChallenge
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFChallenge.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFChallenge message.
+         * @function verify
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFChallenge.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.rankId != null && message.hasOwnProperty("rankId"))
+                if (!$util.isInteger(message.rankId))
+                    return "rankId: integer expected";
+            if (message.result != null && message.hasOwnProperty("result"))
+                if (!$util.isInteger(message.result))
+                    return "result: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSBFChallenge message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFChallenge} CSBFChallenge
+         */
+        CSBFChallenge.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFChallenge)
+                return object;
+            var message = new $root.pb.CSBFChallenge();
+            if (object.rankId != null)
+                message.rankId = object.rankId | 0;
+            if (object.result != null)
+                message.result = object.result | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFChallenge message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {pb.CSBFChallenge} message CSBFChallenge
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFChallenge.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.rankId = 0;
+                object.result = 0;
+            }
+            if (message.rankId != null && message.hasOwnProperty("rankId"))
+                object.rankId = message.rankId;
+            if (message.result != null && message.hasOwnProperty("result"))
+                object.result = message.result;
+            return object;
+        };
+
+        /**
+         * Converts this CSBFChallenge to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFChallenge
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFChallenge.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFChallenge
+         * @function getTypeUrl
+         * @memberof pb.CSBFChallenge
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFChallenge.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFChallenge";
+        };
+
+        return CSBFChallenge;
+    })();
+
+    pb.CSBFRetrieveRecord = (function() {
+
+        /**
+         * Properties of a CSBFRetrieveRecord.
+         * @memberof pb
+         * @interface ICSBFRetrieveRecord
+         * @property {number|null} [uid] CSBFRetrieveRecord uid
+         */
+
+        /**
+         * Constructs a new CSBFRetrieveRecord.
+         * @memberof pb
+         * @classdesc Represents a CSBFRetrieveRecord.
+         * @implements ICSBFRetrieveRecord
+         * @constructor
+         * @param {pb.ICSBFRetrieveRecord=} [properties] Properties to set
+         */
+        function CSBFRetrieveRecord(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSBFRetrieveRecord uid.
+         * @member {number} uid
+         * @memberof pb.CSBFRetrieveRecord
+         * @instance
+         */
+        CSBFRetrieveRecord.prototype.uid = 0;
+
+        /**
+         * Creates a new CSBFRetrieveRecord instance using the specified properties.
+         * @function create
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {pb.ICSBFRetrieveRecord=} [properties] Properties to set
+         * @returns {pb.CSBFRetrieveRecord} CSBFRetrieveRecord instance
+         */
+        CSBFRetrieveRecord.create = function create(properties) {
+            return new CSBFRetrieveRecord(properties);
+        };
+
+        /**
+         * Encodes the specified CSBFRetrieveRecord message. Does not implicitly {@link pb.CSBFRetrieveRecord.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {pb.ICSBFRetrieveRecord} message CSBFRetrieveRecord message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFRetrieveRecord.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.uid != null && Object.hasOwnProperty.call(message, "uid"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.uid);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSBFRetrieveRecord message, length delimited. Does not implicitly {@link pb.CSBFRetrieveRecord.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {pb.ICSBFRetrieveRecord} message CSBFRetrieveRecord message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSBFRetrieveRecord.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSBFRetrieveRecord message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSBFRetrieveRecord} CSBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFRetrieveRecord.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSBFRetrieveRecord();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.uid = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSBFRetrieveRecord message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSBFRetrieveRecord} CSBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSBFRetrieveRecord.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSBFRetrieveRecord message.
+         * @function verify
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSBFRetrieveRecord.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                if (!$util.isInteger(message.uid))
+                    return "uid: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSBFRetrieveRecord message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSBFRetrieveRecord} CSBFRetrieveRecord
+         */
+        CSBFRetrieveRecord.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSBFRetrieveRecord)
+                return object;
+            var message = new $root.pb.CSBFRetrieveRecord();
+            if (object.uid != null)
+                message.uid = object.uid | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSBFRetrieveRecord message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {pb.CSBFRetrieveRecord} message CSBFRetrieveRecord
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSBFRetrieveRecord.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.uid = 0;
+            if (message.uid != null && message.hasOwnProperty("uid"))
+                object.uid = message.uid;
+            return object;
+        };
+
+        /**
+         * Converts this CSBFRetrieveRecord to JSON.
+         * @function toJSON
+         * @memberof pb.CSBFRetrieveRecord
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSBFRetrieveRecord.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSBFRetrieveRecord
+         * @function getTypeUrl
+         * @memberof pb.CSBFRetrieveRecord
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSBFRetrieveRecord.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSBFRetrieveRecord";
+        };
+
+        return CSBFRetrieveRecord;
+    })();
+
+    pb.SCBFRetrieveRecord = (function() {
+
+        /**
+         * Properties of a SCBFRetrieveRecord.
+         * @memberof pb
+         * @interface ISCBFRetrieveRecord
+         * @property {Object.<string,pb.IBFRecordInfo>|null} [recordMap] SCBFRetrieveRecord recordMap
+         */
+
+        /**
+         * Constructs a new SCBFRetrieveRecord.
+         * @memberof pb
+         * @classdesc Represents a SCBFRetrieveRecord.
+         * @implements ISCBFRetrieveRecord
+         * @constructor
+         * @param {pb.ISCBFRetrieveRecord=} [properties] Properties to set
+         */
+        function SCBFRetrieveRecord(properties) {
+            this.recordMap = {};
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * SCBFRetrieveRecord recordMap.
+         * @member {Object.<string,pb.IBFRecordInfo>} recordMap
+         * @memberof pb.SCBFRetrieveRecord
+         * @instance
+         */
+        SCBFRetrieveRecord.prototype.recordMap = $util.emptyObject;
+
+        /**
+         * Creates a new SCBFRetrieveRecord instance using the specified properties.
+         * @function create
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {pb.ISCBFRetrieveRecord=} [properties] Properties to set
+         * @returns {pb.SCBFRetrieveRecord} SCBFRetrieveRecord instance
+         */
+        SCBFRetrieveRecord.create = function create(properties) {
+            return new SCBFRetrieveRecord(properties);
+        };
+
+        /**
+         * Encodes the specified SCBFRetrieveRecord message. Does not implicitly {@link pb.SCBFRetrieveRecord.verify|verify} messages.
+         * @function encode
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {pb.ISCBFRetrieveRecord} message SCBFRetrieveRecord message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SCBFRetrieveRecord.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.recordMap != null && Object.hasOwnProperty.call(message, "recordMap"))
+                for (var keys = Object.keys(message.recordMap), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 1, wireType 2 =*/10).fork().uint32(/* id 1, wireType 0 =*/8).int64(keys[i]);
+                    $root.pb.BFRecordInfo.encode(message.recordMap[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified SCBFRetrieveRecord message, length delimited. Does not implicitly {@link pb.SCBFRetrieveRecord.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {pb.ISCBFRetrieveRecord} message SCBFRetrieveRecord message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        SCBFRetrieveRecord.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a SCBFRetrieveRecord message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.SCBFRetrieveRecord} SCBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SCBFRetrieveRecord.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.SCBFRetrieveRecord(), key, value;
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        if (message.recordMap === $util.emptyObject)
+                            message.recordMap = {};
+                        var end2 = reader.uint32() + reader.pos;
+                        key = 0;
+                        value = null;
+                        while (reader.pos < end2) {
+                            var tag2 = reader.uint32();
+                            switch (tag2 >>> 3) {
+                            case 1:
+                                key = reader.int64();
+                                break;
+                            case 2:
+                                value = $root.pb.BFRecordInfo.decode(reader, reader.uint32());
+                                break;
+                            default:
+                                reader.skipType(tag2 & 7);
+                                break;
+                            }
+                        }
+                        message.recordMap[typeof key === "object" ? $util.longToHash(key) : key] = value;
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a SCBFRetrieveRecord message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.SCBFRetrieveRecord} SCBFRetrieveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        SCBFRetrieveRecord.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a SCBFRetrieveRecord message.
+         * @function verify
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        SCBFRetrieveRecord.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.recordMap != null && message.hasOwnProperty("recordMap")) {
+                if (!$util.isObject(message.recordMap))
+                    return "recordMap: object expected";
+                var key = Object.keys(message.recordMap);
+                for (var i = 0; i < key.length; ++i) {
+                    if (!$util.key64Re.test(key[i]))
+                        return "recordMap: integer|Long key{k:int64} expected";
+                    {
+                        var error = $root.pb.BFRecordInfo.verify(message.recordMap[key[i]]);
+                        if (error)
+                            return "recordMap." + error;
+                    }
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a SCBFRetrieveRecord message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.SCBFRetrieveRecord} SCBFRetrieveRecord
+         */
+        SCBFRetrieveRecord.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.SCBFRetrieveRecord)
+                return object;
+            var message = new $root.pb.SCBFRetrieveRecord();
+            if (object.recordMap) {
+                if (typeof object.recordMap !== "object")
+                    throw TypeError(".pb.SCBFRetrieveRecord.recordMap: object expected");
+                message.recordMap = {};
+                for (var keys = Object.keys(object.recordMap), i = 0; i < keys.length; ++i) {
+                    if (typeof object.recordMap[keys[i]] !== "object")
+                        throw TypeError(".pb.SCBFRetrieveRecord.recordMap: object expected");
+                    message.recordMap[keys[i]] = $root.pb.BFRecordInfo.fromObject(object.recordMap[keys[i]]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a SCBFRetrieveRecord message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {pb.SCBFRetrieveRecord} message SCBFRetrieveRecord
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        SCBFRetrieveRecord.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.objects || options.defaults)
+                object.recordMap = {};
+            var keys2;
+            if (message.recordMap && (keys2 = Object.keys(message.recordMap)).length) {
+                object.recordMap = {};
+                for (var j = 0; j < keys2.length; ++j)
+                    object.recordMap[keys2[j]] = $root.pb.BFRecordInfo.toObject(message.recordMap[keys2[j]], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this SCBFRetrieveRecord to JSON.
+         * @function toJSON
+         * @memberof pb.SCBFRetrieveRecord
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        SCBFRetrieveRecord.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for SCBFRetrieveRecord
+         * @function getTypeUrl
+         * @memberof pb.SCBFRetrieveRecord
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        SCBFRetrieveRecord.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.SCBFRetrieveRecord";
+        };
+
+        return SCBFRetrieveRecord;
+    })();
+
+    pb.CSActivateCoreSkin = (function() {
+
+        /**
+         * Properties of a CSActivateCoreSkin.
+         * @memberof pb
+         * @interface ICSActivateCoreSkin
+         * @property {number|null} [id] CSActivateCoreSkin id
+         */
+
+        /**
+         * Constructs a new CSActivateCoreSkin.
+         * @memberof pb
+         * @classdesc Represents a CSActivateCoreSkin.
+         * @implements ICSActivateCoreSkin
+         * @constructor
+         * @param {pb.ICSActivateCoreSkin=} [properties] Properties to set
+         */
+        function CSActivateCoreSkin(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSActivateCoreSkin id.
+         * @member {number} id
+         * @memberof pb.CSActivateCoreSkin
+         * @instance
+         */
+        CSActivateCoreSkin.prototype.id = 0;
+
+        /**
+         * Creates a new CSActivateCoreSkin instance using the specified properties.
+         * @function create
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {pb.ICSActivateCoreSkin=} [properties] Properties to set
+         * @returns {pb.CSActivateCoreSkin} CSActivateCoreSkin instance
+         */
+        CSActivateCoreSkin.create = function create(properties) {
+            return new CSActivateCoreSkin(properties);
+        };
+
+        /**
+         * Encodes the specified CSActivateCoreSkin message. Does not implicitly {@link pb.CSActivateCoreSkin.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {pb.ICSActivateCoreSkin} message CSActivateCoreSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateCoreSkin.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSActivateCoreSkin message, length delimited. Does not implicitly {@link pb.CSActivateCoreSkin.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {pb.ICSActivateCoreSkin} message CSActivateCoreSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateCoreSkin.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSActivateCoreSkin message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSActivateCoreSkin} CSActivateCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateCoreSkin.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSActivateCoreSkin();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSActivateCoreSkin message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSActivateCoreSkin} CSActivateCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateCoreSkin.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSActivateCoreSkin message.
+         * @function verify
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSActivateCoreSkin.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSActivateCoreSkin message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSActivateCoreSkin} CSActivateCoreSkin
+         */
+        CSActivateCoreSkin.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSActivateCoreSkin)
+                return object;
+            var message = new $root.pb.CSActivateCoreSkin();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSActivateCoreSkin message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {pb.CSActivateCoreSkin} message CSActivateCoreSkin
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSActivateCoreSkin.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSActivateCoreSkin to JSON.
+         * @function toJSON
+         * @memberof pb.CSActivateCoreSkin
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSActivateCoreSkin.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSActivateCoreSkin
+         * @function getTypeUrl
+         * @memberof pb.CSActivateCoreSkin
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSActivateCoreSkin.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSActivateCoreSkin";
+        };
+
+        return CSActivateCoreSkin;
+    })();
+
+    pb.CSUpgradeFightCore = (function() {
+
+        /**
+         * Properties of a CSUpgradeFightCore.
+         * @memberof pb
+         * @interface ICSUpgradeFightCore
+         * @property {number|null} [id] CSUpgradeFightCore id
+         */
+
+        /**
+         * Constructs a new CSUpgradeFightCore.
+         * @memberof pb
+         * @classdesc Represents a CSUpgradeFightCore.
+         * @implements ICSUpgradeFightCore
+         * @constructor
+         * @param {pb.ICSUpgradeFightCore=} [properties] Properties to set
+         */
+        function CSUpgradeFightCore(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSUpgradeFightCore id.
+         * @member {number} id
+         * @memberof pb.CSUpgradeFightCore
+         * @instance
+         */
+        CSUpgradeFightCore.prototype.id = 0;
+
+        /**
+         * Creates a new CSUpgradeFightCore instance using the specified properties.
+         * @function create
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {pb.ICSUpgradeFightCore=} [properties] Properties to set
+         * @returns {pb.CSUpgradeFightCore} CSUpgradeFightCore instance
+         */
+        CSUpgradeFightCore.create = function create(properties) {
+            return new CSUpgradeFightCore(properties);
+        };
+
+        /**
+         * Encodes the specified CSUpgradeFightCore message. Does not implicitly {@link pb.CSUpgradeFightCore.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {pb.ICSUpgradeFightCore} message CSUpgradeFightCore message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeFightCore.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSUpgradeFightCore message, length delimited. Does not implicitly {@link pb.CSUpgradeFightCore.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {pb.ICSUpgradeFightCore} message CSUpgradeFightCore message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeFightCore.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSUpgradeFightCore message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSUpgradeFightCore} CSUpgradeFightCore
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeFightCore.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSUpgradeFightCore();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSUpgradeFightCore message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSUpgradeFightCore} CSUpgradeFightCore
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeFightCore.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSUpgradeFightCore message.
+         * @function verify
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSUpgradeFightCore.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSUpgradeFightCore message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSUpgradeFightCore} CSUpgradeFightCore
+         */
+        CSUpgradeFightCore.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSUpgradeFightCore)
+                return object;
+            var message = new $root.pb.CSUpgradeFightCore();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSUpgradeFightCore message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {pb.CSUpgradeFightCore} message CSUpgradeFightCore
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSUpgradeFightCore.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSUpgradeFightCore to JSON.
+         * @function toJSON
+         * @memberof pb.CSUpgradeFightCore
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSUpgradeFightCore.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSUpgradeFightCore
+         * @function getTypeUrl
+         * @memberof pb.CSUpgradeFightCore
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSUpgradeFightCore.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSUpgradeFightCore";
+        };
+
+        return CSUpgradeFightCore;
+    })();
+
+    pb.CSUpgradeFightCoreSkin = (function() {
+
+        /**
+         * Properties of a CSUpgradeFightCoreSkin.
+         * @memberof pb
+         * @interface ICSUpgradeFightCoreSkin
+         * @property {number|null} [id] CSUpgradeFightCoreSkin id
+         */
+
+        /**
+         * Constructs a new CSUpgradeFightCoreSkin.
+         * @memberof pb
+         * @classdesc Represents a CSUpgradeFightCoreSkin.
+         * @implements ICSUpgradeFightCoreSkin
+         * @constructor
+         * @param {pb.ICSUpgradeFightCoreSkin=} [properties] Properties to set
+         */
+        function CSUpgradeFightCoreSkin(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSUpgradeFightCoreSkin id.
+         * @member {number} id
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @instance
+         */
+        CSUpgradeFightCoreSkin.prototype.id = 0;
+
+        /**
+         * Creates a new CSUpgradeFightCoreSkin instance using the specified properties.
+         * @function create
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {pb.ICSUpgradeFightCoreSkin=} [properties] Properties to set
+         * @returns {pb.CSUpgradeFightCoreSkin} CSUpgradeFightCoreSkin instance
+         */
+        CSUpgradeFightCoreSkin.create = function create(properties) {
+            return new CSUpgradeFightCoreSkin(properties);
+        };
+
+        /**
+         * Encodes the specified CSUpgradeFightCoreSkin message. Does not implicitly {@link pb.CSUpgradeFightCoreSkin.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {pb.ICSUpgradeFightCoreSkin} message CSUpgradeFightCoreSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeFightCoreSkin.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSUpgradeFightCoreSkin message, length delimited. Does not implicitly {@link pb.CSUpgradeFightCoreSkin.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {pb.ICSUpgradeFightCoreSkin} message CSUpgradeFightCoreSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeFightCoreSkin.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSUpgradeFightCoreSkin message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSUpgradeFightCoreSkin} CSUpgradeFightCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeFightCoreSkin.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSUpgradeFightCoreSkin();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSUpgradeFightCoreSkin message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSUpgradeFightCoreSkin} CSUpgradeFightCoreSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeFightCoreSkin.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSUpgradeFightCoreSkin message.
+         * @function verify
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSUpgradeFightCoreSkin.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSUpgradeFightCoreSkin message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSUpgradeFightCoreSkin} CSUpgradeFightCoreSkin
+         */
+        CSUpgradeFightCoreSkin.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSUpgradeFightCoreSkin)
+                return object;
+            var message = new $root.pb.CSUpgradeFightCoreSkin();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSUpgradeFightCoreSkin message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {pb.CSUpgradeFightCoreSkin} message CSUpgradeFightCoreSkin
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSUpgradeFightCoreSkin.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSUpgradeFightCoreSkin to JSON.
+         * @function toJSON
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSUpgradeFightCoreSkin.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSUpgradeFightCoreSkin
+         * @function getTypeUrl
+         * @memberof pb.CSUpgradeFightCoreSkin
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSUpgradeFightCoreSkin.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSUpgradeFightCoreSkin";
+        };
+
+        return CSUpgradeFightCoreSkin;
+    })();
+
+    pb.CSActivateCoreSkll = (function() {
+
+        /**
+         * Properties of a CSActivateCoreSkll.
+         * @memberof pb
+         * @interface ICSActivateCoreSkll
+         * @property {number|null} [id] CSActivateCoreSkll id
+         * @property {number|Long|null} [op1] CSActivateCoreSkll op1
+         * @property {number|Long|null} [op2] CSActivateCoreSkll op2
+         */
+
+        /**
+         * Constructs a new CSActivateCoreSkll.
+         * @memberof pb
+         * @classdesc Represents a CSActivateCoreSkll.
+         * @implements ICSActivateCoreSkll
+         * @constructor
+         * @param {pb.ICSActivateCoreSkll=} [properties] Properties to set
+         */
+        function CSActivateCoreSkll(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSActivateCoreSkll id.
+         * @member {number} id
+         * @memberof pb.CSActivateCoreSkll
+         * @instance
+         */
+        CSActivateCoreSkll.prototype.id = 0;
+
+        /**
+         * CSActivateCoreSkll op1.
+         * @member {number|Long} op1
+         * @memberof pb.CSActivateCoreSkll
+         * @instance
+         */
+        CSActivateCoreSkll.prototype.op1 = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * CSActivateCoreSkll op2.
+         * @member {number|Long} op2
+         * @memberof pb.CSActivateCoreSkll
+         * @instance
+         */
+        CSActivateCoreSkll.prototype.op2 = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new CSActivateCoreSkll instance using the specified properties.
+         * @function create
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {pb.ICSActivateCoreSkll=} [properties] Properties to set
+         * @returns {pb.CSActivateCoreSkll} CSActivateCoreSkll instance
+         */
+        CSActivateCoreSkll.create = function create(properties) {
+            return new CSActivateCoreSkll(properties);
+        };
+
+        /**
+         * Encodes the specified CSActivateCoreSkll message. Does not implicitly {@link pb.CSActivateCoreSkll.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {pb.ICSActivateCoreSkll} message CSActivateCoreSkll message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateCoreSkll.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            if (message.op1 != null && Object.hasOwnProperty.call(message, "op1"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.op1);
+            if (message.op2 != null && Object.hasOwnProperty.call(message, "op2"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.op2);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSActivateCoreSkll message, length delimited. Does not implicitly {@link pb.CSActivateCoreSkll.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {pb.ICSActivateCoreSkll} message CSActivateCoreSkll message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateCoreSkll.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSActivateCoreSkll message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSActivateCoreSkll} CSActivateCoreSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateCoreSkll.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSActivateCoreSkll();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.op1 = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.op2 = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSActivateCoreSkll message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSActivateCoreSkll} CSActivateCoreSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateCoreSkll.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSActivateCoreSkll message.
+         * @function verify
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSActivateCoreSkll.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            if (message.op1 != null && message.hasOwnProperty("op1"))
+                if (!$util.isInteger(message.op1) && !(message.op1 && $util.isInteger(message.op1.low) && $util.isInteger(message.op1.high)))
+                    return "op1: integer|Long expected";
+            if (message.op2 != null && message.hasOwnProperty("op2"))
+                if (!$util.isInteger(message.op2) && !(message.op2 && $util.isInteger(message.op2.low) && $util.isInteger(message.op2.high)))
+                    return "op2: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSActivateCoreSkll message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSActivateCoreSkll} CSActivateCoreSkll
+         */
+        CSActivateCoreSkll.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSActivateCoreSkll)
+                return object;
+            var message = new $root.pb.CSActivateCoreSkll();
+            if (object.id != null)
+                message.id = object.id | 0;
+            if (object.op1 != null)
+                if ($util.Long)
+                    (message.op1 = $util.Long.fromValue(object.op1)).unsigned = false;
+                else if (typeof object.op1 === "string")
+                    message.op1 = parseInt(object.op1, 10);
+                else if (typeof object.op1 === "number")
+                    message.op1 = object.op1;
+                else if (typeof object.op1 === "object")
+                    message.op1 = new $util.LongBits(object.op1.low >>> 0, object.op1.high >>> 0).toNumber();
+            if (object.op2 != null)
+                if ($util.Long)
+                    (message.op2 = $util.Long.fromValue(object.op2)).unsigned = false;
+                else if (typeof object.op2 === "string")
+                    message.op2 = parseInt(object.op2, 10);
+                else if (typeof object.op2 === "number")
+                    message.op2 = object.op2;
+                else if (typeof object.op2 === "object")
+                    message.op2 = new $util.LongBits(object.op2.low >>> 0, object.op2.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSActivateCoreSkll message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {pb.CSActivateCoreSkll} message CSActivateCoreSkll
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSActivateCoreSkll.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.id = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.op1 = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.op1 = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.op2 = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.op2 = options.longs === String ? "0" : 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            if (message.op1 != null && message.hasOwnProperty("op1"))
+                if (typeof message.op1 === "number")
+                    object.op1 = options.longs === String ? String(message.op1) : message.op1;
+                else
+                    object.op1 = options.longs === String ? $util.Long.prototype.toString.call(message.op1) : options.longs === Number ? new $util.LongBits(message.op1.low >>> 0, message.op1.high >>> 0).toNumber() : message.op1;
+            if (message.op2 != null && message.hasOwnProperty("op2"))
+                if (typeof message.op2 === "number")
+                    object.op2 = options.longs === String ? String(message.op2) : message.op2;
+                else
+                    object.op2 = options.longs === String ? $util.Long.prototype.toString.call(message.op2) : options.longs === Number ? new $util.LongBits(message.op2.low >>> 0, message.op2.high >>> 0).toNumber() : message.op2;
+            return object;
+        };
+
+        /**
+         * Converts this CSActivateCoreSkll to JSON.
+         * @function toJSON
+         * @memberof pb.CSActivateCoreSkll
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSActivateCoreSkll.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSActivateCoreSkll
+         * @function getTypeUrl
+         * @memberof pb.CSActivateCoreSkll
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSActivateCoreSkll.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSActivateCoreSkll";
+        };
+
+        return CSActivateCoreSkll;
+    })();
+
+    pb.CSActivateUltra = (function() {
+
+        /**
+         * Properties of a CSActivateUltra.
+         * @memberof pb
+         * @interface ICSActivateUltra
+         * @property {number|null} [id] CSActivateUltra id
+         */
+
+        /**
+         * Constructs a new CSActivateUltra.
+         * @memberof pb
+         * @classdesc Represents a CSActivateUltra.
+         * @implements ICSActivateUltra
+         * @constructor
+         * @param {pb.ICSActivateUltra=} [properties] Properties to set
+         */
+        function CSActivateUltra(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSActivateUltra id.
+         * @member {number} id
+         * @memberof pb.CSActivateUltra
+         * @instance
+         */
+        CSActivateUltra.prototype.id = 0;
+
+        /**
+         * Creates a new CSActivateUltra instance using the specified properties.
+         * @function create
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {pb.ICSActivateUltra=} [properties] Properties to set
+         * @returns {pb.CSActivateUltra} CSActivateUltra instance
+         */
+        CSActivateUltra.create = function create(properties) {
+            return new CSActivateUltra(properties);
+        };
+
+        /**
+         * Encodes the specified CSActivateUltra message. Does not implicitly {@link pb.CSActivateUltra.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {pb.ICSActivateUltra} message CSActivateUltra message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateUltra.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSActivateUltra message, length delimited. Does not implicitly {@link pb.CSActivateUltra.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {pb.ICSActivateUltra} message CSActivateUltra message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateUltra.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSActivateUltra message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSActivateUltra} CSActivateUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateUltra.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSActivateUltra();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSActivateUltra message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSActivateUltra} CSActivateUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateUltra.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSActivateUltra message.
+         * @function verify
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSActivateUltra.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSActivateUltra message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSActivateUltra} CSActivateUltra
+         */
+        CSActivateUltra.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSActivateUltra)
+                return object;
+            var message = new $root.pb.CSActivateUltra();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSActivateUltra message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {pb.CSActivateUltra} message CSActivateUltra
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSActivateUltra.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSActivateUltra to JSON.
+         * @function toJSON
+         * @memberof pb.CSActivateUltra
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSActivateUltra.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSActivateUltra
+         * @function getTypeUrl
+         * @memberof pb.CSActivateUltra
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSActivateUltra.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSActivateUltra";
+        };
+
+        return CSActivateUltra;
+    })();
+
+    pb.CSUpgradeUltra = (function() {
+
+        /**
+         * Properties of a CSUpgradeUltra.
+         * @memberof pb
+         * @interface ICSUpgradeUltra
+         * @property {number|null} [id] CSUpgradeUltra id
+         */
+
+        /**
+         * Constructs a new CSUpgradeUltra.
+         * @memberof pb
+         * @classdesc Represents a CSUpgradeUltra.
+         * @implements ICSUpgradeUltra
+         * @constructor
+         * @param {pb.ICSUpgradeUltra=} [properties] Properties to set
+         */
+        function CSUpgradeUltra(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSUpgradeUltra id.
+         * @member {number} id
+         * @memberof pb.CSUpgradeUltra
+         * @instance
+         */
+        CSUpgradeUltra.prototype.id = 0;
+
+        /**
+         * Creates a new CSUpgradeUltra instance using the specified properties.
+         * @function create
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {pb.ICSUpgradeUltra=} [properties] Properties to set
+         * @returns {pb.CSUpgradeUltra} CSUpgradeUltra instance
+         */
+        CSUpgradeUltra.create = function create(properties) {
+            return new CSUpgradeUltra(properties);
+        };
+
+        /**
+         * Encodes the specified CSUpgradeUltra message. Does not implicitly {@link pb.CSUpgradeUltra.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {pb.ICSUpgradeUltra} message CSUpgradeUltra message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeUltra.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSUpgradeUltra message, length delimited. Does not implicitly {@link pb.CSUpgradeUltra.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {pb.ICSUpgradeUltra} message CSUpgradeUltra message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeUltra.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSUpgradeUltra message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSUpgradeUltra} CSUpgradeUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeUltra.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSUpgradeUltra();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSUpgradeUltra message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSUpgradeUltra} CSUpgradeUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeUltra.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSUpgradeUltra message.
+         * @function verify
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSUpgradeUltra.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSUpgradeUltra message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSUpgradeUltra} CSUpgradeUltra
+         */
+        CSUpgradeUltra.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSUpgradeUltra)
+                return object;
+            var message = new $root.pb.CSUpgradeUltra();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSUpgradeUltra message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {pb.CSUpgradeUltra} message CSUpgradeUltra
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSUpgradeUltra.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSUpgradeUltra to JSON.
+         * @function toJSON
+         * @memberof pb.CSUpgradeUltra
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSUpgradeUltra.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSUpgradeUltra
+         * @function getTypeUrl
+         * @memberof pb.CSUpgradeUltra
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSUpgradeUltra.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSUpgradeUltra";
+        };
+
+        return CSUpgradeUltra;
+    })();
+
+    pb.CSSwitchUltra = (function() {
+
+        /**
+         * Properties of a CSSwitchUltra.
+         * @memberof pb
+         * @interface ICSSwitchUltra
+         * @property {number|null} [op1] CSSwitchUltra op1
+         * @property {number|null} [op2] CSSwitchUltra op2
+         * @property {number|null} [id] CSSwitchUltra id
+         */
+
+        /**
+         * Constructs a new CSSwitchUltra.
+         * @memberof pb
+         * @classdesc Represents a CSSwitchUltra.
+         * @implements ICSSwitchUltra
+         * @constructor
+         * @param {pb.ICSSwitchUltra=} [properties] Properties to set
+         */
+        function CSSwitchUltra(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSSwitchUltra op1.
+         * @member {number} op1
+         * @memberof pb.CSSwitchUltra
+         * @instance
+         */
+        CSSwitchUltra.prototype.op1 = 0;
+
+        /**
+         * CSSwitchUltra op2.
+         * @member {number} op2
+         * @memberof pb.CSSwitchUltra
+         * @instance
+         */
+        CSSwitchUltra.prototype.op2 = 0;
+
+        /**
+         * CSSwitchUltra id.
+         * @member {number} id
+         * @memberof pb.CSSwitchUltra
+         * @instance
+         */
+        CSSwitchUltra.prototype.id = 0;
+
+        /**
+         * Creates a new CSSwitchUltra instance using the specified properties.
+         * @function create
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {pb.ICSSwitchUltra=} [properties] Properties to set
+         * @returns {pb.CSSwitchUltra} CSSwitchUltra instance
+         */
+        CSSwitchUltra.create = function create(properties) {
+            return new CSSwitchUltra(properties);
+        };
+
+        /**
+         * Encodes the specified CSSwitchUltra message. Does not implicitly {@link pb.CSSwitchUltra.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {pb.ICSSwitchUltra} message CSSwitchUltra message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSwitchUltra.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.op1 != null && Object.hasOwnProperty.call(message, "op1"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.op1);
+            if (message.op2 != null && Object.hasOwnProperty.call(message, "op2"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.op2);
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSSwitchUltra message, length delimited. Does not implicitly {@link pb.CSSwitchUltra.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {pb.ICSSwitchUltra} message CSSwitchUltra message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSSwitchUltra.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSSwitchUltra message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSSwitchUltra} CSSwitchUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSwitchUltra.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSSwitchUltra();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.op1 = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.op2 = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSSwitchUltra message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSSwitchUltra} CSSwitchUltra
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSSwitchUltra.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSSwitchUltra message.
+         * @function verify
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSSwitchUltra.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.op1 != null && message.hasOwnProperty("op1"))
+                if (!$util.isInteger(message.op1))
+                    return "op1: integer expected";
+            if (message.op2 != null && message.hasOwnProperty("op2"))
+                if (!$util.isInteger(message.op2))
+                    return "op2: integer expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSSwitchUltra message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSSwitchUltra} CSSwitchUltra
+         */
+        CSSwitchUltra.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSSwitchUltra)
+                return object;
+            var message = new $root.pb.CSSwitchUltra();
+            if (object.op1 != null)
+                message.op1 = object.op1 | 0;
+            if (object.op2 != null)
+                message.op2 = object.op2 | 0;
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSSwitchUltra message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {pb.CSSwitchUltra} message CSSwitchUltra
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSSwitchUltra.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.op1 = 0;
+                object.op2 = 0;
+                object.id = 0;
+            }
+            if (message.op1 != null && message.hasOwnProperty("op1"))
+                object.op1 = message.op1;
+            if (message.op2 != null && message.hasOwnProperty("op2"))
+                object.op2 = message.op2;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSSwitchUltra to JSON.
+         * @function toJSON
+         * @memberof pb.CSSwitchUltra
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSSwitchUltra.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSSwitchUltra
+         * @function getTypeUrl
+         * @memberof pb.CSSwitchUltra
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSSwitchUltra.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSSwitchUltra";
+        };
+
+        return CSSwitchUltra;
+    })();
+
+    pb.CSActivateActorSkin = (function() {
+
+        /**
+         * Properties of a CSActivateActorSkin.
+         * @memberof pb
+         * @interface ICSActivateActorSkin
+         * @property {number|null} [id] CSActivateActorSkin id
+         */
+
+        /**
+         * Constructs a new CSActivateActorSkin.
+         * @memberof pb
+         * @classdesc Represents a CSActivateActorSkin.
+         * @implements ICSActivateActorSkin
+         * @constructor
+         * @param {pb.ICSActivateActorSkin=} [properties] Properties to set
+         */
+        function CSActivateActorSkin(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSActivateActorSkin id.
+         * @member {number} id
+         * @memberof pb.CSActivateActorSkin
+         * @instance
+         */
+        CSActivateActorSkin.prototype.id = 0;
+
+        /**
+         * Creates a new CSActivateActorSkin instance using the specified properties.
+         * @function create
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {pb.ICSActivateActorSkin=} [properties] Properties to set
+         * @returns {pb.CSActivateActorSkin} CSActivateActorSkin instance
+         */
+        CSActivateActorSkin.create = function create(properties) {
+            return new CSActivateActorSkin(properties);
+        };
+
+        /**
+         * Encodes the specified CSActivateActorSkin message. Does not implicitly {@link pb.CSActivateActorSkin.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {pb.ICSActivateActorSkin} message CSActivateActorSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateActorSkin.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSActivateActorSkin message, length delimited. Does not implicitly {@link pb.CSActivateActorSkin.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {pb.ICSActivateActorSkin} message CSActivateActorSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateActorSkin.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSActivateActorSkin message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSActivateActorSkin} CSActivateActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateActorSkin.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSActivateActorSkin();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSActivateActorSkin message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSActivateActorSkin} CSActivateActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateActorSkin.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSActivateActorSkin message.
+         * @function verify
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSActivateActorSkin.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSActivateActorSkin message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSActivateActorSkin} CSActivateActorSkin
+         */
+        CSActivateActorSkin.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSActivateActorSkin)
+                return object;
+            var message = new $root.pb.CSActivateActorSkin();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSActivateActorSkin message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {pb.CSActivateActorSkin} message CSActivateActorSkin
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSActivateActorSkin.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSActivateActorSkin to JSON.
+         * @function toJSON
+         * @memberof pb.CSActivateActorSkin
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSActivateActorSkin.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSActivateActorSkin
+         * @function getTypeUrl
+         * @memberof pb.CSActivateActorSkin
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSActivateActorSkin.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSActivateActorSkin";
+        };
+
+        return CSActivateActorSkin;
+    })();
+
+    pb.CSUpgradeActorSkin = (function() {
+
+        /**
+         * Properties of a CSUpgradeActorSkin.
+         * @memberof pb
+         * @interface ICSUpgradeActorSkin
+         * @property {number|null} [id] CSUpgradeActorSkin id
+         */
+
+        /**
+         * Constructs a new CSUpgradeActorSkin.
+         * @memberof pb
+         * @classdesc Represents a CSUpgradeActorSkin.
+         * @implements ICSUpgradeActorSkin
+         * @constructor
+         * @param {pb.ICSUpgradeActorSkin=} [properties] Properties to set
+         */
+        function CSUpgradeActorSkin(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSUpgradeActorSkin id.
+         * @member {number} id
+         * @memberof pb.CSUpgradeActorSkin
+         * @instance
+         */
+        CSUpgradeActorSkin.prototype.id = 0;
+
+        /**
+         * Creates a new CSUpgradeActorSkin instance using the specified properties.
+         * @function create
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {pb.ICSUpgradeActorSkin=} [properties] Properties to set
+         * @returns {pb.CSUpgradeActorSkin} CSUpgradeActorSkin instance
+         */
+        CSUpgradeActorSkin.create = function create(properties) {
+            return new CSUpgradeActorSkin(properties);
+        };
+
+        /**
+         * Encodes the specified CSUpgradeActorSkin message. Does not implicitly {@link pb.CSUpgradeActorSkin.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {pb.ICSUpgradeActorSkin} message CSUpgradeActorSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeActorSkin.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSUpgradeActorSkin message, length delimited. Does not implicitly {@link pb.CSUpgradeActorSkin.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {pb.ICSUpgradeActorSkin} message CSUpgradeActorSkin message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSUpgradeActorSkin.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSUpgradeActorSkin message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSUpgradeActorSkin} CSUpgradeActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeActorSkin.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSUpgradeActorSkin();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSUpgradeActorSkin message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSUpgradeActorSkin} CSUpgradeActorSkin
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSUpgradeActorSkin.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSUpgradeActorSkin message.
+         * @function verify
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSUpgradeActorSkin.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSUpgradeActorSkin message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSUpgradeActorSkin} CSUpgradeActorSkin
+         */
+        CSUpgradeActorSkin.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSUpgradeActorSkin)
+                return object;
+            var message = new $root.pb.CSUpgradeActorSkin();
+            if (object.id != null)
+                message.id = object.id | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSUpgradeActorSkin message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {pb.CSUpgradeActorSkin} message CSUpgradeActorSkin
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSUpgradeActorSkin.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults)
+                object.id = 0;
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            return object;
+        };
+
+        /**
+         * Converts this CSUpgradeActorSkin to JSON.
+         * @function toJSON
+         * @memberof pb.CSUpgradeActorSkin
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSUpgradeActorSkin.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSUpgradeActorSkin
+         * @function getTypeUrl
+         * @memberof pb.CSUpgradeActorSkin
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSUpgradeActorSkin.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSUpgradeActorSkin";
+        };
+
+        return CSUpgradeActorSkin;
+    })();
+
+    pb.CSActivateActorSkll = (function() {
+
+        /**
+         * Properties of a CSActivateActorSkll.
+         * @memberof pb
+         * @interface ICSActivateActorSkll
+         * @property {number|null} [id] CSActivateActorSkll id
+         * @property {number|Long|null} [op1] CSActivateActorSkll op1
+         * @property {number|Long|null} [op2] CSActivateActorSkll op2
+         */
+
+        /**
+         * Constructs a new CSActivateActorSkll.
+         * @memberof pb
+         * @classdesc Represents a CSActivateActorSkll.
+         * @implements ICSActivateActorSkll
+         * @constructor
+         * @param {pb.ICSActivateActorSkll=} [properties] Properties to set
+         */
+        function CSActivateActorSkll(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * CSActivateActorSkll id.
+         * @member {number} id
+         * @memberof pb.CSActivateActorSkll
+         * @instance
+         */
+        CSActivateActorSkll.prototype.id = 0;
+
+        /**
+         * CSActivateActorSkll op1.
+         * @member {number|Long} op1
+         * @memberof pb.CSActivateActorSkll
+         * @instance
+         */
+        CSActivateActorSkll.prototype.op1 = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * CSActivateActorSkll op2.
+         * @member {number|Long} op2
+         * @memberof pb.CSActivateActorSkll
+         * @instance
+         */
+        CSActivateActorSkll.prototype.op2 = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new CSActivateActorSkll instance using the specified properties.
+         * @function create
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {pb.ICSActivateActorSkll=} [properties] Properties to set
+         * @returns {pb.CSActivateActorSkll} CSActivateActorSkll instance
+         */
+        CSActivateActorSkll.create = function create(properties) {
+            return new CSActivateActorSkll(properties);
+        };
+
+        /**
+         * Encodes the specified CSActivateActorSkll message. Does not implicitly {@link pb.CSActivateActorSkll.verify|verify} messages.
+         * @function encode
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {pb.ICSActivateActorSkll} message CSActivateActorSkll message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateActorSkll.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
+            if (message.op1 != null && Object.hasOwnProperty.call(message, "op1"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.op1);
+            if (message.op2 != null && Object.hasOwnProperty.call(message, "op2"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.op2);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified CSActivateActorSkll message, length delimited. Does not implicitly {@link pb.CSActivateActorSkll.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {pb.ICSActivateActorSkll} message CSActivateActorSkll message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        CSActivateActorSkll.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a CSActivateActorSkll message from the specified reader or buffer.
+         * @function decode
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {pb.CSActivateActorSkll} CSActivateActorSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateActorSkll.decode = function decode(reader, length) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.pb.CSActivateActorSkll();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                switch (tag >>> 3) {
+                case 1: {
+                        message.id = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.op1 = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.op2 = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a CSActivateActorSkll message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {pb.CSActivateActorSkll} CSActivateActorSkll
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        CSActivateActorSkll.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a CSActivateActorSkll message.
+         * @function verify
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        CSActivateActorSkll.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (message.id != null && message.hasOwnProperty("id"))
+                if (!$util.isInteger(message.id))
+                    return "id: integer expected";
+            if (message.op1 != null && message.hasOwnProperty("op1"))
+                if (!$util.isInteger(message.op1) && !(message.op1 && $util.isInteger(message.op1.low) && $util.isInteger(message.op1.high)))
+                    return "op1: integer|Long expected";
+            if (message.op2 != null && message.hasOwnProperty("op2"))
+                if (!$util.isInteger(message.op2) && !(message.op2 && $util.isInteger(message.op2.low) && $util.isInteger(message.op2.high)))
+                    return "op2: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a CSActivateActorSkll message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {pb.CSActivateActorSkll} CSActivateActorSkll
+         */
+        CSActivateActorSkll.fromObject = function fromObject(object) {
+            if (object instanceof $root.pb.CSActivateActorSkll)
+                return object;
+            var message = new $root.pb.CSActivateActorSkll();
+            if (object.id != null)
+                message.id = object.id | 0;
+            if (object.op1 != null)
+                if ($util.Long)
+                    (message.op1 = $util.Long.fromValue(object.op1)).unsigned = false;
+                else if (typeof object.op1 === "string")
+                    message.op1 = parseInt(object.op1, 10);
+                else if (typeof object.op1 === "number")
+                    message.op1 = object.op1;
+                else if (typeof object.op1 === "object")
+                    message.op1 = new $util.LongBits(object.op1.low >>> 0, object.op1.high >>> 0).toNumber();
+            if (object.op2 != null)
+                if ($util.Long)
+                    (message.op2 = $util.Long.fromValue(object.op2)).unsigned = false;
+                else if (typeof object.op2 === "string")
+                    message.op2 = parseInt(object.op2, 10);
+                else if (typeof object.op2 === "number")
+                    message.op2 = object.op2;
+                else if (typeof object.op2 === "object")
+                    message.op2 = new $util.LongBits(object.op2.low >>> 0, object.op2.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a CSActivateActorSkll message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {pb.CSActivateActorSkll} message CSActivateActorSkll
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        CSActivateActorSkll.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.defaults) {
+                object.id = 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.op1 = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.op1 = options.longs === String ? "0" : 0;
+                if ($util.Long) {
+                    var long = new $util.Long(0, 0, false);
+                    object.op2 = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                } else
+                    object.op2 = options.longs === String ? "0" : 0;
+            }
+            if (message.id != null && message.hasOwnProperty("id"))
+                object.id = message.id;
+            if (message.op1 != null && message.hasOwnProperty("op1"))
+                if (typeof message.op1 === "number")
+                    object.op1 = options.longs === String ? String(message.op1) : message.op1;
+                else
+                    object.op1 = options.longs === String ? $util.Long.prototype.toString.call(message.op1) : options.longs === Number ? new $util.LongBits(message.op1.low >>> 0, message.op1.high >>> 0).toNumber() : message.op1;
+            if (message.op2 != null && message.hasOwnProperty("op2"))
+                if (typeof message.op2 === "number")
+                    object.op2 = options.longs === String ? String(message.op2) : message.op2;
+                else
+                    object.op2 = options.longs === String ? $util.Long.prototype.toString.call(message.op2) : options.longs === Number ? new $util.LongBits(message.op2.low >>> 0, message.op2.high >>> 0).toNumber() : message.op2;
+            return object;
+        };
+
+        /**
+         * Converts this CSActivateActorSkll to JSON.
+         * @function toJSON
+         * @memberof pb.CSActivateActorSkll
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        CSActivateActorSkll.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for CSActivateActorSkll
+         * @function getTypeUrl
+         * @memberof pb.CSActivateActorSkll
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        CSActivateActorSkll.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/pb.CSActivateActorSkll";
+        };
+
+        return CSActivateActorSkll;
     })();
 
     return pb;

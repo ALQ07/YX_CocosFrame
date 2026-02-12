@@ -13,6 +13,7 @@ import { UIPlayerFuctionUnlockUIarg } from '../PlayerInfo/UIPlayerFuctionUnlock'
 import { UIPlayerLevelUpUIArg } from '../PlayerInfo/UIPlayerLevelUp';
 import { fightUp } from '../LvUpeffect/fightUp';
 import { UIFightResult } from '../Fight/UIFightResult';
+import { UIMain } from './UIMain';
 const { ccclass, property } = _decorator;
 
 @ccclass('UIHome')
@@ -60,47 +61,126 @@ export class UIHome extends Component {
         GM.EventMgr.Listen(['player.playerInfo.level'], (proto, data: any) => {
             let beforeLv: number = Number(data.old);
             let afterLv: number = Number(data.new);
-            let functionRow: excel.IFuction_functionRow[] = [];
-            Object.values(excel.Fuction_function).forEach((item) => {
-                if (item.condition[0] == 1) {
-                    if (item.condition_num[0] > beforeLv && item.condition_num[0] <= afterLv && item.is_regular == 1) {
-                        functionRow.push(item);
-                    }
-                }
-            })
-            if (!functionRow.length) {
-                //没有功能开放
-                this.scheduleOnce(() => {
-                    if (GM.UIMgr.FindByClass(UIFightResult)) {
-                        this.lvUpPageQueue = this.lvUpOpen.bind(this, beforeLv, afterLv);
-                    } else {
-                        this.lvUpOpen(beforeLv, afterLv);
-                    }
-                }, 0.01);
-                return;
-            }
+            //没有功能开放
             this.scheduleOnce(() => {
                 if (GM.UIMgr.FindByClass(UIFightResult)) {
-                    this.lvUpPageQueue = this.HaveFunction.bind(this, beforeLv, afterLv, functionRow);
+                    this.lvUpPageQueue = this.lvUpOpen.bind(this, beforeLv, afterLv);
                 } else {
-                    this.HaveFunction(beforeLv, afterLv, functionRow);
+                    this.lvUpOpen(beforeLv, afterLv);
                 }
             }, 0.01);
+            // let functionRow: excel.IFuction_functionRow[] = [];
+            // Object.values(excel.Fuction_function).forEach((item) => {
+            //     if (item.condition[0] == 1) {
+            //         if (item.condition_num[0] > beforeLv && item.condition_num[0] <= afterLv && item.is_regular == 1) {
+            //             functionRow.push(item);
+            //         }
+            //     }
+            // })
+            // if (!functionRow.length) {
+            //     //没有功能开放
+            //     this.scheduleOnce(() => {
+            //         if (GM.UIMgr.FindByClass(UIFightResult)) {
+            //             this.lvUpPageQueue = this.lvUpOpen.bind(this, beforeLv, afterLv);
+            //         } else {
+            //             this.lvUpOpen(beforeLv, afterLv);
+            //         }
+            //     }, 0.01);
+            //     return;
+            // }
+            // this.scheduleOnce(() => {
+            //     if (GM.UIMgr.FindByClass(UIFightResult)) {
+            //         this.lvUpPageQueue = this.HaveFunction.bind(this, beforeLv, afterLv, functionRow);
+            //     } else {
+            //         this.HaveFunction(beforeLv, afterLv, functionRow);
+            //     }
+            // }, 0.01);
         }, this)
         GM.UIMgr.Open(UIEnum.UILvUpEffect);
     }
 
+
     lvUpOpen(beforeLv: number, afterLv: number) {
         this.lvUpPageQueue = null;
-        GM.UIMgr.Open(UIEnum.UIPlayerLevelUP, { beforeLv: beforeLv, afterLv: afterLv, onclose: () => { } } as UIPlayerLevelUpUIArg);
+        GM.UIMgr.Open(UIEnum.UIPlayerLevelUP, {
+            beforeLv: beforeLv, afterLv: afterLv, onclose: () => {
+                let cfg = Object.values(excel.Core_Core).filter(cfg => cfg.quality == 3 && cfg.NeedLevel > beforeLv && cfg.NeedLevel <= afterLv);
+                let beansId: number[] = [];
+                if (cfg.length > 0) {
+                    cfg.forEach(cfg => {
+                        beansId.push(cfg.ID);
+                    })
+                    GM.UIMgr.Open(UIEnum.PlayerNewBeans, {
+                        beansIdArr: beansId, onclose: () => {
+                            this.showFuction(beforeLv, afterLv);
+                        }
+                    } as any);
+                    UIMain.guidePage.set(UIEnum.PlayerNewBeans.name, true);
+                } else {
+                    this.showFuction(beforeLv, afterLv);
+                }
+            }
+        } as UIPlayerLevelUpUIArg);
+        UIMain.guidePage.set(UIEnum.UIPlayerLevelUP.name, true);
     }
+
+    showFuction(beforeLv: number, afterLv: number) {
+        let functionRow: excel.IFuction_functionRow[] = [];
+        Object.values(excel.Fuction_function).forEach((item) => {
+            if (item.condition[0] == 1) {
+                if (item.condition_num[0] > beforeLv && item.condition_num[0] <= afterLv && item.is_regular == 1) {
+                    functionRow.push(item);
+                }
+            }
+        })
+        if (!functionRow.length) return;
+        this.scheduleOnce(() => {
+            if (GM.UIMgr.FindByClass(UIFightResult)) {
+                this.lvUpPageQueue = this.HaveFunction.bind(this, beforeLv, afterLv, functionRow);
+            } else {
+                this.HaveFunction(beforeLv, afterLv, functionRow);
+            }
+        }, 0.01);
+    }
+
     HaveFunction(beforeLv: number, afterLv: number, functionRow: excel.IFuction_functionRow[]) {
         this.lvUpPageQueue = null;
         GM.UIMgr.Open(UIEnum.UIPlayerFuctionUnlock, {
             functionRow: functionRow, onClose: () => {
-                GM.UIMgr.Open(UIEnum.UIPlayerLevelUP, { beforeLv: beforeLv, afterLv: afterLv, onclose: () => { } } as UIPlayerLevelUpUIArg);
+                // GM.UIMgr.Open(UIEnum.UIPlayerLevelUP, {
+                //     beforeLv: beforeLv, afterLv: afterLv, onclose: () => {
+                //         let cfg = Object.values(excel.Core_Core).filter(cfg => cfg.quality == 3 && cfg.NeedLevel > beforeLv && cfg.NeedLevel <= afterLv);
+                //         let beansId: number[] = [];
+                //         if (cfg.length > 0) {
+                //             cfg.forEach(cfg => {
+                //                 beansId.push(cfg.ID);
+                //             })
+                //             GM.UIMgr.Open(UIEnum.PlayerNewBeans, {
+                //                 beansIdArr: beansId, onclose: () => {
+                //                     let functionRow: excel.IFuction_functionRow[] = [];
+                //                     Object.values(excel.Fuction_function).forEach((item) => {
+                //                         if (item.condition[0] == 1) {
+                //                             if (item.condition_num[0] > beforeLv && item.condition_num[0] <= afterLv && item.is_regular == 1) {
+                //                                 functionRow.push(item);
+                //                             }
+                //                         }
+                //                     })
+                //                     this.scheduleOnce(() => {
+                //                         if (GM.UIMgr.FindByClass(UIFightResult)) {
+                //                             this.lvUpPageQueue = this.HaveFunction.bind(this, beforeLv, afterLv, functionRow);
+                //                         } else {
+                //                             this.HaveFunction(beforeLv, afterLv, functionRow);
+                //                         }
+                //                     }, 0.01);
+                //                 }
+                //             } as any);
+                //             UIMain.guidePage.set(UIEnum.PlayerNewBeans.name, true);
+                //         }
+                //     }
+                // } as UIPlayerLevelUpUIArg);
             }
         } as UIPlayerFuctionUnlockUIarg)
+        UIMain.guidePage.set(UIEnum.UIPlayerLevelUP.name, true);
     }
 
     //随机事件倒计时
@@ -138,20 +218,22 @@ export class UIHome extends Component {
                 content = CocosUtils.getInstance().formatString(/%d/g, content, ...arr);
             }
             if (UIHome.isHorseRaceLamp && horseRaceLamp) {
-                horseRaceLamp.getComponent(UIHorseRaceLamp).updateTextList(content);
+                // 添加空值校验
+                if (horseRaceLamp.isValid && horseRaceLamp.getComponent(UIHorseRaceLamp)) {
+                    horseRaceLamp.getComponent(UIHorseRaceLamp).updateTextList(content);
+                }
             } else if (UIHome.isHorseRaceLamp && !horseRaceLamp) {
                 this.scheduleOnce(() => {
-                    horseRaceLamp.getComponent(UIHorseRaceLamp).updateTextList(content);
-                }, 0.5);
+                    // 增加异步回调确认
+                    if (horseRaceLamp?.isValid && horseRaceLamp.getComponent(UIHorseRaceLamp)) {
+                        horseRaceLamp.getComponent(UIHorseRaceLamp).updateTextList(content);
+                    }
+                }, 1);
             } else {
+                // 添加加载完成回调
                 GM.UIMgr.Open(UIEnum.UIHorseRaceLamp, content as any);
-                UIHome.isHorseRaceLamp = true;
             }
-            // if (horseRaceLamp || UIHome.isHorseRaceLamp) {
-            //     horseRaceLamp.getComponent(UIHorseRaceLamp).updateTextList(content);
-            // } else {
-            //     GM.UIMgr.Open(UIEnum.UIHorseRaceLamp, content as any);
-            // }
+
         }, this)
         this.InitInviteListen();
         GM.EventMgr.Listen([UIHome.HOME_UPDATE_CURVIEW], (proto, data: any) => {
@@ -171,14 +253,6 @@ export class UIHome extends Component {
     start() {
         this.initTab();
         this.changeView(this._defaultTabIndex);
-        let flag = Utils.getLocalData("zhiqusdkregister");
-        if (!flag) {
-            GM.SDKMgr.User.UploadData(JSON.stringify({
-                type: "0",
-                channel: GM.ConfigMgr.GetChannel(),
-            }));
-            Utils.setLocalData("zhiqusdkregister", true);
-        }
     }
 
     initTab() {

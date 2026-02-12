@@ -8,6 +8,7 @@ import { RandomEventRed } from './RandomEventRed';
 import { RankAllRed } from '../Rank/RankAllRed';
 import { ResearchLaboratory1 } from '../RedPointList/ResearchLaboratory1';
 import { RedAbyssCount } from '../RedPointList/RedAbyssCount';
+import { ThreeThousandRealmsRed } from '../Experience/ThreeThousandRealmsRed';
 const { ccclass, property } = _decorator;
 
 @ccclass('baseRed')
@@ -21,7 +22,8 @@ export class baseRed extends RedPointBase {
             //  [RandomEventRed],
             [ResearchLaboratory1],
             [RankAllRed],
-            [RedAbyssCount]
+            [RedAbyssCount],
+            [ThreeThousandRealmsRed]
         ];
     }
     public OnListenDataChange(key: EventID, data: any, changeList: IDataChange[]): eRedPointState {

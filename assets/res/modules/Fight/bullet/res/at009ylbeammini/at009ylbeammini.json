@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "c8fz7t9iDAvZBNrHdcv/T9oVf1s",
+	"hash": "HkQvYy5cWGGgqwb4flKEf4OFeGI",
 	"spine": "3.8.75",
 	"x": -167.64,
 	"y": -19.7,
@@ -15,7 +15,7 @@
 	{ "name": "gx", "parent": "zongkong", "x": -5.44, "y": 1435.82, "scaleX": 1.422, "scaleY": 5.8199 }
 ],
 "slots": [
-	{ "name": "gx", "bone": "gx", "color": "ffc900ff", "attachment": "beamylmn01/beamylmn01_ylmini0_00000", "blend": "additive" }
+	{ "name": "gx", "bone": "gx", "attachment": "beamylmn01/beamylmn01_ylmini0_00000" }
 ],
 "skins": [
 	{
@@ -42,6 +42,9 @@
 	"animation": {
 		"slots": {
 			"gx": {
+				"color": [
+					{ "color": "fffafaff" }
+				],
 				"attachment": [
 					{ "time": 0.0333, "name": "beamylmn01/beamylmn01_ylmini0_00001" },
 					{ "time": 0.0667, "name": "beamylmn01/beamylmn01_ylmini0_00002" },

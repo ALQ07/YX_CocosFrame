@@ -7,7 +7,9 @@ const { ccclass, property } = _decorator;
 
 enum coreIndex {
     skin = 1,
-    skill = 2
+    superSkin = 2,
+    skill = 3,
+    superSkill = 4,
 }
 @ccclass('UICoreSkin')
 export class UICoreSkin extends Component {
@@ -17,25 +19,33 @@ export class UICoreSkin extends Component {
     private coreSkillInit: boolean = false;
     private coreSkillView: Node;
     private coreSkinButton: Node;
+    private coreSuperSkinButton: Node;
     private coreSkillButton: Node;
+    private coreSuperSkillButton: Node;
     private coreSkinCheck: Node;
+    private coreSuperSkinCheck: Node;
     private coreSkillCheck: Node;
+    private coreSuperSkillCheck: Node;
 
     private coreSkill: Map<number, number>;
     private alreadyEquipSkin: Map<number, number>;
     private curIndex: number;
     start() {
         this.InitAllButton();
-        this.coreSkinView.getComponent(Coreskin).init(this.alreadyEquipSkin)
+        // this.coreSkinView.getComponent(Coreskin).init(this.alreadyEquipSkin)
     }
     protected onLoad(): void {
         this.coreSkinNode = this.node.getChildByName("bg");
-        this.coreSkinView = this.node.getChildByPath("bg/skin");
-        this.coreSkillView = this.node.getChildByPath("bg/skill");
-        this.coreSkinButton = this.coreSkinNode.getChildByName("btn_skin");
-        this.coreSkillButton = this.coreSkinNode.getChildByName("btn_skill");
-        this.coreSkinCheck = this.coreSkinButton.getChildByName("check");
-        this.coreSkillCheck = this.coreSkillButton.getChildByName("check");
+        this.coreSkinView = this.node.getChildByPath("bg/rd_skin");
+        this.coreSkillView = this.node.getChildByPath("bg/rd_skill");
+        this.coreSkinButton = this.coreSkinNode.getChildByPath("bottom/rd_function/btn_skin");
+        this.coreSuperSkinButton = this.coreSkinNode.getChildByPath("bottom/rd_function/btn_colorful_Skin");
+        this.coreSkillButton = this.coreSkinNode.getChildByPath("bottom/rd_function/btn_skill");
+        this.coreSuperSkillButton = this.coreSkinNode.getChildByPath("bottom/rd_function/btn_colorful_Skill");
+        this.coreSkinCheck = this.coreSkinButton.getChildByPath("sprite/rd_ckeck");
+        this.coreSuperSkinCheck = this.coreSuperSkinButton.getChildByPath("sprite/rd_ckeck");
+        this.coreSkillCheck = this.coreSkillButton.getChildByPath("sprite/rd_ckeck");
+        this.coreSuperSkillCheck = this.coreSuperSkillButton.getChildByPath("sprite/rd_ckeck");
         this.curIndex = coreIndex.skin;
         this.alreadyEquipSkin = new Map<number, number>();
         this.coreSkill = new Map<number, number>();
@@ -59,11 +69,13 @@ export class UICoreSkin extends Component {
     }
     InitAllButton(): void {
         this.SetCoreSkinButton();
+        this.SetCoreSuperSkinButton();
         this.SetCoreSkillButton();
+        this.SetCoreSuperSkillButton();
         this.SetCloseButton();
     }
     SetCloseButton(): void {
-        let closeBtn: Node = this.coreSkinNode.getChildByName("close");
+        let closeBtn: Node = this.coreSkinNode.getChildByPath("bottom/btn_close");
         closeBtn.on(Button.EventType.CLICK, () => {
             GM.UIMgr.Close(this.node);
         })
@@ -76,15 +88,56 @@ export class UICoreSkin extends Component {
             }
             this.curIndex = coreIndex.skin;
             //更新幻技装备详情
-            this.coreSkinView.getComponent(Coreskin).WhetherSkillEquip();
-            this.coreSkillView.active = false;
-            this.coreSkinView.active = true;
-            this.coreSkinCheck.active = true;
-            this.coreSkillCheck.active = false;
+            // this.coreSkinView.getComponent(Coreskin).WhetherSkillEquip();
+            this.coreSkillView.active = this.curIndex == coreIndex.skill;;
+            this.coreSkinView.active = this.curIndex == coreIndex.skin;
+            this.coreSkinCheck.active = this.curIndex == coreIndex.skin;
+            this.coreSuperSkinCheck.active = this.curIndex == coreIndex.superSkin;
+            this.coreSkillCheck.active = this.curIndex == coreIndex.skill;
+            this.coreSuperSkillCheck.active = this.curIndex == coreIndex.superSkill;
             //  this.coreSkinButton.getComponent(Coreskin);
             //  this.coreSkillButton.active = !this.coreSkillButton.active;
         })
     }
+    //切换到超级皮肤界面
+    SetCoreSuperSkinButton(): void {
+        this.coreSuperSkinButton.on(Button.EventType.CLICK, () => {
+            if (this.curIndex == coreIndex.superSkin) {
+                return;
+            }
+            this.curIndex = coreIndex.superSkin;
+            //更新幻技装备详情
+            // this.coreSkinView.getComponent(Coreskin).WhetherSkillEquip();
+            this.coreSkillView.active = this.curIndex == coreIndex.skill;;
+            this.coreSkinView.active = this.curIndex == coreIndex.skin;
+            this.coreSkinCheck.active = this.curIndex == coreIndex.skin;
+            this.coreSuperSkinCheck.active = this.curIndex == coreIndex.superSkin;
+            this.coreSkillCheck.active = this.curIndex == coreIndex.skill;
+            this.coreSuperSkillCheck.active = this.curIndex == coreIndex.superSkill;
+            //  this.coreSkinButton.getComponent(Coreskin);
+            //  this.coreSkillButton.active = !this.coreSkillButton.active;
+        })
+    }
+    //切换到超级幻技界面
+    SetCoreSuperSkillButton(): void {
+        this.coreSuperSkillButton.on(Button.EventType.CLICK, () => {
+            if (this.curIndex == coreIndex.superSkill) {
+                return;
+            }
+            this.curIndex = coreIndex.superSkill;
+            //更新幻技装备详情
+            this.coreSkinView.getComponent(Coreskin).WhetherSkillEquip();
+            this.coreSkillView.active = this.curIndex == coreIndex.skill;;
+            this.coreSkinView.active = this.curIndex == coreIndex.skin;
+            this.coreSkinCheck.active = this.curIndex == coreIndex.skin;
+            this.coreSuperSkinCheck.active = this.curIndex == coreIndex.superSkin;
+            this.coreSkillCheck.active = this.curIndex == coreIndex.skill;
+            this.coreSuperSkillCheck.active = this.curIndex == coreIndex.superSkill;
+            //  this.coreSkinButton.getComponent(Coreskin);
+            //  this.coreSkillButton.active = !this.coreSkillButton.active;
+        })
+    }
+
     //切换到幻技界面
     SetCoreSkillButton(): void {
         this.coreSkillButton.on(Button.EventType.CLICK, () => {
@@ -92,15 +145,16 @@ export class UICoreSkin extends Component {
                 return;
             }
             if (!this.coreSkillInit) {
-                this.coreSkillView.getComponent(CoreSkill).Init(this.alreadyEquipSkin);
+                // this.coreSkillView.getComponent(CoreSkill).Init(this.alreadyEquipSkin);
                 this.coreSkillInit = true;
             }
             this.curIndex = coreIndex.skill;
-            this.coreSkinCheck.active = false;
-            this.coreSkillCheck.active = true;
-            this.coreSkillView.active = true;
-            this.coreSkinView.active = false;
-
+            this.coreSkinView.active = this.curIndex == coreIndex.skin;;
+            this.coreSkillView.active = this.curIndex == coreIndex.skill;;
+            this.coreSkinCheck.active = this.curIndex == coreIndex.skin;;;
+            this.coreSuperSkinCheck.active = this.curIndex == coreIndex.superSkin;
+            this.coreSkillCheck.active = this.curIndex == coreIndex.skill;
+            this.coreSuperSkillCheck.active = this.curIndex == coreIndex.superSkill;
             //  this.coreSkillButton.getComponent(CoreSkill);
             /// this.coreSkinButton.active = !this.coreSkinButton.active;
         })

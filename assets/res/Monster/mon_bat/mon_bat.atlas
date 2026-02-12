@@ -1,0 +1,90 @@
+
+mon_bat.png
+size: 106,46
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ch_shadow
+  rotate: false
+  xy: 2, 29
+  size: 36, 15
+  orig: 36, 15
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: false
+  xy: 33, 8
+  size: 13, 16
+  orig: 13, 20
+  offset: 0, 1
+  index: -1
+eff1_2
+  rotate: true
+  xy: 68, 11
+  size: 13, 20
+  orig: 13, 20
+  offset: 0, 0
+  index: -1
+eff1_3
+  rotate: false
+  xy: 90, 4
+  size: 13, 20
+  orig: 13, 20
+  offset: 0, 0
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 27, 8
+  size: 19, 4
+  orig: 19, 4
+  offset: 0, 0
+  index: -1
+eyes1_2
+  rotate: false
+  xy: 27, 2
+  size: 19, 4
+  orig: 19, 4
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: false
+  xy: 2, 2
+  size: 23, 25
+  orig: 23, 25
+  offset: 0, 0
+  index: -1
+mouth1_1
+  rotate: false
+  xy: 68, 2
+  size: 16, 7
+  orig: 16, 8
+  offset: 0, 0
+  index: -1
+wing1_1
+  rotate: false
+  xy: 40, 26
+  size: 21, 18
+  orig: 21, 18
+  offset: 0, 0
+  index: -1
+wing1_2
+  rotate: false
+  xy: 63, 26
+  size: 21, 18
+  orig: 21, 18
+  offset: 0, 0
+  index: -1
+wing2_1
+  rotate: false
+  xy: 86, 26
+  size: 18, 18
+  orig: 18, 18
+  offset: 0, 0
+  index: -1
+wing2_2
+  rotate: false
+  xy: 48, 6
+  size: 18, 18
+  orig: 18, 18
+  offset: 0, 0
+  index: -1

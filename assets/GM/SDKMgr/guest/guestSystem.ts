@@ -4,6 +4,9 @@ import { SDKUtils } from "../SDKUtils";
 
 export class guestSystem implements ISystem {
     GetShareData: (type: number) => any;
+    GetNotchHeight(): number {
+        return 0;
+    }
 
     SubscribeMessage?(data: any): void {
         // throw new Error("Method not implemented.");

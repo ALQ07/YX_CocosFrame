@@ -76,14 +76,14 @@ beambf02/beambf01_yellow0_00009
   index: -1
 beambf02/beambf01_yellow0_00010
   rotate: false
-  xy: 669, 88
+  xy: 338, 88
   size: 329, 223
   orig: 400, 400
   offset: 48, 45
   index: -1
 beambf02/beambf01_yellow0_00011
   rotate: false
-  xy: 338, 88
+  xy: 669, 88
   size: 329, 223
   orig: 400, 400
   offset: 48, 45

@@ -3,6 +3,8 @@ import GM from '../../../GM/GM';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import Utils from '../../../GM/Utils/Utils';
 import { EventList } from '../../../GM/EventMgr/EventList';
+import { UICore } from '../Core/UICore';
+import Fighting from 'db://assets/plugin/Fighting/Fighting';
 const { ccclass, property } = _decorator;
 
 @ccclass('GuidePannel')
@@ -17,7 +19,8 @@ export class GuidePannel extends Component {
     private funcMap: { [key: string]: Function[] } = {};
     private showList: number[] = [];
     private current: number = 0;
-
+    private countDown: number = 0;
+    private stopCallback: () => void;
     // private finger_prefab: Node;
     // private txt_prefab: Node;
 
@@ -212,6 +215,7 @@ export class GuidePannel extends Component {
             this.node.active = true;
             GM.EventMgr.Emit(EventList.GUIDE_PANNELS_CHANGE);
             console.log(`${Utils.getNowTime()} show guide ${current}`);
+            this.countDown = 0;
             if (guide.guide_mode == 1) {
                 this.showFinger(guide);
             } else if (guide.guide_mode == 2) {
@@ -265,6 +269,29 @@ export class GuidePannel extends Component {
         // const finger = instantiate(this.finger_prefab);
         // finger.active = true;
         // this.node.addChild(finger);
+        if (guide.ID == 10201) {
+            //默认打开豆兵界面
+            GM.EventMgr.Emit("CoreChangePage", { Index: 1 });
+            UICore.pageIndex = 1;
+        }
+        if (guide.offset.length > 0) {
+            let txt: Node = null;
+            let TxtContnt: RichText = null;
+            txt = this.node.getChildByName("txt2");
+            txt.getChildByName("Bg").active = false;
+            txt.active = true;
+            TxtContnt = txt.getChildByPath('bg/content/rd_txt_content').getComponent(RichText);
+            TxtContnt.string = guide.text;
+            let pos: Node = txt.getChildByPath('bg');
+            pos.setPosition(guide.offset[0], guide.offset[1]);
+            if (guide.model == 3) {
+                //不显示模型
+                txt.getChildByPath("bg/player").active = false;
+            } else {
+                txt.getChildByPath("bg/player").active = true;
+
+            }
+        }
         const finger = this.node.getChildByName("finger");
         finger.active = true;
         const FingerMaskBg = finger.getChildByPath('btn_mask/Bg');
@@ -287,8 +314,8 @@ export class GuidePannel extends Component {
             FingerMaskBg.getComponent(BlockInputEvents).enabled = true;
         }
         const TargetNode: Node = GM.GuideMgr.guideMap[guide.ID].node;
-        FingerAnimation.setSkin('default');
-        FingerAnimation.setAnimation(0, 'Idle', true);
+        //   FingerAnimation.setSkin('default');
+        //  FingerAnimation.setAnimation(0, 'animation', true);
         FingerAnimation.node.off(Button.EventType.CLICK)
         FingerAnimation.node.on(Button.EventType.CLICK, (event: EventTouch) => {
             this.toPass(guide.ID, () => {
@@ -298,6 +325,13 @@ export class GuidePannel extends Component {
                 })
             });
         }, this);
+        this.stopCallback = () => {
+            TargetNode.emit(Button.EventType.CLICK);
+            TargetNode.getComponent(Button).clickEvents.forEach(one => {
+                one.emit([]);
+            })
+            this.toPass(guide.ID);
+        }
         this.unscheduleAllCallbacks();
         this.schedule(() => {
             if (!TargetNode || !TargetNode.isValid) {
@@ -314,19 +348,31 @@ export class GuidePannel extends Component {
 
     showTxtContent(guide: excel.Iguide_guideRow) {
         //const txt = instantiate(this.txt_prefab);
-        const txt = this.node.getChildByName("txt");
-        txt.active = true;
-        //this.node.addChild(txt);
-        // const TxtClick = txt.getChildByPath('click');
-        const TxtContnt = txt.getChildByPath('content/rd_txt_content').getComponent(RichText);
-        if (guide.model == 1) {
-            //主角
-            txt.getChildByPath("player").active = true;
-            txt.getChildByPath("douzi").active = false;
+        let txt: Node = null;
+        let TxtContnt: RichText = null;
+        if (guide.offset.length > 0) {
+            txt = this.node.getChildByName("txt2");
+            txt.active = true;
+            txt.getChildByName("Bg").active = true;
+            TxtContnt = txt.getChildByPath('bg/content/rd_txt_content').getComponent(RichText);
+            let pos: Node = txt.getChildByPath('bg');
+            pos.setPosition(guide.offset[0], guide.offset[1]);
         } else {
-            txt.getChildByPath("player").active = false;
-            txt.getChildByPath("douzi").active = true;
+            txt = this.node.getChildByName("txt");
+            txt.active = true;
+            //this.node.addChild(txt);
+            // const TxtClick = txt.getChildByPath('click');
+            TxtContnt = txt.getChildByPath('content/rd_txt_content').getComponent(RichText);
+            if (guide.model == 1) {
+                //主角
+                txt.getChildByPath("player").active = true;
+                txt.getChildByPath("douzi").active = false;
+            } else {
+                txt.getChildByPath("player").active = false;
+                txt.getChildByPath("douzi").active = true;
+            }
         }
+
         txt.off(Node.EventType.TOUCH_START);
         txt.on(Node.EventType.TOUCH_START, () => {
             if (TxtContnt.string.length === guide.text.length) {
@@ -336,6 +382,11 @@ export class GuidePannel extends Component {
                 TxtContnt.string = guide.text;
             }
         });
+        this.stopCallback = () => {
+            this.unscheduleAllCallbacks();
+            TxtContnt.string = guide.text;
+            this.toPass(guide.ID);
+        }
         if (guide.text.length > 0) {
             TxtContnt.string = '';
             let index = 0, richText = Utils.ResizableRichText(guide.text);
@@ -345,13 +396,15 @@ export class GuidePannel extends Component {
                     this.unscheduleAllCallbacks();
                     return;
                 }
-            }, 0.1);
+            }, 0.06);
         }
     }
 
     toPass(guidId: number, cback?: Function) {
         if (this.canClick && !GM.GuideMgr.guideMap[guidId].state) {
             this.canClick = false;
+            this.countDown = 0;
+            this.stopCallback = null;
             GM.GuideMgr.passGuide(guidId, () => {
                 this.node.active = false;
                 this.node.children.forEach(item => {
@@ -364,7 +417,18 @@ export class GuidePannel extends Component {
             });
         }
     }
-
+    protected update(dt: number): void {
+        this.countDown += dt;
+        if (this.countDown >= 60) {
+            //帮助用户完成引导
+            if (this.stopCallback) {
+                //存在关闭引导回调
+                this.stopCallback();
+                this.stopCallback = null;
+                //只需要触发一次
+            }
+        }
+    }
     protected onDestroy(): void {
         GM.GuideMgr.showPanels[this.node.uuid] = null;
         GM.EventMgr.Emit(EventList.GUIDE_PANNELS_CHANGE);

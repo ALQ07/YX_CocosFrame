@@ -20,7 +20,10 @@ export class CoreSkinUpgradeRed extends RedPointBase {
     Init(skinId: number) {
         this.skinId = skinId;
         this.list = ['player.coreInfo.coreSkin.' + skinId.toString()]
-        let coreSkinLevelRow: excel.ICore_CoreSkinLevelRow = excel.Core_CoreSkinLevel[this.skinId + 1];
+        let minCfg = Object.values(excel.Core_CoreSkinLevel).find((cfg => cfg.Skin_id == this.skinId))
+        if (!minCfg) return//excel.Core_CoreSkinLevel[this.skinId + 1];
+        let newId = minCfg.ID + 1;
+        let coreSkinLevelRow = excel.Core_CoreSkinLevel[newId]
         this.materialId = coreSkinLevelRow.Cost[0][0];
         this.replaceMaterialId = coreSkinLevelRow.CostReplace[0][0];
         this.list.push('player.bagMap.' + this.materialId.toString() + '.itemNum');

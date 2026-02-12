@@ -1,4 +1,4 @@
-import { _decorator, Button, color, Component, instantiate, Label, Node, Sprite } from 'cc';
+import { _decorator, Button, color, Component, instantiate, Label, Node, Sprite, UITransform, Vec2 } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
 import { UIComponent } from '../../../GM/UIMgr/UIComponent';
@@ -13,7 +13,7 @@ const { ccclass, property } = _decorator;
 export class UISpearCoatTip extends Component {
     private closeBtn: Node = null;
     private refitBtn: Node = null;
-    private maxNode: Node = null;
+    // private maxNode: Node = null;
     private starsLeftNode: Node = null;
     private starsRightNode: Node = null;
     private arrowNode: Node = null;
@@ -25,8 +25,8 @@ export class UISpearCoatTip extends Component {
     private cost1CostNumLab: Label = null;
     private cost2HasNumLab: Label = null;
     private cost2CostNumLab: Label = null;
-    private iconBgSpr: Sprite = null;
-    private iconSpr: Sprite = null;
+    // private iconBgSpr: Sprite = null;
+    // private iconSpr: Sprite = null;
 
     private _cfg: excel.ISpear_SpearSkinRow;
 
@@ -44,22 +44,22 @@ export class UISpearCoatTip extends Component {
 
     initNode() {
         let utils = CocosUtils.getInstance();
-        this.closeBtn = utils.getObj('clostBtn', this.node);
-        this.refitBtn = utils.getObj('btn_gaizhuang', this.node);
-        this.maxNode = utils.getObj('maxNode', this.node);
-        this.starsLeftNode = utils.getObj('image/content/upstar/Layout/starsL', this.node);
-        this.starsRightNode = utils.getObj('image/content/upstar/Layout/starsR', this.node);
-        this.upStarCostNode = utils.getObj('image/content/consume', this.node);
-        this.arrowNode = utils.getObj('image/content/upstar/Layout/to', this.node);
-        this.attrsNode = utils.getObj('image/content/attrsNode', this.node);
-        this.cost1Node = utils.getObj('GoodsL', this.upStarCostNode);
-        this.cost2Node = utils.getObj('GoodsR', this.upStarCostNode);
-        this.cost1HasNumLab = utils.getObj('Label1', this.upStarCostNode, Label);
-        this.cost1CostNumLab = utils.getObj('Label2', this.upStarCostNode, Label);
-        this.cost2HasNumLab = utils.getObj('Label3', this.upStarCostNode, Label);
-        this.cost2CostNumLab = utils.getObj('Label4', this.upStarCostNode, Label);
-        this.iconBgSpr = utils.getObj('image/solidericonbg1/iconBgSpr', this.node, Sprite);
-        this.iconSpr = utils.getObj('iconSpr', this.iconBgSpr.node, Sprite);
+        this.closeBtn = utils.getObj('bg/rd_titleBar/btn_close', this.node);
+        this.refitBtn = utils.getObj('bg/btn_modified', this.node);
+        // this.maxNode = utils.getObj('maxNode', this.node);
+        this.starsLeftNode = utils.getObj('bg/rd_upStar/rd_layout/rd_starsL', this.node);
+        this.starsRightNode = utils.getObj('bg/rd_upStar/rd_layout/rd_starsR', this.node);
+        this.upStarCostNode = utils.getObj('bg/rd_starEffect/layout/rd_cost', this.node);
+        this.arrowNode = utils.getObj('bg/rd_upStar/rd_layout/to', this.node);
+        this.attrsNode = utils.getObj('bg/rd_starEffect/layout/rd_attr/attr-1', this.node);
+        this.cost1Node = utils.getObj('rd_cost_L/layout/rd_cost/rd_Goods', this.upStarCostNode);
+        this.cost2Node = utils.getObj('rd_cost_R/layout/rd_cost/rd_Goods', this.upStarCostNode);
+        this.cost1HasNumLab = utils.getObj('rd_cost_L/layout/rd_cost/rd_num/rd_label_1', this.upStarCostNode, Label);
+        this.cost1CostNumLab = utils.getObj('rd_cost_L/layout/rd_cost/rd_num/rd_label_2', this.upStarCostNode, Label);
+        this.cost2HasNumLab = utils.getObj('rd_cost_R/layout/rd_cost/rd_num/rd_label_1', this.upStarCostNode, Label);
+        this.cost2CostNumLab = utils.getObj('rd_cost_R/layout/rd_cost/rd_num/rd_label_2', this.upStarCostNode, Label);
+        // this.iconBgSpr = utils.getObj('image/solidericonbg1/iconBgSpr', this.node, Sprite);
+        // this.iconSpr = utils.getObj('iconSpr', this.iconBgSpr.node, Sprite);
     }
 
     showUI() {
@@ -79,12 +79,12 @@ export class UISpearCoatTip extends Component {
         let config = excel.Spear_SpearSkin[this._cfg.ID - 1];//这里是因为满级表数据没有解锁需要的道具数据，所以取上一等级的
         let itemId = config.Cost[0][0];
         let bgPath = '';    //根据物品品质来获取背景图资源
-        Utils.setSpriteFrame(this.iconBgSpr, bgPath);
-        Utils.setSpriteFrame(this.iconSpr, excel.Item_item[itemId].Icon);
+        // Utils.setSpriteFrame(this.iconBgSpr, bgPath);
+        // Utils.setSpriteFrame(this.iconSpr, excel.Item_item[itemId].Icon);
     }
 
     setNodeVisibleByMaxStar(isMaxStar: boolean) {
-        this.maxNode.active = isMaxStar;
+        // this.maxNode.active = isMaxStar;
         this.refitBtn.active = !isMaxStar;
         this.upStarCostNode.active = !isMaxStar;
         this.starsRightNode.active = !isMaxStar;
@@ -102,10 +102,10 @@ export class UISpearCoatTip extends Component {
     }
 
     setAttrsUI(isMaxStar: Boolean) {
-        let layout = this.attrsNode.getChildByPath('Layout');
-        let name = this.attrsNode.getChildByPath('Layout/name').getComponent(Label);
-        let nowNum = this.attrsNode.getChildByPath('Layout/num').getComponent(Label);
-        let nextNum = this.attrsNode.getChildByPath('num').getComponent(Label);
+        let layout = this.attrsNode.getChildByPath('rd_layout');
+        let name = this.attrsNode.getChildByPath('rd_layout/rd_name').getComponent(Label);
+        let nowNum = this.attrsNode.getChildByPath('rd_layout/rd_value').getComponent(Label);
+        let nextNum = this.attrsNode.getChildByPath('rd_num').getComponent(Label);
         let arrow = this.attrsNode.getChildByPath('to');
 
         let nextConfig = excel.Spear_SpearSkin[this._cfg.ID + 1];
@@ -117,6 +117,7 @@ export class UISpearCoatTip extends Component {
         } else {
             nextNum.node.active = false;
             arrow.active = false;
+            layout.getComponent(UITransform).anchorPoint = new Vec2(0.5, 0.5);
             layout.setPosition(0, 0, 0);
         }
 
@@ -158,7 +159,12 @@ export class UISpearCoatTip extends Component {
         if (type) {
             GM.Network.SendMsg(10750, { Id: this._cfg.ID, Op: type }, (proto: number, data: any) => {
                 if (data.code == 0) {
-                    GM.UIMgr.Open(UIEnum.UIGreatItemRiseSucess, { itemId: this._cfg.ID + 1, lastChangeId: this._cfg.ID, curChangeId: this._cfg.ID + 1, pageIndex: SuccessPageIndex.spearSkin } as any)
+                    // GM.UIMgr.Open(UIEnum.UIGreatItemRiseSucess, { itemId: this._cfg.ID + 1, lastChangeId: this._cfg.ID, curChangeId: this._cfg.ID + 1, pageIndex: SuccessPageIndex.spearSkin } as any)
+                    let obj = {
+                        newData: null,
+                        lastChangeId: this._cfg.ID,
+                    }
+                    GM.UIMgr.Open(UIEnum.UISpearStarUp, obj as any)
                     this._cfg = excel.Spear_SpearSkin[this._cfg.ID + 1];
                     this.showUI();
                 }
@@ -168,7 +174,7 @@ export class UISpearCoatTip extends Component {
 
     starsHandler(starLv: number, starsNode: Node) {
         starsNode.children.forEach((item, index) => {
-            item.children[1].active = index < starLv;
+            item.children[0].active = index < starLv;
         })
     }
 

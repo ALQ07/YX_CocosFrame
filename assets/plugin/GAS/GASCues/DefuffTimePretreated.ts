@@ -1,4 +1,7 @@
+import Fighting from "../../Fighting/Fighting";
 import { Random } from "../../Fighting/Math";
+import UnitMonster from "../../Fighting/Units/UnitMonster";
+import { FightPlayerMgr } from "../../FightMgr/FightPlayerMgr/FightPlayerMgr";
 import GameplayCueInstant, { GameplayCueInstantSpec } from "../Runtime/Cue/Base/GameplayCueInstant";
 import GameplayCueParameters from "../Runtime/Cue/Base/GameplayCueParameters";
 
@@ -15,7 +18,10 @@ class DefuffTimePretreatedSpec extends GameplayCueInstantSpec {
     }
     public Trigger(): void {
         const ge = this.Parameters.sourceGameplayEffectSpec;
-        const target = ge.Source; //玩家
+        let target = ge.Source; //玩家
+        if (target.unit instanceof UnitMonster) {
+            target = FightPlayerMgr.Instance.getPlayerAscByPlayerId(Fighting.Instance.playerId);
+        }
         const args = this.cue.CustomParams.map(one => parseInt(one));
         const valueAdd = args[1] ? target.GetAttributeCurrentValue(args[1]) / 1000 : 0;
         const partAdd = args[2] ? target.GetAttributeCurrentValue(args[2]) : 0;

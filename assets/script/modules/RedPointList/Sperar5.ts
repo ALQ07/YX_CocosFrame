@@ -24,7 +24,7 @@ export class Sperar5 extends RedPointBase {
     }
 
     public OnListenDataChange(key: EventID, data: any, changeList: IDataChange[]): eRedPointState {
-        return this.unlock() || this.upLv() || this.equip();
+        return this.unlock() || this.upLv() //|| this.equip();
     }
 
     unlock() {

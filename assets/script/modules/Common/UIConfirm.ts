@@ -55,7 +55,6 @@ export class UIConfirm extends Component {
     this.CancelBtn = this.node.getChildByPath('Layout/btn_cancel');
     this.ConfirmBtnTxt = this.node.getChildByPath('Layout/btn_confirm/Label').getComponent(Label);
     this.CancelBtnTxt = this.node.getChildByPath('Layout/btn_cancel/Label').getComponent(Label);
-
     this.Title = this.node.getChildByPath('bg/BackTitle02_CM/title').getComponent(Label);
     this.Content = this.node.getChildByPath('content');
     this.Layout = this.node.getChildByPath('content/Layout');
@@ -83,6 +82,12 @@ export class UIConfirm extends Component {
     if (storedValue) {
       this.close();
       return;
+    }
+    if (this.options.confirmTxt) {
+      this.ConfirmBtnTxt.string = this.options.confirmTxt;
+    }
+    if (this.options.cancelTxt) {
+      this.CancelBtnTxt.string = this.options.cancelTxt;
     }
     this.Btm.active = !!this.options.toggleTxt;
     if (this.Btm.active) {

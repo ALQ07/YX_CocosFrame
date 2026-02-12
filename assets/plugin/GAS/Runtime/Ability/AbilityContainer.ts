@@ -100,6 +100,12 @@ export class AbilityContainer {
         }
     }
 
+    public EndAllAbilities(): void {
+        for (const spec of Array.from(this.abilities.values())) {
+            spec.TryEndAbility();
+        }
+    }
+
     private HasAbilityByName(abilityName: string): boolean {
         return this.abilities.has(abilityName);
     }

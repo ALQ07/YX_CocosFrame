@@ -25,16 +25,16 @@ export class UIPlayerSkin extends Component {
     private curIndex: number;
     start() {
         this.InitAllButton();
-        this.playerSkinView.getComponent(PlayerSkin).init(this.alreadyEquipSkin)
+        // this.playerSkinView.getComponent(PlayerSkin).init(this.alreadyEquipSkin)
     }
     protected onLoad(): void {
         this.playerSkinNode = this.node.getChildByName("bg");
-        this.playerSkinView = this.node.getChildByPath("bg/skin");
-        this.playerSkillView = this.node.getChildByPath("bg/skill");
-        this.playerSkinButton = this.playerSkinNode.getChildByName("btn_skin");
-        this.playerSkillButton = this.playerSkinNode.getChildByName("btn_skill");
-        this.playerSkinCheck = this.playerSkinButton.getChildByName("check");
-        this.playerSkillCheck = this.playerSkillButton.getChildByName("check");
+        this.playerSkinView = this.node.getChildByPath("bg/rd_skin");
+        this.playerSkillView = this.node.getChildByPath("bg/rd_skill");
+        this.playerSkinButton = this.playerSkinNode.getChildByPath("bottom/rd_function/btn_skin");
+        this.playerSkillButton = this.playerSkinNode.getChildByPath("bottom/rd_function/btn_skill");
+        this.playerSkinCheck = this.playerSkinButton.getChildByPath("sprite/rd_ckeck");
+        this.playerSkillCheck = this.playerSkillButton.getChildByPath("sprite/rd_ckeck");
         this.curIndex = coreIndex.skin;
         this.alreadyEquipSkin = new Map<number, number>();
         this.playerSkill = new Map<number, number>();
@@ -62,7 +62,7 @@ export class UIPlayerSkin extends Component {
         this.SetCloseButton();
     }
     SetCloseButton(): void {
-        let closeBtn: Node = this.playerSkinNode.getChildByName("close");
+        let closeBtn: Node = this.playerSkinNode.getChildByPath("bottom/btn_close");
         closeBtn.on(Button.EventType.CLICK, () => {
             GM.UIMgr.Close(this.node);
         })
@@ -75,7 +75,7 @@ export class UIPlayerSkin extends Component {
             }
             this.curIndex = coreIndex.skin;
             //更新幻技装备详情
-            this.playerSkinView.getComponent(PlayerSkin).WhetherSkillEquip();
+            // this.playerSkinView.getComponent(PlayerSkin).WhetherSkillEquip();
             this.playerSkillView.active = false;
             this.playerSkinView.active = true;
             this.playerSkinCheck.active = true;
@@ -91,7 +91,7 @@ export class UIPlayerSkin extends Component {
                 return;
             }
             if (!this.playerSkillInit) {
-                this.playerSkillView.getComponent(PlayerSkill).Init(this.alreadyEquipSkin);
+                // this.playerSkillView.getComponent(PlayerSkill).Init(this.alreadyEquipSkin);
                 this.playerSkillInit = true;
             }
             this.curIndex = coreIndex.skill;

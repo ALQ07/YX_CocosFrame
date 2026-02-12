@@ -7135,7 +7135,7 @@
         "__id__": 402
       }
     ],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 484
@@ -7709,10 +7709,7 @@
       "b": 255,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "935473d5-72e3-451c-8117-0bbccf142187@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
+    "_spriteFrame": null,
     "_type": 0,
     "_fillType": 0,
     "_sizeMode": 0,
@@ -8858,10 +8855,7 @@
       "b": 255,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "b24f033b-ec09-4944-893e-9a3d0848d0cb@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
+    "_spriteFrame": null,
     "_type": 0,
     "_fillType": 0,
     "_sizeMode": 0,
@@ -9035,13 +9029,10 @@
       "b": 255,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "342f6502-c1dc-40f7-8b30-1ebd23aeee9d@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
+    "_spriteFrame": null,
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -9447,10 +9438,7 @@
       "b": 255,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "e94c255b-a33f-4e8a-9d35-16196fcbe2a6@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
+    "_spriteFrame": null,
     "_type": 0,
     "_fillType": 0,
     "_sizeMode": 0,
@@ -11828,10 +11816,7 @@
       "b": 255,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "6586c6dd-6829-481f-8849-16013f4454c2@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
+    "_spriteFrame": null,
     "_type": 0,
     "_fillType": 0,
     "_sizeMode": 0,
@@ -11963,7 +11948,7 @@
         "__id__": 1434
       }
     ],
-    "_active": false,
+    "_active": true,
     "_components": [
       {
         "__id__": 1736
@@ -12114,12 +12099,12 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "dc586422-a67a-4a1b-add9-fee98f271893@f9941",
+      "__uuid__": "ee668447-c604-4df3-a7af-4913ac3705d6@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
     "_fillType": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -34645,7 +34630,7 @@
         "__id__": 1435
       }
     ],
-    "_active": false,
+    "_active": true,
     "_components": [
       {
         "__id__": 1727
@@ -35630,12 +35615,12 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "5bd4c8b7-a979-41bf-b5da-b4384a465732@f9941",
+      "__uuid__": "d21da9f3-99ae-44e0-b67e-3c019479126d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
     "_fillType": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -36015,12 +36000,12 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "5bd4c8b7-a979-41bf-b5da-b4384a465732@f9941",
+      "__uuid__": "b1cb8a34-e11e-426d-bd04-b4dca2a974fd@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
     "_fillType": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -38552,7 +38537,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 244,
+      "width": 320,
       "height": 100
     },
     "_anchorPoint": {
@@ -38589,7 +38574,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "5bd4c8b7-a979-41bf-b5da-b4384a465732@f9941",
+      "__uuid__": "d21da9f3-99ae-44e0-b67e-3c019479126d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -38937,7 +38922,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 244,
+      "width": 320,
       "height": 100
     },
     "_anchorPoint": {
@@ -38974,7 +38959,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "5bd4c8b7-a979-41bf-b5da-b4384a465732@f9941",
+      "__uuid__": "b1cb8a34-e11e-426d-bd04-b4dca2a974fd@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -39848,7 +39833,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 244,
+      "width": 320,
       "height": 100
     },
     "_anchorPoint": {
@@ -39885,7 +39870,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "5bd4c8b7-a979-41bf-b5da-b4384a465732@f9941",
+      "__uuid__": "d21da9f3-99ae-44e0-b67e-3c019479126d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -40233,7 +40218,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 244,
+      "width": 320,
       "height": 100
     },
     "_anchorPoint": {
@@ -40270,7 +40255,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "5bd4c8b7-a979-41bf-b5da-b4384a465732@f9941",
+      "__uuid__": "b1cb8a34-e11e-426d-bd04-b4dca2a974fd@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -41257,12 +41242,12 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "5bd4c8b7-a979-41bf-b5da-b4384a465732@f9941",
+      "__uuid__": "d21da9f3-99ae-44e0-b67e-3c019479126d@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
     "_fillType": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -41685,7 +41670,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "21fd6086-ff24-4e1f-bf1b-d22821c3dfd3@f9941",
+      "__uuid__": "60775d36-8747-4d63-bc2e-8584fe55a8f4@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -41765,8 +41750,6 @@
       "__id__": 0
     },
     "fileId": "f6HUZyGwpCPaFZQ97JlY2o",
-    "instance": null,
-    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -43683,10 +43666,7 @@
       "b": 255,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "0ab8d186-3047-49a6-b153-063a95725715@f9941",
-      "__expectedType__": "cc.SpriteFrame"
-    },
+    "_spriteFrame": null,
     "_type": 0,
     "_fillType": 0,
     "_sizeMode": 0,

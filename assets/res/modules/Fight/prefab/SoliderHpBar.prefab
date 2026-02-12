@@ -43,7 +43,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 967,
+      "y": 968.9999999999999,
       "z": 0
     },
     "_lrot": {
@@ -92,7 +92,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -40,
+      "x": -27.466000000000008,
       "y": 0,
       "z": 0
     },
@@ -133,8 +133,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 80,
-      "height": 10
+      "width": 55,
+      "height": 8
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -219,8 +219,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 86,
-      "height": 16
+      "width": 60,
+      "height": 12
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -294,7 +294,7 @@
       "__id__": 5
     },
     "_mode": 0,
-    "_totalLength": 80,
+    "_totalLength": 55,
     "_progress": 1,
     "_reverse": false,
     "_id": ""

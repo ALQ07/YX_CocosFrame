@@ -1,12 +1,11 @@
 import { _decorator, Component, error, Label, Node, ProgressBar, TextAsset, Toggle, UITransform } from 'cc';
-import Utils from 'db://assets/GM/Utils/Utils';
-import FightConfig from 'db://assets/plugin/Fighting/FightConfig';
-import { FightType } from 'db://assets/plugin/FightUtils';
+import { SoldierSetting } from 'db://assets/plugin/Fighting/FightConfig';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
 import { Main } from '../../../main/Main';
-import { PlayerCultivateInfo } from '../Core/PlayerCultivateInfo';
+import FightHelper from '../Fight/FightHelper';
+import NodePool from '../Fight/NodePool';
 const { ccclass } = _decorator;
 
 const txt_arr = [
@@ -31,10 +30,11 @@ export class UILoad extends Component {
   private Text: Node;
   private GuideToggle: Toggle;
   private progress_format: string;
-
+  private firstLogin: boolean = false;
   private isdone: boolean = false;
 
   protected onLoad(): void {
+    this.firstLogin = !GM.player.checkPoint.nowLv || GM.player.checkPoint.nowLv == 1001;
     this.totalProgress = this.node.getChildByName('TotalProgressBar').getComponent(ProgressBar);
     this.progressSprite = this.totalProgress.node.getChildByName("bar").getComponent(UITransform);
     this.progressMask = this.totalProgress.node.getChildByName("mask").getComponent(UITransform);
@@ -49,6 +49,16 @@ export class UILoad extends Component {
     this.GuideToggle.node.on(Toggle.EventType.TOGGLE, () => {
       GM.GuideMgr.active = this.GuideToggle.isChecked;
     }, this);
+
+
+    let flag = GM.player.playerInfo.isFirstLogin;
+    if (flag) {
+      GM.SDKMgr.User.UploadData(JSON.stringify({
+        type: "0",
+        channel: GM.ConfigMgr.GetChannel(),
+      }));
+      // Utils.setLocalData("zhiqusdkregister", true);
+    }
   }
 
   private LoadResDir(dir: string, cb: (p: number) => void): Promise<void> {
@@ -87,33 +97,11 @@ export class UILoad extends Component {
         return;
       }
     }
-    if (progress * 100 >= txt_arr[6].value) {
-      this.Label2.string = txt_arr[6].txt;
-      return;
-    }
-    if (progress * 100 >= txt_arr[5].value) {
-      this.Label2.string = txt_arr[5].txt;
-      return;
-    }
-    if (progress * 100 >= txt_arr[4].value) {
-      this.Label2.string = txt_arr[4].txt;
-      return;
-    }
-    if (progress * 100 >= txt_arr[3].value) {
-      this.Label2.string = txt_arr[3].txt;
-      return;
-    }
-    if (progress * 100 >= txt_arr[2].value) {
-      this.Label2.string = txt_arr[2].txt;
-      return;
-    }
-    if (progress * 100 >= txt_arr[1].value) {
-      this.Label2.string = txt_arr[1].txt;
-      return;
-    }
-    if (progress * 100 >= txt_arr[0].value) {
-      this.Label2.string = txt_arr[0].txt;
-      return;
+    for (let i = txt_arr.length - 1; i >= 0; i--) {
+      if (progress * 100 >= txt_arr[i].value) {
+        this.Label2.string = txt_arr[i].txt;
+        return;
+      }
     }
   }
 
@@ -162,45 +150,48 @@ export class UILoad extends Component {
 
   async start() {
     this.SetProgressShow(0);
-    this.LoadDirAndShowProgress("modules/Home", 0.2);
-    this.LoadDirAndShowProgress("modules/Store", 0.2);
-    this.LoadDirAndShowProgress("modules/Equipment", 0.2);
-    this.LoadDirAndShowProgress("modules/Core/", 0.1);
-    this.LoadDirAndShowProgress("modules/Fight", 0.1);
-    this.LoadDirAndShowProgress("modules/Common/TextTips", 0.1);
+    if (this.firstLogin) {
+      this.LoadDirAndShowProgress("modules/Fight", 0.7);
+      this.LoadDirAndShowProgress("modules/Home/prefab/Main/UIHome", 0.15);
+    } else {
+      this.LoadDirAndShowProgress("modules/Home/prefab/Main", 0.2);
+      this.LoadDirAndShowProgress("modules/Store/prefab/Main", 0.2);
+      this.LoadDirAndShowProgress("modules/Equipment/prefab/Main", 0.25);
+      this.LoadDirAndShowProgress("modules/Core/prefab/Main", 0.1);
+      this.LoadDirAndShowProgress("modules/Common/TextTips", 0.1);
+    }
     this.LoadExcel(0.1);
+    NodePool.Instance.init().then(() => {
+      this.SetProgressShow(this.totalProgress.progress + 0.05);
+    });
   }
 
   LoadDone() {
     GM.GuideMgr.init();
     // 首次登陆直接进入战斗第一关
-    if (GM.player.playerInfo.isFirstLogin) {
-      const level = excel.Scene_Scene[GM.player.checkPoint.nowLv];
-      let levelData = GM.player.checkPoint.ordinary.Get(level.Scene_id);
-      if (level.Scene_type == 2) {
-        levelData = GM.player.checkPoint.elite.Get(level.Scene_id);
-      }
-      const fightCount = levelData.count || 0;
-      const waves = Utils.getWavesBayLevelId(level.Scene_id, fightCount);
-      const allAttrs = GM.player.attrSet;
-      const staticEffects = PlayerCultivateInfo.GetstaticGeInfo();
-      const startEffects = PlayerCultivateInfo.GetStartGeInfo();
-      FightConfig.isTest = false;
-      if (levelData.progress > 0) {
-        FightConfig.speed = Math.min(FightConfig.speed, FightConfig.maxSpeed);
-      } else {
-        FightConfig.speed = 1;
-      }
-      Utils.addGuideAttr(allAttrs);
-      GM.UIMgr.Open(UIEnum.UIFight, {
-        level,
-        fightParams: { ownerId: null, playerId: GM.player.playerInfo.uid, fightType: FightType.Local, levelType: level.Scene_type, seed: 123456, expConfig: level.GameExp, staticEffects, startEffects, waves, allAttrs }
-      } as any);
+    //新手一直打第一关直到通关
+    if (this.firstLogin) {
+      FightHelper.Instance.buildFight({
+        levelId: GM.player.checkPoint.nowLv,
+        fightCount: 0,
+        seed: Math.floor(Math.random() * 100000),
+        isTest: false,
+        soliderSetting: SoldierSetting.Normal,
+      });
     } else {
       GM.AudioMgr.play(GM.AudioMgr.AudioData.BGM, true);
     }
     GM.UIMgr.Open(UIEnum.UIHome);
     Main.hideBg();
     GM.UIMgr.Close(this.node);
+    if (this.firstLogin) {
+      GM.ResMgr.Res.loadDir('modules/Home/prefab/Main')
+      GM.ResMgr.Res.loadDir('modules/Store/prefab/Main')
+      GM.ResMgr.Res.loadDir('modules/Equipment/prefab/Main')
+      GM.ResMgr.Res.loadDir('modules/Core/prefab/Main')
+      GM.ResMgr.Res.loadDir('modules/Common/TextTips')
+    } else {
+      GM.ResMgr.Res.loadDir('modules/Fight')
+    }
   }
 }

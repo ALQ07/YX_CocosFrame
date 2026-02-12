@@ -9,8 +9,9 @@ export class PB_t_FightCore extends PB_Base {
     //不要删除下面一行注释
     //property begin
     readonly coreAttr?: { [k: number]: number } = null;   //// 核心
-    readonly coreSkin?: { [k: number]: number } = null;   //// 核心皮肤
-    readonly coreSkill?: { [k: number]: number } = null;   //// 1|1|1,
+    readonly coreSkin?: { [k: number]: number } = null;   //// key:关联id
+    readonly coreSkill?: { [k: number]: number } = null;   //// key:套*100+位置*10+槽
+    readonly coreTrans?: { [k: number]: number } = null;   //// key:关联id value:
     readonly soldiers?: { [k: number]: number } = null;   //
 
     //property end

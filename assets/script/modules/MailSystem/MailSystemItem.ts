@@ -40,7 +40,7 @@ export class MailSystemItem extends Component {
         this.readIconOpen = this.node.getChildByPath('read_open');     // 已读没有附件的邮件或者已经领取完附件的邮件
         this.readIconClose = this.node.getChildByPath('read_close');   // 未读没有附件的邮件
 
-        this.endTime_format = this.endTime.string;
+        // this.endTime_format = this.endTime.string;
     }
 
     init(data: PB_t_MailInfo) {
@@ -81,10 +81,11 @@ export class MailSystemItem extends Component {
         }
 
         this.titleLabel.string = mailConfig.title;
-        this.timeLabel.string = this.getDateStr();
-        if (data.endTime != 0) {
+        this.timeLabel.string = this.getDateStr(data.beginTime);
+        const daysRemaining = this.daysUntilNow(data.endTime);
+        if (daysRemaining >= 0) {
             this.endTime.node.active = true;
-            this.endTime.string = this.endTime_format.replace('%d', this.daysUntilNow(data.endTime as number).toString());
+            this.endTime.string = `${daysRemaining}天后过期`;
         } else {
             this.endTime.node.active = false;
         }
@@ -97,15 +98,15 @@ export class MailSystemItem extends Component {
 
     start() { }
 
-    getDateStr() {
-        let data = Utils.formatTime(Utils.getNowTime());
-        return `${data.year}-${data.month}-${data.day}`;
+    getDateStr(data) {
+        let time = Utils.formatTime(data * 1000 as any);
+        return `${time.year}-${time.month}-${time.day} ${String(time.hour).padStart(2, '0')}:${String(time.minute).padStart(2, '0')}`;
     }
 
     daysUntilNow(timestamp: number): number {
-        const now = Utils.getNowTime() / 1000;
-        const diffInMilliseconds = timestamp - now;
-        const diffInDays = diffInMilliseconds / (1000 * 60 * 60 * 24);
-        return Math.ceil(diffInDays);
+        const now = Utils.getNowTime(); // 保持毫秒时间戳
+        const endTimeMs = timestamp * 1000; // 将秒转换为毫秒
+        const diffInDays = (endTimeMs - now) / (1000 * 60 * 60 * 24);
+        return Math.floor(diffInDays);
     }
 }

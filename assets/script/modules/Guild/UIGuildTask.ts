@@ -3,11 +3,11 @@ import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
 import { pb } from '../../../GM/Protobuf/pb';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
+import Utils from '../../../GM/Utils/Utils';
+import { UIShowTabChatData } from '../Chat/UIShowTabChat';
 import { Goods } from '../Common/Item/Goods';
 import { UIHome } from '../Home/UIHome';
-import { ShowTabData } from '../Common/ShowTab/UIShowTab';
 import { UIMain } from '../Home/UIMain';
-import Utils from '../../../GM/Utils/Utils';
 const { ccclass, property } = _decorator;
 
 @ccclass('UIGuildTask')
@@ -284,18 +284,33 @@ export class UIGuildTask extends Component {
                 GM.UIMgr.Open(UIEnum.UIGuildShop);
                 break;
             case 110:
-                let data: ShowTabData = {
-                    titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                    tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                    views: [UIEnum.UIChatParticulars],
-                    defaultSelectTabIndex: 3,
-                    otherData: null
-                };
-                GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                // let data: ShowTabData = {
+                //     titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
+                //     tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
+                //     views: [UIEnum.UIChatParticulars],
+                //     defaultSelectTabIndex: 3,
+                //     otherData: null
+                // };
+                // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                let strArr = ['招募', '配置求助', '跨服', '私聊', '仙盟', '赛季', '联盟']
+                let guildLock = GM.player.guildSystem.guildBaseInfo.guildId ? true : false
+                let lock = [false, false, true, true, guildLock, false, false]
+                if (!guildLock) {
+                    Utils.ShowTip('请先加入仙盟');
+                    break
+                }
+                let newData: UIShowTabChatData = {
+                    index: 4,//索引，从0开始
+                    titleNames: strArr,
+                    isLock: lock,//是否锁定ta
+                    otherData: null,
+                }
+                // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                GM.UIMgr.Open(UIEnum.UIShowTabChat, newData as any);
                 break;
             case 114:
                 let level1: number = GM.player.checkPoint.nowLv;
-                if (level1 != 11001) {
+                if (level1 != excel.Constant_constant[102].Value1) {
                     GM.UIMgr.FindByClass(UIHome).getComponent(UIHome).changeView(2);
                     GM.UIMgr.FindByClass(UIMain).getComponent(UIMain).ChangeLevelToElite(GM.player.checkPoint.nowLv - 1 + 10000);
                 } else {

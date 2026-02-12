@@ -5,6 +5,7 @@ import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { UIComponent } from '../../../GM/UIMgr/UIComponent';
 import GM from '../../../GM/GM';
 import Utils from '../../../GM/Utils/Utils';
+import { UIInviteTip } from './UIInviteTip';
 const { ccclass, property } = _decorator;
 export interface UITeamInviteUIArg extends UIArg {
     deleteCallback: (stageId: number, uid: number) => void;//删除回调
@@ -35,6 +36,10 @@ export class UITeamInvite extends Component {
         this.showPeopleSet.removeAllChildren();
     }
     start() {
+        let tipNode: Node = GM.UIMgr.FindByClass(UIInviteTip);
+        if (tipNode) {
+            tipNode.getChildByPath("bg").active = false;
+        }
         this.SetCloseButton();
         this.SetAwardResidue();
         this.SetAllInvite();
@@ -49,7 +54,7 @@ export class UITeamInvite extends Component {
         let award: Label = this.node.getChildByPath('List/textGroup/times').getComponent(Label);
         let residue: Label = this.node.getChildByPath('List/textGroup/residue').getComponent(Label);
         let limit: Label = this.node.getChildByPath('List/textGroup/Label-003').getComponent(Label);
-        award.string = excel.Constant_constant[47].Value1.toString()
+        award.string = excel.Constant_constant[47].Value3[0][1].toString()
         limit.string = limit.string.replace("%d", excel.Constant_constant[46].Value1.toString());
         residue.string = this.residue.toString();
     }
@@ -118,23 +123,27 @@ export class UITeamInvite extends Component {
                         break;
                     case 1172101:
                         //已经在战斗中
-                        Utils.ShowTip(excel.Message_mes[200006].message_zh_CN);
+                        Utils.ShowTip(excel.Message_mes[100017].message_zh_CN);
                         break;
                     case 1172102:
                         //队伍已经满了
-                        Utils.ShowTip(excel.Message_mes[200005].message_zh_CN);
+                        Utils.ShowTip(excel.Message_mes[100014].message_zh_CN);
                         break;
                     case 1172103:
                         //房主离线了
-                        Utils.ShowTip(excel.Message_mes[200008].message_zh_CN);
+                        Utils.ShowTip(excel.Message_mes[100016].message_zh_CN);
                         break;
                     case 1172105:
                         //已经在别人的房间里了,不删除请求
                         Utils.ShowTip(excel.Message_mes[200010].message_zh_CN);
                         return;
                     case 1172106:
+                        // 对方关卡未解锁
+                        Utils.ShowTip(excel.Message_mes[311006].message_zh_CN);
+                        break;
+                    case 1172107:
                         //对方已经有队伍了
-                        Utils.ShowTip(excel.Message_mes[200009].message_zh_CN);
+                        Utils.ShowTip(excel.Message_mes[100015].message_zh_CN);
                         break;
                     default:
                         Utils.ShowTip("error");
@@ -183,9 +192,9 @@ export class UITeamInvite extends Component {
     }
     /**设置关卡信息 */
     SetStageInfo(people: Node, stageId: number): void {
-        let levelLabel: Label = people.getChildByName('Level').getComponent(Label);
+        let levelLabel: Label = people.getChildByPath('Lvlabel/Level').getComponent(Label);
         let levelInfo: excel.IScene_SceneRow = excel.Scene_Scene[stageId];
-        levelLabel.string = levelInfo.scene_order.toString() + '.' + levelInfo.Scene_name;
+        levelLabel.string = levelInfo.Scene_name;
     }
     //初始化人物
     InitPeopeoInfo(people: Node, list: PB_t_FriendNormal, stageId: number): void {
@@ -198,7 +207,12 @@ export class UITeamInvite extends Component {
     protected onDestroy(): void {
         this.curPageNodeChange(null);
         this.showPeoplePool.length = 0;
+        let tipNode: Node = GM.UIMgr.FindByClass(UIInviteTip);
+        if (tipNode) {
+            tipNode.getChildByPath("bg").active = true;
+        }
     }
+
 }
 
 

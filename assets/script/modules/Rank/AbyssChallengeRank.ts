@@ -3,7 +3,6 @@ import { Rank } from './Rank';
 import GM from '../../../GM/GM';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { HeadData } from '../Friend/HeadHandler';
-import { playerData } from '../PlayerInfo/UIPlayerInfoTip';
 const { ccclass, property } = _decorator;
 
 @ccclass('AbyssChallengeRank')
@@ -72,8 +71,8 @@ export class AbyssChallengeRank extends Rank {
         return data
     }
 
-    getClickHead(itemId: number): playerData {
-        const initData: playerData = {
+    getClickHead(itemId: number) {
+        const initData = {
             level: this.rankPeople[itemId].lv,
             power: this.rankPeople[itemId].power,
             uid: this.rankPeople[itemId].uid,

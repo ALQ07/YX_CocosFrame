@@ -36,7 +36,10 @@ export class UIBuyTimes extends Component {
         if (this.cost) {
             mess = mess.replace('%d', this.cost.toString());
         }
-        if (this.title) {
+        if (this.cost == 0) {
+            mess = mess.replace('%d', this.cost.toString());
+        }
+        if (this.title != null) {
             this.node.getChildByPath("bg/Top/title").getComponent(Label).string = this.title;
         }
         messLable.string = mess;
@@ -57,7 +60,9 @@ export class UIBuyTimes extends Component {
         })
     }
     protected onDestroy(): void {
+        // if (this.decision[0] == true) {
         this.callBack();
+        // }
     }
 }
 

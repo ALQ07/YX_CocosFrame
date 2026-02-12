@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, instantiate, Label, Node, Sprite } from 'cc';
+import { _decorator, Animation, animation, Button, Component, instantiate, Label, Node, Sprite } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { PB_t_GemInfo } from '../../../GM/DataMgr/PlayerMgr/Datas/PB_t_GemInfo';
 import GM from '../../../GM/GM';
@@ -7,6 +7,7 @@ import { UIEnum } from '../../../GM/UIMgr/UIList';
 import Utils, { SpriteType } from '../../../GM/Utils/Utils';
 import { Goods } from '../Common/Item/Goods';
 import { IGemTip } from '../Equipment/UIGemDetailsTip';
+import { UIChestUIArg } from './ChestShop';
 const { ccclass, property } = _decorator;
 interface GemInfo {
     uniteId: number  //// 联合id
@@ -53,15 +54,49 @@ export class UIRecruitgain extends Component {
 
         this.onceDraw.active = this.takeNum === 1;
         this.itemgather.active = this.takeNum > 1;
-
+        this.node.active = false;
         if (this.takeNum > 1) {
             //十连
-            this.MultiTake();
+            // this.MultiTake();
+            if (this.keyCount < this.keyMultiCost && this.currencyCount < this.CurrencyMultiCost) {
+                Utils.ShowTip(excel.Message_mes[100002].message_zh_CN);
+                GM.UIMgr.Close(this.node);
+                return;
+            }
+            GM.Network.SendMsg(11100, { quality: this.curQuality, extractNum: 10, isFree: 0 }, (proto, data: any) => {
+                if (data.code == 0) {
+                    this.node.active = true;
+                    GM.AudioMgr.playOneShot(`SoundRes/UI/宝石抽奖开箱`);
+                    this.InitAward(data)
+                    this.AfterTake();
+                }
+                if (data.code == 1701) {
+                    GM.UIMgr.Close(this.node);
+                    Utils.ShowTip("购买次数已达上限")
+                }
+            }, this)
             return;
         }
         if (this.takeNum == 1) {
             //单抽
-            this.SignalTake();
+            // this.SignalTake();
+            if (this.keyCount < this.keySignalCost && this.currencyCount < this.CurrencySignalCost) {
+                Utils.ShowTip(excel.Message_mes[100002].message_zh_CN);
+                GM.UIMgr.Close(this.node);
+                return;
+            }
+            GM.Network.SendMsg(11100, { quality: this.curQuality, extractNum: 1, isFree: 0 }, (proto, data: any) => {
+                this.node.active = true;
+                if (data.code == 0) {
+                    GM.AudioMgr.playOneShot(`SoundRes/UI/宝石抽奖开箱`);
+                    this.InitAward(data)
+                    this.AfterTake();
+                }
+                if (data.code == 1701) {
+                    GM.UIMgr.Close(this.node);
+                    Utils.ShowTip("购买次数已达上限")
+                }
+            }, this)
             return
         }
         //视频免费
@@ -75,17 +110,17 @@ export class UIRecruitgain extends Component {
         //十连按钮
         let multiButton = this.node.getChildByPath("buttonS/again2");
         //单抽
-        this.SetButtonLabel(this.keySignalCost, this.CurrencySignalCost, signalButton)
+        this.SetButtonLabel(this.keySignalCost, this.CurrencySignalCost, signalButton, this.keyId)
         //多抽宝箱
-        this.SetButtonLabel(this.keyMultiCost, this.CurrencyMultiCost, multiButton)
+        this.SetButtonLabel(this.keyMultiCost, this.CurrencyMultiCost, multiButton, this.keyId)
     }
-    SetButtonLabel(keyCost: number, currencyCost: number, signalButton: Node): void {
+    SetButtonLabel(keyCost: number, currencyCost: number, signalButton: Node, keyId: number): void {
         let buttonLabel: Label = signalButton.getChildByPath("layout/num").getComponent(Label);
         let buttonIcon: Sprite = signalButton.getChildByPath("layout/icon").getComponent(Sprite);
         //设置icon
         if (this.keyCount >= keyCost) {
             buttonLabel.string = keyCost.toString();
-            Utils.setSpriteFrame(buttonIcon, excel.Item_item[2020].Icon, SpriteType.icon);
+            Utils.setSpriteFrame(buttonIcon, excel.Item_item[keyId].Icon, SpriteType.icon);
             return;
         }
         //设置label
@@ -96,6 +131,7 @@ export class UIRecruitgain extends Component {
         //再抽一次
         let signalButton: Node = this.node.getChildByPath("buttonS/again1")
         signalButton.on(Button.EventType.CLICK, () => {
+            // this.node.getChildByPath('GXHD_Ani').getComponent(Animation).play()
             this.SignalTake()
             this.onceDraw.active = true;
             this.itemgather.active = false;
@@ -103,6 +139,7 @@ export class UIRecruitgain extends Component {
         //十连抽
         let multiButton: Node = this.node.getChildByPath("buttonS/again2")
         multiButton.on(Button.EventType.CLICK, () => {
+            // this.node.getChildByPath('GXHD_Ani').getComponent(Animation).play()
             this.MultiTake();
             this.onceDraw.active = false;
             this.itemgather.active = true;
@@ -117,8 +154,13 @@ export class UIRecruitgain extends Component {
     FreeTake() {
         GM.Network.SendMsg(11100, { quality: this.curQuality, extractNum: 1, isFree: 1 }, (proto, data: any) => {
             if (data.code == 0) {
+                this.node.active = true;
                 this.InitAward(data)
                 this.AfterTake();
+            }
+            if (data.code == 1701) {
+                GM.UIMgr.Close(this.node);
+                Utils.ShowTip("购买次数已达上限")
             }
         }, this)
     }
@@ -162,13 +204,25 @@ export class UIRecruitgain extends Component {
             GM.UIMgr.Close(this.node);
             return;
         }
-        GM.Network.SendMsg(11100, { quality: this.curQuality, extractNum: 1, isFree: 0 }, (proto, data: any) => {
-            if (data.code == 0) {
-                GM.AudioMgr.playOneShot(`SoundRes/UI/宝石抽奖开箱`);
-                this.InitAward(data)
-                this.AfterTake();
-            }
-        }, this)
+        GM.UIMgr.Close(this.node);
+        GM.UIMgr.Open(UIEnum.UIRecruitgain, {
+            curQuality: this.curQuality,
+            CurrencySignalCost: this.CurrencySignalCost,
+            CurrencyMultiCost: this.CurrencyMultiCost,
+            keySignalCost: this.keySignalCost,
+            keyMultiCost: this.keyMultiCost,
+            keyId: this.keyId,
+            currencyId: this.currencyId,
+            takeNum: 1,
+            ChestCallback: this.ChestCallback
+        } as UIChestUIArg);
+        // GM.Network.SendMsg(11100, { quality: this.curQuality, extractNum: 1, isFree: 0 }, (proto, data: any) => {
+        //     if (data.code == 0) {
+
+        //         this.InitAward(data)
+        //         this.AfterTake();
+        //     }
+        // }, this)
     }
     //十连抽
     MultiTake() {
@@ -178,20 +232,33 @@ export class UIRecruitgain extends Component {
             GM.UIMgr.Close(this.node);
             return;
         }
-        GM.Network.SendMsg(11100, { quality: this.curQuality, extractNum: 10, isFree: 0 }, (proto, data: any) => {
-            if (data.code == 0) {
-                GM.AudioMgr.playOneShot(`SoundRes/UI/宝石抽奖开箱`);
-                this.InitAward(data)
-                this.AfterTake();
-            }
-        }, this)
+        GM.UIMgr.Close(this.node);
+        GM.UIMgr.Open(UIEnum.UIRecruitgain, {
+            curQuality: this.curQuality,
+            CurrencySignalCost: this.CurrencySignalCost,
+            CurrencyMultiCost: this.CurrencyMultiCost,
+            keySignalCost: this.keySignalCost,
+            keyMultiCost: this.keyMultiCost,
+            keyId: this.keyId,
+            currencyId: this.currencyId,
+            takeNum: 10,
+            ChestCallback: this.ChestCallback
+        } as UIChestUIArg);
+        // GM.Network.SendMsg(11100, { quality: this.curQuality, extractNum: 10, isFree: 0 }, (proto, data: any) => {
+        //     if (data.code == 0) {
+
+        //         // GM.AudioMgr.playOneShot(`SoundRes/UI/宝石抽奖开箱`);
+        //         this.InitAward(data)
+        //         this.AfterTake();
+        //     }
+        // }, this)
     }
     //初始化抽奖之后的各种内容
     AfterTake(): void {
         this.UpdateCurrency();
         this.InitShowAward();
         this.InitButtonLabel();
-        this.ChestCallback()
+        this.ChestCallback();
     }
     //初始化展示的奖励
     InitShowAward(): void {

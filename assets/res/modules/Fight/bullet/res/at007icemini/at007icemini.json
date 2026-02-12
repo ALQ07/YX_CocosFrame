@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "BiJ4AIHlnS3nx0Z3y6KIVVguvr4",
+	"hash": "H5gW2nHh4edRbxfDsehJ6Q5O5tw",
 	"spine": "3.8.75",
 	"x": -17.88,
 	"y": -58,
@@ -19,7 +19,7 @@
 "slots": [
 	{ "name": "icetw01", "bone": "ice2", "attachment": "icetw01" },
 	{ "name": "licemini01", "bone": "ice", "attachment": "licemini01" },
-	{ "name": "bluett01", "bone": "guadian", "attachment": "bluett01", "blend": "additive" }
+	{ "name": "bluett01", "bone": "guadian", "color": "17a8a1ff", "attachment": "bluett01", "blend": "additive" }
 ],
 "skins": [
 	{

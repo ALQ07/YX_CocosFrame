@@ -27,7 +27,7 @@ export class Sperar4 extends RedPointBase {
         let list = this.getListData();
         let have = 0;
         for (let i = 0; i < list.length; i++) {
-            have = (this.unlock(list[i].id) || this.upLv(list[i].id) || this.equip(list[i].id));
+            have = (this.unlock(list[i].id) || this.upLv(list[i].id) /*|| this.equip(list[i].id)*/);
             if (have) break;
         }
         return have;

@@ -9,28 +9,30 @@ export interface SkillInfo {
     name: string;
     attackRange: number[];
     cdTag: number;
+    skillCDMin?:number;
+    countSpeed?:number;
 }
 
 export const SkillList: { [key: number]: SkillInfo } = {  
-        1001: {"id":1001,"name":"离火咒","attackRange":[0,2017],"cdTag":60002},
-        2001: {"id":2001,"name":"玄冰指","attackRange":[0,3023],"cdTag":60003},
-        3001: {"id":3001,"name":"天雷破","attackRange":[0,4022],"cdTag":60004},
-        4001: {"id":4001,"name":"木牛流马","attackRange":[1,5015],"cdTag":60005},
-        5001: {"id":5001,"name":"贯日梭","attackRange":[1,6018],"cdTag":60006},
-        6001: {"id":6001,"name":"两仪崩解","attackRange":[0,7017],"cdTag":60007},
-        7001: {"id":7001,"name":"冰牢阵","attackRange":[1,8017],"cdTag":60008},
-        8001: {"id":8001,"name":"奔雷引","attackRange":[1,9015],"cdTag":60009},
-        9001: {"id":9001,"name":"御风术","attackRange":[1,10018],"cdTag":60010},
-        10001: {"id":10001,"name":"星陨诀","attackRange":[1,11024],"cdTag":60011},
-        11001: {"id":11001,"name":"风刃术","attackRange":[0,12023],"cdTag":60012},
-        12001: {"id":12001,"name":"镇魂印","attackRange":[1,13017],"cdTag":60013},
-        13001: {"id":13001,"name":"八卦阵","attackRange":[1,14023],"cdTag":60014},
-        99999: {"id":99999,"name":"铜钱剑","attackRange":[0,1025],"cdTag":60000},
-        21001: {"id":21001,"name":"瞌睡盾兵","attackRange":[],"cdTag":0},
-        22001: {"id":22001,"name":"追风箭士","attackRange":[],"cdTag":0},
-        23001: {"id":23001,"name":"妙手奶妈","attackRange":[],"cdTag":0},
-        24001: {"id":24001,"name":"小丑法师","attackRange":[],"cdTag":0},
-        30001: {"id":30001,"name":"小兵攻速","attackRange":[],"cdTag":0},
-        31001: {"id":31001,"name":"小兵攻击","attackRange":[],"cdTag":0},
-        32001: {"id":32001,"name":"小兵生命","attackRange":[],"cdTag":0},
+        1001: {"id":1001,"name":"离火咒","attackRange":[0,2017],"cdTag":60002,"skillCDMin":2480,"countSpeed":330},
+        2001: {"id":2001,"name":"玄冰指","attackRange":[0,3023],"cdTag":60003,"skillCDMin":1640,"countSpeed":330},
+        3001: {"id":3001,"name":"天雷破","attackRange":[0,4022],"cdTag":60004,"skillCDMin":1520,"countSpeed":500},
+        4001: {"id":4001,"name":"木牛流马","attackRange":[1,5015],"cdTag":60005,"skillCDMin":3000,"countSpeed":2000},
+        5001: {"id":5001,"name":"贯日梭","attackRange":[1,6018],"cdTag":60006,"skillCDMin":6960,"countSpeed":330},
+        6001: {"id":6001,"name":"两仪崩解","attackRange":[0,7017],"cdTag":60007,"skillCDMin":2600,"countSpeed":330},
+        7001: {"id":7001,"name":"冰牢阵","attackRange":[1,8017],"cdTag":60008,"skillCDMin":3080,"countSpeed":1000},
+        8001: {"id":8001,"name":"奔雷引","attackRange":[1,9015],"cdTag":60009,"skillCDMin":4120,"countSpeed":860},
+        9001: {"id":9001,"name":"御风术","attackRange":[1,10018],"cdTag":60010,"skillCDMin":2480,"countSpeed":0},
+        10001: {"id":10001,"name":"星陨诀","attackRange":[1,11024],"cdTag":60011,"skillCDMin":2440,"countSpeed":1000},
+        11001: {"id":11001,"name":"风刃术","attackRange":[0,12023],"cdTag":60012,"skillCDMin":6840,"countSpeed":330},
+        12001: {"id":12001,"name":"镇魂印","attackRange":[1,13017],"cdTag":60013,"skillCDMin":4000,"countSpeed":600},
+        13001: {"id":13001,"name":"八卦阵","attackRange":[1,14023],"cdTag":60014,"skillCDMin":1600,"countSpeed":0},
+        99999: {"id":99999,"name":"铜钱剑","attackRange":[0,1025],"cdTag":60000,"skillCDMin":0,"countSpeed":133},
+        21001: {"id":21001,"name":"瞌睡盾兵","attackRange":[],"cdTag":0,"skillCDMin":0,"countSpeed":0},
+        22001: {"id":22001,"name":"追风箭士","attackRange":[],"cdTag":0,"skillCDMin":0,"countSpeed":0},
+        23001: {"id":23001,"name":"妙手奶妈","attackRange":[],"cdTag":0,"skillCDMin":0,"countSpeed":0},
+        24001: {"id":24001,"name":"小丑法师","attackRange":[],"cdTag":0,"skillCDMin":0,"countSpeed":0},
+        30001: {"id":30001,"name":"小兵攻速","attackRange":[],"cdTag":0,"skillCDMin":0,"countSpeed":0},
+        31001: {"id":31001,"name":"小兵攻击","attackRange":[],"cdTag":0,"skillCDMin":0,"countSpeed":0},
+        32001: {"id":32001,"name":"小兵生命","attackRange":[],"cdTag":0,"skillCDMin":0,"countSpeed":0},
 };

@@ -13,7 +13,7 @@ enum ChestCountIndex {//宝箱抽奖货币索引
     key = 1,
     currency = 0
 }
-interface UIChestUIArg extends UIArg {
+export interface UIChestUIArg extends UIArg {
     curQuality: number;//商品数量
     CurrencySignalCost: number;//单抽所需货币
     CurrencyMultiCost: number;//多抽所需货币

@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.Lr" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+<!--        &lt;!&ndash;   是否显示ActionBar     &ndash;&gt;-->
+<!--        <item name="windowActionBar">false</item>-->
+<!--        &lt;!&ndash;   是否显示标题栏     &ndash;&gt;-->
+<!--        <item name="windowNoTitle">true</item>-->
+<!--        &lt;!&ndash;   是否全屏显示     &ndash;&gt;-->
+<!--        <item name="android:windowFullscreen">true</item>-->
+<!--        &lt;!&ndash;   设置状态栏颜色     &ndash;&gt;-->
+<!--        <item name="android:statusBarColor">@android:color/transparent</item>-->
+<!--        &lt;!&ndash;   导航栏是否是半透明     &ndash;&gt;-->
+<!--        <item name="android:windowTranslucentNavigation">true</item>-->
+        <!--   是否显示ActionBar     -->
+        <item name="windowActionBar">false</item>
+        <!--   是否显示标题栏     -->
+        <item name="windowNoTitle">true</item>
+        <!--   是否全屏显示     -->
+        <item name="android:windowFullscreen">true</item>
+        <!--   设置状态栏颜色     -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <!--   导航栏是否是半透明     -->
+        <item name="android:windowTranslucentNavigation">true</item>
+
+    </style>
+</resources>

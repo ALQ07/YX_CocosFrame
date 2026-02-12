@@ -39,15 +39,15 @@ export class UIAbyssLevelDetail extends UIComponent {
             GM.UIMgr.Close(this.node);
         })
 
-        GM.Network.SendMsg(11740, {
-            function: 101,
-            op: 0
-        }, (proto, data: any) => {
-            if (data.code == 0) {
-                this.levelLabel.string = "第" + (data.abyss.nowLv) + "层";
-            }
-        }, this)
+        // GM.Network.SendMsg(11740, {
+        //     function: 101,
+        //     op: 0
+        // }, (proto, data: any) => {
+        //     if (data.code == 0) {
 
+        //     }
+        // }, this)
+        this.levelLabel.string = "第" + (GM.player.abyss.nowLv) + "层";
         this.monsteridList.forEach((id, index) => {
             let node = this.monsterListNode.children[index];
             let monsterData = excel.Monster_Monster[id];
@@ -55,7 +55,7 @@ export class UIAbyssLevelDetail extends UIComponent {
             let icon = node.getChildByPath("obj1/icon");
             GM.ResMgr.Res.load("Monster/" + monsterData.Model, Prefab, (err: Error, prefab) => {
                 let monster = instantiate(prefab);
-                monster.setScale(monsterData.Scale / 100, monsterData.Scale / 100)
+                monster.setScale(monsterData.illustratedScale / 100, monsterData.illustratedScale / 100)
                 monster.setPosition(0, 0, 0);
                 icon.removeAllChildren();
                 icon.addChild(monster);

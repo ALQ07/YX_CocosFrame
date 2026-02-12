@@ -1,11 +1,12 @@
-import { _decorator, Button, Component, instantiate, Label, Node, ProgressBar, ScrollView, UITransform, Vec3 } from 'cc';
-import Utils from '../../../GM/Utils/Utils';
-import GM from '../../../GM/GM';
+import { _decorator, Button, Component, instantiate, Label, Node, ProgressBar, ScrollView, Tween, tween, UITransform, Vec3 } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
+import GM from '../../../GM/GM';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
+import Utils from '../../../GM/Utils/Utils';
+import { UIShowTabChatData } from '../Chat/UIShowTabChat';
 import { Goods } from '../Common/Item/Goods';
+import { UIAbyssChallengeUIArg } from '../Experience/UIAbyssChallenge';
 import { UIHome } from '../Home/UIHome';
-import { ShowTabData } from '../Common/ShowTab/UIShowTab';
 import { UIMain } from '../Home/UIMain';
 const { ccclass, property } = _decorator;
 
@@ -82,14 +83,16 @@ export class UISevenDaysReward extends Component {
         this.updateRightRed();
     }
 
+
     private cell: any;
     updateTime() {
-        let endTime = this.getStartOfDayTimestamp(GM.player.serverInfo.openingTime) + 7 * 24 * 3600;
-        let disTime = endTime - Math.ceil(Utils.getNowTime() / 1000);
+        let curTIme = 24 * 3600 - (Utils.getNowTime() / 1000 - this.getStartOfDayTimestamp(Utils.getNowTime() / 1000))
+        let endTime = (7 - GM.player.sevenDaysSystem.nowDay) * 24 * 3600 + curTIme  //this.getStartOfDayTimestamp(GM.player.serverInfo.openingTime) + 7 * 24 * 3600;
+        let disTime = (7 - GM.player.sevenDaysSystem.nowDay) * 24 * 3600 + curTIme//endTime - Math.ceil(Utils.getNowTime() / 1000);
         if (disTime > 0) {
             this.EndTime.string = this.time_format.replace('%d', Utils.convertToHHMMSS(disTime));
             this.EndTime.schedule(this.cell = () => {
-                let disTime = endTime - Math.ceil(Utils.getNowTime() / 1000);
+                let disTime = endTime-- //- Math.ceil(Utils.getNowTime() / 1000);
                 if (disTime > 0) {
                     this.EndTime.string = this.time_format.replace('%d', Utils.convertToHHMMSS(disTime));
                 } else {
@@ -115,6 +118,7 @@ export class UISevenDaysReward extends Component {
             let get = temp.getChildByPath('get');
             let open = temp.getChildByPath('open');
             let good = temp.getChildByPath('Goods');
+            let boxAni = temp.getChildByPath('Effect_Glow')
 
             num.string = item.ActiveNum.toString();
             progress.progress = (todayActivation - lastNum) / (item.ActiveNum - lastNum);
@@ -144,6 +148,7 @@ export class UISevenDaysReward extends Component {
             }, this);
 
             get.active = false;
+            boxAni.active = false;
             check.active = false;
             open.active = false;
             img.active = false;
@@ -155,6 +160,7 @@ export class UISevenDaysReward extends Component {
                     img.active = true;
                     check.active = true;
                     get.active = true;
+                    boxAni.active = true;
                     get.off(Button.EventType.CLICK);
                     get.on(Button.EventType.CLICK, () => {
                         GM.Network.SendMsg(13301, { uid: 13301 }, (proto, data) => {
@@ -237,12 +243,38 @@ export class UISevenDaysReward extends Component {
 
     changeDay(dir: number) {
         this.NowSeclectDay += dir;
+        const scrollView = this.DayContent.parent.parent.getComponent(ScrollView)
+        const dayItemWidth = this.DayContent.children[0].getComponent(UITransform).width; // 获取每个 DayItem 的宽度
+        // const content = scrollView.content
+        // const targetPosX = this.DayContent.position.x - (dayItemWidth * 1.5) * dir
+        // scrollView.scrollTo(
+        //     new Vec2(targetPosX, content.position.y), // 目标位置
+        //     0.3, // 滚动时间
+        //     false // 是否启用弹性动画
+        // );
         this.DayContent.children.forEach((item, index) => {
             let selcet = item.getChildByPath('check');
             let lock = item.getChildByPath('bg/layout/lock');
             selcet.active = (index + 1) == this.NowSeclectDay;
             lock.active = (index + 1) > GM.player.sevenDaysSystem.nowDay;
         })
+        Tween.stopAllByTarget(this.DayContent); // 停止所有正在运行的缓动
+        if (dir > 0) {
+            if (this.DayContent.children[this.NowSeclectDay - 1].getWorldPosition().x > this.RightX) {
+                tween(this.DayContent) // 创建一个缓动
+                    .by(0.2, { position: new Vec3(-(dayItemWidth * 1.5) * dir, this.DayContent.position.y, this.DayContent.position.z) }) // 移动 DayContent 到新的位置
+                    .start()
+            }
+        } else {
+            if (this.DayContent.children[this.NowSeclectDay - 1].getWorldPosition().x < this.LeftX) {
+                tween(this.DayContent) // 创建一个缓动
+                    .by(0.2, { position: new Vec3((dayItemWidth * 1.5), this.DayContent.position.y, this.DayContent.position.z) }) // 移动 DayContent 到新的位置
+                    .start()
+            }
+        }
+
+
+        // this.DayContent.parent.parent.getComponent(ScrollView).scrollToRight(0.3, false)
         this.updateActive();
         this.updateTask();
         this.updateLeftRed();
@@ -298,13 +330,32 @@ export class UISevenDaysReward extends Component {
     }
 
     goTo(cfg: excel.ISevenDaysReward_TaskRow) {
+        if (cfg.GuideType == 112) {
+            GM.Network.SendMsg(11740, {
+                function: 0,
+                op: 0
+            }, (proto, data: any) => {
+                if (data.code == 0) {
+                    GM.UIMgr.Close(this.node);
+                    GM.UIMgr.FindByClass(UIHome).getComponent(UIHome).changeView(4);
+                    GM.UIMgr.Open(UIEnum.UIAbyssChallenge, {
+                        chasmChallengeData: { times: data.abyss.times, rank: data.abyss.nowLv - 1, buyTimes: data.abyss.buyTimes },
+                        refresh: () => {
+                        }
+                    } as UIAbyssChallengeUIArg);
+                } else {
+                    Utils.ShowTip("未开启")
+                }
+            }, this)
+            return;
+        }
         GM.UIMgr.Close(this.node);
         let id = cfg.GuideType
         switch (id) {
             case 101:
                 break;
             case 102:
-                GM.UIMgr.FindByClass(UIHome).getComponent(UIHome).changeView(0);
+                GM.UIMgr.FindByClass(UIHome).getComponent(UIHome).changeView(1);
                 break;
             case 103:
                 GM.UIMgr.Open(UIEnum.UISpearMain);
@@ -342,21 +393,47 @@ export class UISevenDaysReward extends Component {
                 GM.UIMgr.Open(UIEnum.UIGuildShop);
                 break;
             case 110:
-                let data: ShowTabData = {
-                    titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                    tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
-                    views: [UIEnum.UIChatParticulars],
-                    defaultSelectTabIndex: 3,
-                    otherData: null
-                };
-                GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                // let data: ShowTabData = {
+                //     titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
+                //     tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
+                //     views: [UIEnum.UIChatParticulars],
+                //     defaultSelectTabIndex: 3,
+                //     otherData: null
+                // };
+                // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                let strArr = ['招募', '配置求助', '跨服', '私聊', '仙盟', '赛季', '联盟']
+                let guildLock = GM.player.guildSystem.guildBaseInfo.guildId ? true : false
+                if (!guildLock) {
+                    Utils.ShowTip('请先加入仙盟');
+                    break
+                }
+                let lock = [false, false, true, true, guildLock, false, false]
+                let newData: UIShowTabChatData = {
+                    index: 4,//索引，从0开始
+                    titleNames: strArr,
+                    isLock: lock,//是否锁定ta
+                    otherData: null,
+                }
+                // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+                GM.UIMgr.Open(UIEnum.UIShowTabChat, newData as any);
                 break;
             case 111:
                 GM.UIMgr.Open(UIEnum.UISavedEnergy);
                 break;
             case 112:
-                GM.UIMgr.FindByClass(UIHome).getComponent(UIHome).changeView(4);
-                GM.UIMgr.Open(UIEnum.UIAbyssChallenge);
+                // GM.UIMgr.FindByClass(UIHome).getComponent(UIHome).changeView(4);
+                // GM.Network.SendMsg(11740, {
+                //     function: 0,
+                //     op: 0
+                // }, (proto, data: any) => {
+                //     if (data.code == 0) {
+                //         GM.UIMgr.Open(UIEnum.UIAbyssChallenge, {
+                //             chasmChallengeData: { times: data.abyss.times, rank: data.abyss.nowLv - 1, buyTimes: data.abyss.buyTimes },
+                //             refresh: () => {
+                //             }
+                //         } as UIAbyssChallengeUIArg);
+                //     }
+                // }, this)
                 break;
             case 113:
                 // GM.UIMgr.Close(this.node);
@@ -366,7 +443,7 @@ export class UISevenDaysReward extends Component {
                 // GM.UIMgr.Close(this.node);
                 // GM.UIMgr.Open(UIEnum.UIWall);
                 let level: number = GM.player.checkPoint.nowLv;
-                if (level != 11001) {
+                if (level != excel.Constant_constant[102].Value1) {
                     GM.UIMgr.FindByClass(UIHome).getComponent(UIHome).changeView(2);
                     GM.UIMgr.FindByClass(UIMain).getComponent(UIMain).ChangeLevelToElite(GM.player.checkPoint.nowLv - 1 + 10000);
                 } else {

@@ -6,26 +6,27 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.PopupWindow;
-import android.widget.RelativeLayout;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.blankj.utilcode.util.BarUtils;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 import com.bytedance.ads.convert.config.BDConvertConfig;
-import com.bytedance.ads.convert.event.ConvertReportHelper;
 import com.bytedance.applog.AppLog;
 import com.bytedance.applog.InitConfig;
-import com.bytedance.applog.game.GameReportHelper;
 import com.bytedance.applog.util.UriConstants;
 import com.metek.kingdomsaga.sdk.SDKDelegate;
 import com.metek.kingdomsaga.utlis.SharedPreferencesHelper;
@@ -38,20 +39,17 @@ import com.bytedance.ads.convert.BDConvert;
 
 
 public class FullscreenActivity extends AppCompatActivity {
-    private RelativeLayout rootView;
-
+    private CoordinatorLayout rootView;
+    private int safeAreaTop = 0;
     private SharedPreferencesHelper sharedPreferencesHelper;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setBar();
         setContentView(R.layout.activity_fullscreen);
         rootView = findViewById(R.id.ll_rootview);
-
-        //BarUtils.transparentStatusBar(this);
-        //BarUtils.setStatusBarLightMode(this, false);
-
         sharedPreferencesHelper = new SharedPreferencesHelper(this);
         if (!sharedPreferencesHelper.getFirstInfo()){
             showPopPrivacy(() -> {
@@ -59,12 +57,55 @@ public class FullscreenActivity extends AppCompatActivity {
                 JuliangCheck();
                 OpenWebView();
             });
-
         }else {
             InitJuLiang();
             JuliangCheck();
             OpenWebView();
         }
+
+// 设置 WindowInsets 监听器
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (view, insets) -> {
+            safeAreaTop = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
+            Log.d("SafeArea", "状态栏高度: " + safeAreaTop + "px");
+            return insets;
+        });
+
+        // 确保初始应用
+        rootView.post(() -> {
+            WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(rootView);
+            if (insets != null) {
+                safeAreaTop = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
+
+            }
+        });
+        Log.d("1SafeArea", "状态栏高度: " + getStatusBarHeight() + "px");
+
+    }
+
+
+
+    // 备用方法：获取状态栏高度
+    public int getStatusBarHeight() {
+        int result = 0;
+        int resourceId = getResources().getIdentifier("status_bar_height", "dimen", "android");
+        if (resourceId > 0) {
+            result = getResources().getDimensionPixelSize(resourceId);
+        }
+        return result;
+    }
+    void setBar(){
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        }
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+        );
 
     }
 
@@ -72,11 +113,14 @@ public class FullscreenActivity extends AppCompatActivity {
         SDKDelegate.getInstance().Init(this,"");
 
 
-        WebViewHelper.getInstance().Init(this, "https://rouge-cn-obt-cdn-tx.3gpk.net/apk_web/index.html?channel=zhiqu");
-//        WebViewHelper.getInstance().Init(this, "http://172.16.16.61:7456/?channel=zhiqu");
-        //WebViewHelper.getInstance().Init(this, "https://xyzw-cn-obt-cdn-tx.3gpk.net/s20240226/index.html");
-//        WebViewHelper.getInstance().Init(this, "http://172.16.16.26/web-mobile-001/");//测试
-        //WebViewHelper.getInstance().Init(this, "http://172.16.16.105:7456?channel=zhiqu");//测试
+//        WebViewHelper.getInstance().Init(this, "https://rouge-cn-obt-cdn-tx.3gpk.net/apk_web/index.html?channel=zhiqu");
+//        WebViewHelper.getInstance().Init(this, "https://rouge-cn-obt-cdn-tx.3gpk.net/P250514/index.html?channel=zhiqu");//测试
+        WebViewHelper.getInstance().Init(this, "http://172.16.16.125:7456/?channel=zhiqu");//内网
+
+
+//        WebViewHelper.getInstance().Init(this, "http://172.16.16.145:7456");//测试
+//        WebViewHelper.getInstance().Init(this, "https://xyzw-cn-obt-cdn-tx.3gpk.net/p20240928_10_1/index.html");//测试
+
 
         if (!isNetworkAvailable(this)) {
             Toast.makeText(this,"当前无网络连接",Toast.LENGTH_SHORT).show();

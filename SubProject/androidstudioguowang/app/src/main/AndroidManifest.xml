@@ -15,6 +15,7 @@
         tools:replace="android:allowBackup">
         <activity
             android:name="com.metek.kingdomsaga.FullscreenActivity"
+            android:theme="@style/Theme.Lr"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

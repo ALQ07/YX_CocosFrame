@@ -34,6 +34,7 @@ export class UIHorseRaceLamp extends Component {
         this._bgWidth = this.node.getChildByPath('bg').getComponent(UITransform).width;
         let arg = this.node.getComponent(UIComponent).arg;
         this.updateTextList(arg);
+        UIHome.isHorseRaceLamp = true;
     }
 
     start() { }
@@ -42,6 +43,7 @@ export class UIHorseRaceLamp extends Component {
 
     updateTextList(newContent) {
         if (!newContent) return;
+        UIHome.isHorseRaceLamp = true;
 
         if (Array.isArray(newContent))
             newContent.forEach(item => this._textList.push(item));

@@ -4,171 +4,108 @@ size: 2048,256
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00000
-  rotate: false
-  xy: 1354, 8
-  size: 162, 108
-  orig: 341, 330
-  offset: 90, 103
+002vertigo_00
+  rotate: true
+  xy: 502, 9
+  size: 196, 121
+  orig: 256, 256
+  offset: 20, 85
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00001
-  rotate: false
-  xy: 1026, 12
-  size: 161, 105
-  orig: 341, 330
-  offset: 90, 105
+002vertigo_01
+  rotate: true
+  xy: 255, 2
+  size: 203, 119
+  orig: 256, 256
+  offset: 25, 81
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00002
-  rotate: false
-  xy: 2, 119
-  size: 161, 97
-  orig: 341, 330
-  offset: 90, 110
+002vertigo_02
+  rotate: true
+  xy: 376, 11
+  size: 194, 124
+  orig: 256, 256
+  offset: 38, 67
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00003
-  rotate: false
-  xy: 165, 119
-  size: 160, 97
-  orig: 341, 330
-  offset: 91, 110
+002vertigo_03
+  rotate: true
+  xy: 1401, 34
+  size: 171, 129
+  orig: 256, 256
+  offset: 69, 61
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00004
-  rotate: false
-  xy: 1308, 118
-  size: 161, 98
-  orig: 341, 330
-  offset: 89, 109
+002vertigo_04
+  rotate: true
+  xy: 1142, 30
+  size: 175, 128
+  orig: 256, 256
+  offset: 72, 64
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00005
-  rotate: false
-  xy: 2, 18
-  size: 168, 99
-  orig: 341, 330
-  offset: 84, 109
+002vertigo_05
+  rotate: true
+  xy: 1790, 33
+  size: 172, 127
+  orig: 256, 256
+  offset: 74, 71
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00006
-  rotate: false
-  xy: 172, 18
-  size: 174, 99
-  orig: 341, 330
-  offset: 83, 109
+002vertigo_06
+  rotate: true
+  xy: 1009, 29
+  size: 176, 131
+  orig: 256, 256
+  offset: 64, 63
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00007
-  rotate: false
-  xy: 1471, 118
-  size: 172, 98
-  orig: 341, 330
-  offset: 87, 109
+002vertigo_07
+  rotate: true
+  xy: 2, 16
+  size: 189, 129
+  orig: 256, 256
+  offset: 49, 52
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00008
-  rotate: false
-  xy: 327, 119
-  size: 166, 97
-  orig: 341, 330
-  offset: 91, 110
+002vertigo_08
+  rotate: true
+  xy: 760, 7
+  size: 198, 117
+  orig: 256, 256
+  offset: 34, 51
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00009
-  rotate: false
-  xy: 495, 119
-  size: 160, 97
-  orig: 341, 330
-  offset: 90, 110
+002vertigo_09
+  rotate: true
+  xy: 133, 3
+  size: 202, 120
+  orig: 256, 256
+  offset: 25, 63
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00010
-  rotate: false
-  xy: 657, 119
-  size: 162, 97
-  orig: 341, 330
-  offset: 89, 110
+002vertigo_10
+  rotate: true
+  xy: 879, 24
+  size: 181, 128
+  orig: 256, 256
+  offset: 22, 65
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00011
-  rotate: false
-  xy: 1189, 10
-  size: 163, 106
-  orig: 341, 330
-  offset: 89, 104
+002vertigo_11
+  rotate: true
+  xy: 1272, 31
+  size: 174, 127
+  orig: 256, 256
+  offset: 10, 67
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00012
-  rotate: false
-  xy: 1846, 2
-  size: 162, 114
-  orig: 341, 330
-  offset: 90, 99
+002vertigo_12
+  rotate: true
+  xy: 1532, 31
+  size: 174, 126
+  orig: 256, 256
+  offset: 9, 60
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00013
-  rotate: false
-  xy: 1683, 5
-  size: 161, 111
-  orig: 341, 330
-  offset: 90, 101
+002vertigo_13
+  rotate: true
+  xy: 1660, 34
+  size: 171, 128
+  orig: 256, 256
+  offset: 15, 58
   index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00014
-  rotate: false
-  xy: 863, 14
-  size: 161, 103
-  orig: 341, 330
-  offset: 90, 106
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00015
-  rotate: false
-  xy: 821, 119
-  size: 160, 97
-  orig: 341, 330
-  offset: 91, 110
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00016
-  rotate: false
-  xy: 1645, 118
-  size: 164, 98
-  orig: 341, 330
-  offset: 86, 109
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00017
-  rotate: false
-  xy: 348, 18
-  size: 172, 99
-  orig: 341, 330
-  offset: 81, 109
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00018
-  rotate: false
-  xy: 522, 18
-  size: 175, 99
-  orig: 341, 330
-  offset: 83, 109
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00019
-  rotate: false
-  xy: 1811, 118
-  size: 170, 98
-  orig: 341, 330
-  offset: 88, 109
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00020
-  rotate: false
-  xy: 983, 119
-  size: 161, 97
-  orig: 341, 330
-  offset: 91, 110
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00021
-  rotate: false
-  xy: 1146, 119
-  size: 160, 97
-  orig: 341, 330
-  offset: 90, 110
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00022
-  rotate: false
-  xy: 699, 18
-  size: 162, 99
-  orig: 341, 330
-  offset: 89, 109
-  index: -1
-xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00023
-  rotate: false
-  xy: 1518, 8
-  size: 163, 108
-  orig: 341, 330
-  offset: 89, 103
+002vertigo_14
+  rotate: true
+  xy: 625, 27
+  size: 178, 133
+  orig: 256, 256
+  offset: 17, 67
   index: -1

@@ -1,0 +1,181 @@
+
+mon_skeleton_warrior.png
+size: 512, 64
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+arm1_1
+  rotate: false
+  xy: 421, 48
+  size: 12, 14
+  orig: 12, 14
+  offset: 0, 0
+  index: -1
+arm1_2
+  rotate: false
+  xy: 268, 27
+  size: 12, 14
+  orig: 12, 14
+  offset: 0, 0
+  index: -1
+arm2_1
+  rotate: false
+  xy: 282, 28
+  size: 10, 13
+  orig: 10, 13
+  offset: 0, 0
+  index: -1
+arm2_2
+  rotate: false
+  xy: 493, 49
+  size: 10, 13
+  orig: 10, 13
+  offset: 0, 0
+  index: -1
+belt1_1
+  rotate: false
+  xy: 245, 24
+  size: 21, 17
+  orig: 21, 17
+  offset: 0, 0
+  index: -1
+body1_1
+  rotate: true
+  xy: 131, 2
+  size: 18, 17
+  orig: 18, 17
+  offset: 0, 0
+  index: -1
+body1_2
+  rotate: true
+  xy: 150, 2
+  size: 18, 17
+  orig: 18, 17
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 245, 43
+  size: 48, 19
+  orig: 48, 19
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: false
+  xy: 195, 24
+  size: 48, 38
+  orig: 55, 65
+  offset: 5, 27
+  index: -1
+eff1_2
+  rotate: true
+  xy: 131, 22
+  size: 40, 62
+  orig: 55, 65
+  offset: 15, 3
+  index: -1
+eff1_3
+  rotate: true
+  xy: 2, 7
+  size: 55, 63
+  orig: 55, 65
+  offset: 0, 1
+  index: -1
+eff1_4
+  rotate: true
+  xy: 67, 8
+  size: 54, 62
+  orig: 55, 65
+  offset: 1, 0
+  index: -1
+eyes1_1
+  rotate: false
+  xy: 169, 12
+  size: 20, 8
+  orig: 20, 8
+  offset: 0, 0
+  index: -1
+hand1_1
+  rotate: false
+  xy: 465, 49
+  size: 12, 13
+  orig: 12, 13
+  offset: 0, 0
+  index: -1
+hand1_2
+  rotate: false
+  xy: 479, 49
+  size: 12, 13
+  orig: 12, 13
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: false
+  xy: 435, 49
+  size: 13, 13
+  orig: 13, 13
+  offset: 0, 0
+  index: -1
+hand2_2
+  rotate: false
+  xy: 450, 49
+  size: 13, 13
+  orig: 13, 13
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: false
+  xy: 332, 34
+  size: 33, 28
+  orig: 33, 28
+  offset: 0, 0
+  index: -1
+head1_2
+  rotate: false
+  xy: 397, 39
+  size: 22, 23
+  orig: 23, 23
+  offset: 1, 0
+  index: -1
+leg1_1
+  rotate: true
+  xy: 169, 2
+  size: 8, 12
+  orig: 8, 12
+  offset: 0, 0
+  index: -1
+leg1_2
+  rotate: true
+  xy: 183, 2
+  size: 8, 12
+  orig: 8, 12
+  offset: 0, 0
+  index: -1
+leg2_1
+  rotate: true
+  xy: 421, 38
+  size: 8, 12
+  orig: 8, 12
+  offset: 0, 0
+  index: -1
+leg2_2
+  rotate: true
+  xy: 435, 39
+  size: 8, 12
+  orig: 8, 12
+  offset: 0, 0
+  index: -1
+shield1_1
+  rotate: false
+  xy: 367, 34
+  size: 28, 28
+  orig: 28, 28
+  offset: 0, 0
+  index: -1
+weapon1_1
+  rotate: false
+  xy: 295, 36
+  size: 35, 26
+  orig: 35, 26
+  offset: 0, 0
+  index: -1

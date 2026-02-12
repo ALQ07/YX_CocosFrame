@@ -10,6 +10,7 @@ export class UIEquipmentSuitDetail extends Component {
     private NowNot: Node;
     private NowTitle: Label;
     private NowAttr: Node;
+    private next: Node;
     private NextHave: Node;
     private NextTitle: Label;
     private NextAttr: Node;
@@ -22,6 +23,7 @@ export class UIEquipmentSuitDetail extends Component {
         this.NowNot = this.node.getChildByPath('bg/now/not');
         this.NowTitle = this.node.getChildByPath('bg/now/have/title').getComponent(Label);
         this.NowAttr = this.node.getChildByPath('bg/now/have/layout');
+        this.next = this.node.getChildByPath('bg/next');
         this.NextHave = this.node.getChildByPath('bg/next/have');
         this.NextTitle = this.node.getChildByPath('bg/next/have/title').getComponent(Label);
         this.NextAttr = this.node.getChildByPath('bg/next/have/layout');
@@ -80,9 +82,10 @@ export class UIEquipmentSuitDetail extends Component {
         let nextConfig = excel.Equip_Suit[nowSuit + 1];
         if (nextConfig) {//当前符合套装
             let qualityConfig = excel.Quality_quality[nextConfig.quality];
+            this.next.active = true;
             this.NextHave.active = true;
             this.NextTitle.string = this.title_format.replace('%s', nextConfig.name);
-            // this.NextTitle.color = math.color(qualityConfig.QualityColor);
+            this.NextTitle.color = math.color(qualityConfig.QualityColor);
             nextConfig.effect.forEach((item, index) => {
                 let temp = this.NextAttr.children[index];
                 if (!temp) {
@@ -100,6 +103,7 @@ export class UIEquipmentSuitDetail extends Component {
             })
         } else {
             this.NextHave.active = false;
+            this.next.active = false;
         }
     }
 }

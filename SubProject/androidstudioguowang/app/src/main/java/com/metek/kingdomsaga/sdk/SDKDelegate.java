@@ -5,7 +5,6 @@ import android.webkit.JavascriptInterface;
 
 import androidx.fragment.app.FragmentActivity;
 
-import com.bytedance.ads.convert.event.ConvertReportHelper;
 import com.bytedance.applog.game.GameReportHelper;
 import com.google.gson.Gson;
 import com.metek.kingdomsaga.zq.MsgData;
@@ -125,6 +124,15 @@ public class SDKDelegate implements SDKInterface {
     }
 
     @Override@JavascriptInterface
+    public void SDKLoginOut() {
+        Log.d("SDKLoginOut","SDKLoginOut");
+        if(null != this._zqDelegate) {
+            this._zqDelegate.SDKLoginOut();
+
+        }
+    }
+
+    @Override@JavascriptInterface
     public void SDKPay(String data) {
         Log.d("SDKPay","SDKPay回调" + data.toString());
         if(null != this._zqDelegate) {
@@ -153,5 +161,24 @@ public class SDKDelegate implements SDKInterface {
             }
         }
 
+    }
+
+    @Override@JavascriptInterface
+    public void Clipboard(String data) {
+        Log.d("Clipboard",data);
+        if(null != this._zqDelegate) {
+            this._zqDelegate.Clipboard(data);
+
+        }
+    }
+
+    @Override@JavascriptInterface
+    public int GetNotchHeight() {
+        int height = 0;
+        if(null != this._zqDelegate) {
+          height =   this._zqDelegate.GetNotchHeight();
+        }
+        Log.d("GetBangsHeight",height+"");
+        return height;
     }
 }

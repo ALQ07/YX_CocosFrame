@@ -1,0 +1,125 @@
+
+mon_boogey.png
+size: 141,46
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+acc1_1
+  rotate: true
+  xy: 83, 7
+  size: 20, 8
+  orig: 20, 9
+  offset: 0, 1
+  index: -1
+armor1_1
+  rotate: false
+  xy: 2, 2
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+armor1_2
+  rotate: false
+  xy: 14, 2
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+armor2_1
+  rotate: false
+  xy: 26, 2
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+armor2_2
+  rotate: false
+  xy: 38, 2
+  size: 10, 11
+  orig: 10, 11
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 62, 29
+  size: 36, 15
+  orig: 36, 15
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: true
+  xy: 124, 23
+  size: 21, 15
+  orig: 25, 27
+  offset: 2, 3
+  index: -1
+eff1_2
+  rotate: true
+  xy: 100, 23
+  size: 21, 22
+  orig: 25, 27
+  offset: 2, 3
+  index: -1
+eff2
+  rotate: false
+  xy: 62, 8
+  size: 19, 19
+  orig: 20, 20
+  offset: 0, 0
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 50, 2
+  size: 11, 4
+  orig: 11, 4
+  offset: 0, 0
+  index: -1
+eyes1_2
+  rotate: true
+  xy: 56, 2
+  size: 11, 4
+  orig: 11, 4
+  offset: 0, 0
+  index: -1
+hand1_1
+  rotate: false
+  xy: 93, 7
+  size: 13, 14
+  orig: 13, 14
+  offset: 0, 0
+  index: -1
+hand2_1
+  rotate: false
+  xy: 123, 8
+  size: 13, 13
+  orig: 13, 13
+  offset: 0, 0
+  index: -1
+hand4_1
+  rotate: false
+  xy: 123, 8
+  size: 13, 13
+  orig: 13, 13
+  offset: 0, 0
+  index: -1
+hand3_1
+  rotate: false
+  xy: 108, 7
+  size: 13, 14
+  orig: 13, 14
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: false
+  xy: 2, 15
+  size: 28, 29
+  orig: 28, 29
+  offset: 0, 0
+  index: -1
+head1_2
+  rotate: false
+  xy: 32, 15
+  size: 28, 29
+  orig: 28, 29
+  offset: 0, 0
+  index: -1

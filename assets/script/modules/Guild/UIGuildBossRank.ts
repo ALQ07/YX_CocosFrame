@@ -36,7 +36,7 @@ export class UIGuildBossRank extends Component {
             if (data.code === 0 || data.code == 2348 || data.code == 1025) {
                 this.CloseBtn = this.node.getChildByPath('btn_close');
                 this.TopList = this.node.getChildByPath('Top_Rank');
-                this.RankList = this.node.getChildByPath('ScrollView/view/content');
+                this.RankList = this.node.getChildByPath('bg/ScrollView/view/content');
                 this.MyRank = this.node.getChildByPath('CurrentRank');
                 this.Empty = this.node.getChildByPath('Empty');
                 this.rank_fromat = this.MyRank.getChildByPath('rd_img_rank/num').getComponent(Label).string;
@@ -70,7 +70,7 @@ export class UIGuildBossRank extends Component {
             itemnode.getChildByPath('Head/levelBg/Label').getComponent(Label).string = item.lv.toString()
             name.string = item.name;
             let rankNum = item.rank;
-            core.string = (this.rankData.rankList[index].value as number || 0).toString();
+            core.string = Utils.GetBigNumTxt(this.rankData.rankList[index].value as number || 0);
             rankicon.node.active = false;
             ranktxt.node.active = false;
 
@@ -146,7 +146,7 @@ export class UIGuildBossRank extends Component {
                 have.getChildByPath('Title').active = false
                 name.string = item.name;
 
-                core.string = (this.rankData.rankList[i].value as number || 0).toString();
+                core.string = Utils.GetBigNumTxt(this.rankData.rankList[i].value as number || 0);
                 // have.off(Button.EventType.CLICK);
                 // have.on(Button.EventType.CLICK, () => {
                 //     GM.Network.SendMsg(10001, { uid: item.uid }, (proto: number, data: pb.SCSearchPlayer) => {

@@ -1,11 +1,11 @@
-import { _decorator, Button, Component, EditBox, instantiate, Label, Node, RichText, ScrollView, Sprite, tween } from 'cc';
+import { _decorator, Button, color, Component, EditBox, instantiate, Label, Layout, Node, RichText, ScrollView, Sprite, tween, UITransform } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { PB_t_Chat } from '../../../GM/DataMgr/PlayerMgr/Datas/PB_t_Chat';
 import GM from '../../../GM/GM';
 import { UIComponent } from '../../../GM/UIMgr/UIComponent';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
 import { CocosUtils } from '../../../GM/Utils/CocosUtils';
-import Utils from '../../../GM/Utils/Utils';
+import Utils, { SpriteType } from '../../../GM/Utils/Utils';
 import { ShowTabView } from '../Common/ShowTab/UIShowTab';
 import { Chat1 } from '../RedPointList/Chat1';
 import { Chat2 } from '../RedPointList/Chat2';
@@ -34,7 +34,7 @@ export enum eChatType {
 }
 //重新登录会把跨服和世界、组队的聊天全部清掉
 @ccclass('UIChatParticulars')
-export class UIChatParticulars extends Component implements ShowTabView {
+export class UIChatParticulars extends Component /*implements ShowTabView */ {
     private BaseChat: Node;
     private inputNode: Node = null;
     private sendBtn: Node = null;
@@ -60,7 +60,16 @@ export class UIChatParticulars extends Component implements ShowTabView {
     private closeChat: Node = null;
     private pcTitle: Label = null;
     private privateHaveMessage: Node;
-    private privateNoMessage: Node;
+    private privateNoMessage: Node;//没有消息
+    private privateAddFriendMes: Node;
+    private privateAddFriendMes2: Node;
+    private selectFriendView: Node;
+    private selectFriendContent: Node;
+    private closeselectFriendViewBtn: Node;
+    private privateTimeLabel: Label;
+
+    //军团
+    private GuildChat: Node = null
 
     private friendID: number;//当前选择私聊对象uuid
     private friendAry: Array<number> = [];
@@ -71,10 +80,11 @@ export class UIChatParticulars extends Component implements ShowTabView {
     private messageHistory: any = null;
     private curChatType: eChatType;
     private curEditBox: EditBox;
+    private maxWidth = 360
 
     protected onLoad(): void {
-        this.node.parent.parent.getChildByPath('tabScv/view/content/私聊').getChildByPath('red').active = true;
-        this.node.parent.parent.getChildByPath('tabScv/view/content/私聊').getChildByPath('red').addComponent(Chat1);
+        // this.node.parent.parent.getChildByPath('tabScv/view/content/私聊').getChildByPath('red').active = true;
+        // this.node.parent.parent.getChildByPath('tabScv/view/content/私聊').getChildByPath('red').addComponent(Chat1);
         this.initNode();
         this.init();
         this.initEvent();
@@ -83,44 +93,45 @@ export class UIChatParticulars extends Component implements ShowTabView {
 
     }
 
-    changeView(tabName: string) {     //切换不同的聊天界面处理  仅招募和其他不一样
+    public changeView(tabName: number) {     //切换不同的聊天界面处理  仅招募和其他不一样
         if (!tabName) return;
 
         console.log('tabName：' + tabName);
-        this.inputNode.active = tabName !== '招募';
+        this.inputNode.active = tabName !== 0;
         this.clearEditBoxStr();
 
         this.BaseChat.active = false;
         this.privateChatNode.active = false;
+        this.GuildChat.active = false;
         this.curEditBox = this.editBox;
 
 
         switch (tabName) {
-            case '招募':
+            case 0:
                 this.curChatType = eChatType.Recruitment;
                 break;
-            case '跨服':
+            case 1:
                 this.curChatType = eChatType.CrossServer;
                 this.BaseChat.active = true;
                 this.showMessage(this.curChatType, true);
                 break;
-            case '世界':
+            case 2:
                 this.curChatType = eChatType.World;
                 this.BaseChat.active = true;
                 this.showMessage(this.curChatType, true);
                 break;
-            case '私聊':
+            case 3:
                 this.curChatType = eChatType.PrivateChat;
                 this.curEditBox = this.privateEditBox;
                 this.privateChatNode.active = true;
                 this.updatePrivateChat();
                 break;
-            case '军团':
+            case 4:
                 this.curChatType = eChatType.Army;
-                this.showMessage(this.curChatType, true);
-                this.BaseChat.active = true;
+                this.showMessage(this.curChatType, false);
+                this.GuildChat.active = true;
                 break;
-            case '组队':
+            case 5:
                 this.curChatType = eChatType.Team;
                 this.showMessage(this.curChatType, true);
                 break;
@@ -129,7 +140,7 @@ export class UIChatParticulars extends Component implements ShowTabView {
         }
 
         this.curEditBox.string = '';
-        let messageType = this.node.parent.parent.parent.getComponent(UIComponent).arg?.otherData?.messageType || 0;
+        let messageType = this.node.parent.getComponent(UIComponent).arg?.otherData?.messageType || 0;
         switch (messageType) {
             case eMessageType.Null:
                 break;
@@ -160,16 +171,29 @@ export class UIChatParticulars extends Component implements ShowTabView {
         this.privateChatNode = this.node.getChildByPath('privateChat');
         this.privateFriendContent = this.node.getChildByPath('privateChat/have/ScrollView/view/content');
         this.privateMassageContent = this.node.getChildByPath('privateChat/have/ScrollView_content/view/content');
+        this.selectFriendContent = this.privateChatNode.getChildByPath('Tab/view/content');
         this.privateExpressionBtn = this.node.getChildByPath('privateChat/have/input/btn_expression');
         this.privateSendBtn = this.node.getChildByPath('privateChat/have/input/btn_send');
         this.privateEditBox = this.node.getChildByPath('privateChat/have/input/EditBox').getComponent(EditBox);
         this.pcScv = this.privateChatNode.getChildByPath('have/ScrollView_content').getComponent(ScrollView);
         this.closeChat = this.privateChatNode.getChildByPath('have/bg/closeChat');
         this.pcTitle = this.privateChatNode.getChildByPath('have/bg/privateChatTitle').getComponent(Label);
+        // this.privateTimeLabel = this.privateChatNode.getChildByPath('have/ScrollView_content/view/time/time').getComponent(Label);
         this.privateHaveMessage = this.privateChatNode.getChildByPath('have');
         this.privateNoMessage = this.privateChatNode.getChildByPath('noMessage');
+        this.privateAddFriendMes = this.privateChatNode.getChildByPath('Btn_add');
+        this.privateAddFriendMes2 = this.privateChatNode.getChildByPath('have/Btn_add');
+        this.selectFriendView = this.privateChatNode.getChildByPath('Tab');
+        this.closeselectFriendViewBtn = this.privateChatNode.getChildByPath('Tab/clickNode');
+
+        //军团
+        this.GuildChat = this.node.getChildByPath('GuildChat');
 
         this.last_fromat = this.pcTitle.string;
+    }
+
+    private showprivateNodeActive(active: boolean) {
+        this.privateAddFriendMes.active = !active;
     }
 
     private init() {
@@ -196,6 +220,9 @@ export class UIChatParticulars extends Component implements ShowTabView {
         this.expressionScv.on(Button.EventType.CLICK, this.onExpression, this);
         this.privateExpressionBtn.on(Button.EventType.CLICK, this.onExpression, this);
         this.privateSendBtn.on(Button.EventType.CLICK, this.onSend, this)
+        this.privateAddFriendMes.on(Button.EventType.CLICK, () => { this.selectFriendView.active = true }, this)
+        this.privateAddFriendMes2.on(Button.EventType.CLICK, () => { this.selectFriendView.active = true }, this)
+        this.closeselectFriendViewBtn.on(Node.EventType.TOUCH_END, () => { this.selectFriendView.active = false }, this)
         this.closeChat.on(Button.EventType.CLICK, this.deleteFriendChat, this);
 
         GM.EventMgr.Listen([10400], (proto: number, data: any) => {
@@ -203,16 +230,30 @@ export class UIChatParticulars extends Component implements ShowTabView {
                 this.messageHistory[data.kind].push(data.chat);
                 if (data.kind == this.curChatType) {
                     if (this.curChatType == eChatType.PrivateChat) {
-                        this.addPrivateMessage(data.chat);
+                        if (data.chat.id == this.friendID || data.chat.id == GM.player.playerInfo.uid) {
+                            this.addPrivateMessage(data.chat);
+                        }
+                        this.friendAry = [];
+                        Object.keys(GM.player.chatChannel.privateChatMap).forEach(key => this.friendAry.push(parseInt(key)));
+                        this.updatePrivateFriend()
+                        // if (!this.privateTimeLabel.node.parent.active) {
+                        //     let friendSysData = GM.player.chatChannel.privateChatMap.Get(this.friendID).chatMap
+                        //     let friendData = (friendSysData && !friendSysData.IsEmpty()) ? friendSysData[1].time : 0
+                        //     this.privateTimeLabel.node.parent.active = friendData > 0
+                        //     if (friendData > 0) {
+                        //         let time = friendSysData[1].time
+                        //         this.privateTimeLabel.string = this.getDateStr(time)
+                        //     }
+                        // }
                     } else {
-                        this.addBaseMessage(data.chat);
+                        this.addBaseMessage(data.chat, true, true);
                     }
                     if (GM.DataMgr.PlayerMgr.player.playerInfo.uid === data.chat.id) {
                         this.clearEditBoxStr();
                     }
                 }
             } else {
-                this.errCodeHandler(data.errCode);
+                // this.errCodeHandler(data.errCode);
             }
         }, this)
     }
@@ -229,8 +270,8 @@ export class UIChatParticulars extends Component implements ShowTabView {
             }
 
             const path = value.CardImage;
-            Utils.setSpriteFrame(item.getComponent(Sprite), path);
-
+            Utils.setSpriteFrame(item.getComponent(Sprite), path, SpriteType.expression);
+            item.getComponent(Sprite).color = color('#ffffff')
             item.off(Button.EventType.CLICK);
             item.on(Button.EventType.CLICK, () => {
                 GM.Network.SendMsg(10400, { kind: this.curChatType, content: value.ID.toString(), chatKind: 3, targetUid: this.curChatType == eChatType.PrivateChat ? this.friendID : 0 }, (proto: number, data: any) => {
@@ -257,6 +298,7 @@ export class UIChatParticulars extends Component implements ShowTabView {
     errCodeHandler(errCode: number) {
         switch (errCode) {
             case 3500: Utils.ShowTip('发送消息频繁，请稍后再试'); break;
+            case 1500: Utils.ShowTip('您发言太快了，请稍后再试'); break;
             case 443: Utils.ShowTip('还未加入军团'); break;
             //case 3504: Utils.ShowTip('本周首次进入竞技场后开启'); break;    //还有判断频道类型等于5
             case 404: Utils.ShowTip('功能未解锁'); break;
@@ -361,25 +403,28 @@ export class UIChatParticulars extends Component implements ShowTabView {
 
     setHeadInfoUI(tempNode: Node, data: PB_t_Chat) {
         if (tempNode) {
-            let icon = tempNode.getChildByPath('Mask/icon');
-            let lv = tempNode.getChildByPath('lvBg/lv').getComponent(Label);
-            let title = tempNode.getChildByPath('title')
-            let nan = tempNode.getChildByPath('Layout/nan');
-            let nv = tempNode.getChildByPath('Layout/nv');
-            let server = tempNode.getChildByPath('Layout/server').getComponent(Label);//称号
-            let name = tempNode.getChildByPath('Layout/name').getComponent(Label);
-
-            Utils.setSpriteFrame(title, '' + data.playerBaseInfo.headBox);
+            let temp = data.checkKind == 3 ? tempNode.getChildByPath('express') : tempNode.getChildByPath('mes/info')
+            temp.active = true
+            let icon = temp.getChildByPath('Head/Node');
+            let lv = temp.getChildByPath('level/num').getComponent(Label);
+            let server = temp.getChildByPath('Layout/server').getComponent(Label);//称号
+            let name = temp.getChildByPath('Layout/name').getComponent(Label);
             Utils.setSpriteFrame(icon, '' + data.playerBaseInfo.icon);
-            server.string = `(${data.playerBaseInfo.zoneId}服)`;
-            nan.active = data.playerBaseInfo.sex == 1;
-            nv.active = data.playerBaseInfo.sex == 0;
+            server.node.active = false
             lv.string = data.playerBaseInfo.lv.toString();
             name.string = `${data.playerBaseInfo.name}`;
-
             icon.off(Button.EventType.CLICK);
             icon.on(Button.EventType.CLICK, () => {
+                const initData = {
+                    level: data.playerBaseInfo.lv,
+                    power: data.playerBaseInfo.power,
+                    uid: data.playerBaseInfo.uid,
+                    playerName: data.playerBaseInfo.name,
+                    icon: data.playerBaseInfo.icon,
+                }
+                GM.UIMgr.Open(UIEnum.UIPlayerInfoTip, initData as any);
             }, this)
+            tempNode.getComponent(Layout).updateLayout();
         }
     }
 
@@ -404,6 +449,52 @@ export class UIChatParticulars extends Component implements ShowTabView {
         return excel.chat_expression[+numStr].CardImage;
     }
 
+    showPrivateSelectInfo() {
+        let friendArr = Object.values(GM.player.friendSystem.friendInfo)
+        let temp = null
+        let children = this.selectFriendContent.children
+        children.forEach((item, index) => { item.active = false })
+        for (let index = 0; index < friendArr.length; index++) {
+            temp = children[index]
+            if (!temp) {
+                temp = instantiate(children[0])
+                temp.parent = this.selectFriendContent;
+            }
+            temp.active = true
+            temp.getChildByPath('level/num').getComponent(Label).string = friendArr[index].lv.toString()
+            temp.getChildByPath('name').getComponent(Label).string = friendArr[index].fName
+            temp.getChildByPath('online').getComponent(Label).string = friendArr[index].online == 1 ? '在线' : '离线'
+            temp.off(Node.EventType.TOUCH_END)
+            temp.on(Node.EventType.TOUCH_END, () => {
+                this.friendID = friendArr[index].fUid;
+                if (!this.friendAry.includes(friendArr[index].fUid)) {
+                    this.friendAry.push(friendArr[index].fUid);
+                }
+                if (this.friendAry.length > 0) {
+                    this.privateHaveMessage.active = true;
+                    // let friendSysData = GM.player.chatChannel.privateChatMap.Get(this.friendID).chatMap
+                    // let friendData = (friendSysData && !friendSysData.IsEmpty()) ? friendSysData[1].time : 0
+                    // this.privateTimeLabel.node.parent.active = friendData > 0
+                    // if (friendData > 0) {
+                    //     let time = friendSysData[1].time
+                    //     this.privateTimeLabel.string = this.getDateStr(time)
+                    // }
+                    this.updatePrivateFriend();
+                    this.updatePrivateChatContent();
+                    this.updateNowFriend();
+                }
+                this.showprivateNodeActive(true)
+                this.selectFriendView.active = false;
+                this.privateNoMessage.active = false;
+            }, this)
+        }
+    }
+
+    getDateStr(data) {
+        let time = Utils.formatTime(data * 1000 as any);
+        return `${time.year}-${time.month}-${time.day} ${String(time.hour).padStart(2, '0')}:${String(time.minute).padStart(2, '0')}`;
+    }
+
     //-----------------刷新私聊页面和事件
     updatePrivateChat() {
         this.friendAry = [];
@@ -417,21 +508,31 @@ export class UIChatParticulars extends Component implements ShowTabView {
         //     })
         // }
 
-        let openID = this.node.parent.parent.parent.getComponent(UIComponent).arg?.otherData?.frinedId || 0;
+        let openID = this.node.parent.getComponent(UIComponent).arg?.otherData?.frinedId || 0;
         if (openID && !this.friendAry.includes(openID)) {
             this.friendAry.push(openID);
         }
-
+        this.showPrivateSelectInfo()
         if (this.friendAry.length > 0) {
+            this.friendID = this.node.parent.getComponent(UIComponent).arg?.otherData?.frinedId || this.friendAry[0];
             this.privateHaveMessage.active = true;
+            // let friendSysData = GM.player.chatChannel.privateChatMap.Get(this.friendID).chatMap
+            // let friendData = (friendSysData && !friendSysData.IsEmpty()) ? friendSysData[1].time : 0
+            // this.privateTimeLabel.node.parent.active = friendData > 0
+            // if (friendData > 0) {
+            //     let time = friendSysData[1].time
+            //     this.privateTimeLabel.string = this.getDateStr(time)
+            // }
+            this.privateAddFriendMes.active = false;
             this.privateNoMessage.active = false;
-            this.friendID = this.node.parent.parent.parent.getComponent(UIComponent).arg?.otherData?.frinedId || this.friendAry[0];
             this.updatePrivateFriend();
             this.updatePrivateChatContent();
             this.updateNowFriend();
         } else {
+            this.privateAddFriendMes.active = true;
             this.privateNoMessage.active = true;
             this.privateHaveMessage.active = false;
+            // this.privateTimeLabel.node.parent.active = false;  //隐藏时间
         }
     }
     updatePrivateFriend() {
@@ -445,10 +546,9 @@ export class UIChatParticulars extends Component implements ShowTabView {
             temp.active = true;
             let select = temp.getChildByPath('selectBg');
             let head = temp.getChildByPath('icon');
-            let lv = temp.getChildByPath('lvBg/lv').getComponent(Label);
+            let lv = temp.getChildByPath('level/num').getComponent(Label);
             let name = temp.getChildByPath('name').getComponent(Label);
             let red = temp.getChildByPath('red');
-
             if (GM.player.chatChannel.privateChatMap.Get(item)?.targetUid != 0) {//有私聊数据直接读私聊数据的信息
                 let info = GM.player.chatChannel.privateChatMap.Get(item);
                 select.active = item == this.friendID;
@@ -463,17 +563,37 @@ export class UIChatParticulars extends Component implements ShowTabView {
                 name.string = info.fName;
             }
 
+            // red.active = true;
             if (this.friendID == item) {
                 red.active = false;
             } else {
-                red.active = true;
+                // red.active = true;
                 red.getComponent(Chat2).setId(item)
+                let have = 0;
+                let playerData = GM.player.chatChannel.privateChatMap.Get(item)
+                if (playerData && playerData.isNew == 1) {
+                    have = 1;
+                }
+                red.active = have > 0;
             }
 
             temp.off(Button.EventType.CLICK);
             temp.on(Button.EventType.CLICK, () => {
                 this.friendID = item;
                 this.privateFriendContent.children.forEach(item => item.getChildByPath('selectBg').active = false);
+                // let friendSysData = GM.player.chatChannel.privateChatMap.Get(this.friendID).chatMap
+                // let friendData = (friendSysData && !friendSysData.IsEmpty()) ? friendSysData[1].time : 0
+                // this.privateTimeLabel.node.parent.active = friendData > 0
+                // if (friendData > 0) {
+                //     let time = friendSysData[1].time
+                //     this.privateTimeLabel.string = this.getDateStr(time)
+                // }
+                if (this.friendID == item) {
+                    red.active = false;
+                } else {
+                    red.active = true;
+                    red.getComponent(Chat2).setId(item)
+                }
                 select.active = true;
                 this.updatePrivateChatContent();
                 this.updateNowFriend();
@@ -522,33 +642,56 @@ export class UIChatParticulars extends Component implements ShowTabView {
         message.parent = this.privateMassageContent;
         message.active = true;
         this.updateMessage(message, data);
-
-        this.pcScv.scrollToBottom(0.5);
+        this.scheduleOnce(() => {
+            this.pcScv.scrollToBottom(0.5);
+        }, 0.3)
     }
 
     updateMessage(massage: Node, data: PB_t_Chat) {
+        let sysData = GM.player.chatChannel
+        let indexTime = 0
+        let arr: PB_t_Chat[] = []
+        if (this.curChatType == eChatType.PrivateChat) {
+            arr = Object.values(sysData.privateChatMap[this.friendID].chatMap)
+        } else {
+            arr = Object.values(sysData.chatMap[this.curChatType].chatMap)
+        }
+        for (let index = 0; index < arr.length; index++) {
+            if (arr[index].time == data.time) {
+                indexTime = index
+            }
+        }
+        console.log('indexTime', indexTime, data.time)
+        let showTime = this.isShowTime(data.time, indexTime)
         let playerUid = GM.DataMgr.PlayerMgr.player.playerInfo.uid;
         massage.getChildByPath('Self').active = false;
         massage.getChildByPath('Other').active = false;
         let temp = data.id == playerUid ? massage.getChildByPath('Self') : massage.getChildByPath('Other');
         temp.active = true;
         this.setHeadInfoUI(temp, data);
-        let text = temp.getChildByPath('text');
+        let timeLabel = temp.getChildByPath('time');
+        timeLabel.active = showTime.show; //是否显示时间
+        if (showTime.show) {
+            timeLabel.getChildByPath('time').getComponent(Label).string = showTime.str;
+        }
+        let text = temp.getChildByPath('mes');
         let expression = temp.getChildByPath('express');
         let share = temp.getChildByPath('share');
         text.active = false;
         expression.active = false;
         share.active = false;
-
         //这里也可以添加招募的节点
 
         if (data.checkKind == 1) {//文字
             text.active = true;
-            temp.getChildByPath('text/Label').getComponent(RichText).string = data.content;
+            text.getChildByPath('text/Label').getComponent(RichText).string = data.content;
+            let chatLabel: RichText = text.getChildByPath('text/Label').getComponent(RichText);
+            this._onAutoResizeEx(chatLabel, data.id == playerUid);
         } else if (data.checkKind == 2) {//招募
         } else if (data.checkKind == 3) {//表情包
             expression.active = true;
-            Utils.setSpriteFrame(temp.getChildByPath('express/icon'), excel.chat_expression[data.content].CardImage);
+            expression.getChildByPath('icon/name').active = false
+            Utils.setSpriteFrame(temp.getChildByPath('express/icon'), excel.chat_expression[data.content].CardImage, SpriteType.expression);
         } else if (data.checkKind == 4) {//配置分享
             share.active = true;
             let power = share.getChildByPath('bg/Label').getComponent(Label);
@@ -577,16 +720,28 @@ export class UIChatParticulars extends Component implements ShowTabView {
                     GM.Network.SendMsg(10403, { targetUid: this.friendID }, (proto: number, data: any) => {
                         if (data.code === 0) {
                             this.friendAry = this.friendAry.filter(item => item != this.friendID);
+                            let boolean = this.friendAry.length > 0;
+                            this.showprivateNodeActive(boolean)
                             if (this.friendAry.length > 0) {
-                                this.privateHaveMessage.active = true;
-                                this.privateNoMessage.active = false;
                                 this.friendID = this.friendAry[0];
+                                this.privateHaveMessage.active = true;
+                                // let friendSysData = GM.player.chatChannel.privateChatMap.Get(this.friendID).chatMap
+                                // let friendData = (friendSysData && !friendSysData.IsEmpty()) ? friendSysData[1].time : 0
+                                // this.privateTimeLabel.node.parent.active = friendData > 0
+                                // if (friendData > 0) {
+                                //     let time = friendSysData[1].time
+                                //     this.privateTimeLabel.string = this.getDateStr(time)
+                                // }
+                                this.privateNoMessage.active = false;
+                                this.selectFriendView.active = false
                                 this.updatePrivateFriend();
                                 this.updatePrivateChatContent();
                                 this.updateNowFriend();;
                             } else {
+                                this.selectFriendView.active = false
                                 this.privateNoMessage.active = true;
                                 this.privateHaveMessage.active = false;
+                                // this.privateTimeLabel.node.parent.active = false;
                             }
                         } else {
                             this.errCodeHandler(data.errCode);
@@ -594,16 +749,28 @@ export class UIChatParticulars extends Component implements ShowTabView {
                     }, this)
                 } else {//否则是从好友列表里面点击私聊进来的，读好友列表信息
                     this.friendAry = this.friendAry.filter(item => item != this.friendID);
+                    let boolean = this.friendAry.length > 0;
+                    this.showprivateNodeActive(boolean)
                     if (this.friendAry.length > 0) {
-                        this.privateHaveMessage.active = true;
-                        this.privateNoMessage.active = false;
                         this.friendID = this.friendAry[0];
+                        this.privateHaveMessage.active = true;
+                        // let friendSysData = GM.player.chatChannel.privateChatMap.Get(this.friendID).chatMap
+                        // let friendData = (friendSysData && !friendSysData.IsEmpty()) ? friendSysData[1].time : 0
+                        // this.privateTimeLabel.node.parent.active = friendData > 0
+                        // if (friendData > 0) {
+                        //     let time = friendSysData[1].time
+                        //     this.privateTimeLabel.string = this.getDateStr(time)
+                        // }
+                        this.privateNoMessage.active = false;
+                        this.selectFriendView.active = false
                         this.updatePrivateFriend();
                         this.updatePrivateChatContent();
                         this.updateNowFriend();;
                     } else {
                         this.privateNoMessage.active = true;
                         this.privateHaveMessage.active = false;
+                        this.selectFriendView.active = false
+                        // this.privateTimeLabel.node.parent.active = false;
                     }
 
                 }
@@ -613,6 +780,85 @@ export class UIChatParticulars extends Component implements ShowTabView {
         })
 
     }
+
+    private _onAutoResizeEx(chatLabel: RichText, isSelf: boolean) {
+        const trans = chatLabel.getComponent(UITransform)
+        const layout = chatLabel.node.parent.getComponent(Layout);
+        console.log(`0----onAutoResize---${trans.width}---${this.maxWidth}`)
+        let type = isSelf ? layout.paddingRight : layout.paddingLeft;
+        type = 40;
+        if (trans.width > this.maxWidth) {
+            trans.width = this.maxWidth;
+            chatLabel.maxWidth = this.maxWidth;
+            layout.type = Layout.Type.VERTICAL;
+            chatLabel.node.parent.getComponent(UITransform).width = trans.width + layout.paddingLeft + layout.paddingRight;
+        }
+        else {
+            chatLabel.maxWidth = 0;
+            layout.type = Layout.Type.HORIZONTAL;
+            chatLabel.node.parent.getComponent(UITransform).height = trans.height + layout.paddingTop + layout.paddingBottom;
+        }
+        layout.updateLayout();
+    }
+
+    isShowTime(time: number, initIndex: number) {
+        let obj = {
+            show: null,
+            str: null
+        }
+        let arr: PB_t_Chat[] = []
+        let sysData = GM.player.chatChannel
+        if (this.curChatType == eChatType.PrivateChat) {
+            arr = Object.values(sysData.privateChatMap[this.friendID].chatMap)
+        } else {
+            arr = Object.values(sysData.chatMap[this.curChatType].chatMap)
+        }
+        if (initIndex == 0) {
+            obj.show = true;
+        } else {
+            obj.show = time - arr[initIndex - 1].time > 3600 * 4 || !this.isSameDay(time, arr[initIndex - 1].time);
+        }
+        obj.str = this.getTimeText(time);
+        return obj
+    }
+
+    private getTimeText(timestamp?: number): string {
+        const ts = timestamp ?? Utils.getNowTime() / 1000; // 获取秒级时间戳
+        const now = Utils.getNowTime() / 1000;
+        const date = new Date(ts * 1000);
+
+        // 当天零点时间戳
+        const todayStart = this.getStartOfDayTimestamp(now);
+        // 昨天零点时间戳
+        const yesterdayStart = todayStart - 86400;
+
+        if (ts >= todayStart) { // 当天
+            return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+        } else if (ts >= yesterdayStart) { // 昨天
+            return `昨天 ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+        } else { // 更早日期
+            return `${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getDate().toString().padStart(2, '0')} ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+        }
+    }
+
+    private isSameDay(timestamp1: number, timestamp2?: number): boolean {
+        // 复用已有的当天零点时间戳计算方法
+        const date1 = this.getStartOfDayTimestamp(timestamp1);
+        const date2 = this.getStartOfDayTimestamp(timestamp2 ?? Utils.getNowTime() / 1000);
+        return date1 === date2;
+    }
+
+    private getStartOfDayTimestamp(ts: number): number {
+        // 创建一个新的Date对象，基于传入的时间戳ts（假设ts是以秒为单位）
+        const date = new Date(ts * 1000);
+
+        // 设置为UTC时间的00:00:00.000
+        date.setHours(0, 0, 0, 0);
+
+        // 返回新的时间戳（秒级）
+        return Math.floor(date.getTime() / 1000);
+    }
+
 }
 
 

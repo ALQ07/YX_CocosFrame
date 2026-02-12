@@ -1,9 +1,8 @@
-import { _decorator, Component, Node } from 'cc';
-import { eRedPointState, RedPointBase } from '../../../GM/RedPointMgr/RedPointBase';
-import { EventID } from '../../../GM/EventMgr/EventMgr';
+import { _decorator } from 'cc';
 import { IDataChange } from '../../../GM/DataMgr/PlayerMgr/PlayerMgr';
+import { EventID } from '../../../GM/EventMgr/EventMgr';
 import GM from '../../../GM/GM';
-import Utils from '../../../GM/Utils/Utils';
+import { eRedPointState, RedPointBase } from '../../../GM/RedPointMgr/RedPointBase';
 const { ccclass, property } = _decorator;
 
 // 一键合成红点
@@ -15,8 +14,10 @@ export class Gem2 extends RedPointBase {
         this.id = id;
         this.redName = "Gem2";
         this.list = [
+            [10707],
             'player.equipSystem.gemInfo.*.ifUp',
-            'player.equipSystem.gemInfo.*'
+            'player.equipSystem.gemInfo.*',
+            'player.equipSystem.equip.optionId',
         ];
     }
 

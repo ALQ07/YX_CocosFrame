@@ -6,7 +6,7 @@ const { ccclass, property } = _decorator;
 @ccclass('GuideNode')
 export class GuideNode extends Component {
     @property({ tooltip: "引导ID列表", type: [CCInteger] })
-    private guideIds: number[] = [];
+    public guideIds: number[] = [];
 
     start() {
         this.init();
@@ -19,8 +19,8 @@ export class GuideNode extends Component {
                     if (!GM.GuideMgr.guideMap[id].state) {
                         GM.GuideMgr.guideMap[id].node = this.node;
                         GM.EventMgr.Emit(EventList.GUIDE_NODE_READY);
-                    } 
-                } catch (e) { 
+                    }
+                } catch (e) {
                     console.error(`【guideId:${id}】`, e);
                 }
             });

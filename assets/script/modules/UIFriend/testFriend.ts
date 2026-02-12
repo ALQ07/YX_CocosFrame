@@ -19,17 +19,22 @@ export class testFriend extends Component {
         let Button2 = this.node.getChildByPath("bg/button2")
         Button1.on(Button.EventType.CLICK, () => {
             GM.Network.SendMsg(11902, {
-                uid: this.uid,
+                uid: [this.uid],
                 operator: 1
             }, (proto, data: any) => {
-                Utils.ShowTip(excel.Message_mes[110005].message_zh_CN);
+                if (data.code == 0) {
+                    Utils.ShowTip(excel.Message_mes[110005].message_zh_CN);
+                    GM.UIMgr.Close(this.node);
+                }
             }, this)
         })
         Button2.on(Button.EventType.CLICK, () => {
             GM.Network.SendMsg(11506, {
-                fUid: this.uid,
+                fUid: [this.uid],
             }, (proto, data: any) => {
-
+                if (data.code == 0) {
+                    GM.UIMgr.Close(this.node);
+                }
             }, this)
         })
     }

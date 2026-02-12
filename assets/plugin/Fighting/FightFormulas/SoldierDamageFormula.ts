@@ -1,10 +1,6 @@
 import { FightPlayerMgr } from "../../FightMgr/FightPlayerMgr/FightPlayerMgr";
-import { UnitType } from "../../FightUtils";
 import { GAttrLib } from "../../GAS/GASGen/GAttrLib";
-import { ConstantList } from "../../GAS/GASGen/GConstantLib";
-import { GTagLib } from "../../GAS/GASGen/GTagLib";
 import { CalculateResult, FormulaCalculateArg } from "../../GAS/Runtime/Effects/Modifier/GameplayEffectModifier";
-import GameplayTagSet from "../../GAS/Runtime/Tags/GameplayTagSet";
 import Fighting from "../Fighting";
 import { Random } from "../Math";
 import { BaseFormula } from "./BaseFormula";
@@ -33,15 +29,17 @@ export class SoldierDamageFormula extends BaseFormula {
         }
 
         // 致死射击(25倍伤害)
+        let isDeadly = false;
         if (_arg.area[4]) {
             if (Random.getUniform() < this.owner.GetAttributeCurrentValue(GAttrLib.GongJianShou_GaiLv)) {
                 damage *= this.owner.GetAttributeCurrentValue(GAttrLib.GongJianShou_BeiLv);
+                isDeadly = true;
             }
         }
 
         // 最终伤害向上取整 
         damage = Math.ceil(damage);
 
-        return { value: damage, isCrit };
+        return { value: damage, isCrit, isDeadly };
     }
 }

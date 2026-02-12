@@ -1656,7 +1656,7 @@
       "b": 140,
       "a": 255
     },
-    "_string": "解锁后可获得10道金",
+    "_string": "解锁后可获得%d道金",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 36,

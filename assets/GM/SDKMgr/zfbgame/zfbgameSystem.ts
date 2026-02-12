@@ -68,7 +68,9 @@ export class ZFBgameSystem implements ISystem {
       game.pause();
     });
   }
-
+  GetNotchHeight(): number {
+    return 0;
+  }
   CheckUpdate(cb: (ret: eCheckUpdateResult) => void) {
     const updateManager = zfb.getUpdateManager();
 

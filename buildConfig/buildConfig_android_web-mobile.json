@@ -12,7 +12,7 @@
   "experimentalEraseModules": false,
   "useBuiltinServer": false,
   "mainBundleIsRemote": false,
-  "mainBundleCompressionType": "merge_dep",
+  "mainBundleCompressionType": "merge_all_json",
   "useSplashScreen": false,
   "packAutoAtlas": true,
   "startScene": "2a6d74e5-9d41-44d2-88d1-61b15a44c981",

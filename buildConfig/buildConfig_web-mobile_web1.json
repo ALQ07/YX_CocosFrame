@@ -32,7 +32,7 @@
     "handleTemplateMd5Link": true
   },
   "mainBundleIsRemote": false,
-  "mainBundleCompressionType": "merge_dep",
+  "mainBundleCompressionType": "merge_all_json",
   "useSplashScreen": true,
   "bundleCommonChunk": false,
   "packAutoAtlas": true,

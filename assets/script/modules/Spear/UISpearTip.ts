@@ -24,7 +24,7 @@ export class UISpearTip extends Component {
         this.initNode();
         this.activeBtn.on(Button.EventType.CLICK, this.onClickActive, this);
         let data = this.node.getComponent(UIComponent).arg;
-        this.node.setPosition(this.node.getComponent(UITransform).convertToNodeSpaceAR(data.pos));
+        this.node.getChildByPath("bg").setPosition(this.node.getComponent(UITransform).convertToNodeSpaceAR(data.pos));
         this.showUI(data.id, data.activeShow);
     }
 
@@ -92,8 +92,19 @@ export class UISpearTip extends Component {
         if (!this._enoughCost) {
             Utils.ShowTip(excel.Message_mes[100001].message_zh_CN);
         }
-        GM.Network.SendMsg(10750, { Id: this._Id, Op: 0 }, (proto: number, data: any) => { }, this);
-        GM.UIMgr.Close(this.node);
+        GM.Network.SendMsg(10750, { Id: this._Id, Op: 0 }, (proto: number, data: any) => {
+            if (data.code == 0) {
+                GM.UIMgr.Close(this.node);
+                //显示属性变化
+                let spearRow: excel.ISpear_TechUpRow = excel.Spear_TechUp[this._Id];
+                if (spearRow.Attr.length) {
+                    //有属性变化
+                    GM.UIMgr.Open(UIEnum.UISpearLevelUp, {
+                        spearId: this._Id,
+                    } as any)
+                }
+            }
+        }, this);
     }
 }
 

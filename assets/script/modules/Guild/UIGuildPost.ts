@@ -18,6 +18,8 @@ export class UIGuildPost extends Component {
     private AssistantLeaderLabel: Label;
     private ElisteLabel: Label;
     private MemberBtn: Node;
+    private Power: Label;
+    private PlayerLv: Label;
 
     private Data: pb.t_GuildPlayerInfo;
     private assistant_format: string;
@@ -25,8 +27,10 @@ export class UIGuildPost extends Component {
 
     protected onLoad(): void {
         this.CloseBtn = this.node.getChildByPath('bg/btn_close');
-        this.Icon = this.node.getChildByPath('bg/PlayerAvatar/avtar').getComponent(Sprite);
+        this.Icon = this.node.getChildByPath('bg/PlayerAvatar/Head/HeadBG/headIcon').getComponent(Sprite);
         this.Name = this.node.getChildByPath('bg/PlayerAvatar/name').getComponent(Label);
+        this.Power = this.node.getChildByPath('bg/PlayerAvatar/powerBg/powerNum').getComponent(Label);
+        this.PlayerLv = this.node.getChildByPath('bg/PlayerAvatar/Head/levelBg/Label').getComponent(Label);
         this.ExitBtn = this.node.getChildByPath('bg/exitBtn');
         this.LeaderChangeBtn = this.node.getChildByPath('bg/btn_group/btn_leaderChange');
         this.AssistantLeaderBtn = this.node.getChildByPath('bg/btn_group/btn_assistantLeader');
@@ -114,7 +118,10 @@ export class UIGuildPost extends Component {
     private updateUI() {
         // const path = this.Data.playerBaseInfo.icon ? this.Data.playerBaseInfo.icon : excel.constant_constant[47].Value5;
         // Utils.setProfile(this.Icon, path);
+        Utils.setSpriteFrame(this.Icon, this.Data.playerBaseInfo.icon);
         this.Name.string = this.Data.playerBaseInfo.name;
+        this.Power.string = this.Data.playerBaseInfo.power.toString();
+        this.PlayerLv.string = this.Data.playerBaseInfo.lv.toString();
         const { lv } = GM.player.guildSystem.guildBaseInfo;
         const { AssistantrNums, EliteNums } = excel.Alliance_AllianceHall[lv];
         // 该玩家职位

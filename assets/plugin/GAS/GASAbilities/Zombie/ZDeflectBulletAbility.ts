@@ -1,10 +1,9 @@
 import { Random, Trigfill } from "../../../Fighting/Math"
 import UnitBullet from "../../../Fighting/Units/UnitBullet"
-import MoveComponent from "../../../Fighting/UnitComponents/MoveComponent"
 import UnitMonster from "../../../Fighting/Units/UnitMonster"
+import UnitPlayer from "../../../Fighting/Units/UnitPlayer"
 import FightEventMgr from "../../../FightMgr/FightEventMgr/FightEventMgr"
-import { MonsterMgr } from "../../../FightMgr/MonsterMgr/MonsterMgr"
-import { UnitType } from "../../../FightUtils"
+import { getDistance, UnitType } from "../../../FightUtils"
 import { UnitLists } from "../../GASGen/GAbilityUnitLib"
 import { GEffectLib } from "../../GASGen/GEffectLib"
 import { TriggerGeList } from "../../GASGen/GTriggerGeLib"
@@ -19,7 +18,6 @@ export class ZDeflectBulletAbility extends AbstractAbility {
 }
 
 class ZDeflectBulletAbilitySpec extends AbilitySpec {
-
 
     protected AbilityTick(dt: number): void {
 
@@ -41,19 +39,12 @@ class ZDeflectBulletAbilitySpec extends AbilitySpec {
             FightEventMgr.Instance.Listen(triggerList, (key, msgdata: any) => {
                 const bullet: UnitBullet = msgdata.self;
                 const zombie: UnitMonster = msgdata.target;
+                if (bullet instanceof UnitPlayer) return; // 只对玩家子弹生效
                 if (triggerGeData.forceOptions[index] && !triggerGeData.forceOptions[index].test(msgdata, this)) return;
                 if (bullet && UnitLists[bullet.id].type) {
                     // 偏移方向
-                    const currentSpeed = Math.sqrt(Math.pow(bullet.velocity.x, 2) + Math.pow(bullet.velocity.y, 2));
-                    const originalAngle = Trigfill.atan2(bullet.velocity.y, bullet.velocity.x);
-                    const angleOffset = Random.getUniformInt(-45, 45) * Math.PI / 180;
-                    const newAngle = originalAngle + angleOffset;
-
-                    bullet.velocity = {
-                        x: Trigfill.cos(newAngle) * currentSpeed,
-                        y: Trigfill.sin(newAngle) * currentSpeed
-                    };
-                    bullet.rotation = (newAngle - Math.PI / 2) * 180 / Math.PI;
+                    bullet.isDeflect = true;
+                    this.execute(bullet);
                 }
             }, this);
         });
@@ -67,6 +58,25 @@ class ZDeflectBulletAbilitySpec extends AbilitySpec {
                 this.Owner.ApplyGameplayEffectTo(arg.params[0] ? target.asc : this.Owner, GEffectLib.GameplayEffectMap[arg.geId].SharedInstance, undefined, { unit: self });
             }, this);
         });
+    }
+
+    execute(bullet: UnitBullet) {
+        bullet.moveComponent.addMoveCallBack((dt: number) => {
+            if (!bullet.isDeflect) return;
+            if (getDistance(bullet.position, this.Owner.unit.position) >= dt * bullet.speed + this.Owner.unit.size.height / 2) {
+                const currentSpeed = Math.sqrt(Math.pow(bullet.velocity.x, 2) + Math.pow(bullet.velocity.y, 2));
+                const originalAngle = Trigfill.atan2(bullet.velocity.y, bullet.velocity.x);
+                const angleOffset = Random.getUniformInt(-45, 45) * Math.PI / 180;
+                const newAngle = originalAngle + angleOffset;
+
+                bullet.velocity = {
+                    x: Trigfill.cos(newAngle) * currentSpeed,
+                    y: Trigfill.sin(newAngle) * currentSpeed
+                };
+                bullet.setSpecialRotation((newAngle - Math.PI / 2) * 180 / Math.PI);
+                bullet.isDeflect = false;
+            }
+        })
     }
 
     public ActivateAbility(): void {

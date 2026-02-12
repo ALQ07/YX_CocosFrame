@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, instantiate, Label, Node, Prefab, ProgressBar, sp, Sprite } from 'cc';
+import { _decorator, Button, Component, instantiate, Label, Node, Prefab, ProgressBar, Skeleton, sp, Sprite } from 'cc';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
 import Utils, { SpriteType } from '../../../GM/Utils/Utils';
@@ -7,6 +7,7 @@ import { UIEnum } from '../../../GM/UIMgr/UIList';
 import { UICorePeopleLevelUpUIArg } from './UICorePeopleLevelUp';
 import { coreRed } from './coreRed';
 import { UICore } from './UICore';
+import { GuideNode } from '../Guide/GuideNode';
 const { ccclass, property } = _decorator;
 
 @ccclass('PeopleIntoBattle')
@@ -25,7 +26,7 @@ export class PeopleIntoBattle extends Component {
     private curPeople: number;
     private curNode: Node;
     private battleSet: Node;
-    private blastInjury: number = 0;
+    public static blastInjury: number = 0;
     private soldierId: { [coreId: number]: number } = {};
     @property(Node)
     private bgMaskNode: Node;
@@ -302,7 +303,13 @@ export class PeopleIntoBattle extends Component {
     InitCoreData(tempNode: Node, coreRow: excel.ICore_CoreRow, tmpNode: boolean = false): void {
         let coreId: number = coreRow.ID;
         let icon = tempNode.getChildByPath('Minionicon')
+        if (!tmpNode && coreRow.ID == 22001) {
+            //追风剑士触发引导
+            tempNode.addComponent(GuideNode);
+            tempNode.getComponent(GuideNode).guideIds = [10202];
+        }
         icon.getComponent(Sprite).spriteFrame = null
+        tempNode.getChildByPath('Icon').getComponent(Sprite).spriteFrame = null
         this.SetSkeleton(icon, coreRow.Model)
         this.SetProgress(coreId, tempNode);
         this.SetLevel(tempNode, coreId);
@@ -322,9 +329,11 @@ export class PeopleIntoBattle extends Component {
         // redNode.getComponent(coreRed).Init(coreRow.ID);
         //设置遮罩字符
         let typeIcon = tempNode.getChildByName("type");
-        let icon = tempNode.getChildByPath('Minionicon')
-        icon.getComponent(Sprite).spriteFrame = null
-        this.SetSkeleton(icon, coreRow.Model)
+        let icon = tempNode.getChildByPath('Icon')
+        tempNode.getChildByPath('Minionicon').getComponent(Sprite).spriteFrame = null
+        icon.setScale(0.4, 0.4, 0.4)
+        Utils.setSpriteFrame(icon, coreRow.model2, SpriteType.skill)
+        // this.SetSkeleton(icon, coreRow.model2)
         Utils.setSpriteFrame(typeIcon, 't' + coreRow.MinionType.toString(), SpriteType.douBingType)
         let maskLabel: Label = maskNode.getChildByName("text").getComponent(Label);
         maskLabel.string = this.maskString.replace("%d", needLevel.toString());
@@ -491,18 +500,18 @@ export class PeopleIntoBattle extends Component {
         let level = GM.player.coreInfo.coreAttr[coreId]
         let coreLevelRow: excel.ICore_CoreLevelRow = excel.Core_CoreLevel[coreId + level - 1];
         if (coreLevelRow.CriticalDamage[0]) {
-            this.blastInjury += coreLevelRow.CriticalDamage[0].length > 1 ? coreLevelRow.CriticalDamage[0][1] : 0;
+            PeopleIntoBattle.blastInjury += coreLevelRow.CriticalDamage[0].length > 1 ? coreLevelRow.CriticalDamage[0][1] : 0;
         }
     }
     //设置总爆伤
     SetBlastInjuryLabel(): void {
-        if (this.blastInjury == 0) {
+        if (PeopleIntoBattle.blastInjury == 0) {
             //爆伤为0没有小数
             this.blastInjuryNode.string = "0%";
             return;
         }
 
-        this.blastInjuryNode.string = (this.blastInjury / 100).toFixed(1) + '%';
+        this.blastInjuryNode.string = (PeopleIntoBattle.blastInjury / 100).toFixed(1) + '%';
     }
 
     setTypeOrBg(node: Node, cfg: excel.ICore_CoreRow) {
@@ -526,7 +535,7 @@ export class PeopleIntoBattle extends Component {
                 if (excel.Core_CoreLevel[coreId + addLevel - 1 - 1]) {
                     lastBlastInjury = excel.Core_CoreLevel[coreId + addLevel - 1 - 1].CriticalDamage[0] ? excel.Core_CoreLevel[coreId + addLevel - 1 - 1].CriticalDamage[0][1] : 0;
                 }
-                this.blastInjury += curBlastInjury - lastBlastInjury;
+                PeopleIntoBattle.blastInjury += curBlastInjury - lastBlastInjury;
                 this.SetBlastInjuryLabel();
             }
             //设置等级
@@ -544,7 +553,11 @@ export class PeopleIntoBattle extends Component {
         if (!icon && icon.children.length > 0) return;
         GM.ResMgr.Res.load("Monster/" + path, Prefab, (err: Error, prefab) => {
             let monster = instantiate(prefab);
-            // monster.setScale(scale / 100, scale / 100)
+            monster.setScale(2, 2, 2)
+            // monster.getChildByPath('SoldierHpBar').active = false
+            // let spine = monster.getChildByPath('Skin').getComponent(sp.Skeleton)
+            // spine.animation = "idle";
+            // spine.animation = "Idle";
             monster.setPosition(0, -100, 0);
             monster.parent = icon
         }

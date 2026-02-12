@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "RkiG48Dlb+NPML9kcf6+QaFwbi8",
+	"hash": "eqODL2hORaEnGYQEphtjXtSfVWg",
 	"spine": "3.8.75",
 	"x": -180.78,
 	"y": -430.93,
@@ -26,15 +26,16 @@
 	},
 	{ "name": "guadian01", "parent": "zongkong", "x": -6.35, "y": -185.22, "color": "aeaeaeff" },
 	{ "name": "guadian02", "parent": "zongkong", "x": 10.22, "y": -212.34, "color": "dbd9f8ff" },
-	{ "name": "guadian3", "parent": "zongkong", "x": 1.12, "y": -94.43, "color": "f6f6ffff" }
+	{ "name": "guadian3", "parent": "zongkong", "x": 1.12, "y": -94.43, "color": "f6f6ffff" },
+	{ "name": "骨骼", "parent": "root" }
 ],
 "slots": [
-	{ "name": "icetw01", "bone": "ice1", "attachment": "icetw01", "blend": "additive" },
+	{ "name": "icetw01", "bone": "ice1", "attachment": "icetw01" },
 	{ "name": "ice01", "bone": "ice01", "attachment": "ice01" },
 	{ "name": "ice02", "bone": "ice02", "attachment": "ice02", "blend": "additive" },
-	{ "name": "guadian01", "bone": "guadian01", "attachment": "ice01/ice01_ice0_00023", "blend": "additive" },
-	{ "name": "guadian02", "bone": "guadian02", "attachment": "ice02/ice02_ice020_00020", "blend": "additive" },
-	{ "name": "bluett01", "bone": "guadian3", "attachment": "bluett01", "blend": "additive" }
+	{ "name": "guadian01", "bone": "guadian01", "attachment": "ice01/ice01_ice0_00023" },
+	{ "name": "guadian02", "bone": "guadian02", "attachment": "ice02/ice02_ice020_00020" },
+	{ "name": "bluett01", "bone": "guadian3", "attachment": "bluett01" }
 ],
 "skins": [
 	{
@@ -107,14 +108,19 @@
 "animations": {
 	"animation": {
 		"slots": {
-			"ice02": {
+			"icetw01": {
 				"color": [
-					{ "color": "ffffff97" }
+					{ "color": "ffffff89" }
 				]
 			},
 			"bluett01": {
 				"color": [
-					{ "color": "0557ffb4" }
+					{ "color": "ffffff80" }
+				]
+			},
+			"ice02": {
+				"color": [
+					{ "color": "ffffff97" }
 				]
 			},
 			"guadian01": {
@@ -165,11 +171,6 @@
 					{ "time": 0.6, "name": "ice02/ice02_ice020_00018" },
 					{ "time": 0.6333, "name": "ice02/ice02_ice020_00019" },
 					{ "time": 0.6667, "name": "ice02/ice02_ice020_00020" }
-				]
-			},
-			"icetw01": {
-				"color": [
-					{ "color": "ffffff89" }
 				]
 			}
 		},

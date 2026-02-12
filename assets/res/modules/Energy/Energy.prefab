@@ -425,7 +425,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -2165,6 +2165,8 @@
       "__id__": 0
     },
     "fileId": "3doGt3FbFIzp3QHjb0rxap",
+    "instance": null,
+    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -5158,7 +5160,7 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -372.4680000000001,
+      "x": -374.51599999999996,
       "y": -408.36699999999996,
       "z": 0
     },
@@ -5199,8 +5201,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 200,
-      "height": 200
+      "width": 256,
+      "height": 256
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -5236,12 +5238,12 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "d691a96b-c8c1-4542-a626-386c42581d8c@f9941",
+      "__uuid__": "d6be68dd-0c0c-4716-bb1d-f178b7ecc059@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 0,
+    "_sizeMode": 1,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -5355,7 +5357,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 66.83699999999999,
-      "y": 4.404999999999973,
+      "y": 0,
       "z": 0
     },
     "_lrot": {
@@ -6877,8 +6879,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -306,
-      "y": 0,
+      "x": -305.33299999999997,
+      "y": -5.684341886080802e-14,
       "z": 0
     },
     "_lrot": {
@@ -6918,8 +6920,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 200,
-      "height": 200
+      "width": 256,
+      "height": 256
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -6955,12 +6957,12 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "d691a96b-c8c1-4542-a626-386c42581d8c@f9941",
+      "__uuid__": "d6be68dd-0c0c-4716-bb1d-f178b7ecc059@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 0,
+    "_sizeMode": 1,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,

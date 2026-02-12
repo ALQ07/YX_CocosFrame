@@ -18,6 +18,10 @@ class GameplayTagAggregator {
         this._owner = owner;
     }
 
+    public fixedTags(): GameplayTag[] {
+        return this._fixedTags;
+    }
+
     private TagIsDirty(tags: GameplayTagSet | GameplayTag): void {
         if (tags instanceof GameplayTagSet && tags.empty) return;
         this.TriggerTagIsDirty();
@@ -62,7 +66,8 @@ class GameplayTagAggregator {
             if (tag.empty) return;
             let dirty = false;
             for (const t of tag.tags) {
-                dirty = dirty || this.TryAddFixedTag(t);
+                const result = this.TryAddFixedTag(t);
+                dirty = dirty || result;
             }
             if (dirty) this.TagIsDirty(tag);
         } else {

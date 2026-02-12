@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "B4fpB3SDhrIp3gu9/Hf2ul096bg",
+	"hash": "2vjbeHrGtTucSWVqdh1iPToFBwM",
 	"spine": "3.8.75",
 	"x": -64.88,
 	"y": -228.5,
@@ -24,7 +24,7 @@
 	}
 ],
 "slots": [
-	{ "name": "dian", "bone": "shandian", "attachment": "lightinglianzi01/lightinglianzi01_lightinglz0_00000", "blend": "additive" }
+	{ "name": "dian", "bone": "shandian", "attachment": "lightinglianzi01/lightinglianzi01_lightinglz0_00000" }
 ],
 "skins": [
 	{
@@ -47,9 +47,6 @@
 	"animation": {
 		"slots": {
 			"dian": {
-				"color": [
-					{ "color": "96b5feff" }
-				],
 				"attachment": [
 					{ "time": 0.0333, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00001" },
 					{ "time": 0.0667, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00002" },

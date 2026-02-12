@@ -1,4 +1,6 @@
 import { _decorator, Button, Component, instantiate, Label, Node, ProgressBar, Slider, Sprite, Toggle, ToggleContainer, UITransform } from 'cc';
+import { FightPlayerMgr } from 'db://assets/plugin/FightMgr/FightPlayerMgr/FightPlayerMgr';
+import { GAttrLib } from 'db://assets/plugin/GAS/GASGen/GAttrLib';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
 import { UIComponent } from '../../../GM/UIMgr/UIComponent';
@@ -6,6 +8,7 @@ import Utils, { SpriteType } from '../../../GM/Utils/Utils';
 import Fighting from '../../../plugin/Fighting/Fighting';
 import { Goods } from '../Common/Item/Goods';
 import { AbyssDataManager } from '../Experience/AbyssDataManager';
+import { UIRoleInvite } from '../Home/UIRoleInvite';
 import { LevelType } from './../../../plugin/FightUtils';
 const { ccclass, property } = _decorator;
 
@@ -23,8 +26,9 @@ export class UIFightPause extends Component {
   private TotalDamageBtn: Node;
   private BugBtn: Node;
   private SettingBtn: Node;
-  private totalDamageContent: Node;
+  private TotalDamageContent: Node[] = [];
   private totalDamagePrimeNode: Node;
+
 
   private FightData: any;
 
@@ -54,11 +58,18 @@ export class UIFightPause extends Component {
     this.TotalDamageBtn = this.node.getChildByPath('Layout/damageBtn');
     this.BugBtn = this.node.getChildByPath('Layout/bugBtn');
     this.SettingBtn = this.node.getChildByPath('Layout/settingBtn');
-    this.totalDamageContent = this.node.getChildByPath("BG/totalDamage/Layout/player1/ScrollView/view/content");
-    this.totalDamagePrimeNode = instantiate(this.totalDamageContent.children[0]);
-    this.totalDamageContent.removeAllChildren();
-    this.FightData = this.node.getComponent(UIComponent).arg.FightData;
 
+    this.TotalDamageContent[0] = this.node.getChildByPath('BG/totalDamage/Layout/player1/ScrollView/view/content');
+    this.TotalDamageContent[1] = this.node.getChildByPath('BG/totalDamage/Layout-001/player1/ScrollView/view/content');
+    this.totalDamagePrimeNode = instantiate(this.TotalDamageContent[0].children[0]);
+    this.TotalDamageContent[0].removeAllChildren();
+    this.TotalDamageContent[1].removeAllChildren();
+
+    this.FightData = this.node.getComponent(UIComponent).arg.FightData;
+    if (!GM.player.checkPoint.nowLv || GM.player.checkPoint.nowLv == excel.Constant_constant[102].Value1) {
+      //第一关没通关不允许退出
+      this.ExitBtn.active = false;
+    }
     this.ExitBtn.on(Button.EventType.CLICK, this.exitBtnClick, this);
     this.ContinueBtn.on(Button.EventType.CLICK, this.continueBtnClick, this);
     this.RewardBtn.on(Button.EventType.CLICK, this.rewardBtnClick, this);
@@ -69,13 +80,14 @@ export class UIFightPause extends Component {
   }
 
   exitBtnClick() {
-    Fighting.Instance.gameOver(false);
+    const maxhp = FightPlayerMgr.Instance.player1.asc.AttributeAggregators.get(GAttrLib.WallHP).base.MaxValue;
+    const hp = FightPlayerMgr.Instance.player1.asc.AttributeAggregators.get(GAttrLib.WallHP).base.CurrentValue;
+    Fighting.Instance.gameOver(false, hp / maxhp, true);
     GM.UIMgr.Close(this.node);
   }
 
   continueBtnClick() {
     GM.UIMgr.Close(this.node);
-    Fighting.Instance.pauseShow = false;
     Fighting.Instance.resume();
   }
 
@@ -131,6 +143,9 @@ export class UIFightPause extends Component {
     if (this.FightData.levelType == LevelType.GuildBoss) {
       this.FightData.reward = this.getGuildBossReward();
     }
+    if (this.FightData.levelType == LevelType.ZhongMo) {
+      this.FightData.reward = this.getZhongMoReward();
+    }
     Object.keys(this.FightData.reward).forEach((key, index) => {
       if (this.FightData.reward[key] == 0) return;
       let item = content.children[index];
@@ -167,11 +182,12 @@ export class UIFightPause extends Component {
       });
     }
 
-    excel.Scene_Scene[this.FightData.levelId].drop_item.forEach((item) => {
-      if (normalRewards[item[0]]) {
-        normalRewards[item[0]] += item[1] as number;
+    const levelInfo = excel.Scene_Scene[this.FightData.levelId];
+    excel.Drop_Drop_BootyID[levelInfo.drop_id].forEach((item) => {
+      if (normalRewards[item.ItemID]) {
+        normalRewards[item.ItemID] += item.ItemCnt;
       } else {
-        normalRewards[item[0]] = item[1] as number;
+        normalRewards[item.ItemID] = item.ItemCnt;
       }
     });
 
@@ -180,11 +196,25 @@ export class UIFightPause extends Component {
 
   getGuildBossReward() {
     let normalRewards: { [key: number]: number } = {};
-    excel.Scene_Scene[this.FightData.levelId].drop_item.forEach((item) => {
-      if (normalRewards[item[0]]) {
-        normalRewards[item[0]] += item[1] as number;
+    const levelInfo = excel.Scene_Scene[this.FightData.levelId];
+    excel.Drop_Drop_BootyID[levelInfo.drop_id].forEach((item) => {
+      if (normalRewards[item.ItemID]) {
+        normalRewards[item.ItemID] += item.ItemCnt;
       } else {
-        normalRewards[item[0]] = item[1] as number;
+        normalRewards[item.ItemID] = item.ItemCnt;
+      }
+    });
+    return normalRewards;
+  }
+
+  getZhongMoReward() {
+    let normalRewards: { [key: number]: number } = {};
+    const levelInfo = excel.Scene_Scene[this.FightData.levelId];
+    excel.Drop_Drop_BootyID[levelInfo.drop_id].forEach((item) => {
+      if (normalRewards[item.ItemID]) {
+        normalRewards[item.ItemID] += item.ItemCnt;
+      } else {
+        normalRewards[item.ItemID] = item.ItemCnt;
       }
     });
     return normalRewards;
@@ -215,7 +245,10 @@ export class UIFightPause extends Component {
       Utils.setSpriteFrame(icon, player.info.icon)
       nameUp.string = player.info.name;
       nameDown.string = player.info.name;
-
+      if (UIRoleInvite._instance && UIRoleInvite._instance.friendInfo) {
+        this.TotalDamageNode.getChildByPath("Layout-001/player1/nameUp").getComponent(Label).string = UIRoleInvite._instance.friendInfo.fName;
+        this.TotalDamageNode.getChildByPath("Layout-001/player1/nameDown").getComponent(Label).string = UIRoleInvite._instance.friendInfo.fName;
+      }
       let SkillContent = item.getChildByPath('ScrollView/view/content');
       SkillContent.children.forEach(item => item.active = false);
       player.skill?.forEach((skill, index) => {
@@ -241,52 +274,82 @@ export class UIFightPause extends Component {
     })
   }
   UpdateDamageUi() {
-    this.node.getChildByPath("BG/totalDamage/Layout/player1/nameDown").getComponent(Label).string = GM.player.playerInfo.name;
-    let map: { [key: number]: number } = Fighting.Instance.getTotalDamage()[0];
-    let damage: { damage: number, skillId: number }[] = []
-    let allDamage: number = 0;
-    Object.entries(map).forEach(([key, value]) => {
-      damage.push({ damage: value, skillId: Number(key) });
-      allDamage += value;
-    })
-    damage.sort((a, b) => {
-      return b.damage - a.damage;
-    })
-    for (let i = 0; i < damage.length; i++) {
-      let damageNode: Node = this.totalDamageContent.children[i];
-      if (!damageNode) {
-        damageNode = instantiate(this.totalDamagePrimeNode);
-        this.totalDamageContent.addChild(damageNode);
+    let totalDamage = Fighting.Instance.getTotalDamage();
+    for (let j = 0; j < totalDamage.length; ++j) {
+      if (UIRoleInvite._instance.isHourseOwner) {
+
       }
-      if (damage[i].skillId == 0) {
-        //其他伤害
-        damageNode.getChildByName('name').getComponent(Label).string = "其他伤害"
+      let map: { [key: number]: number } = totalDamage[j];
+      let damage: { damage: number, skillId: number }[] = []
+      let allDamage: number = 0;
+      Object.entries(map).forEach(([key, value]) => {
+        damage.push({ damage: value, skillId: Number(key) });
+        allDamage += value;
+      })
+      damage.sort((a, b) => {
+        return b.damage - a.damage;
+      })
+      if (j == 1) {
+        this.TotalDamageNode.getChildByPath('Layout-001').active = true;
+      }
+      for (let i = 0; i < damage.length; i++) {
+        let damageNode: Node = this.TotalDamageContent[j].children[i];
+        if (!damageNode) {
+          damageNode = instantiate(this.totalDamagePrimeNode);
+          this.TotalDamageContent[j].addChild(damageNode);
+        }
+        if (damage[i].skillId == 0) {
+          //其他伤害
+          damageNode.getChildByName('name').getComponent(Label).string = "其他伤害"
+          damageNode.getChildByPath('ProgressBar/num').getComponent(Label).string = Utils.formatNumberWithUnitGame(damage[i].damage);
+          let percent: number = damage[i].damage / allDamage;
+          damageNode.getChildByName('ProgressBar').getComponent(ProgressBar).progress = percent;
+          percent *= 100;
+          damageNode.getChildByName('num').getComponent(Label).string = percent.toFixed(2) + '%';
+          continue;
+        }
+        let coreRow: excel.ICore_CoreRow = excel.Core_Core[damage[i].skillId];
+        damageNode.getChildByName('name').getComponent(Label).string = coreRow.Name;
+        let icon1: Sprite = damageNode.getChildByName('icon').getComponent(Sprite);
+        let icon2: Sprite = damageNode.getChildByPath('icon2/sptite').getComponent(Sprite);
+        if (coreRow.IsCore != 2) {
+          //核心     
+          icon1.node.active = true;
+          icon2.node.parent.active = false;
+          Utils.setSpriteFrame(icon1, coreRow.Res, SpriteType.coreIcon);
+        } else {
+          icon1.node.active = false;
+          icon2.node.parent.active = true;
+          Utils.setSpriteFrame(icon2, coreRow.Res, SpriteType.coreIcon);
+        }
+
+        //  Utils.setSpriteFrame(damageNode.getChildByName('icon').getComponent(Sprite), coreRow.Res, SpriteType.coreIcon);
         damageNode.getChildByPath('ProgressBar/num').getComponent(Label).string = Utils.formatNumberWithUnitGame(damage[i].damage);
         let percent: number = damage[i].damage / allDamage;
         damageNode.getChildByName('ProgressBar').getComponent(ProgressBar).progress = percent;
         percent *= 100;
         damageNode.getChildByName('num').getComponent(Label).string = percent.toFixed(2) + '%';
-        continue;
       }
-      let coreRow: excel.ICore_CoreRow = excel.Core_Core[damage[i].skillId];
-      damageNode.getChildByName('name').getComponent(Label).string = coreRow.Name;
-      let icon1: Sprite = damageNode.getChildByName('icon').getComponent(Sprite);
-      let icon2: Sprite = damageNode.getChildByPath('icon2/sptite').getComponent(Sprite);
-      if (coreRow.IsCore != 2) {
-        //核心     
-        icon1.node.active = true;
-        icon2.node.parent.active = false;
-        Utils.setSpriteFrame(icon1, coreRow.Res, SpriteType.coreIcon);
+    }
+    let nameUp = this.TotalDamageNode.getChildByPath("Layout/player1/nameUp").getComponent(Label)
+    let nameDown = this.TotalDamageNode.getChildByPath("Layout-001/player1/nameDown").getComponent(Label);
+    let nameUp2 = this.TotalDamageNode.getChildByPath("Layout-001/player1/nameUp").getComponent(Label);
+    let nameDown2 = this.TotalDamageNode.getChildByPath("Layout-001/player1/nameDown").getComponent(Label);
+    if (totalDamage.length >= 2) {
+      if (UIRoleInvite._instance.isHourseOwner) {
+        nameUp.string = GM.player.playerInfo.name;
+        nameDown.string = GM.player.playerInfo.name;
+        nameUp2.string = UIRoleInvite._instance.friendInfo.fName;
+        nameDown2.string = UIRoleInvite._instance.friendInfo.fName;
       } else {
-        icon1.node.active = false;
-        icon2.node.parent.active = true;
-        Utils.setSpriteFrame(icon2, coreRow.Res, SpriteType.coreIcon);
+        nameUp.string = UIRoleInvite._instance.friendInfo.fName;
+        nameDown.string = UIRoleInvite._instance.friendInfo.fName;
+        nameUp2.string = GM.player.playerInfo.name;
+        nameDown2.string = GM.player.playerInfo.name;
       }
-      damageNode.getChildByPath('ProgressBar/num').getComponent(Label).string = Utils.formatNumberWithUnitGame(damage[i].damage);
-      let percent: number = damage[i].damage / allDamage;
-      damageNode.getChildByName('ProgressBar').getComponent(ProgressBar).progress = percent;
-      percent *= 100;
-      damageNode.getChildByName('num').getComponent(Label).string = percent.toFixed(2) + '%';
+    } else {
+      nameUp.string = GM.player.playerInfo.name;
+      nameDown.string = GM.player.playerInfo.name;
     }
   }
   updateSetting() {

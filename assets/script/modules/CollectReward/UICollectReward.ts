@@ -1,12 +1,12 @@
 import { _decorator, Button, Component, Label, Node, NodeEventType, tween } from 'cc';
-import { Dropdown } from '../Common/Item/Dropdown';
-import GM from '../../../GM/GM';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import { PB_t_Int32Message } from '../../../GM/DataMgr/PlayerMgr/Datas/PB_t_Int32Message';
+import GM from '../../../GM/GM';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
+import { UICardRewardUIarg } from '../Card/cardReward';
+import { Dropdown } from '../Common/Item/Dropdown';
 import { UIcollectTaskUIArg } from './CollectTask';
 import { UIBossTipsUIarg } from './UIBossTips';
-import { UICardRewardUIarg } from '../Card/cardReward';
 const { ccclass, property } = _decorator;
 
 @ccclass('UICollectReward')
@@ -218,7 +218,7 @@ export class UICollectReward extends Component {
     InitChallengeInfo(): void {
         //开始关卡和结束关卡
         this.endChallenge = this.sectionRowSet[this.sectionIndex].ChapterID;
-        this.beginChallenge = 11001;
+        this.beginChallenge = excel.Constant_constant[102].Value1;
         if (this.sectionIndex != 0) {
             this.beginChallenge = this.sectionRowSet[this.sectionIndex - 1].ChapterID + 1;
         }

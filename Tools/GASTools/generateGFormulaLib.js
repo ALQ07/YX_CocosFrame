@@ -24,10 +24,11 @@ const data = worksheet.data.slice(5).map(row => ({
 })).filter(row => row.MMCid); // 排除空行
 
 // 转换公式函数（根据需要解析 ModCalculationArg）
-function convertFormulaToTS (formula, type) {
+function convertFormulaToTS(formula, type) {
     if (typeof (formula) === 'number') return formula;
     if (!formula) return 0;
     let snapshotAttrs = [];
+    let all = {};
     if (parseInt(type) > 2 && parseInt(type) != 51) {
         const [part1, part2] = formula.split('|');
         const obj = part1.split(';').reduce((acc, item) => {
@@ -37,6 +38,10 @@ function convertFormulaToTS (formula, type) {
             }
             acc[arr[0]].push(parseInt(arr[1], 10));
             snapshotAttrs.push(arr[1]);
+            if (!all[arr[0]]) {
+                all[arr[0]] = [];
+            }
+            all[arr[0]].push(arr.slice(1).map(Number));
             return acc;
         }, {});
         const extra = part1.split(';').reduce((acc, item) => {
@@ -51,19 +56,21 @@ function convertFormulaToTS (formula, type) {
             }
             return acc;
         }, {});
-        const resistArr = part2?.split('_').map(Number) || [];
-        snapshotAttrs = [...snapshotAttrs, ...resistArr];
+        const paramArr = part2?.split('_').map(Number) || [];
+        snapshotAttrs = [...snapshotAttrs, ...paramArr];
         const objString = JSON.stringify(obj, null, 4);
         const extraString = JSON.stringify(extra, null, 4);
-        const arrString = JSON.stringify(resistArr).slice(1, -1);
+        const paramArrString = JSON.stringify(paramArr).slice(1, -1);
         return {
-            arg: `{\n             area: ${objString},extra:${extraString},resist: [${arrString}] }`,
+            arg: `{\n             area: ${objString},extra:${extraString},param: [${paramArrString}],all:${JSON.stringify(all)} }`,
             snapshotAttrs: `[${snapshotAttrs.join(',')}]`
         };
     } else {
         let tsFormula = formula
             .replace(/StartS\.(\d+)/g, "this.Source.GetAttributeAttributeValue($1).MaxValue") // 替换 StartS.X
             .replace(/StartT\.(\d+)/g, "this.Target.GetAttributeAttributeValue($1).MaxValue") // 替换 StartT.X
+            .replace(/BaseS\.(\d+)/g, "this.Source.GetAttributeAttributeValue($1).BaseValue") // 替换 BaseS.X
+            .replace(/BaseT\.(\d+)/g, "this.Target.GetAttributeAttributeValue($1).BaseValue") // 替换 BaseT.X
             .replace(/T\.(\d+)/g, parseInt(type) == 51 ? "spec.SnapshotTargetAttributes.get($1)" : "this.Target.GetAttributeCurrentValue($1)") // 替换 T.X
             .replace(/S\.(\d+)/g, parseInt(type) == 51 ? "spec.SnapshotSourceAttributes.get($1)" : "this.Source.GetAttributeCurrentValue($1)") // 替换 S.X
         // .replace(/roundup\(([^)]+)\)/g, "Math.ceil($1)") // 替换 roundup(X)

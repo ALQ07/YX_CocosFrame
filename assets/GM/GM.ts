@@ -1,4 +1,4 @@
-import { _decorator, AssetManager, assetManager, Component, director, log, Node } from "cc";
+import { _decorator, AssetManager, assetManager, Component, director, DynamicAtlasManager, log, macro, Node } from "cc";
 import AudioMgr from "./AudioMgr/AudioMgr";
 import ConfigMgr from "./ConfigMgr/ConfigMgr";
 import DataMgr from "./DataMgr/DataMgr";
@@ -47,6 +47,9 @@ export default class GM extends Component {
    */
   public static Init(mianNode: Node, bundle: AssetManager.Bundle) {
     director.addPersistRootNode(mianNode);
+    macro.CLEANUP_IMAGE_CACHE = false;
+    DynamicAtlasManager.instance.enabled = true;
+    DynamicAtlasManager.instance.maxFrameSize = 512;
 
     window["GM"] = GM;
 

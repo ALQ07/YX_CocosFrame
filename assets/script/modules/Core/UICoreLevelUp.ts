@@ -20,6 +20,7 @@ export class UICoreLevelUp extends Component {
     private coreId: number;
     private coreLevel: number;//核心等级
     private coreRow: excel.ICore_CoreRow;//核心表
+    private coreAttr: { [key: number]: number };//核心属性 
     private initialCoreDataRow: excel.ICore_CoreLevelRow;;//初始核心表
     private coreDataRow: excel.ICore_CoreLevelRow;//等级表
     private nextCoreDataRow: excel.ICore_CoreLevelRow;//下一级的等级表
@@ -142,6 +143,11 @@ export class UICoreLevelUp extends Component {
         }
         this.coreDataRow = excel.Core_CoreLevel[this.coreId + this.coreLevel - 1];
         this.nextCoreDataRow = excel.Core_CoreLevel[this.coreId + this.coreLevel];//可能为空
+        //去除额外属性
+        this.coreAttr = {};
+        for (let i = 0; i < this.coreDataRow.Attr3.length; ++i) {
+            this.coreAttr[this.coreDataRow.Attr3[i][0]] = this.coreDataRow.Attr3[i][1];
+        }
     }
     //核心信息初始化
     InitCoreIntroduce(): void {
@@ -217,6 +223,9 @@ export class UICoreLevelUp extends Component {
                 if (allLineAttack) {
                     lineAttack += allLineAttack.value;
                 }
+                if (this.coreAttr[attrIbutte[0][0]]) {
+                    lineAttack -= this.coreAttr[attrIbutte[0][0]];
+                }
             }
             for (let i = 0; i < attrIbutte[1].length; ++i) {
                 let tempGemUpgrade = GM.player.attrMap[attrIbutte[1][i]];
@@ -224,12 +233,18 @@ export class UICoreLevelUp extends Component {
                     //存在
                     gemUpgrade += tempGemUpgrade.value;
                 }
+                if (this.coreAttr[attrIbutte[1][i]]) {
+                    gemUpgrade -= this.coreAttr[attrIbutte[1][i]];
+                }
             }
             for (let i = 0; i < attrIbutte[2].length; ++i) {
                 let tempGemUpgrade = GM.player.attrMap[attrIbutte[2][i]];
                 if (tempGemUpgrade) {
                     //存在
                     gemUpgrade -= tempGemUpgrade.value;
+                }
+                if (this.coreAttr[attrIbutte[2][i]]) {
+                    gemUpgrade -= this.coreAttr[attrIbutte[2][i]];
                 }
             }
             gemUpgrade = gemUpgrade / 10000;
@@ -308,7 +323,42 @@ export class UICoreLevelUp extends Component {
             //升级属性
             let upgradeAttr: number = afterNum - beforeNum;
             //宝石加成属性
-            let gemAttr: number = gemUpgrade * beforeNum;
+            let gemBaseAttr: number = 0
+            for (let i = 0; i < attrIbutte[2].length; ++i) {
+                let tempGemUpgrade = excel.Attr_Attr[attrIbutte[2][i]];
+                if (tempGemUpgrade) {
+                    //存在
+                    let tempBase: number = tempGemUpgrade.Default;
+                    if (tempGemUpgrade.IsTime) {
+                        tempBase = tempBase / tempGemUpgrade.IsTime;
+                    } else {
+                        tempBase = tempGemUpgrade.valuetype == 1 ? tempBase : tempBase / 10000;
+
+                    }
+                    if (tempGemUpgrade.AddValue) {
+                        gemUpgrade *= tempGemUpgrade.AddValue;
+                    }
+                    gemBaseAttr += tempBase;
+                }
+            }
+            for (let i = 0; i < attrIbutte[1].length; ++i) {
+                let tempGemUpgrade = excel.Attr_Attr[attrIbutte[1][i]];
+                if (tempGemUpgrade) {
+                    //存在
+                    let tempBase: number = tempGemUpgrade.Default;
+                    if (tempGemUpgrade.IsTime) {
+                        tempBase = tempBase / tempGemUpgrade.IsTime;
+                    } else {
+                        tempBase = tempGemUpgrade.valuetype == 1 ? tempBase : tempBase / 10000;
+
+                    }
+                    if (tempGemUpgrade.AddValue) {
+                        gemUpgrade *= tempGemUpgrade.AddValue;
+                    }
+                    gemBaseAttr += tempBase;
+                }
+            }
+            let gemAttr: number = gemUpgrade * beforeNum - gemBaseAttr * beforeNum;
             if (updateAttr) {
                 this.skillAttr[childId][0] = Number(baseAttr.toFixed(1));
                 this.skillAttr[childId][1] = Number(upgradeAttr.toFixed(1));

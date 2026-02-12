@@ -609,8 +609,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -367.813,
-      "y": 73.535,
+      "x": -391.2145,
+      "y": 0,
       "z": 0
     },
     "_lrot": {
@@ -739,8 +739,8 @@
     ],
     "value": {
       "__type__": "cc.Vec3",
-      "x": 73,
-      "y": -73,
+      "x": 94.41,
+      "y": 0,
       "z": 0
     }
   },
@@ -945,13 +945,13 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 96.71699999999947,
-      "height": 146
+      "width": 172.52,
+      "height": 196.6959999999999
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
       "x": 0,
-      "y": 1
+      "y": 0.5
     },
     "_id": ""
   },
@@ -972,14 +972,14 @@
       "__id__": 47
     },
     "_resizeMode": 1,
-    "_layoutType": 3,
+    "_layoutType": 1,
     "_cellSize": {
       "__type__": "cc.Size",
       "width": 40,
       "height": 40
     },
     "_startAxis": 0,
-    "_paddingLeft": 0,
+    "_paddingLeft": 16.3,
     "_paddingRight": 0,
     "_paddingTop": 0,
     "_paddingBottom": 0,
@@ -989,7 +989,7 @@
     "_horizontalDirection": 0,
     "_constraint": 2,
     "_constraintNum": 5,
-    "_affectedByScale": false,
+    "_affectedByScale": true,
     "_isAlign": false,
     "_id": ""
   },
@@ -1005,14 +1005,14 @@
     "node": {
       "__id__": 17
     },
-    "_enabled": true,
+    "_enabled": false,
     "__prefab": {
       "__id__": 49
     },
-    "_alignFlags": 40,
+    "_alignFlags": 45,
     "_target": null,
-    "_left": 23.4015,
-    "_right": 662.3105000000005,
+    "_left": 0,
+    "_right": 609.909,
     "_top": 0,
     "_bottom": 0,
     "_horizontalCenter": 0,
@@ -1024,7 +1024,7 @@
     "_isAbsHorizontalCenter": true,
     "_isAbsVerticalCenter": true,
     "_originalWidth": 156,
-    "_originalHeight": 0,
+    "_originalHeight": 146,
     "_alignMode": 2,
     "_lockFlags": 0,
     "_id": ""
@@ -1416,11 +1416,13 @@
     "brake": 0.75,
     "elastic": true,
     "inertia": true,
-    "horizontal": false,
-    "vertical": true,
+    "horizontal": true,
+    "vertical": false,
     "cancelInnerEvents": true,
     "scrollEvents": [],
-    "_content": null,
+    "_content": {
+      "__id__": 17
+    },
     "_horizontalScrollBar": null,
     "_verticalScrollBar": null,
     "_id": ""

@@ -806,7 +806,7 @@
     },
     "multipleInstance": false,
     "cache": false,
-    "uiType": 2,
+    "uiType": 5,
     "mask": false,
     "maskSpriteFrame": null,
     "maskColor": {

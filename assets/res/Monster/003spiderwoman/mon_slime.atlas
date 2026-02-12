@@ -1,0 +1,83 @@
+
+mon_slime.png
+size: 465,56
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+acc2
+  rotate: false
+  xy: 391, 28
+  size: 34, 26
+  orig: 38, 28
+  offset: 2, 1
+  index: -1
+acc3
+  rotate: false
+  xy: 427, 31
+  size: 23, 23
+  orig: 25, 25
+  offset: 1, 1
+  index: -1
+acc4
+  rotate: false
+  xy: 427, 9
+  size: 29, 20
+  orig: 31, 22
+  offset: 1, 1
+  index: -1
+body1_1
+  rotate: false
+  xy: 2, 2
+  size: 66, 52
+  orig: 66, 52
+  offset: 0, 0
+  index: -1
+body1_2
+  rotate: false
+  xy: 70, 2
+  size: 66, 52
+  orig: 66, 52
+  offset: 0, 0
+  index: -1
+body1_3
+  rotate: false
+  xy: 138, 2
+  size: 66, 52
+  orig: 66, 52
+  offset: 0, 0
+  index: -1
+body1_4
+  rotate: false
+  xy: 206, 2
+  size: 66, 52
+  orig: 66, 52
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 274, 8
+  size: 115, 46
+  orig: 117, 48
+  offset: 1, 1
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 452, 33
+  size: 21, 11
+  orig: 23, 13
+  offset: 1, 1
+  index: -1
+eyes1_2
+  rotate: true
+  xy: 458, 2
+  size: 29, 5
+  orig: 31, 7
+  offset: 1, 1
+  index: -1
+eyes1_4
+  rotate: false
+  xy: 391, 18
+  size: 28, 8
+  orig: 30, 10
+  offset: 1, 1
+  index: -1

@@ -8,6 +8,7 @@ import GM from '../../../GM/GM';
 import { ShowTabData } from '../Common/ShowTab/UIShowTab';
 import { UIEnum } from '../../../GM/UIMgr/UIList';
 import { eMessageType } from '../Chat/UIChatParticulars';
+import { UIShowTabChatData } from '../Chat/UIShowTabChat';
 const { ccclass, property } = _decorator;
 
 @ccclass('UIShare')
@@ -90,14 +91,26 @@ export class UIShare extends Component {
 
     worldBtnClick() {
         this.Mask.active = false;
-        let data: ShowTabData = {
-            titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
-            tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
-            views: [UIEnum.UIChatParticulars],
-            defaultSelectTabIndex: 1,
+        // let data: ShowTabData = {
+        //     titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
+        //     tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
+        //     views: [UIEnum.UIChatParticulars],
+        //     defaultSelectTabIndex: 1,
+        //     otherData: { messageType: eMessageType.Share }
+        // };
+        // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+
+        let strArr = ['招募', '配置求助', '跨服', '私聊', '仙盟', '赛季', '联盟']
+        let guildLock = GM.player.guildSystem.guildBaseInfo.guildId ? true : false
+        let lock = [false, false, true, true, guildLock, false, false]
+        let newData: UIShowTabChatData = {
+            index: 2,//索引，从0开始
+            titleNames: strArr,
+            isLock: lock,//是否锁定ta
             otherData: { messageType: eMessageType.Share }
-        };
-        GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+        }
+        GM.UIMgr.Open(UIEnum.UIShowTabChat, newData as any);
+
     }
 
     guildBtnClick() {
@@ -107,14 +120,28 @@ export class UIShare extends Component {
             return;
         }
         this.Mask.active = false;
-        let data: ShowTabData = {
-            titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
-            tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
-            views: [UIEnum.UIChatParticulars],
-            defaultSelectTabIndex: 3,
+        // let data: ShowTabData = {
+        //     titleNames: ['招募', '跨服', '私聊', '军团', '组队'],
+        //     tabNames: ['招募', '跨服', '私聊', '军团', '组队'],
+        //     views: [UIEnum.UIChatParticulars],
+        //     defaultSelectTabIndex: 3,
+        //     otherData: { messageType: eMessageType.Share }
+        // };
+        // GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+        let strArr = ['招募', '配置求助', '跨服', '私聊', '仙盟', '赛季', '联盟']
+        let guildLock = GM.player.guildSystem.guildBaseInfo.guildId ? true : false
+        if (!guildLock) {
+            Utils.ShowTip('请先加入仙盟');
+        }
+        let lock = [false, false, true, true, guildLock, false, false]
+        let newData: UIShowTabChatData = {
+            index: 4,//索引，从0开始
+            titleNames: strArr,
+            isLock: lock,//是否锁定ta
             otherData: { messageType: eMessageType.Share }
-        };
-        GM.UIMgr.Open(UIEnum.UIShowTab, data as any);
+        }
+        GM.UIMgr.Open(UIEnum.UIShowTabChat, newData as any);
+
     }
 
     updateUI() {

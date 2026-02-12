@@ -155,8 +155,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 684.7280000000001,
+      "x": -1.4139999999999873,
+      "y": 698.869,
       "z": 0
     },
     "_lrot": {
@@ -976,7 +976,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "2a6f2adc-fb36-49e6-a4b7-4ed9b0aa17ed@f9941",
+      "__uuid__": "d26f37f5-33c7-4523-9c71-fc3b12aa724e@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,

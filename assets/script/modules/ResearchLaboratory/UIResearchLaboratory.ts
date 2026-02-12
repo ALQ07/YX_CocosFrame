@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, ImageAsset, instantiate, Label, math, Node, Prefab, resources, sp, Sprite, TextAsset, Texture2D } from 'cc';
+import { _decorator, Button, Component, ImageAsset, instantiate, Label, math, Node, Prefab, resources, RichText, sp, Sprite, TextAsset, Texture2D } from 'cc';
 import { ShowTabView } from '../Common/ShowTab/UIShowTab';
 import { excel } from '../../../GM/DataMgr/ExcelData/excel';
 import GM from '../../../GM/GM';
@@ -59,18 +59,18 @@ export class UIResearchLaboratory extends Component implements ShowTabView {
             return;
         }
 
-        const rewards: { [key: number]: number } = {};
-        Object.keys(GM.player.pictureBook).forEach(key => {
-            let info = GM.player.pictureBook[key];
-            if (info == 1) {
-                let config = excel.Monster_Monster[key];
-                if (!rewards[config.CollectReward[0][0]]) {
-                    rewards[config.CollectReward[0][0]] = config.CollectReward[0][1];
-                } else {
-                    rewards[config.CollectReward[0][0]] += config.CollectReward[0][1];
-                }
-            }
-        })
+        // const rewards: { [key: number]: number } = {};
+        // Object.keys(GM.player.pictureBook).forEach(key => {
+        //     let info = GM.player.pictureBook[key];
+        //     if (info == 1) {
+        //         let config = excel.Monster_Monster[key];
+        //         if (!rewards[config.CollectReward[0][0]]) {
+        //             rewards[config.CollectReward[0][0]] = config.CollectReward[0][1];
+        //         } else {
+        //             rewards[config.CollectReward[0][0]] += config.CollectReward[0][1];
+        //         }
+        //     }
+        // })
 
         GM.Network.SendMsg(11700, { function: 6, id: 0 }, (proto: number, data: any) => {
             if (data.code == 0) {
@@ -198,11 +198,19 @@ export class UIResearchLaboratory extends Component implements ShowTabView {
                     wen.active = false;
 
                     check.active = info == 1;
+                    if (config.MonsterType == 3) {
+                        //boss
+                        let name = have.getChildByPath('name/name').getComponent(RichText);
+                        name.string = config.MonsterName;
 
-                    let name = have.getChildByPath('name/name').getComponent(Label);
+                    } else {
+                        let name = have.getChildByPath('name/name').getComponent(Label);
+                        name.string = config.MonsterName;
+                    }
+                    //   let name = have.getChildByPath('name/name').getComponent(RichText);
                     this.SetSkeleton(icon, config.Model, config.illustratedScale, true);
                     // Utils.setSpriteFrame(icon, config.Model);
-                    name.string = config.MonsterName;
+                    //   name.string = config.MonsterName;
                 }
 
                 item.off(Button.EventType.CLICK);
@@ -229,13 +237,14 @@ export class UIResearchLaboratory extends Component implements ShowTabView {
 
     updateGet() {
         let haveNew = false;
-        Object.values(GM.player.pictureBook).forEach(item => {
-            if (item == 1) {
+        Object.entries(GM.player.pictureBook).forEach(([key, item]) => {
+            if (item == 1 && excel.Monster_Monster[key].CollectReward.length != 0) {
                 haveNew = true;
             }
         })
 
         this.GetBtn.getChildByPath('no').active = !haveNew;
+        //   this.GetBtn.getComponent<Button>(Button).interactable = haveNew;
     }
     SetSkeleton(icon: Node, path: string, scale: number, show: boolean = true) {
         if (icon.children.length > 0) {
@@ -265,6 +274,7 @@ export class UIResearchLaboratory extends Component implements ShowTabView {
                 } else {
                     icon.children[0].getChildByName("Skin").getComponent(sp.Skeleton).color = math.color('#000000');
                 }
+                icon.children[0].getChildByName("Skin").getComponent(sp.Skeleton).animation = "idle";
             }
             )
         } else {
@@ -277,6 +287,7 @@ export class UIResearchLaboratory extends Component implements ShowTabView {
             } else {
                 icon.children[0].getChildByName("Skin").getComponent(sp.Skeleton).color = math.color('#000000');
             }
+            icon.children[0].getChildByName("Skin").getComponent(sp.Skeleton).animation = "idle";
         }
 
     }

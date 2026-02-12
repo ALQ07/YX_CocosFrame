@@ -16,7 +16,7 @@ export class UITeamNewFire extends Component {
     private newFireSignalShow: Node;
     private saveNewFiewShow: { [index: string]: NeedComponent } = {};//已经初始化的节点所需要的组件
     private supportNode: Node;
-    private prevIndex: number = 2000;//将要显示的下个节点
+    private prevIndex: number = 21001;//将要显示的下个节点
     private nextIndex: number;  //关卡索引
     private extraLength: number = 0; //存储的额外移动
     private signalHeight: number; //节点的单个高度

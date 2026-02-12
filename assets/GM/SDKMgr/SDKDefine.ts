@@ -112,6 +112,10 @@ export interface ISystem {
      * 获取屏幕信息
      */
     GetScreenInfo(): ScreenInfo;
+    /**
+    * 获取顶部状态栏高度
+    */
+    GetNotchHeight(): number;
 
     /**
      * 获取启动参数

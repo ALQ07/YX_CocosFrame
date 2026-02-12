@@ -18,15 +18,15 @@ export class UISpearMain extends Component {
     private coatingBtn: Node = null;
     private contentNode: Node = null;
     private researchNode: Node = null;
-    private coatingNode: Node = null;
+    // private coatingNode: Node = null;
+    private spearCoating: Node = null;
+
 
     protected onLoad(): void {
         this.initNode();
         this.initEvent();
         GM.AudioMgr.playOneShot(`SoundRes/UI/点击、切页`); //播放音效
-        if (!this.researchNode)
-            this.loadViewByType('modules/Spear/prefab/UISpearResearch', 0);
-
+        this.loadViewByType('modules/Spear/prefab/UISpearResearch', 0);
         let arg = this.node.getComponent(UIComponent).arg;
         if (arg && arg.changetoCoat) {
             //切换到枪械解锁界面
@@ -36,14 +36,13 @@ export class UISpearMain extends Component {
 
     start() { }
 
-    update(deltaTime: number) { }
-
     initNode() {
         let utils = CocosUtils.getInstance();
         this.closeBtn = utils.getObj('BtnGroup/btn_tuichu', this.node);
         this.researchBtn = utils.getObj('BtnGroup/btn_yanfa', this.node);
         this.coatingBtn = utils.getObj('BtnGroup/btn_skin', this.node);
         this.contentNode = utils.getObj('Content', this.node);
+        this.spearCoating = utils.getObj('UISpearCoating', this.node);
     }
 
     initEvent() {
@@ -56,22 +55,28 @@ export class UISpearMain extends Component {
         }, this);
     }
     researchCallback(): void {
+        this.spearCoating.active = false
+        this.researchBtn.getChildByPath('spriteFrame').active = true; //显示选中状态
+        this.coatingBtn.getChildByPath('spriteFrame').active = false; //隐藏选中状态
         if (!this.researchNode)
             this.loadViewByType('modules/Spear/prefab/UISpearResearch', 0);
         else {
             this.researchNode.active = true;
-            if (this.coatingNode)
-                this.coatingNode.active = false;
+            // if (this.coatingNode)
+            //     this.coatingNode.active = false;
         }
     }
     coatingCallback(): void {
-        if (!this.coatingNode)
-            this.loadViewByType('modules/Spear/prefab/UISpearCoating', 1);
-        else {
-            this.coatingNode.active = true;
-            if (this.researchNode)
-                this.researchNode.active = false;
-        }
+        this.spearCoating.active = true
+        this.researchBtn.getChildByPath('spriteFrame').active = false; //显示选中状态
+        this.coatingBtn.getChildByPath('spriteFrame').active = true; //隐藏选中状态
+        // if (!this.coatingNode)
+        //     this.loadViewByType('modules/Spear/prefab/UISpearCoating', 1);
+        // else {
+        //     this.coatingNode.active = true;
+        //     if (this.researchNode)
+        //         this.researchNode.active = false;
+        // }
     }
 
     loadViewByType(path: string, type: number) {
@@ -85,8 +90,8 @@ export class UISpearMain extends Component {
                     this.researchNode.parent = this.contentNode;
                 }
                 else if (type == 1) {   //涂装库界面
-                    this.coatingNode = instantiate(prefab);
-                    this.coatingNode.parent = this.contentNode;
+                    // this.coatingNode = instantiate(prefab);
+                    // this.coatingNode.parent = this.contentNode;
                 }
 
             }

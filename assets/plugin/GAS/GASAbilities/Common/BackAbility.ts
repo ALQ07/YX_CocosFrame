@@ -2,7 +2,7 @@ import FightConfig from "../../../Fighting/FightConfig";
 import Fighting from "../../../Fighting/Fighting";
 import { Trigfill } from "../../../Fighting/Math";
 import FightEventMgr from "../../../FightMgr/FightEventMgr/FightEventMgr";
-import { getAngle, UnitType } from "../../../FightUtils";
+import { getAngle, ShowType, UnitType } from "../../../FightUtils";
 import { GAttrLib } from "../../GASGen/GAttrLib";
 import { GTagLib } from "../../GASGen/GTagLib";
 import { TriggerGeList } from "../../GASGen/GTriggerGeLib";
@@ -45,7 +45,12 @@ class BackAbilitySpec extends AbilitySpec {
         const immunityTimes = target.asc.GetAttributeCurrentValue(GAttrLib.ImmunityTimes);
         if (immunityTimes > 0) {
           target.asc.AttributeAggregators.get(GAttrLib.ImmunityTimes).base.SetBaseValue(Math.max(0, immunityTimes - 1));
-          Fighting.Instance.fightUI?.addText(`格挡`, target.position);
+          Fighting.Instance.addText(`格挡`, ShowType.TIP_MONSTER, target.position);
+          return;
+        }
+        // 无敌免疫击退
+        if (target.asc.HasTag(GTagLib.AttrImmunitytag_TrajectoryDeviation)) {
+          Fighting.Instance.addText(`无敌`, ShowType.TIP_WALL, target.position);
           return;
         }
 
@@ -58,11 +63,15 @@ class BackAbilitySpec extends AbilitySpec {
         const baseOdd = target.asc.GetAttributeCurrentValue(GAttrLib.jituiResist);
         const baseResist = target.asc.GetAttributeCurrentValue(GAttrLib.jituiResist_base);
 
-        let backLength = base * (1 + baseAdd + specialAdd) - baseResist * (1 + baseOdd);
-        if (base > 0) {
-          backLength = Math.max(0, Math.min(150, backLength));
-        } else {
+        let backLength = base * (1 + baseAdd + specialAdd);
+        if (triggerGeData.unitParams[0]) {
+          // 牵引效果，baseResist应该增加牵引距离
+          backLength = backLength + baseResist * (1 + baseOdd);
           backLength = Math.min(0, Math.max(-150, backLength));
+        } else {
+          // 击退效果，baseResist应该减少击退距离
+          backLength = backLength - baseResist * (1 + baseOdd);
+          backLength = Math.max(0, Math.min(150, backLength));
         }
         // base * (1 + baseAdd + specialAdd - baseOdd);
 

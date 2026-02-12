@@ -349,14 +349,14 @@ flame02/flame02_flame20_00028
   index: -1
 flame02/flame02_flame20_00029
   rotate: true
-  xy: 1304, 1107
+  xy: 1117, 1107
   size: 108, 185
   orig: 256, 200
   offset: 68, 0
   index: -1
 flame02/flame02_flame20_00030
   rotate: true
-  xy: 1117, 1107
+  xy: 1304, 1107
   size: 108, 185
   orig: 256, 200
   offset: 66, 0

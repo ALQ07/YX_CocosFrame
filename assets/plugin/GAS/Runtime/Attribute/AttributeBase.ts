@@ -97,7 +97,7 @@ export class AttributeBase {
         // this.SetMaxValue(baseValue);
     }
 
-    public SetCurrentValue(value: number, data: { isCrit: boolean, stackCount: number, geSpec: GameplayEffectSpec } = { isCrit: false, stackCount: 1, geSpec: null }): void {
+    public SetCurrentValue(value: number, data: { isCrit: boolean, isDeadly: boolean, stackCount: number, geSpec: GameplayEffectSpec } = { isCrit: false, isDeadly: false, stackCount: 1, geSpec: null }): void {
         value = Math.max(this.value.MinValue, Math.min(value, this.value.MaxValue));
 
         this.onPreCurrentValueChange?.(this, value);
@@ -110,7 +110,7 @@ export class AttributeBase {
         }
     }
 
-    public SetBaseValue(value: number, data: { isCrit: boolean, stackCount: number, geSpec: GameplayEffectSpec } = { isCrit: false, stackCount: 1, geSpec: null }): void {
+    public SetBaseValue(value: number, data: { isCrit: boolean, isDeadly: boolean, stackCount: number, geSpec: GameplayEffectSpec } = { isCrit: false, isDeadly: false, stackCount: 0, geSpec: null }): void {
         value = Math.max(this.value.MinValue, Math.min(value, this.value.MaxValue));
         if (this.onPreBaseValueChange) {
             value = this.InvokePreBaseValueChangeListeners(value);

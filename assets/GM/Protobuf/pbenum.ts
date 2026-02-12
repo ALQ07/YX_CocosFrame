@@ -14,6 +14,7 @@ export const ProtocolIDEnum = {
 	104: { CS: { message: "CSResetPlayer", type: proto.pb.CSResetPlayer }, SC: { message: "SCResetPlayer", type: proto.pb.SCResetPlayer } }, //// 注销账号
 	105: { CS: { message: "CSResourcePush", type: proto.pb.CSResourcePush }, SC: { message: "SCResourcePush", type: proto.pb.SCResourcePush } }, //// 同步玩家数据
 	110: { CS: { message: "CSCommonPush", type: proto.pb.CSCommonPush }, SC: { message: "SCCommonPush", type: proto.pb.SCCommonPush } }, //// 通用push
+	111: { CS: { message: "CSHeartBeat", type: proto.pb.CSHeartBeat }, SC: { message: "SCPING", type: proto.pb.SCPING } }, //// 后端发起心跳客户端回包
 	10100: { CS: { message: "CSCommonShopBuy", type: proto.pb.CSCommonShopBuy }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 通用商店
 	10200: { CS: { message: "CSGetLoots", type: proto.pb.CSGetLoots }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //
 	10201: { CS: { message: "CSDeleteALLMail", type: proto.pb.CSDeleteALLMail }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //
@@ -109,12 +110,16 @@ export const ProtocolIDEnum = {
 	11705: { CS: { message: "CSActivate", type: proto.pb.CSActivate }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 通用激活协议
 	11709: { CS: { message: "CSFirstChargeTest", type: proto.pb.CSFirstChargeTest }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 首充充值测试，
 	11710: { CS: { message: "CSEnergy", type: proto.pb.CSEnergy }, SC: { message: "SCEnergy", type: proto.pb.SCEnergy } }, //// 购买体力界面
+	11719: { CS: { message: "CSPictureBook", type: proto.pb.CSPictureBook }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 图鉴解锁
 	11720: { CS: { message: "CSCheckPoint", type: proto.pb.CSCheckPoint }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 关卡战斗
 	11721: { CS: { message: "CSPartner", type: proto.pb.CSPartner }, SC: { message: "SCPartner", type: proto.pb.SCPartner } }, //// 邀请功能
 	11722: { CS: { message: "CSDeduceRewards", type: proto.pb.CSDeduceRewards }, SC: { message: "SCDeduceRewards", type: proto.pb.SCDeduceRewards } }, //// 关卡暂停奖励推演
 	11723: { CS: { message: "CSCheckoutRoom", type: proto.pb.CSCheckoutRoom }, SC: { message: "SCCheckoutRoom", type: proto.pb.SCCheckoutRoom } }, //// CheckoutRoom
 	11724: { CS: { message: "CSPushRoomId", type: proto.pb.CSPushRoomId }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// PushRoomId
 	11725: { CS: { message: "CSAbsoluteLeaveRoom", type: proto.pb.CSAbsoluteLeaveRoom }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 绝对退出房间
+	11726: { CS: { message: "CSCheckPointStart", type: proto.pb.CSCheckPointStart }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 主线关卡开始（为埋点检测添加）
+	11727: { CS: { message: "CSSyncPlayerLevel", type: proto.pb.CSSyncPlayerLevel }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 同步玩家等级(为埋点检测添加)
+	11728: { CS: { message: "CSSyncFightType", type: proto.pb.CSSyncFightType }, SC: { message: "SCSyncFightType", type: proto.pb.SCSyncFightType } }, //// 开始战斗时候同步过来的战斗类型
 	11730: { CS: { message: "CSRecruitReward", type: proto.pb.CSRecruitReward }, SC: { message: "SCRecruitReward", type: proto.pb.SCRecruitReward } }, //// 酒馆中奖名单
 	11740: { CS: { message: "CSTrainingHall", type: proto.pb.CSTrainingHall }, SC: { message: "SCTrainingHall", type: proto.pb.SCTrainingHall } }, //// 历练大厅
 	11760: { CS: { message: "CSRedEnvelope", type: proto.pb.CSRedEnvelope }, SC: { message: "SCRedEnvelope", type: proto.pb.SCRedEnvelope } }, //// 红包
@@ -162,6 +167,39 @@ export const ProtocolIDEnum = {
 	13301: { CS: { message: "CSGetSevenTotal", type: proto.pb.CSGetSevenTotal }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //
 	13400: { CS: { message: "CSReplaceSoldiers", type: proto.pb.CSReplaceSoldiers }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //
 	13600: { CS: { message: "CSFirstClick", type: proto.pb.CSFirstClick }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //
+	13700: { CS: { message: "CSSettleRescue", type: proto.pb.CSSettleRescue }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 寰球救援战斗结算
+	13701: { CS: { message: "CSCollectTicket", type: proto.pb.CSCollectTicket }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 寰球救援领票
+	13702: { CS: { message: "CSCollectTack", type: proto.pb.CSCollectTack }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 寰球救援领任务奖励
+	13703: { CS: { message: "CSCollectPoints", type: proto.pb.CSCollectPoints }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 寰球救援领成就等级奖励
+	13704: { CS: { message: "CSCheckRescue", type: proto.pb.CSCheckRescue }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 寰球救援开始战斗前检查
+	13800: { CS: { message: "CSCrisisSettle", type: proto.pb.CSCrisisSettle }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 终末危机战斗结算
+	13801: { CS: { message: "CSCrisisBuyTimes", type: proto.pb.CSCrisisBuyTimes }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 终末危机购买次数
+	13900: { CS: { message: "CSFogMazeSelectPresent", type: proto.pb.CSFogMazeSelectPresent }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫选中格子
+	13901: { CS: { message: "CSFogMazeExecuteMonster", type: proto.pb.CSFogMazeExecuteMonster }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫-怪物
+	13902: { CS: { message: "CSFogMazeExecuteEvent", type: proto.pb.CSFogMazeExecuteEvent }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫-事件
+	13903: { CS: { message: "CSFogMazeExecuteBuyShop", type: proto.pb.CSFogMazeExecuteBuyShop }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫-购买商店
+	13904: { CS: { message: "CSFogMazeExecuteResetShop", type: proto.pb.CSFogMazeExecuteResetShop }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫-刷新商店
+	13905: { CS: { message: "CSNextFogMazeFloor", type: proto.pb.CSNextFogMazeFloor }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫-下一层
+	13906: { CS: { message: "CSResetFogMazeFloor", type: proto.pb.CSResetFogMazeFloor }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫-刷新层
+	13907: { CS: { message: "CSGetFogMazeClaimed", type: proto.pb.CSGetFogMazeClaimed }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 迷宫-领取积分奖励
+	14000: { CS: { message: "CSBFBuyTimes", type: proto.pb.CSBFBuyTimes }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 战场争霸-购买次数
+	14001: { CS: { message: "CSBFGetProfit", type: proto.pb.CSBFGetProfit }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 战场争霸-领取收益
+	14002: { CS: { message: "CSBFModifyLineup", type: proto.pb.CSBFModifyLineup }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 战场争霸-修改阵容
+	14003: { CS: { message: "CSBFUnlockMonster", type: proto.pb.CSBFUnlockMonster }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 战场争霸-解锁怪物
+	14004: { CS: { message: "CSBFRefresh", type: proto.pb.CSBFRefresh }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 战场争霸-刷新战场
+	14005: { CS: { message: "CSBFGetBattle", type: proto.pb.CSBFGetBattle }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 战场争霸-获取战斗信息
+	14006: { CS: { message: "CSBFChallenge", type: proto.pb.CSBFChallenge }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 战场争霸-挑战
+	14007: { CS: { message: "CSBFRetrieveRecord", type: proto.pb.CSBFRetrieveRecord }, SC: { message: "SCBFRetrieveRecord", type: proto.pb.SCBFRetrieveRecord } }, //// 战场争霸-调取记录
+	14100: { CS: { message: "CSActivateCoreSkin", type: proto.pb.CSActivateCoreSkin }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 穿戴核心皮肤
+	14101: { CS: { message: "CSUpgradeFightCore", type: proto.pb.CSUpgradeFightCore }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 升级核心技能
+	14102: { CS: { message: "CSUpgradeFightCoreSkin", type: proto.pb.CSUpgradeFightCoreSkin }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 激活升级核心皮肤
+	14103: { CS: { message: "CSActivateCoreSkll", type: proto.pb.CSActivateCoreSkll }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 核心技能装备卸下换套
+	14200: { CS: { message: "CSActivateUltra", type: proto.pb.CSActivateUltra }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 激活或升星
+	14201: { CS: { message: "CSUpgradeUltra", type: proto.pb.CSUpgradeUltra }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 升级
+	14202: { CS: { message: "CSSwitchUltra", type: proto.pb.CSSwitchUltra }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 切换或装备
+	14300: { CS: { message: "CSActivateActorSkin", type: proto.pb.CSActivateActorSkin }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 穿戴角色皮肤
+	14301: { CS: { message: "CSUpgradeActorSkin", type: proto.pb.CSUpgradeActorSkin }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 激活升级角色皮肤
+	14302: { CS: { message: "CSActivateActorSkll", type: proto.pb.CSActivateActorSkll }, SC: { message: "SCResult", type: proto.pb.SCResult } }, //// 角色皮肤技能装备卸下换套
 };
 
 export const ProtocolTypeEnum = {
@@ -427,6 +465,84 @@ export const ProtocolTypeEnum = {
 		abyss:{
 			type: proto.pb.t_AbyssChallenge,
 			message: "t_AbyssChallenge",
+//			bArray: false,
+//			bMap: false,
+		},
+		rescueSystem:{
+			type: proto.pb.t_GlobalRescueSystem,
+			message: "t_GlobalRescueSystem",
+//			bArray: false,
+//			bMap: false,
+		},
+		terminalCrisisSystem:{
+			type: proto.pb.t_TerminalCrisisSystem,
+			message: "t_TerminalCrisisSystem",
+//			bArray: false,
+//			bMap: false,
+		},
+		fogMazeSystem:{
+			type: proto.pb.t_FogMazeSystem,
+			message: "t_FogMazeSystem",
+//			bArray: false,
+//			bMap: false,
+		},
+		battleFieldSystem:{
+			type: proto.pb.t_BattleFieldSystem,
+			message: "t_BattleFieldSystem",
+//			bArray: false,
+//			bMap: false,
+		},
+		ultraWeapon:{
+			type: proto.pb.t_UltraWeapon,
+			message: "t_UltraWeapon",
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_UltraWeapon:{
+		ultraInfo:{
+			type: proto.pb.t_ultraInfo,
+			message: "t_ultraInfo",
+//			bArray: false,
+			bMap: true,
+		},
+		option:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+			bMap: true,
+		},
+	},
+	t_ultraInfo:{
+		lv:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		star:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		activate:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	LocalServerPlayerBaseInfo:{
+		errCode:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		playerInfo:{
+			type: proto.pb.t_PlayerInfo,
+			message: "t_PlayerInfo",
 //			bArray: false,
 //			bMap: false,
 		},
@@ -1328,25 +1444,37 @@ export const ProtocolTypeEnum = {
 		},
 	},
 	t_EquipInfo:{
-		equipId:{
+		uniteId:{
 			type: "number",
 //			message: null,
 //			bArray: false,
 //			bMap: false,
 		},
-		initCsvId:{
+		posStage:{
 			type: "number",
 //			message: null,
 //			bArray: false,
 //			bMap: false,
 		},
-		equipCsvId:{
+		qualityInitId:{
 			type: "number",
 //			message: null,
 //			bArray: false,
 //			bMap: false,
 		},
-		refine:{
+		qualityNowId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		baseAttr:{
+			type: proto.pb.t_ArrayAttr,
+			message: "t_ArrayAttr",
+//			bArray: false,
+			bMap: true,
+		},
+		addAttr:{
 			type: proto.pb.t_ArrayAttr,
 			message: "t_ArrayAttr",
 //			bArray: false,
@@ -1577,6 +1705,442 @@ export const ProtocolTypeEnum = {
 		content:{
 			type: proto.pb.t_SevenDInfo,
 			message: "t_SevenDInfo",
+//			bArray: false,
+			bMap: true,
+		},
+	},
+	t_BattleFieldSystem:{
+		bfInfo:{
+			type: proto.pb.t_BFInfo,
+			message: "t_BFInfo",
+//			bArray: false,
+//			bMap: false,
+		},
+		lineup:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+			bMap: true,
+		},
+		blameHave:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+			bMap: true,
+		},
+	},
+	t_BFInfo:{
+		rank:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		challengeTimes:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		buyTimes:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		hangUpTime:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		cumulative:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		restLine:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	BFRecordInfo:{
+		Uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		Name:{
+			type: "string",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		Head:{
+			type: "string",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		HeadFrame:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		Lv:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		Power:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		Victory:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		Attack:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_FogMazeSystem:{
+		fogMazeInfo:{
+			type: proto.pb.t_FogMazeInfo,
+			message: "t_FogMazeInfo",
+//			bArray: false,
+//			bMap: false,
+		},
+		nextPositions:{
+			type: proto.pb.t_NextPosition,
+			message: "t_NextPosition",
+//			bArray: false,
+			bMap: true,
+		},
+		availableSkills:{
+			type: "number",
+//			message: null,
+			bArray: true,
+//			bMap: false,
+		},
+		collectedCapsules:{
+			type: "number",
+//			message: null,
+			bArray: true,
+//			bMap: false,
+		},
+		medicineInventory:{
+			type: "number",
+//			message: null,
+			bArray: true,
+//			bMap: false,
+		},
+		healthStatus:{
+			type: proto.pb.t_HealthStatus,
+			message: "t_HealthStatus",
+//			bArray: false,
+//			bMap: false,
+		},
+		snacksStatus:{
+			type: proto.pb.t_SnacksStatus,
+			message: "t_SnacksStatus",
+//			bArray: false,
+			bMap: true,
+		},
+	},
+	t_SnacksStatus:{
+		geId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		snacks:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_FogMazeInfo:{
+		currentFloor:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		currentPosition:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		selectedPosition:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		resetNum:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		claimed:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		points:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		maxPoints:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		coin:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_HealthStatus:{
+		currentHp:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		maxHp:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		defenseCount:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_NextPosition:{
+		resNum:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		encounterContent:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+			bMap: true,
+		},
+		eventId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		optionId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_TerminalCrisisSystem:{
+		rank:{
+			type: proto.pb.t_CrisisRank,
+			message: "t_CrisisRank",
+//			bArray: false,
+//			bMap: false,
+		},
+		crisisInfo:{
+			type: proto.pb.t_CrisisInfo,
+			message: "t_CrisisInfo",
+//			bArray: false,
+//			bMap: false,
+		},
+		bossList:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+			bMap: true,
+		},
+		harmInfo:{
+			type: proto.pb.t_HarmInfo,
+			message: "t_HarmInfo",
+//			bArray: false,
+			bMap: true,
+		},
+	},
+	t_CrisisRank:{
+		rank:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		cumulative:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_CrisisInfo:{
+		tdFre:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		maxHarm:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		buyTimes:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_HarmInfo:{
+		name:{
+			type: "string",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		harm:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		time:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_GlobalRescueSystem:{
+		rescueInfo:{
+			type: proto.pb.t_RescueInfo,
+			message: "t_RescueInfo",
+//			bArray: false,
+//			bMap: false,
+		},
+		ticket:{
+			type: proto.pb.t_Ticket,
+			message: "t_Ticket",
+//			bArray: false,
+//			bMap: false,
+		},
+		rank:{
+			type: proto.pb.t_RescueRank,
+			message: "t_RescueRank",
+//			bArray: false,
+//			bMap: false,
+		},
+		planInfo:{
+			type: proto.pb.t_RescuePlan,
+			message: "t_RescuePlan",
+//			bArray: false,
+//			bMap: false,
+		},
+		environment:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+			bMap: true,
+		},
+		taskInfo:{
+			type: proto.pb.t_TasksInfo,
+			message: "t_TasksInfo",
+//			bArray: false,
+			bMap: true,
+		},
+	},
+	t_RescueInfo:{
+		achLv:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		points:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		later:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_Ticket:{
+		todayNum:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		ticketTime:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_RescueRank:{
+		rank:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	t_RescuePlan:{
+		sure:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		plan:{
+			type: "number",
+//			message: null,
 //			bArray: false,
 			bMap: true,
 		},
@@ -2728,12 +3292,6 @@ export const ProtocolTypeEnum = {
 //			bArray: false,
 //			bMap: false,
 		},
-		肤:{
-			type: proto.pb.TODO,
-			message: "TODO",
-//			bArray: false,
-//			bMap: false,
-		},
 	},
 	t_AdSystem:{
 		adMap:{
@@ -2765,6 +3323,12 @@ export const ProtocolTypeEnum = {
 			bMap: true,
 		},
 		coreSkill:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+			bMap: true,
+		},
+		coreTrans:{
 			type: "number",
 //			message: null,
 //			bArray: false,
@@ -3425,6 +3989,14 @@ export const ProtocolTypeEnum = {
 //			bMap: false,
 		},
 	},
+	CSHeartBeat:{
+		ping:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
 	CSCommonShopBuy:{
 		goodsId:{
 			type: "number",
@@ -3964,13 +4536,13 @@ export const ProtocolTypeEnum = {
 		},
 	},
 	CSAddEquipment:{
-		csvId:{
+		posStage:{
 			type: "number",
 //			message: null,
 //			bArray: false,
 //			bMap: false,
 		},
-		equipIfUse:{
+		quality:{
 			type: "number",
 //			message: null,
 //			bArray: false,
@@ -4630,6 +5202,12 @@ export const ProtocolTypeEnum = {
 	CSOfflineAward:{
 	},
 	CSFastOfflineAward:{
+		num:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
 	},
 	CSRequestOffline:{
 	},
@@ -4741,6 +5319,14 @@ export const ProtocolTypeEnum = {
 //			bMap: false,
 		},
 	},
+	CSPictureBook:{
+		soldiers:{
+			type: "number",
+//			message: null,
+			bArray: true,
+//			bMap: false,
+		},
+	},
 	CSCheckPoint:{
 		stageId:{
 			type: "number",
@@ -4779,6 +5365,12 @@ export const ProtocolTypeEnum = {
 //			bMap: false,
 		},
 		killMonsterNum:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		isExit:{
 			type: "number",
 //			message: null,
 //			bArray: false,
@@ -4838,6 +5430,12 @@ export const ProtocolTypeEnum = {
 //			bArray: false,
 //			bMap: false,
 		},
+		additionalGoldTimes:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
 	},
 	CSCommonPush:{
 	},
@@ -4873,6 +5471,24 @@ export const ProtocolTypeEnum = {
 //			bMap: false,
 		},
 		levelId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		ownerUid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		seed:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		fightCount:{
 			type: "number",
 //			message: null,
 //			bArray: false,
@@ -4942,6 +5558,12 @@ export const ProtocolTypeEnum = {
 //			bArray: false,
 //			bMap: false,
 		},
+		additionalGoldTimes:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
 	},
 	CSCheckoutRoom:{
 		objuid:{
@@ -4996,9 +5618,59 @@ export const ProtocolTypeEnum = {
 //			bArray: false,
 //			bMap: false,
 		},
+		seed:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		fightCount:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
 	},
 	CSAbsoluteLeaveRoom:{
 		lv:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSCheckPointStart:{
+		stageId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSSyncPlayerLevel:{
+		lv:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSSyncFightType:{
+		sceneType:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		isTeamUp:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	SCSyncFightType:{
+		isok:{
 			type: "number",
 //			message: null,
 //			bArray: false,
@@ -5261,7 +5933,7 @@ export const ProtocolTypeEnum = {
 		uid:{
 			type: "number",
 //			message: null,
-//			bArray: false,
+			bArray: true,
 //			bMap: false,
 		},
 		operator:{
@@ -5337,7 +6009,7 @@ export const ProtocolTypeEnum = {
 		fUid:{
 			type: "number",
 //			message: null,
-//			bArray: false,
+			bArray: true,
 //			bMap: false,
 		},
 	},
@@ -5414,24 +6086,6 @@ export const ProtocolTypeEnum = {
 			type: proto.pb.t_Player,
 			message: "t_Player",
 //			bArray: false,
-//			bMap: false,
-		},
-		spriteChips:{
-			type: proto.pb.SpriteChip,
-			message: "SpriteChip",
-			bArray: true,
-//			bMap: false,
-		},
-		GodPowerInLuck:{
-			type: proto.pb.GodPowerInLuck,
-			message: "GodPowerInLuck",
-			bArray: true,
-//			bMap: false,
-		},
-		ArtifactList:{
-			type: proto.pb.ArtifactInLuck,
-			message: "ArtifactInLuck",
-			bArray: true,
 //			bMap: false,
 		},
 	},
@@ -6087,6 +6741,404 @@ export const ProtocolTypeEnum = {
 	},
 	CSFirstClick:{
 		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSSettleRescue:{
+		stageId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		lv:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		killMonsterNum:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		bossId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		isVictory:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		progress:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		useTime:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		deadSoldiers:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSCollectTicket:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSCollectTack:{
+		taskId:{
+			type: "number",
+//			message: null,
+			bArray: true,
+//			bMap: false,
+		},
+	},
+	CSCollectPoints:{
+		lv:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSCheckRescue:{
+		stageId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		teamId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSCrisisSettle:{
+		op:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		harm:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSCrisisBuyTimes:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSFogMazeSelectPresent:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		optionId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSFogMazeExecuteMonster:{
+		killList:{
+			type: "number",
+//			message: null,
+			bArray: true,
+//			bMap: false,
+		},
+		currentHp:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		maxHp:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		defenseCount:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSFogMazeExecuteEvent:{
+		optionId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		itemId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSFogMazeExecuteBuyShop:{
+		shopId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSFogMazeExecuteResetShop:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSNextFogMazeFloor:{
+		floor:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSResetFogMazeFloor:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSGetFogMazeClaimed:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSBFBuyTimes:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSBFGetProfit:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSBFModifyLineup:{
+		id:{
+			type: "number",
+//			message: null,
+			bArray: true,
+//			bMap: false,
+		},
+	},
+	CSBFUnlockMonster:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSBFRefresh:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSBFGetBattle:{
+		rankId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSBFChallenge:{
+		rankId:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		result:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSBFRetrieveRecord:{
+		uid:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	SCBFRetrieveRecord:{
+		recordMap:{
+			type: proto.pb.BFRecordInfo,
+			message: "BFRecordInfo",
+//			bArray: false,
+			bMap: true,
+		},
+	},
+	CSActivateCoreSkin:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSUpgradeFightCore:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSUpgradeFightCoreSkin:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSActivateCoreSkll:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		op1:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		op2:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSActivateUltra:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSUpgradeUltra:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSSwitchUltra:{
+		op1:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		op2:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSActivateActorSkin:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSUpgradeActorSkin:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+	},
+	CSActivateActorSkll:{
+		id:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		op1:{
+			type: "number",
+//			message: null,
+//			bArray: false,
+//			bMap: false,
+		},
+		op2:{
 			type: "number",
 //			message: null,
 //			bArray: false,

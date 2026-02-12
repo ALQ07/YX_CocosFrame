@@ -100,13 +100,13 @@ message t_Player {
   map<int32, t_MonthCard> monthCardMap = 13;            // 月卡系统
   map<int32, int32> privilegeMap = 14;                  // 特权系统  key:特权id value:特权值
   t_MallSystem mallSystem = 15;                         // 商城系统
-  map<int32, int32> spearTrainingList = 16;              // 枪械养成系统 [0] = tekLv [1]=dressSkinId [2...] = skinId
+  map<int32, int32> spearTrainingList = 16;             // 枪械养成系统 [0] = tekLv [1]=dressSkinId [2...] = skinId
   t_GuildSystem guildSystem = 17;                       // 公会系统
   t_OfflineAward offlineAwardSystem = 18;               // 离线奖励系统
   t_GuideSystem guideSystem = 19;                       // 引导系统
   t_FriendSystem friendSystem = 20;                     // 好友系统
-  map<int32, t_UnLoopActivity> unLoopActivityMap = 21;   // 非循环活动的一些信息 key: 活动id
-  map<int32, t_LoopActivity> loopActivityMap = 22;       // 非循环活动的一些信息 key: 活动id
+  map<int32, t_UnLoopActivity> unLoopActivityMap = 21;  // 非循环活动的一些信息 key: 活动id
+  map<int32, t_LoopActivity> loopActivityMap = 22;      // 非循环活动的一些信息 key: 活动id
   t_FightCore coreInfo = 23;                            // 核心
   map<int32, int32> firstCharge = 24;                   // 首充 key:首充的id，value:0:未购买， 1可领取；2已领取
   t_AdSystem adSystem = 25;                             // 广告系统
@@ -129,6 +129,22 @@ message t_Player {
   t_SevenDaysSystem sevenDaysSystem = 42;               // 七日好礼
   map<int32, t_int32List> upBag = 43;                   // 升级宝箱
   t_AbyssChallenge  abyss = 44 ;                        // 深渊基础数据
+  t_GlobalRescueSystem rescueSystem = 45;               // 全局救援
+  t_TerminalCrisisSystem terminalCrisisSystem = 46;     // 终末危机
+  t_FogMazeSystem fogMazeSystem = 47;                   // 雾镜迷宫
+  t_BattleFieldSystem battleFieldSystem = 48;           // 战场争霸
+  t_UltraWeapon ultraWeapon = 49;                       // 超武
+}
+
+message t_UltraWeapon{
+  map<int32, t_ultraInfo> ultraInfo = 1;    // 超武数据
+  map<int32, int32> option = 2;  // key:0当前使用套数 10*套+1*位置 value:超武id
+}
+
+message t_ultraInfo{
+  int32 lv = 1;
+  int32 star = 2;
+  int32 activate = 3;                       // 是否激活 0否1是
 }
 
 message LocalServerPlayerBaseInfo
@@ -234,10 +250,10 @@ message t_PlayerBaseInfo {
 }
 
 message t_CharacterSkin{
-  int32 dressId = 1; // 皮肤穿戴id
-  int32 skillId = 2; // 技能是哪一套
-  map<int32, int32> skin = 3; // key = skinId, value=skinLv
-  map<int32, int32> skill = 4; // key=pos,value=skillId
+  int32 dressId = 1;                // 皮肤穿戴id
+  int32 skillId = 2;                // 技能是哪一套
+  map<int32, int32> skin = 3;       // key:关联id
+  map<int32, int32> skill = 4;      // key:套*100+位置*10+槽
 }
 
 // 背包
@@ -389,11 +405,13 @@ message t_Equip {
 
 // 装备info
 message t_EquipInfo {
-  int64 equipId = 1;                    // 装备联合id
-  int32 initCsvId = 2;                  // 装备初始CsvId
-  int32 equipCsvId = 3;                 // 装备当前CsvId
-  map<int32, t_ArrayAttr> refine = 4;   // 装备附加属性
-  int32 isUp = 5;                       // 装备是否穿戴中 		// 0否 1是
+  int64 uniteId = 1;                        // 装备联合id
+  int32 posStage = 2;                       // 装备id
+  int32 qualityInitId = 3;                  // 装备初始品质
+  int32 qualityNowId = 4;                   // 装备当前品质
+  map<int32, t_ArrayAttr> baseAttr = 5;     // 装备基础属性
+  map<int32, t_ArrayAttr> addAttr = 6;      // 装备附加属性
+  int32 isUp = 7;                           // 装备是否穿戴中 		// 0否 1是
 }
 
 // 宝石
@@ -472,6 +490,129 @@ message t_SevenDaysSystem{
   int32 schedule = 2;                   // 总进度
   int32 acquire = 3;                    // 领取总进度
   map<int32, t_SevenDInfo> content = 4; // 内容  key:任务id value
+}
+
+message t_BattleFieldSystem {
+  t_BFInfo bfInfo = 1;
+  map<int32, int32> lineup = 2;     // 战场阵容
+  map<int32, int32> blameHave = 3;  // 已经解锁的怪物
+}
+
+message t_BFInfo {
+  int32 rank = 1;             // 排名
+  int32 challengeTimes = 2;   // 基础挑战次数
+  int32 buyTimes = 3;         // 常规每日购买次数限制
+  int64 hangUpTime = 4;       // 挂机开始时间
+  int32 cumulative = 5;       // 累计挑战次数
+  int32 restLine = 6;         // 阵容替换次数
+}
+
+message BFRecordInfo {
+  int32 Uid = 1;          // uid
+  string Name = 2;        // 名字
+  string Head = 3;        // 头像
+  int32 HeadFrame = 4;    // 头像框
+  int32 Lv = 5;           // 等级
+  int64 Power = 6;        // 战力
+  int32 Victory = 7;      // 胜利 0否 1是
+  int32 Attack = 8;       // 攻击 0否 1是
+}
+
+// 雾镜迷宫系统数据
+message t_FogMazeSystem {
+  t_FogMazeInfo fogMazeInfo = 1;
+  map<int32, t_NextPosition> nextPositions = 2;   // 可到达的下个位置集合
+  repeated int32 availableSkills = 3;             // 可用技能列表
+  repeated int32 collectedCapsules = 4;           // 已收集的胶囊
+  repeated int32 medicineInventory = 5;           // 药剂库存
+  t_HealthStatus healthStatus = 6;                // 玩家健康状态
+  map<int32, t_SnacksStatus> snacksStatus = 7;
+}
+
+message t_SnacksStatus {
+  int32 geId = 1;
+  int32 snacks = 2;
+}
+
+message t_FogMazeInfo {
+  int32 currentFloor = 1;                         // 当前所在层数
+  int32 currentPosition = 2;                      // 玩家当前位置
+  int32 selectedPosition = 3;                     // 玩家选择的目标位置
+  int32 resetNum = 4;                             // 重置次数
+  int32 claimed = 5;                              // 奖励
+  int32 points = 6;                               // 积分
+  int32 maxPoints = 7;                            // 最大积分
+  int32 coin = 8;                                 // 迷宫币
+}
+
+// 玩家健康状态
+message t_HealthStatus {
+  int32 currentHp = 1;     // 当前血量值
+  int32 maxHp = 2;         // 血量上限
+  int32 defenseCount = 3;  // 剩余防御次数
+}
+
+// 下一个可到达位置信息
+message t_NextPosition {
+  int32 resNum = 1;                        // 如果位置为商店 则记录已经刷新次数; 如果是 3选1 则记录可选次数;
+  map<int32, int32> encounterContent = 2;  // 遭遇内容 key:序号 value:怪物ID   key:序号 value:药剂胶囊ID  key:商品ID value:1可购买 0不可购买
+  int32 eventId = 3;                       // 事件id
+  int32 optionId = 4;                      // 选项id
+}
+
+// 终末危机
+message t_TerminalCrisisSystem{
+  t_CrisisRank rank = 1;
+  t_CrisisInfo  crisisInfo = 2;
+  map<int32, int64> bossList = 3;
+  map<int64, t_HarmInfo> harmInfo = 4;
+}
+
+message t_CrisisRank{
+  int32 rank = 1;
+  int64 cumulative = 2;     // 累计伤害
+}
+
+message t_CrisisInfo{
+  int32 tdFre = 1;          // danger_free 伤害免费次数
+  int64 maxHarm = 2;        // 本周最大伤害
+  int32 buyTimes = 3;       // 当日购买次数
+}
+
+message t_HarmInfo{
+  string name = 1;     // 名字
+  int64 harm = 2;     // 伤害
+  int64 time = 3;     // 时间
+}
+
+// 寰球救援
+message t_GlobalRescueSystem{
+  t_RescueInfo rescueInfo = 1;                    // 成就
+  t_Ticket ticket = 2;                            // 票
+  t_RescueRank rank = 3;                          // 排行榜
+  t_RescuePlan planInfo = 4;                      // 方案
+  map<int32, int32> environment = 5;              // 环境
+  map<int32, t_TasksInfo> taskInfo = 6;           // 任务
+}
+
+message t_RescueInfo{
+  int32 achLv = 1;                    // 成就等级
+  int64 points = 2;                   // 总成就点数
+  int32 later = 3;                    // 已经领取成就等级
+}
+
+message t_Ticket{
+  int32 todayNum = 1;                 // 当天领取次数
+  int64 ticketTime = 2;               // 上次领取的票时
+}
+
+message t_RescueRank{
+  int32 rank = 1;                     // 排行
+}
+
+message t_RescuePlan{
+  int32 sure = 1;                     // 是否开启默认方案
+  map<int32, int32> plan = 2;         // 默认方案
 }
 
 message t_SevenDInfo{
@@ -798,8 +939,8 @@ message t_OtherPlayer {
   t_EquipSystem equipInfo = 4;                   // 装备列表
   t_OtherGuildInfo guildInfo = 5;                // 俱乐部信息
   t_OtherSystemInfo systemInfo = 6;              // 系统信息
-  //TODO: 枪械皮肤/角色皮肤/城墙皮肤
 }
+//TODO: 枪械皮肤/角色皮肤/城墙皮肤
 
 // 广告系统
 message t_AdSystem {
@@ -812,10 +953,12 @@ message AdInfo {
 
 message t_FightCore{
   map<int32, int32> coreAttr = 1;                     // 核心
-  map<int32, int32> coreSkin = 2;                     // 核心皮肤
-  map<int32, int32> coreSkill = 3;                     // 1|1|1,
-  map<int32, int32> soldiers = 4;
+  map<int32, int32> coreSkin = 2;                     // key:关联id
+  map<int32, int32> coreSkill = 3;                    // key:套*100+位置*10+槽
+  map<int32, int32> coreTrans = 4;                    // key:关联id value:
+  map<int32, int32> soldiers = 5;
 }
+
 message t_CheckPointInfo{
   int32 id = 1;
   int32 progress = 2;     // 通关进度 剩余血量
@@ -1031,6 +1174,13 @@ message CSResourcePush {
 message SCResourcePush {
   t_Player player = 1;        // 玩家信息
 }
+
+// 后端发起心跳客户端回包
+// PID: 111
+message CSHeartBeat {
+  int64 ping = 1; //当前服务器时间
+}
+// include SCPING {}
 
 //////////////////////////////定义功能协议结构体///////////////////////////////////////////////////
 // 通用商店
@@ -1354,8 +1504,8 @@ message CSAddItem {
 // PID: 10799
 // 增加装备 （临时）
 message CSAddEquipment {
-  int32 csvId = 1;
-  int32 equipIfUse = 2;
+  int32 posStage = 1;
+  int32 quality = 2;
 }
 // include SCResult {}
 
@@ -1752,6 +1902,7 @@ message CSOfflineAward {
 // 快速领取离线挂机奖励
 // PID: 11401
 message CSFastOfflineAward {
+  int32 num = 1;
 }
 // include SCResult{}
 
@@ -1771,20 +1922,20 @@ message CSSyncGuide {
 // 通用领奖模块
 // PID:11700
 message CSGetReward {
-  int32 function = 1;          // 哪个功能的领奖 1
-  int32 id = 2;          // 领取哪个奖励
-  int32 num = 3;          // 额外信息
-  int64 op1 = 4;          // 额外信息
+  int32 function = 1;           // 哪个功能的领奖 1 ; 4核心
+  int32 id = 2;                 // 领取哪个奖励     4核心: id 核心id
+  int32 num = 3;                // 额外信息       4核心: 0升级核心 1升级皮肤
+  int64 op1 = 4;                // 额外信息
 }
 // include SCResult{}
 
 // 通用激活协议
 // PID:11705
 message CSActivate {
-  int32 function = 1;          // 哪个功能的激活 1
-  int32 id = 2;          //
-  int64 op1 = 3;          // 额外信息
-  int64 op2 = 4;          // 额外信息
+  int32 function = 1;           // 哪个功能的激活 0穿戴核心皮肤 1装备核心皮肤技能
+  int32 id = 2;                 //
+  int64 op1 = 3;                // 额外信息 0
+  int64 op2 = 4;                // 额外信息
 }
 // include SCResult{}
 
@@ -1809,6 +1960,13 @@ message SCEnergy {
   t_Player player = 4;
 }
 
+// 图鉴解锁
+// PID:11719
+message CSPictureBook {
+  repeated int32 soldiers = 1;
+}
+// include SCResult{}
+
 // 关卡战斗
 // PID:11720
 message CSCheckPoint {
@@ -1819,6 +1977,7 @@ message CSCheckPoint {
   int32 useTime = 5;          // 耗时
   int32 deadSoldiers = 6;     // 阵亡小兵数量
   int32 killMonsterNum = 7;   // 击杀怪物数量
+  int32 isExit = 8;           // 是否退出
 }
 // include SCResult{}
 
@@ -1838,6 +1997,7 @@ message t_partnerPush{
   t_FriendNormal partner = 2;  // 邀请人id
   int32 isOk = 3; // 是否同意
   int32 time = 4; // 次数
+  int32 additionalGoldTimes = 5; // 组队获得额外金币次数
 }
 
 // 通用push
@@ -1852,6 +2012,9 @@ message SCCommonPush{
   string roomId = 4;
   string ip = 5;
   int32 levelId = 6;
+  int32 ownerUid = 7;       // 房主uid
+  int32 seed = 8;           // 随机种子
+  int32 fightCount = 9;     // 挑战次数
 }
 
 // 邀请功能
@@ -1869,6 +2032,7 @@ message SCPartner {
   int32 time = 5;   // 已获得的次数
   map<int32, int32> checkPoint = 6; // 关卡获得薪火之证的数据，key=关卡；value=获得的个数
   int32 total = 7; // 今天获得的总数
+  int32 additionalGoldTimes = 8; // 组队获得额外金币次数
 }
 
 // CheckoutRoom
@@ -1889,6 +2053,8 @@ message CSPushRoomId {
   string roomId = 2;            // roomId
   string ip = 3;
   int32 levelId = 4;
+  int32 seed = 5;           // 随机种子
+  int32 fightCount = 6;     // 挑战次数
 }
 // include SCResult {}
 
@@ -1899,7 +2065,29 @@ message CSAbsoluteLeaveRoom {
 }
 // include SCResult {}
 
+// 主线关卡开始（为埋点检测添加）
+// PID:11726
+message CSCheckPointStart {
+  int32 stageId = 1;
+}
+// include SCResult {}
 
+// 同步玩家等级(为埋点检测添加)
+// PID:11727
+message CSSyncPlayerLevel {
+  int32 lv = 1;
+}
+// include SCResult {}
+
+// 开始战斗时候同步过来的战斗类型
+// PID:11728
+message CSSyncFightType {
+  int32 sceneType = 1;        // 关卡类型
+  int32 isTeamUp = 2;         // 是否是组队战斗
+}
+message SCSyncFightType {
+  int32 isok = 1;             // 无意义
+}
 
 // 历练大厅
 // PID:11740
@@ -1999,7 +2187,7 @@ message CSChangePlayerInfo {
 // 将目标玩家拖入/拖出屏蔽列表
 // PID 11902
 message CSBlockPlayer{
-  int32 uid = 1;
+  repeated int32 uid = 1;
   int32 operator = 2;   // 1:拖入 2:拖出
 }
 // include SCResult{}
@@ -2087,10 +2275,10 @@ message SCAdRewards {
   int32 code = 1;                               // 错误码
   string msg = 2;                               // 错误信息
   t_Player player = 3;                          // 玩家信息
-  //  repeated SpriteChip spriteChips = 4;          // 精怪
-  //  repeated GodPowerInLuck GodPowerInLuck = 5;   // 神通
-  //  repeated ArtifactInLuck ArtifactList = 6;     //抽到的法宝列表
 }
+//  repeated SpriteChip spriteChips = 4;          // 精怪
+//  repeated GodPowerInLuck GodPowerInLuck = 5;   // 神通
+//  repeated ArtifactInLuck ArtifactList = 6;     //抽到的法宝列表
 
 // 12100
 enum RankType12100Const {
@@ -2100,6 +2288,8 @@ enum RankType12100Const {
   RankTypeTerminalCrisis = 3;   // 终末危机
   RankTypeGlobalRescue = 4;     // 寰球救援
   RankTypeGuildBoss = 5;        // 公会boss
+  RankTypeFogMaze = 6;          // 雾镜迷宫
+  RankTypeBattleField = 7;      // 战场争霸
 }
 // PID: 12100
 // 排行榜
@@ -2448,3 +2638,258 @@ message CSFirstClick {
   int32 uid = 1; // 无意义
 }
 // include SCResult {}
+
+// 寰球救援战斗结算
+// PID:13700
+message CSSettleRescue {
+  int32 stageId = 1;          // 关卡id
+  int32 lv = 2;               // 局内等级
+  int32 killMonsterNum = 3;   // 击杀怪物数量
+  int32 bossId = 4;           // bossId
+  int32 isVictory = 5;        // 是否胜利
+
+  int32 progress = 7;         // 防线剩余血量
+  int32 useTime = 8;          // 耗时
+  int32 deadSoldiers = 9;     // 阵亡小兵数量
+}
+// include SCResult{}
+
+// 寰球救援领票
+// PID:13701
+message CSCollectTicket {
+  int32 uid = 1;          // 
+}
+// include SCResult{}
+
+// 寰球救援领任务奖励
+// PID:13702
+message CSCollectTack {
+  repeated int32 taskId = 1;          //
+}
+// include SCResult{}
+
+// 寰球救援领成就等级奖励
+// PID:13703
+message CSCollectPoints {
+  int32 lv = 1;          //
+}
+// include SCResult{}
+
+// 寰球救援开始战斗前检查
+// PID:13704
+message CSCheckRescue {
+  int32 stageId = 1;          //
+  int32 teamId = 2;
+}
+// include SCResult{}
+
+// 终末危机战斗结算
+// PID:13800
+message CSCrisisSettle {
+  int32 op = 1;           // 0扫荡， 1战斗
+  int64 harm = 2;         // 伤害
+}
+// include SCResult{}
+
+// 终末危机购买次数
+// PID:13801
+message CSCrisisBuyTimes {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+// 迷宫选中格子
+// PID:13900
+message CSFogMazeSelectPresent {
+  int32 id = 1;
+  int32 optionId = 2;   // 触发事件 optionId = 1002 //
+}
+// include SCResult{}
+
+// 迷宫-怪物
+// PID:13901
+message CSFogMazeExecuteMonster {
+  repeated int32 killList = 1;  // 技能列表
+  int32 currentHp = 2;          // 剩余血量
+  int32 maxHp = 3;              // 总血量
+  int32 defenseCount = 4;       // 剩余防御次数
+}
+// include SCResult{}
+
+// 迷宫-事件
+// PID:13902
+message CSFogMazeExecuteEvent {
+  int32 optionId = 1;           //
+  int32 itemId = 2;
+}
+// include SCResult{}
+
+// 迷宫-购买商店
+// PID:13903
+message CSFogMazeExecuteBuyShop {
+  int32 shopId = 1;
+}
+// include SCResult{}
+
+// 迷宫-刷新商店
+// PID:13904
+message CSFogMazeExecuteResetShop {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+// 迷宫-下一层
+// PID:13905
+message CSNextFogMazeFloor {
+  int32 floor = 1;
+}
+// include SCResult{}
+
+// 迷宫-刷新层
+// PID:13906
+message CSResetFogMazeFloor {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+// 迷宫-领取积分奖励
+// PID:13907
+message CSGetFogMazeClaimed {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+// 战场争霸-购买次数
+// PID:14000
+message CSBFBuyTimes {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+// 战场争霸-领取收益
+// PID:14001
+message CSBFGetProfit {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+// 战场争霸-修改阵容
+// PID:14002
+message CSBFModifyLineup {
+  repeated int32 id = 1;
+}
+// include SCResult{}
+
+// 战场争霸-解锁怪物
+// PID:14003
+message CSBFUnlockMonster {
+  int32 id = 1;
+}
+// include SCResult{}
+
+// 战场争霸-刷新战场
+// PID:14004
+message CSBFRefresh {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+// 战场争霸-获取战斗信息
+// PID:14005
+message CSBFGetBattle {
+  int32 rankId = 1;
+}
+// include SCResult{}
+
+// 战场争霸-挑战
+// PID:14006
+message CSBFChallenge {
+  int32 rankId = 1;
+  int32 result = 2;
+}
+// include SCResult{}
+
+// 战场争霸-调取记录
+// PID:14007
+message CSBFRetrieveRecord {
+  int32 uid = 1;
+}
+message SCBFRetrieveRecord {
+  map<int64, BFRecordInfo> recordMap = 1;
+}
+
+// 穿戴核心皮肤
+// PID:14100
+message CSActivateCoreSkin {
+  int32 id = 1; //0默认皮肤
+}
+// include SCResult{}
+
+// 升级核心技能
+// PID:14101
+message CSUpgradeFightCore {
+  int32 id = 1;
+}
+// include SCResult{}
+
+// 激活升级核心皮肤
+// PID:14102
+message CSUpgradeFightCoreSkin {
+  int32 id = 1;
+}
+// include SCResult{}
+
+// 核心技能装备卸下换套
+// PID:14103
+message CSActivateCoreSkll {
+  int32 id = 1;                 // 核心技能id
+  int64 op1 = 2;                // 位置  1-3换当前装备的套装 111位置
+  int64 op2 = 3;                // 0卸 1装
+}
+// include SCResult{}
+
+// 激活或升星
+// PID:14200
+message CSActivateUltra {
+  int32 id = 1;
+}
+// include SCResult{}
+
+// 升级
+// PID:14201
+message CSUpgradeUltra {
+  int32 id = 1;
+}
+// include SCResult{}
+
+// 切换或装备
+// PID:14202
+message CSSwitchUltra {
+  int32 op1 = 1;        // 1-5套数  11第一套第一个位置
+  int32 op2 = 2;        // 0卸 1装
+  int32 id = 3;         // id
+}
+// include SCResult{}
+
+// 穿戴角色皮肤
+// PID:14300
+message CSActivateActorSkin {
+  int32 id = 1; //0默认皮肤
+}
+// include SCResult{}
+
+// 激活升级角色皮肤
+// PID:14301
+message CSUpgradeActorSkin {
+  int32 id = 1;
+}
+// include SCResult{}
+
+// 角色皮肤技能装备卸下换套
+// PID:14302
+message CSActivateActorSkll {
+  int32 id = 1;                 // 核心技能id
+  int64 op1 = 2;                // 位置  1-3换当前装备的套装 111位置
+  int64 op2 = 3;                // 0卸 1装
+}
+// include SCResult{}

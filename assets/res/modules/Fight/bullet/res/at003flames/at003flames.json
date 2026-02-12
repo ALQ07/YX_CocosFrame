@@ -1,11 +1,11 @@
 {
 "skeleton": {
-	"hash": "eXUsSM9WO48N2hETygjy739Rs8U",
+	"hash": "ur8HCc06PN5xqofhNryl+7xfzSs",
 	"spine": "3.8.75",
-	"x": -101.1,
-	"y": -169.95,
-	"width": 203,
-	"height": 252.82,
+	"x": -884.42,
+	"y": -385.4,
+	"width": 1041,
+	"height": 720,
 	"images": "",
 	"audio": ""
 },
@@ -17,7 +17,7 @@
 ],
 "slots": [
 	{ "name": "flame01", "bone": "flame01", "attachment": "images/flame01/flame01_flame10_00012" },
-	{ "name": "flame02", "bone": "flame02", "attachment": "images/firball/firball_fireball0_00013", "blend": "additive" }
+	{ "name": "flame02", "bone": "flame02", "attachment": "images/firball/firball_fireball0_00013" }
 ],
 "skins": [
 	{
@@ -81,9 +81,6 @@
 				]
 			},
 			"flame02": {
-				"color": [
-					{ "color": "ffc6b4ff" }
-				],
 				"attachment": [
 					{ "name": "images/firball/firball_fireball0_00000" },
 					{ "time": 0.0333, "name": "images/firball/firball_fireball0_00001" },

@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "gRO260zEJFyUbHlGz856CD4LhZ8",
+	"hash": "13qp6h+/6WHqdSO760QYqVO/Fvg",
 	"spine": "3.8.75",
 	"x": -77.37,
 	"y": -73.34,
@@ -32,8 +32,8 @@
 	}
 ],
 "slots": [
-	{ "name": "shandian", "bone": "shandianbz", "color": "5a7affff", "attachment": "lighting01/lighting01_bzlt0_00000", "blend": "additive" },
-	{ "name": "shandian2", "bone": "shandianbz2", "color": "5a7affff", "attachment": "lighting01/lighting01_bzlt0_00000", "blend": "additive" }
+	{ "name": "shandian", "bone": "shandianbz", "color": "5a7affff", "attachment": "lighting01/lighting01_bzlt0_00000" },
+	{ "name": "shandian2", "bone": "shandianbz2", "color": "5a7affff", "attachment": "lighting01/lighting01_bzlt0_00000" }
 ],
 "skins": [
 	{
@@ -57,22 +57,22 @@
 "animations": {
 	"animation": {
 		"slots": {
+			"shandian2": {
+				"color": [
+					{ "color": "f4f6ffff" }
+				],
+				"attachment": [
+					{ "time": 0.1, "name": "lighting01/lighting01_bzlt0_00001" },
+					{ "time": 0.1667, "name": "lighting01/lighting01_bzlt0_00002" },
+					{ "time": 0.2667, "name": "lighting01/lighting01_bzlt0_00003" }
+				]
+			},
 			"shandian": {
 				"attachment": [
 					{ "name": "lighting01/lighting01_bzlt0_00001" },
 					{ "time": 0.1, "name": "lighting01/lighting01_bzlt0_00003" },
 					{ "time": 0.2, "name": "lighting01/lighting01_bzlt0_00000" },
 					{ "time": 0.3333, "name": "lighting01/lighting01_bzlt0_00002" }
-				]
-			},
-			"shandian2": {
-				"color": [
-					{ "color": "e0e6ffff" }
-				],
-				"attachment": [
-					{ "time": 0.1, "name": "lighting01/lighting01_bzlt0_00001" },
-					{ "time": 0.1667, "name": "lighting01/lighting01_bzlt0_00002" },
-					{ "time": 0.2667, "name": "lighting01/lighting01_bzlt0_00003" }
 				]
 			}
 		},

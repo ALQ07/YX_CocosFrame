@@ -12,12 +12,15 @@ export class microSystem implements ISystem {
     //     this.cb();
     // }
   }
-
+  GetNotchHeight(): number {
+    return micro.GetNotchHeight();
+  }
   SubscribeMessage?(data: any): void {
     throw new Error("Method not implemented.");
   }
   Clipboard?(str: string): void {
-    throw new Error("Method not implemented.");
+    micro.Clipboard(str);
+    // throw new Error("Method not implemented.");
   }
   CheckUpdate?(cb: (ret: import("../SDKDefine").eCheckUpdateResult) => void): void {
     //throw new Error("Method not implemented.");

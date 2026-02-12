@@ -1,0 +1,195 @@
+
+mon_hippo.png
+size: 62,117
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body1_1
+  rotate: true
+  xy: 40, 92
+  size: 23, 20
+  orig: 23, 20
+  offset: 0, 0
+  index: -1
+body1_2
+  rotate: true
+  xy: 40, 67
+  size: 23, 20
+  orig: 23, 20
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: false
+  xy: 2, 100
+  size: 36, 15
+  orig: 36, 15
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: false
+  xy: 20, 2
+  size: 10, 8
+  orig: 15, 11
+  offset: 0, 1
+  index: -1
+eff1_2
+  rotate: false
+  xy: 38, 11
+  size: 13, 9
+  orig: 15, 11
+  offset: 0, 1
+  index: -1
+eff1_3
+  rotate: true
+  xy: 49, 50
+  size: 15, 10
+  orig: 15, 11
+  offset: 0, 0
+  index: -1
+eff1_4
+  rotate: true
+  xy: 27, 85
+  size: 13, 11
+  orig: 15, 11
+  offset: 2, 0
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 38, 32
+  size: 4, 3
+  orig: 4, 3
+  offset: 0, 0
+  index: -1
+eyes1_2
+  rotate: true
+  xy: 38, 26
+  size: 4, 3
+  orig: 4, 3
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: true
+  xy: 2, 77
+  size: 21, 23
+  orig: 21, 23
+  offset: 0, 0
+  index: -1
+head1_2
+  rotate: true
+  xy: 2, 54
+  size: 21, 23
+  orig: 21, 23
+  offset: 0, 0
+  index: -1
+leg1_1
+  rotate: true
+  xy: 2, 2
+  size: 6, 7
+  orig: 6, 7
+  offset: 0, 0
+  index: -1
+leg1_2
+  rotate: true
+  xy: 11, 2
+  size: 6, 7
+  orig: 6, 7
+  offset: 0, 0
+  index: -1
+leg2_1
+  rotate: false
+  xy: 53, 13
+  size: 7, 7
+  orig: 7, 7
+  offset: 0, 0
+  index: -1
+leg2_2
+  rotate: false
+  xy: 53, 4
+  size: 7, 7
+  orig: 7, 7
+  offset: 0, 0
+  index: -1
+leg3_1
+  rotate: false
+  xy: 32, 3
+  size: 7, 6
+  orig: 7, 6
+  offset: 0, 0
+  index: -1
+leg3_2
+  rotate: false
+  xy: 41, 3
+  size: 7, 6
+  orig: 7, 6
+  offset: 0, 0
+  index: -1
+mouth1_1
+  rotate: false
+  xy: 27, 52
+  size: 20, 13
+  orig: 20, 13
+  offset: 0, 0
+  index: -1
+mouth1_2
+  rotate: false
+  xy: 2, 39
+  size: 20, 13
+  orig: 20, 13
+  offset: 0, 0
+  index: -1
+mouth2_1
+  rotate: false
+  xy: 20, 12
+  size: 16, 9
+  orig: 16, 9
+  offset: 0, 0
+  index: -1
+mouth2_2
+  rotate: true
+  xy: 27, 67
+  size: 16, 10
+  orig: 16, 10
+  offset: 0, 0
+  index: -1
+wing1_1
+  rotate: true
+  xy: 24, 38
+  size: 12, 17
+  orig: 12, 17
+  offset: 0, 0
+  index: -1
+wing1_2
+  rotate: true
+  xy: 43, 36
+  size: 12, 17
+  orig: 12, 17
+  offset: 0, 0
+  index: -1
+wing2_1
+  rotate: true
+  xy: 2, 24
+  size: 13, 16
+  orig: 13, 16
+  offset: 0, 0
+  index: -1
+wing2_2
+  rotate: true
+  xy: 20, 23
+  size: 13, 16
+  orig: 13, 16
+  offset: 0, 0
+  index: -1
+wing3_1
+  rotate: true
+  xy: 2, 10
+  size: 12, 16
+  orig: 12, 16
+  offset: 0, 0
+  index: -1
+wing3_2
+  rotate: true
+  xy: 43, 22
+  size: 12, 16
+  orig: 12, 16
+  offset: 0, 0
+  index: -1

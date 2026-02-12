@@ -1,0 +1,174 @@
+
+mon_kerberos.png
+size: 176,77
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+acc1_1
+  rotate: true
+  xy: 116, 47
+  size: 28, 27
+  orig: 28, 27
+  offset: 0, 0
+  index: -1
+acc1_2
+  rotate: true
+  xy: 145, 47
+  size: 28, 27
+  orig: 28, 27
+  offset: 0, 0
+  index: -1
+body1_1
+  rotate: false
+  xy: 2, 2
+  size: 31, 23
+  orig: 31, 23
+  offset: 0, 0
+  index: -1
+body1_2
+  rotate: false
+  xy: 35, 2
+  size: 31, 23
+  orig: 31, 23
+  offset: 0, 0
+  index: -1
+ch_shadow
+  rotate: true
+  xy: 2, 27
+  size: 48, 19
+  orig: 48, 19
+  offset: 0, 0
+  index: -1
+eff1_1
+  rotate: true
+  xy: 91, 3
+  size: 22, 16
+  orig: 22, 23
+  offset: 0, 1
+  index: -1
+eff1_2
+  rotate: true
+  xy: 68, 3
+  size: 22, 21
+  orig: 22, 23
+  offset: 0, 2
+  index: -1
+eff2_1
+  rotate: false
+  xy: 23, 40
+  size: 35, 35
+  orig: 37, 37
+  offset: 1, 1
+  index: -1
+eyes1_1
+  rotate: true
+  xy: 128, 2
+  size: 5, 3
+  orig: 5, 3
+  offset: 0, 0
+  index: -1
+eyes1_2
+  rotate: true
+  xy: 133, 2
+  size: 5, 3
+  orig: 5, 3
+  offset: 0, 0
+  index: -1
+head1_1
+  rotate: true
+  xy: 60, 43
+  size: 32, 26
+  orig: 34, 26
+  offset: 1, 0
+  index: -1
+head1_2
+  rotate: true
+  xy: 88, 43
+  size: 32, 26
+  orig: 34, 26
+  offset: 1, 0
+  index: -1
+leg1_1
+  rotate: true
+  xy: 101, 27
+  size: 14, 17
+  orig: 14, 17
+  offset: 0, 0
+  index: -1
+leg1_2
+  rotate: false
+  xy: 128, 9
+  size: 14, 17
+  orig: 14, 17
+  offset: 0, 0
+  index: -1
+leg2_1
+  rotate: false
+  xy: 143, 28
+  size: 14, 17
+  orig: 15, 17
+  offset: 1, 0
+  index: -1
+leg2_2
+  rotate: false
+  xy: 144, 9
+  size: 14, 17
+  orig: 15, 17
+  offset: 1, 0
+  index: -1
+leg3_1
+  rotate: true
+  xy: 61, 27
+  size: 14, 18
+  orig: 14, 18
+  offset: 0, 0
+  index: -1
+leg3_2
+  rotate: true
+  xy: 81, 27
+  size: 14, 18
+  orig: 14, 18
+  offset: 0, 0
+  index: -1
+leg4_1
+  rotate: false
+  xy: 159, 28
+  size: 14, 17
+  orig: 15, 17
+  offset: 1, 0
+  index: -1
+leg4_2
+  rotate: false
+  xy: 160, 9
+  size: 14, 17
+  orig: 15, 17
+  offset: 1, 0
+  index: -1
+mouth1_1
+  rotate: false
+  xy: 23, 27
+  size: 17, 11
+  orig: 17, 11
+  offset: 0, 0
+  index: -1
+mouth1_2
+  rotate: false
+  xy: 42, 27
+  size: 17, 11
+  orig: 17, 11
+  offset: 0, 0
+  index: -1
+tail1_1
+  rotate: true
+  xy: 109, 4
+  size: 21, 17
+  orig: 21, 17
+  offset: 0, 0
+  index: -1
+tail1_2
+  rotate: false
+  xy: 120, 28
+  size: 21, 17
+  orig: 21, 17
+  offset: 0, 0
+  index: -1
