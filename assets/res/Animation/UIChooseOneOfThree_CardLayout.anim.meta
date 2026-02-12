@@ -1,0 +1,13 @@
+{
+  "ver": "2.0.3",
+  "importer": "animation-clip",
+  "imported": true,
+  "uuid": "8f92da42-be7b-4c53-9fe4-0f46625250a1",
+  "files": [
+    ".cconb"
+  ],
+  "subMetas": {},
+  "userData": {
+    "name": "UIChooseOneOfThree_CardLayout"
+  }
+}

@@ -1,0 +1,76 @@
+
+at011lybjbz.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+blacklz01
+  rotate: false
+  xy: 2, 141
+  size: 43, 43
+  orig: 45, 45
+  offset: 1, 1
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00000
+  rotate: true
+  xy: 276, 46
+  size: 138, 160
+  orig: 420, 420
+  offset: 147, 126
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00001
+  rotate: true
+  xy: 780, 10
+  size: 174, 186
+  orig: 420, 420
+  offset: 120, 106
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00002
+  rotate: true
+  xy: 595, 11
+  size: 173, 183
+  orig: 420, 420
+  offset: 110, 106
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00003
+  rotate: true
+  xy: 968, 6
+  size: 178, 185
+  orig: 420, 420
+  offset: 109, 99
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00004
+  rotate: true
+  xy: 1155, 2
+  size: 182, 185
+  orig: 420, 420
+  offset: 103, 102
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00005
+  rotate: false
+  xy: 1342, 2
+  size: 189, 182
+  orig: 420, 420
+  offset: 100, 101
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00006
+  rotate: true
+  xy: 438, 35
+  size: 149, 155
+  orig: 420, 420
+  offset: 131, 127
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00007
+  rotate: true
+  xy: 147, 77
+  size: 107, 127
+  orig: 420, 420
+  offset: 175, 156
+  index: -1
+lybjbz01/lybjbz01_blackbz0_00008
+  rotate: false
+  xy: 47, 127
+  size: 98, 57
+  orig: 420, 420
+  offset: 181, 226
+  index: -1

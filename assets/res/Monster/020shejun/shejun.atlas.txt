@@ -1,0 +1,125 @@
+
+shejun.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm_L
+  rotate: false
+  xy: 102, 15
+  size: 22, 51
+  orig: 22, 51
+  offset: 0, 0
+  index: -1
+arm_R
+  rotate: false
+  xy: 73, 11
+  size: 27, 55
+  orig: 27, 55
+  offset: 0, 0
+  index: -1
+body
+  rotate: true
+  xy: 2, 2
+  size: 52, 69
+  orig: 52, 69
+  offset: 0, 0
+  index: -1
+feet_L
+  rotate: true
+  xy: 126, 16
+  size: 18, 36
+  orig: 18, 36
+  offset: 0, 0
+  index: -1
+feet_R
+  rotate: false
+  xy: 166, 7
+  size: 12, 14
+  orig: 12, 14
+  offset: 0, 0
+  index: -1
+fire
+  rotate: true
+  xy: 147, 2
+  size: 12, 17
+  orig: 12, 17
+  offset: 0, 0
+  index: -1
+hand
+  rotate: true
+  xy: 144, 97
+  size: 29, 26
+  orig: 29, 26
+  offset: 0, 0
+  index: -1
+head_01
+  rotate: true
+  xy: 2, 56
+  size: 70, 69
+  orig: 70, 69
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: true
+  xy: 153, 41
+  size: 27, 14
+  orig: 27, 14
+  offset: 0, 0
+  index: -1
+shetou
+  rotate: true
+  xy: 102, 4
+  size: 9, 43
+  orig: 9, 43
+  offset: 0, 0
+  index: -1
+snake_body_01
+  rotate: false
+  xy: 110, 68
+  size: 33, 21
+  orig: 33, 21
+  offset: 0, 0
+  index: -1
+snake_body_02
+  rotate: false
+  xy: 73, 68
+  size: 35, 58
+  orig: 35, 58
+  offset: 0, 0
+  index: -1
+snake_head_01
+  rotate: true
+  xy: 126, 36
+  size: 30, 25
+  orig: 30, 25
+  offset: 0, 0
+  index: -1
+snake_head_02
+  rotate: true
+  xy: 145, 70
+  size: 25, 28
+  orig: 25, 28
+  offset: 0, 0
+  index: -1
+snake_head_03
+  rotate: false
+  xy: 164, 23
+  size: 11, 16
+  orig: 11, 16
+  offset: 0, 0
+  index: -1
+snake_tail_01
+  rotate: false
+  xy: 110, 91
+  size: 32, 35
+  orig: 32, 35
+  offset: 0, 0
+  index: -1
+snake_tail_02
+  rotate: true
+  xy: 172, 103
+  size: 23, 30
+  orig: 23, 30
+  offset: 0, 0
+  index: -1

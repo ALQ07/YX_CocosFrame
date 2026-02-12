@@ -1,0 +1,47 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "cfa5ac2c-87c9-4630-a6c4-9895eeb9170f",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "cfa5ac2c-87c9-4630-a6c4-9895eeb9170f@6c48a",
+      "displayName": "HandClick",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "linear",
+        "anisotropy": 6.8,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "cfa5ac2c-87c9-4630-a6c4-9895eeb9170f",
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "fixAlphaTransparencyArtifacts": false,
+    "hasAlpha": true,
+    "type": "texture",
+    "redirect": "cfa5ac2c-87c9-4630-a6c4-9895eeb9170f@6c48a",
+    "compressSettings": {
+      "useCompressTexture": false,
+      "presetId": "default"
+    },
+    "flipGreenChannel": false
+  }
+}

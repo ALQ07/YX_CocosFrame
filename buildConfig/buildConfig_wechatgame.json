@@ -1,0 +1,79 @@
+{
+  "name": "猎人启程",
+  "server": "https://xyzw-cn-obt-cdn-tx.3gpk.net/wechatgame/",
+  "platform": "wechatgame",
+  "buildPath": "project://build",
+  "debug": false,
+  "md5Cache": true,
+  "skipCompressTexture": false,
+  "sourceMaps": false,
+  "overwriteProjectSettings": {
+    "macroConfig": {
+      "cleanupImageCache": "on"
+    },
+    "includeModules": {
+      "physics": "inherit-project-setting",
+      "physics-2d": "inherit-project-setting",
+      "gfx-webgl2": "off"
+    }
+  },
+  "nativeCodeBundleMode": "wasm",
+  "polyfills": {
+    "asyncFunctions": false
+  },
+  "experimentalEraseModules": false,
+  "startSceneAssetBundle": false,
+  "bundleConfigs": [],
+  "useBuiltinServer": false,
+  "md5CacheOptions": {
+    "excludes": [],
+    "includes": [],
+    "replaceOnly": [],
+    "handleTemplateMd5Link": true
+  },
+  "mainBundleIsRemote": true,
+  "mainBundleCompressionType": "merge_all_json",
+  "useSplashScreen": true,
+  "bundleCommonChunk": false,
+  "packAutoAtlas": true,
+  "startScene": "1d6b4af4-6c9b-4ab1-84aa-990da34e22c3",
+  "outputName": "wechatgame",
+  "taskName": "wechatgame",
+  "scenes": [
+    {
+      "url": "db://assets/GM/GM.scene",
+      "uuid": "2a6d74e5-9d41-44d2-88d1-61b15a44c981",
+      "bundle": "db://assets/GM"
+    },
+    {
+      "url": "db://assets/main/Main.scene",
+      "uuid": "1d6b4af4-6c9b-4ab1-84aa-990da34e22c3"
+    }
+  ],
+  "wasmCompressionMode": false,
+  "packages": {
+    "engine": {
+      "cleanupImageCache": "on",
+      "__version__": "1.0.8"
+    },
+    "wechatgame": {
+      "orientation": "portrait",
+      "appid": "wxe6d2609524984657",
+      "buildOpenDataContextTemplate": "",
+      "separateEngine": false,
+      "highPerformanceMode": true,
+      "enabelWebGL2": "off",
+      "wasm": "wasm",
+      "startSceneAssetBundle": false,
+      "__version__": "1.0.4"
+    },
+    "cocos-service": {
+      "configID": "710dfe",
+      "services": [],
+      "__version__": "3.0.7"
+    }
+  },
+  "__version__": "1.3.7",
+  "buildMode": "normal",
+  "logDest": "project://temp/builder/log/wechatgame2024-5-23 15-50.log"
+}

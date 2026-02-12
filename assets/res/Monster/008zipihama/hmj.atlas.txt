@@ -1,0 +1,146 @@
+
+hmj.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm_L
+  rotate: false
+  xy: 263, 4
+  size: 51, 57
+  orig: 51, 57
+  offset: 0, 0
+  index: -1
+arm_R
+  rotate: false
+  xy: 316, 6
+  size: 51, 57
+  orig: 51, 57
+  offset: 0, 0
+  index: -1
+back
+  rotate: false
+  xy: 177, 41
+  size: 61, 85
+  orig: 61, 85
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 39
+  size: 83, 87
+  orig: 83, 87
+  offset: 0, 0
+  index: -1
+calf_L
+  rotate: true
+  xy: 166, 10
+  size: 28, 23
+  orig: 28, 23
+  offset: 0, 0
+  index: -1
+calf_R
+  rotate: true
+  xy: 191, 11
+  size: 28, 23
+  orig: 28, 23
+  offset: 0, 0
+  index: -1
+eye_L_01
+  rotate: false
+  xy: 166, 3
+  size: 4, 5
+  orig: 4, 5
+  offset: 0, 0
+  index: -1
+eye_R_01
+  rotate: false
+  xy: 166, 3
+  size: 4, 5
+  orig: 4, 5
+  offset: 0, 0
+  index: -1
+eye_L_02
+  rotate: false
+  xy: 232, 18
+  size: 20, 21
+  orig: 20, 21
+  offset: 0, 0
+  index: -1
+eye_R_02
+  rotate: true
+  xy: 240, 41
+  size: 20, 21
+  orig: 20, 21
+  offset: 0, 0
+  index: -1
+feet_L
+  rotate: true
+  xy: 2, 2
+  size: 35, 37
+  orig: 35, 37
+  offset: 0, 0
+  index: -1
+feet_R
+  rotate: true
+  xy: 41, 2
+  size: 35, 37
+  orig: 35, 37
+  offset: 0, 0
+  index: -1
+forearm_L
+  rotate: false
+  xy: 87, 40
+  size: 43, 86
+  orig: 43, 86
+  offset: 0, 0
+  index: -1
+forearm_R
+  rotate: false
+  xy: 132, 40
+  size: 43, 86
+  orig: 43, 86
+  offset: 0, 0
+  index: -1
+head
+  rotate: true
+  xy: 284, 65
+  size: 61, 54
+  orig: 61, 54
+  offset: 0, 0
+  index: -1
+leg_L
+  rotate: false
+  xy: 80, 5
+  size: 41, 32
+  orig: 41, 32
+  offset: 0, 0
+  index: -1
+leg_R
+  rotate: false
+  xy: 123, 6
+  size: 41, 32
+  orig: 41, 32
+  offset: 0, 0
+  index: -1
+mouth
+  rotate: true
+  xy: 240, 63
+  size: 63, 42
+  orig: 63, 42
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: true
+  xy: 216, 12
+  size: 27, 14
+  orig: 27, 14
+  offset: 0, 0
+  index: -1
+tongue
+  rotate: false
+  xy: 340, 80
+  size: 39, 46
+  orig: 39, 46
+  offset: 0, 0
+  index: -1

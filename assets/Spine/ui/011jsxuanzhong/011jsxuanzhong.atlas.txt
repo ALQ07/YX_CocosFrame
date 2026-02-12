@@ -1,0 +1,13 @@
+
+011jsxuanzhong.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+kuangti01
+  rotate: true
+  xy: 2, 2
+  size: 350, 650
+  orig: 354, 654
+  offset: 2, 2
+  index: -1

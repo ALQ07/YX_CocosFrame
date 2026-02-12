@@ -1,0 +1,27 @@
+
+012jingyingdl.png
+size: 1024,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+fangsheguang01
+  rotate: false
+  xy: 2, 2
+  size: 278, 273
+  orig: 300, 300
+  offset: 11, 14
+  index: -1
+shizisg01
+  rotate: false
+  xy: 282, 39
+  size: 261, 236
+  orig: 300, 288
+  offset: 18, 29
+  index: -1
+star01
+  rotate: true
+  xy: 545, 48
+  size: 227, 160
+  orig: 234, 166
+  offset: 4, 3
+  index: -1

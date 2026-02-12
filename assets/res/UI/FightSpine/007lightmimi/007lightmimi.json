@@ -1,0 +1,48 @@
+{
+"skeleton": {
+	"hash": "dCqf05NA9NqvI3mwvkdFX+WtyHg",
+	"spine": "3.8.75",
+	"x": -201.4,
+	"y": -201.93,
+	"width": 403,
+	"height": 403,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "y": -60.51, "color": "0900ffff" },
+	{ "name": "zongkong2", "parent": "zongkong", "y": 60.51, "color": "0900ffff" },
+	{ "name": "zongkong3", "parent": "zongkong2", "x": -0.05, "y": -0.08, "color": "0900ffff" }
+],
+"slots": [
+	{ "name": "tetlsjdcx_sbgq_01", "bone": "root", "color": "ffffff84", "attachment": "tetlsjdcx_sbgq_01" },
+	{ "name": "tetlsjdhm_hsgq_01", "bone": "zongkong3", "color": "f8c72687", "attachment": "tetlsjdhm_hsgq_01", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"tetlsjdcx_sbgq_01": {
+				"tetlsjdcx_sbgq_01": { "x": 0.01, "y": -0.75, "scaleX": 0.3606, "scaleY": 0.3606, "width": 403, "height": 403 }
+			},
+			"tetlsjdhm_hsgq_01": {
+				"tetlsjdhm_hsgq_01": { "x": 0.15, "y": -0.35, "width": 403, "height": 403 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"tetlsjdhm_hsgq_01": {
+				"color": [
+					{ "color": "f8c72687" },
+					{ "time": 0.3333, "color": "f8c7256b" },
+					{ "time": 0.6667, "color": "f8c72687" }
+				]
+			}
+		}
+	}
+}
+}

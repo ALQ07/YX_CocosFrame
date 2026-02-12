@@ -1,0 +1,111 @@
+
+DCJZ.png
+size: 1869, 260
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+images/juzhen/dianzijuzhen_00
+  rotate: true
+  xy: 1295, 21
+  size: 237, 123
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_01
+  rotate: true
+  xy: 1168, 17
+  size: 241, 125
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_02
+  rotate: true
+  xy: 913, 7
+  size: 251, 127
+  orig: 256, 256
+  offset: 0, 66
+  index: -1
+images/juzhen/dianzijuzhen_03
+  rotate: true
+  xy: 2, 2
+  size: 256, 131
+  orig: 256, 256
+  offset: 0, 66
+  index: -1
+images/juzhen/dianzijuzhen_04
+  rotate: true
+  xy: 135, 2
+  size: 256, 129
+  orig: 256, 256
+  offset: 0, 66
+  index: -1
+images/juzhen/dianzijuzhen_05
+  rotate: true
+  xy: 266, 4
+  size: 254, 129
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_06
+  rotate: true
+  xy: 1764, 21
+  size: 237, 103
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_07
+  rotate: true
+  xy: 1654, 21
+  size: 237, 108
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_08
+  rotate: true
+  xy: 1541, 21
+  size: 237, 111
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_09
+  rotate: true
+  xy: 1420, 21
+  size: 237, 119
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_10
+  rotate: true
+  xy: 1042, 14
+  size: 244, 124
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_11
+  rotate: true
+  xy: 656, 8
+  size: 250, 128
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_12
+  rotate: true
+  xy: 526, 5
+  size: 253, 128
+  orig: 256, 256
+  offset: 2, 66
+  index: -1
+images/juzhen/dianzijuzhen_13
+  rotate: true
+  xy: 397, 2
+  size: 256, 127
+  orig: 256, 256
+  offset: 0, 66
+  index: -1
+images/juzhen/dianzijuzhen_14
+  rotate: true
+  xy: 786, 3
+  size: 255, 125
+  orig: 256, 256
+  offset: 1, 66
+  index: -1

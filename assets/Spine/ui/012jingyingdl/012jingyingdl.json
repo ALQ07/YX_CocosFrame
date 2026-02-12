@@ -1,0 +1,100 @@
+{
+"skeleton": {
+	"hash": "vzMFgZmUPvf25z8BCAEF+HKXOy8",
+	"spine": "3.8.75",
+	"x": -138.97,
+	"y": -559.54,
+	"width": 301.88,
+	"height": 311.77,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "x": 8.28, "y": -401.04, "color": "ff0000ff" },
+	{ "name": "zongkong2", "parent": "zongkong", "x": 2.75, "y": 1.61, "color": "ff0000ff" },
+	{ "name": "zongkong3", "parent": "zongkong", "x": 2.67, "y": -0.67, "color": "ff0000ff" },
+	{ "name": "zongkong4", "parent": "zongkong", "x": 4.79, "y": 0.16, "color": "ff0000ff" }
+],
+"slots": [
+	{ "name": "fangsheguang01", "bone": "zongkong2", "attachment": "fangsheguang01", "blend": "additive" },
+	{ "name": "shizisg01", "bone": "zongkong3", "attachment": "shizisg01" },
+	{ "name": "star01", "bone": "zongkong4", "attachment": "star01" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"star01": {
+				"star01": { "x": -9.91, "y": -9.91, "width": 234, "height": 166 }
+			},
+			"fangsheguang01": {
+				"fangsheguang01": { "y": 1.66, "width": 300, "height": 300 }
+			},
+			"shizisg01": {
+				"shizisg01": { "x": 1.96, "y": -13.83, "width": 300, "height": 288 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"shizisg01": {
+				"color": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1333, "color": "fff7a9ff" },
+					{ "time": 0.3333, "color": "ffffff00" }
+				]
+			},
+			"fangsheguang01": {
+				"color": [
+					{ "color": "ffffff00" },
+					{ "time": 0.2, "color": "ffffffff" },
+					{ "time": 0.5, "color": "ffffff00" }
+				]
+			},
+			"star01": {
+				"color": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1333, "color": "ffffffff" },
+					{ "time": 0.3667, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"zongkong2": {
+				"rotate": [
+					{},
+					{ "time": 0.5, "angle": 15.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.5, "x": 4.256, "y": 4.256 }
+				]
+			},
+			"zongkong3": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 9.28 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 4.301, "y": 4.301 }
+				]
+			},
+			"zongkong4": {
+				"scale": [
+					{},
+					{ "time": 0.3667, "x": 5.531, "y": 5.531 }
+				]
+			},
+			"zongkong": {
+				"translate": [
+					{ "x": -16.23 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,126 @@
+{
+"skeleton": {
+	"hash": "S+Set2O/EQNSdTr3rS+gKbOu9OI",
+	"spine": "3.8.75",
+	"x": -152.54,
+	"y": -179.28,
+	"width": 313.4,
+	"height": 337.65,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{
+		"name": "zongkong",
+		"parent": "root",
+		"x": 2.84,
+		"y": -140.52,
+		"scaleX": 0.6752,
+		"scaleY": 0.6752,
+		"color": "ffda00ff"
+	},
+	{
+		"name": "bagua",
+		"parent": "zongkong",
+		"x": -4.59,
+		"y": 204.02,
+		"scaleX": 0.8474,
+		"scaleY": 0.8474,
+		"shearX": -179.83,
+		"color": "ffffffff"
+	},
+	{ "name": "bagua2", "parent": "zongkong", "x": -4.19, "y": 204.12, "color": "ffffffff" },
+	{ "name": "bagua3", "parent": "zongkong", "rotation": 0.13, "x": -4, "y": 203.04, "color": "ffffffff" },
+	{
+		"name": "bagua4",
+		"parent": "zongkong",
+		"rotation": 32.69,
+		"x": -4,
+		"y": 203.04,
+		"scaleX": -0.5886,
+		"scaleY": -0.5886,
+		"color": "ffffffff"
+	}
+],
+"slots": [
+	{ "name": "shuimohuan", "bone": "bagua3", "attachment": "shuimohuan" },
+	{ "name": "shuimohuan2", "bone": "bagua4", "attachment": "shuimohuan" },
+	{ "name": "taiji", "bone": "bagua", "color": "e9bc20ff", "attachment": "taiji", "blend": "additive" },
+	{ "name": "bagua", "bone": "bagua2", "color": "fff2a8ff", "attachment": "bagua", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"shuimohuan": {
+				"shuimohuan": { "x": 5.93, "y": -10.42, "width": 463, "height": 499 }
+			},
+			"shuimohuan2": {
+				"shuimohuan": { "x": 5.93, "y": -10.42, "width": 463, "height": 499 }
+			},
+			"bagua": {
+				"bagua": { "x": -0.32, "y": 1.66, "width": 375, "height": 375 }
+			},
+			"taiji": {
+				"taiji": { "y": 1.23, "rotation": -0.29, "width": 234, "height": 236 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"shuimohuan2": {
+				"color": [
+					{ "color": "ffffff61" }
+				]
+			}
+		},
+		"bones": {
+			"bagua": {
+				"rotate": [
+					{},
+					{ "time": 0.2, "angle": -45.2 },
+					{ "time": 0.4333, "angle": -93.42 },
+					{ "time": 0.5667, "angle": -135.02 },
+					{ "time": 0.7, "angle": -175.27 },
+					{ "time": 0.8333, "angle": 137.2 },
+					{ "time": 1.0667, "angle": 69.94 },
+					{ "time": 1.2, "angle": 37.3 },
+					{ "time": 1.3333, "angle": -7.65 }
+				]
+			},
+			"bagua2": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "angle": 44.67 },
+					{ "time": 0.6333, "angle": 88.26 },
+					{ "time": 1, "angle": 134.53 },
+					{ "time": 1.3333, "angle": 179.52 }
+				]
+			},
+			"bagua3": {
+				"rotate": [
+					{},
+					{ "time": 0.6667, "angle": 102.75 },
+					{ "time": 1.3333, "angle": -175.56 }
+				],
+				"scale": [
+					{ "x": 0.897, "y": 0.897 }
+				]
+			},
+			"bagua4": {
+				"rotate": [
+					{},
+					{ "time": 0.6667, "angle": 102.75 },
+					{ "time": 1.3333, "angle": -175.56 }
+				],
+				"scale": [
+					{ "x": 1.719, "y": 1.719 }
+				]
+			}
+		}
+	}
+}
+}

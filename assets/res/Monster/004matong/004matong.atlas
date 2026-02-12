@@ -1,0 +1,118 @@
+
+004matong.png
+size: 256, 128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+mt_armL_01
+  rotate: false
+  xy: 158, 22
+  size: 15, 25
+  orig: 15, 25
+  offset: 0, 0
+  index: -1
+mt_armL_02
+  rotate: false
+  xy: 144, 70
+  size: 37, 16
+  orig: 37, 16
+  offset: 0, 0
+  index: -1
+mt_armR_01
+  rotate: true
+  xy: 183, 63
+  size: 23, 19
+  orig: 23, 19
+  offset: 0, 0
+  index: -1
+mt_armR_02
+  rotate: false
+  xy: 140, 49
+  size: 32, 19
+  orig: 32, 19
+  offset: 0, 0
+  index: -1
+mt_dizuo_01
+  rotate: false
+  xy: 206, 85
+  size: 44, 41
+  orig: 44, 41
+  offset: 0, 0
+  index: -1
+mt_fz_01
+  rotate: true
+  xy: 126, 22
+  size: 25, 30
+  orig: 25, 30
+  offset: 0, 0
+  index: -1
+mt_handL_01
+  rotate: false
+  xy: 141, 4
+  size: 32, 16
+  orig: 32, 16
+  offset: 0, 0
+  index: -1
+mt_handR_01
+  rotate: false
+  xy: 120, 2
+  size: 19, 18
+  orig: 19, 18
+  offset: 0, 0
+  index: -1
+mt_mtcz_01
+  rotate: true
+  xy: 144, 88
+  size: 38, 60
+  orig: 38, 60
+  offset: 0, 0
+  index: -1
+mt_mtg_01
+  rotate: false
+  xy: 2, 2
+  size: 61, 55
+  orig: 61, 55
+  offset: 0, 0
+  index: -1
+mt_shuigai_01
+  rotate: false
+  xy: 70, 49
+  size: 68, 30
+  orig: 68, 30
+  offset: 0, 0
+  index: -1
+mt_shuigang_01
+  rotate: false
+  xy: 70, 81
+  size: 72, 45
+  orig: 72, 45
+  offset: 0, 0
+  index: -1
+mt_tong_01
+  rotate: false
+  xy: 2, 59
+  size: 66, 67
+  orig: 66, 67
+  offset: 0, 0
+  index: -1
+mt_zhi_01
+  rotate: true
+  xy: 204, 60
+  size: 23, 26
+  orig: 23, 26
+  offset: 0, 0
+  index: -1
+mt_zhi_02
+  rotate: true
+  xy: 65, 28
+  size: 19, 59
+  orig: 19, 59
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 65, 9
+  size: 53, 17
+  orig: 53, 17
+  offset: 0, 0
+  index: -1

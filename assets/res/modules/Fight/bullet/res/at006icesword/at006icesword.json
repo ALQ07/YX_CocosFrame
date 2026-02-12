@@ -1,0 +1,193 @@
+{
+"skeleton": {
+	"hash": "RkiG48Dlb+NPML9kcf6+QaFwbi8",
+	"spine": "3.8.75",
+	"x": -180.78,
+	"y": -430.93,
+	"width": 383,
+	"height": 577.09,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "y": 81.5, "color": "0d00ffff" },
+	{ "name": "ice01", "parent": "zongkong", "x": -1, "y": -89.69, "color": "f8f8f8ff" },
+	{ "name": "ice02", "parent": "zongkong", "x": 0.71, "y": -84.55, "color": "cac7ffff" },
+	{
+		"name": "ice1",
+		"parent": "ice01",
+		"length": 281.69,
+		"rotation": -90.54,
+		"x": 1.71,
+		"y": -14.29,
+		"scaleY": 0.3734,
+		"color": "f8f8f8ff"
+	},
+	{ "name": "guadian01", "parent": "zongkong", "x": -6.35, "y": -185.22, "color": "aeaeaeff" },
+	{ "name": "guadian02", "parent": "zongkong", "x": 10.22, "y": -212.34, "color": "dbd9f8ff" },
+	{ "name": "guadian3", "parent": "zongkong", "x": 1.12, "y": -94.43, "color": "f6f6ffff" }
+],
+"slots": [
+	{ "name": "icetw01", "bone": "ice1", "attachment": "icetw01", "blend": "additive" },
+	{ "name": "ice01", "bone": "ice01", "attachment": "ice01" },
+	{ "name": "ice02", "bone": "ice02", "attachment": "ice02", "blend": "additive" },
+	{ "name": "guadian01", "bone": "guadian01", "attachment": "ice01/ice01_ice0_00023", "blend": "additive" },
+	{ "name": "guadian02", "bone": "guadian02", "attachment": "ice02/ice02_ice020_00020", "blend": "additive" },
+	{ "name": "bluett01", "bone": "guadian3", "attachment": "bluett01", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"ice01": {
+				"ice01": { "x": 1, "y": 13, "width": 31, "height": 119 }
+			},
+			"ice02": {
+				"ice02": { "x": -0.88, "y": 6.18, "width": 51, "height": 133 }
+			},
+			"icetw01": {
+				"icetw01": { "x": 183.66, "y": 1.73, "rotation": 90.54, "width": 103, "height": 449 }
+			},
+			"bluett01": {
+				"bluett01": { "x": 2.33, "y": -0.78, "width": 181, "height": 181 }
+			},
+			"guadian01": {
+				"ice01/ice01_ice0_00000": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00001": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00002": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00003": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00004": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00005": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00006": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00007": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00008": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00009": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00010": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00011": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00012": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00013": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00014": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00015": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00016": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00017": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00018": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00019": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00020": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00021": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00022": { "x": 0.5, "width": 229, "height": 404 },
+				"ice01/ice01_ice0_00023": { "x": 0.5, "width": 229, "height": 404 }
+			},
+			"guadian02": {
+				"ice02/ice02_ice020_00000": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00001": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00002": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00003": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00004": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00005": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00006": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00007": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00008": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00009": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00010": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00011": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00012": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00013": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00014": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00015": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00016": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00017": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00018": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00019": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 },
+				"ice02/ice02_ice020_00020": { "x": 0.5, "y": 0.5, "width": 383, "height": 553 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"ice02": {
+				"color": [
+					{ "color": "ffffff97" }
+				]
+			},
+			"bluett01": {
+				"color": [
+					{ "color": "0557ffb4" }
+				]
+			},
+			"guadian01": {
+				"attachment": [
+					{ "name": "ice01/ice01_ice0_00000" },
+					{ "time": 0.0333, "name": "ice01/ice01_ice0_00001" },
+					{ "time": 0.0667, "name": "ice01/ice01_ice0_00002" },
+					{ "time": 0.1, "name": "ice01/ice01_ice0_00003" },
+					{ "time": 0.1333, "name": "ice01/ice01_ice0_00004" },
+					{ "time": 0.1667, "name": "ice01/ice01_ice0_00005" },
+					{ "time": 0.2, "name": "ice01/ice01_ice0_00006" },
+					{ "time": 0.2333, "name": "ice01/ice01_ice0_00007" },
+					{ "time": 0.2667, "name": "ice01/ice01_ice0_00008" },
+					{ "time": 0.3, "name": "ice01/ice01_ice0_00009" },
+					{ "time": 0.3333, "name": "ice01/ice01_ice0_00010" },
+					{ "time": 0.3667, "name": "ice01/ice01_ice0_00011" },
+					{ "time": 0.4, "name": "ice01/ice01_ice0_00012" },
+					{ "time": 0.4333, "name": "ice01/ice01_ice0_00013" },
+					{ "time": 0.4667, "name": "ice01/ice01_ice0_00014" },
+					{ "time": 0.5, "name": "ice01/ice01_ice0_00015" },
+					{ "time": 0.5333, "name": "ice01/ice01_ice0_00016" },
+					{ "time": 0.5667, "name": "ice01/ice01_ice0_00018" },
+					{ "time": 0.6, "name": "ice01/ice01_ice0_00019" },
+					{ "time": 0.6333, "name": "ice01/ice01_ice0_00021" },
+					{ "time": 0.6667, "name": "ice01/ice01_ice0_00023" }
+				]
+			},
+			"guadian02": {
+				"attachment": [
+					{ "name": "ice02/ice02_ice020_00000" },
+					{ "time": 0.0333, "name": "ice02/ice02_ice020_00001" },
+					{ "time": 0.0667, "name": "ice02/ice02_ice020_00002" },
+					{ "time": 0.1, "name": "ice02/ice02_ice020_00003" },
+					{ "time": 0.1333, "name": "ice02/ice02_ice020_00004" },
+					{ "time": 0.1667, "name": "ice02/ice02_ice020_00005" },
+					{ "time": 0.2, "name": "ice02/ice02_ice020_00006" },
+					{ "time": 0.2333, "name": "ice02/ice02_ice020_00007" },
+					{ "time": 0.2667, "name": "ice02/ice02_ice020_00008" },
+					{ "time": 0.3, "name": "ice02/ice02_ice020_00009" },
+					{ "time": 0.3333, "name": "ice02/ice02_ice020_00010" },
+					{ "time": 0.3667, "name": "ice02/ice02_ice020_00011" },
+					{ "time": 0.4, "name": "ice02/ice02_ice020_00012" },
+					{ "time": 0.4333, "name": "ice02/ice02_ice020_00013" },
+					{ "time": 0.4667, "name": "ice02/ice02_ice020_00014" },
+					{ "time": 0.5, "name": "ice02/ice02_ice020_00015" },
+					{ "time": 0.5333, "name": "ice02/ice02_ice020_00016" },
+					{ "time": 0.5667, "name": "ice02/ice02_ice020_00017" },
+					{ "time": 0.6, "name": "ice02/ice02_ice020_00018" },
+					{ "time": 0.6333, "name": "ice02/ice02_ice020_00019" },
+					{ "time": 0.6667, "name": "ice02/ice02_ice020_00020" }
+				]
+			},
+			"icetw01": {
+				"color": [
+					{ "color": "ffffff89" }
+				]
+			}
+		},
+		"bones": {
+			"guadian01": {
+				"translate": [
+					{ "y": 50.33 }
+				]
+			},
+			"guadian3": {
+				"translate": [
+					{ "y": -13.18 }
+				],
+				"scale": [
+					{ "x": 0.384, "y": 0.756 }
+				]
+			}
+		}
+	}
+}
+}

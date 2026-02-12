@@ -1,0 +1,111 @@
+
+DCCC.png
+size: 1922, 1064
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+diancicichuan_00
+  rotate: false
+  xy: 1559, 926
+  size: 117, 136
+  orig: 512, 512
+  offset: 180, 376
+  index: -1
+diancicichuan_01
+  rotate: false
+  xy: 1559, 788
+  size: 117, 136
+  orig: 512, 512
+  offset: 180, 376
+  index: -1
+diancicichuan_02
+  rotate: true
+  xy: 913, 2
+  size: 192, 384
+  orig: 512, 512
+  offset: 146, 121
+  index: -1
+diancicichuan_03
+  rotate: true
+  xy: 1267, 276
+  size: 332, 420
+  orig: 512, 512
+  offset: 71, 92
+  index: -1
+diancicichuan_04
+  rotate: false
+  xy: 913, 196
+  size: 352, 412
+  orig: 512, 512
+  offset: 84, 74
+  index: -1
+diancicichuan_05
+  rotate: false
+  xy: 905, 610
+  size: 419, 452
+  orig: 512, 512
+  offset: 53, 58
+  index: -1
+diancicichuan_06
+  rotate: true
+  xy: 454, 114
+  size: 462, 457
+  orig: 512, 512
+  offset: 33, 52
+  index: -1
+diancicichuan_07
+  rotate: true
+  xy: 451, 578
+  size: 484, 452
+  orig: 512, 512
+  offset: 22, 54
+  index: -1
+diancicichuan_08
+  rotate: true
+  xy: 2, 48
+  size: 504, 450
+  orig: 512, 512
+  offset: 8, 49
+  index: -1
+diancicichuan_09
+  rotate: true
+  xy: 2, 554
+  size: 508, 447
+  orig: 512, 512
+  offset: 4, 49
+  index: -1
+diancicichuan_10
+  rotate: false
+  xy: 1299, 16
+  size: 510, 258
+  orig: 512, 512
+  offset: 2, 50
+  index: -1
+diancicichuan_11
+  rotate: true
+  xy: 1326, 614
+  size: 448, 231
+  orig: 512, 512
+  offset: 13, 63
+  index: -1
+diancicichuan_12
+  rotate: true
+  xy: 1689, 613
+  size: 449, 231
+  orig: 512, 512
+  offset: 12, 63
+  index: -1
+diancicichuan_13
+  rotate: true
+  xy: 1689, 296
+  size: 315, 230
+  orig: 512, 512
+  offset: 11, 64
+  index: -1
+diancicichuan_14
+  rotate: false
+  xy: 454, 20
+  size: 132, 92
+  orig: 512, 512
+  offset: 181, 186
+  index: -1

@@ -1,0 +1,160 @@
+
+smr.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm_L
+  rotate: false
+  xy: 258, 15
+  size: 21, 22
+  orig: 21, 22
+  offset: 0, 0
+  index: -1
+arm_R
+  rotate: false
+  xy: 220, 35
+  size: 28, 39
+  orig: 28, 39
+  offset: 0, 0
+  index: -1
+body
+  rotate: true
+  xy: 64, 64
+  size: 62, 50
+  orig: 62, 50
+  offset: 0, 0
+  index: -1
+candle
+  rotate: false
+  xy: 250, 56
+  size: 23, 33
+  orig: 23, 33
+  offset: 0, 0
+  index: -1
+feet_L
+  rotate: true
+  xy: 173, 2
+  size: 10, 13
+  orig: 10, 13
+  offset: 0, 0
+  index: -1
+feet_R
+  rotate: true
+  xy: 157, 2
+  size: 10, 14
+  orig: 10, 14
+  offset: 0, 0
+  index: -1
+forearm_L
+  rotate: false
+  xy: 32, 3
+  size: 22, 37
+  orig: 22, 37
+  offset: 0, 0
+  index: -1
+forearm_R
+  rotate: true
+  xy: 2, 2
+  size: 38, 28
+  orig: 38, 28
+  offset: 0, 0
+  index: -1
+hand_R
+  rotate: true
+  xy: 200, 2
+  size: 24, 21
+  orig: 24, 21
+  offset: 0, 0
+  index: -1
+hat
+  rotate: true
+  xy: 139, 71
+  size: 55, 53
+  orig: 55, 53
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 101, 4
+  size: 54, 58
+  orig: 54, 58
+  offset: 0, 0
+  index: -1
+leg_L
+  rotate: false
+  xy: 240, 91
+  size: 18, 35
+  orig: 18, 35
+  offset: 0, 0
+  index: -1
+leg_R
+  rotate: false
+  xy: 260, 94
+  size: 22, 32
+  orig: 22, 32
+  offset: 0, 0
+  index: -1
+linjing_01
+  rotate: true
+  xy: 56, 5
+  size: 35, 32
+  orig: 35, 32
+  offset: 0, 0
+  index: -1
+linjing_02
+  rotate: true
+  xy: 2, 42
+  size: 84, 60
+  orig: 84, 60
+  offset: 0, 0
+  index: -1
+mao
+  rotate: false
+  xy: 116, 70
+  size: 21, 56
+  orig: 21, 56
+  offset: 0, 0
+  index: -1
+qunbai
+  rotate: true
+  xy: 194, 76
+  size: 50, 44
+  orig: 50, 44
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 250, 39
+  size: 28, 15
+  orig: 28, 15
+  offset: 0, 0
+  index: -1
+weapon
+  rotate: false
+  xy: 157, 14
+  size: 41, 55
+  orig: 41, 55
+  offset: 0, 0
+  index: -1
+yaodai
+  rotate: true
+  xy: 200, 28
+  size: 46, 18
+  orig: 46, 18
+  offset: 0, 0
+  index: -1
+yixiu_01
+  rotate: true
+  xy: 64, 42
+  size: 20, 35
+  orig: 20, 35
+  offset: 0, 0
+  index: -1
+yixiu_02
+  rotate: true
+  xy: 223, 2
+  size: 31, 33
+  orig: 31, 33
+  offset: 0, 0
+  index: -1

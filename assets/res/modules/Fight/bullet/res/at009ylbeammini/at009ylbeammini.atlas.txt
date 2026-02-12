@@ -1,0 +1,90 @@
+
+at009ylbeammini.png
+size: 256,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+beamylmn01/beamylmn01_ylmini0_00000
+  rotate: false
+  xy: 2, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00001
+  rotate: false
+  xy: 14, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00002
+  rotate: false
+  xy: 26, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00003
+  rotate: false
+  xy: 38, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00004
+  rotate: false
+  xy: 50, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00005
+  rotate: false
+  xy: 62, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00006
+  rotate: false
+  xy: 74, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00007
+  rotate: false
+  xy: 86, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00008
+  rotate: false
+  xy: 98, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00009
+  rotate: false
+  xy: 110, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00010
+  rotate: false
+  xy: 122, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1
+beamylmn01/beamylmn01_ylmini0_00011
+  rotate: false
+  xy: 134, 2
+  size: 10, 503
+  orig: 239, 512
+  offset: 117, 0
+  index: -1

@@ -1,0 +1,34 @@
+
+at021lightingbz.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lighting01/lighting01_bzlt0_00000
+  rotate: true
+  xy: 179, 4
+  size: 181, 175
+  orig: 211, 205
+  offset: 16, 12
+  index: -1
+lighting01/lighting01_bzlt0_00001
+  rotate: true
+  xy: 356, 8
+  size: 177, 157
+  orig: 211, 205
+  offset: 15, 21
+  index: -1
+lighting01/lighting01_bzlt0_00002
+  rotate: true
+  xy: 515, 21
+  size: 164, 139
+  orig: 211, 205
+  offset: 30, 28
+  index: -1
+lighting01/lighting01_bzlt0_00003
+  rotate: true
+  xy: 2, 2
+  size: 183, 175
+  orig: 211, 205
+  offset: 14, 12
+  index: -1

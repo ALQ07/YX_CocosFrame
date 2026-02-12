@@ -1,0 +1,117 @@
+
+at013baguafire.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+firebg01/firebg01_flamebg0_00000
+  rotate: false
+  xy: 2, 1397
+  size: 616, 549
+  orig: 864, 864
+  offset: 125, 183
+  index: -1
+firebg01/firebg01_flamebg0_00001
+  rotate: true
+  xy: 2, 786
+  size: 609, 551
+  orig: 864, 864
+  offset: 132, 181
+  index: -1
+firebg01/firebg01_flamebg0_00002
+  rotate: false
+  xy: 1179, 1396
+  size: 609, 550
+  orig: 864, 864
+  offset: 132, 182
+  index: -1
+firebg01/firebg01_flamebg0_00003
+  rotate: false
+  xy: 1160, 182
+  size: 611, 545
+  orig: 864, 864
+  offset: 130, 186
+  index: -1
+firebg01/firebg01_flamebg0_00004
+  rotate: false
+  xy: 555, 786
+  size: 611, 548
+  orig: 864, 864
+  offset: 130, 183
+  index: -1
+firebg01/firebg01_flamebg0_00005
+  rotate: false
+  xy: 2, 234
+  size: 605, 550
+  orig: 864, 864
+  offset: 132, 181
+  index: -1
+firebg01/firebg01_flamebg0_00008
+  rotate: true
+  xy: 609, 178
+  size: 606, 549
+  orig: 864, 864
+  offset: 132, 180
+  index: -1
+firebg01/firebg01_flamebg0_00010
+  rotate: true
+  xy: 1168, 729
+  size: 605, 551
+  orig: 864, 864
+  offset: 132, 181
+  index: -1
+firebg01/firebg01_flamebg0_00012
+  rotate: true
+  xy: 620, 1336
+  size: 610, 557
+  orig: 864, 864
+  offset: 128, 183
+  index: -1
+taiji
+  rotate: true
+  xy: 2, 2
+  size: 230, 232
+  orig: 234, 236
+  offset: 2, 2
+  index: -1
+
+at013baguafire2.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bagua
+  rotate: false
+  xy: 2, 725
+  size: 375, 375
+  orig: 375, 375
+  offset: 0, 0
+  index: -1
+firebg01/firebg01_flamebg0_00006
+  rotate: false
+  xy: 379, 554
+  size: 606, 546
+  orig: 864, 864
+  offset: 132, 181
+  index: -1
+firebg01/firebg01_flamebg0_00007
+  rotate: false
+  xy: 987, 553
+  size: 606, 547
+  orig: 864, 864
+  offset: 132, 180
+  index: -1
+firebg01/firebg01_flamebg0_00009
+  rotate: false
+  xy: 2, 3
+  size: 605, 549
+  orig: 864, 864
+  offset: 132, 181
+  index: -1
+firebg01/firebg01_flamebg0_00011
+  rotate: false
+  xy: 609, 2
+  size: 605, 549
+  orig: 864, 864
+  offset: 132, 183
+  index: -1

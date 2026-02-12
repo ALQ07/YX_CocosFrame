@@ -1,0 +1,84 @@
+{
+"skeleton": {
+	"hash": "pR/QVeCjO6xyGcS2+aWolCbsuFU",
+	"spine": "3.8.75",
+	"x": -236.17,
+	"y": -187.62,
+	"width": 464.9,
+	"height": 364.67,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "y": -69.8, "color": "ff0808ff" },
+	{
+		"name": "keng",
+		"parent": "zongkong",
+		"x": -1.73,
+		"y": 67.65,
+		"scaleX": 1.816,
+		"scaleY": 1.4245,
+		"color": "f4ff96ff"
+	},
+	{
+		"name": "liefeng",
+		"parent": "zongkong",
+		"x": 4.55,
+		"y": 72.05,
+		"scaleX": 1.4074,
+		"scaleY": 1.0279,
+		"color": "ffdd45ff"
+	},
+	{
+		"name": "liefeng2",
+		"parent": "zongkong",
+		"x": 4.55,
+		"y": 72.05,
+		"scaleX": 1.4074,
+		"scaleY": 1.0279,
+		"color": "ffdd45ff"
+	}
+],
+"slots": [
+	{ "name": "tukeng01", "bone": "keng", "attachment": "tukeng01" },
+	{ "name": "liefeng01", "bone": "liefeng", "attachment": "liefeng01", "blend": "additive" },
+	{ "name": "liefeng1", "bone": "liefeng2", "attachment": "liefeng01", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"liefeng01": {
+				"liefeng01": { "x": -7.52, "y": 6.26, "width": 256, "height": 256 }
+			},
+			"tukeng01": {
+				"tukeng01": { "x": -1.1, "y": -2.19, "width": 256, "height": 256 }
+			},
+			"liefeng1": {
+				"liefeng01": { "x": -7.52, "y": 6.26, "width": 256, "height": 256 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"liefeng1": {
+				"color": [
+					{ "color": "ffffff00" },
+					{ "time": 0.6667, "color": "ffffff7a" },
+					{ "time": 1.3333, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"zongkong": {
+				"rotate": [
+					{ "angle": -1.58 }
+				]
+			}
+		}
+	}
+}
+}

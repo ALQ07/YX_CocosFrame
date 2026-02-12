@@ -1,0 +1,103 @@
+{
+"skeleton": {
+	"hash": "/0NAoHw8FpL2+SlDP0G7aoHoWjk",
+	"spine": "3.8.75",
+	"x": -225.86,
+	"y": -126.51,
+	"width": 445.26,
+	"height": 7161.61,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "x": -1.01, "y": 26.93, "color": "ffc300ff" },
+	{
+		"name": "beam",
+		"parent": "zongkong",
+		"x": -2.22,
+		"y": 3427.37,
+		"scaleX": 0.8905,
+		"scaleY": 6.6806,
+		"color": "ffcd00ff"
+	},
+	{ "name": "bust", "parent": "zongkong", "x": -4.36, "y": 60.57, "scaleX": 0.7498, "scaleY": 0.7498 }
+],
+"slots": [
+	{ "name": "beam", "bone": "beam", "color": "f4b24dff", "attachment": "beamyl02/beamyl02_yellowbeam_0_00011", "blend": "additive" },
+	{ "name": "1145", "bone": "bust", "color": "ffc576ff", "attachment": "beambf02/beambf01_yellow0_00011", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"1145": {
+				"beambf02/beambf01_yellow0_00000": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00001": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00002": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00003": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00004": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00005": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00006": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00007": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00008": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00009": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00010": { "width": 400, "height": 400 },
+				"beambf02/beambf01_yellow0_00011": { "width": 400, "height": 400 }
+			},
+			"beam": {
+				"beamyl02/beamyl02_yellowbeam_0_00000": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00001": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00002": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00003": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00004": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00005": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00006": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00007": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00008": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00009": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00010": { "width": 500, "height": 1072 },
+				"beamyl02/beamyl02_yellowbeam_0_00011": { "width": 500, "height": 1072 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"1145": {
+				"attachment": [
+					{ "name": "beambf02/beambf01_yellow0_00000" },
+					{ "time": 0.0333, "name": "beambf02/beambf01_yellow0_00001" },
+					{ "time": 0.0667, "name": "beambf02/beambf01_yellow0_00002" },
+					{ "time": 0.1, "name": "beambf02/beambf01_yellow0_00003" },
+					{ "time": 0.1333, "name": "beambf02/beambf01_yellow0_00004" },
+					{ "time": 0.1667, "name": "beambf02/beambf01_yellow0_00005" },
+					{ "time": 0.2, "name": "beambf02/beambf01_yellow0_00006" },
+					{ "time": 0.2333, "name": "beambf02/beambf01_yellow0_00007" },
+					{ "time": 0.2667, "name": "beambf02/beambf01_yellow0_00008" },
+					{ "time": 0.3, "name": "beambf02/beambf01_yellow0_00009" },
+					{ "time": 0.3333, "name": "beambf02/beambf01_yellow0_00010" },
+					{ "time": 0.3667, "name": "beambf02/beambf01_yellow0_00011" }
+				]
+			},
+			"beam": {
+				"attachment": [
+					{ "name": "beamyl02/beamyl02_yellowbeam_0_00000" },
+					{ "time": 0.0333, "name": "beamyl02/beamyl02_yellowbeam_0_00001" },
+					{ "time": 0.0667, "name": "beamyl02/beamyl02_yellowbeam_0_00002" },
+					{ "time": 0.1, "name": "beamyl02/beamyl02_yellowbeam_0_00003" },
+					{ "time": 0.1333, "name": "beamyl02/beamyl02_yellowbeam_0_00004" },
+					{ "time": 0.1667, "name": "beamyl02/beamyl02_yellowbeam_0_00005" },
+					{ "time": 0.2, "name": "beamyl02/beamyl02_yellowbeam_0_00006" },
+					{ "time": 0.2333, "name": "beamyl02/beamyl02_yellowbeam_0_00007" },
+					{ "time": 0.2667, "name": "beamyl02/beamyl02_yellowbeam_0_00008" },
+					{ "time": 0.3, "name": "beamyl02/beamyl02_yellowbeam_0_00009" },
+					{ "time": 0.3333, "name": "beamyl02/beamyl02_yellowbeam_0_00010" },
+					{ "time": 0.3667, "name": "beamyl02/beamyl02_yellowbeam_0_00011" }
+				]
+			}
+		}
+	}
+}
+}

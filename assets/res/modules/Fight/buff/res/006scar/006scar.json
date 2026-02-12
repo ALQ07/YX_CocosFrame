@@ -1,0 +1,106 @@
+{
+"skeleton": {
+	"hash": "qHzrOMFKNgRB9q2sz4W2rQRTj5w",
+	"spine": "3.8.75",
+	"x": -42.24,
+	"y": -76.76,
+	"width": 101.47,
+	"height": 95.23,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{
+		"name": "shang",
+		"parent": "root",
+		"rotation": -7.71,
+		"x": 7.79,
+		"y": -15.95,
+		"scaleX": 1.0895,
+		"scaleY": 1.0895
+	},
+	{
+		"name": "shang2",
+		"parent": "root",
+		"rotation": -7.71,
+		"x": 7.79,
+		"y": -15.95,
+		"scaleX": 1.0895,
+		"scaleY": 1.0895
+	}
+],
+"slots": [
+	{ "name": "dengbijiangshi", "bone": "root" },
+	{ "name": "shanghan", "bone": "shang", "attachment": "shanghan" },
+	{ "name": "shanghan2", "bone": "shang2", "attachment": "shanghan", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"shanghan": {
+				"shanghan": { "x": 2.27, "y": -11.91, "scaleX": 0.3714, "scaleY": 0.3714, "width": 225, "height": 207 }
+			},
+			"shanghan2": {
+				"shanghan": { "x": 2.27, "y": -11.91, "scaleX": 0.3714, "scaleY": 0.3714, "width": 225, "height": 207 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"shanghan2": {
+				"color": [
+					{ "color": "ffffff00" },
+					{ "time": 0.2667, "color": "ffffff41" },
+					{ "time": 0.5, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"shang": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "y": -0.57 },
+					{ "time": 0.0667, "x": -1.13, "y": -0.57 },
+					{ "time": 0.1, "x": -0.57, "y": -0.57 },
+					{ "time": 0.1333, "y": -0.57 },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "y": -0.57 },
+					{ "time": 0.2333, "x": -1.13, "y": -0.57 },
+					{ "time": 0.2667, "x": -0.57, "y": -0.57 },
+					{ "time": 0.3, "y": -0.57 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "y": -0.57 },
+					{ "time": 0.4, "x": -1.13, "y": -0.57 },
+					{ "time": 0.4333, "x": -0.57, "y": -0.57 },
+					{ "time": 0.4667, "y": -0.57 },
+					{ "time": 0.5 }
+				]
+			},
+			"shang2": {
+				"translate": [
+					{},
+					{ "time": 0.0333, "y": -0.57 },
+					{ "time": 0.0667, "x": -1.13, "y": -0.57 },
+					{ "time": 0.1, "x": -0.57, "y": -0.57 },
+					{ "time": 0.1333, "y": -0.57 },
+					{ "time": 0.1667 },
+					{ "time": 0.2, "y": -0.57 },
+					{ "time": 0.2333, "x": -1.13, "y": -0.57 },
+					{ "time": 0.2667, "x": -0.57, "y": -0.57 },
+					{ "time": 0.3, "y": -0.57 },
+					{ "time": 0.3333 },
+					{ "time": 0.3667, "y": -0.57 },
+					{ "time": 0.4, "x": -1.13, "y": -0.57 },
+					{ "time": 0.4333, "x": -0.57, "y": -0.57 },
+					{ "time": 0.4667, "y": -0.57 },
+					{ "time": 0.5 }
+				]
+			}
+		}
+	}
+}
+}

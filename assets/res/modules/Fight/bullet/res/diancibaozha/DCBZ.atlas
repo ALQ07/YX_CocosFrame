@@ -1,0 +1,167 @@
+
+DCBZ.png
+size: 519, 1037
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Att01
+  rotate: true
+  xy: 227, 235
+  size: 34, 27
+  orig: 128, 128
+  offset: 45, 52
+  index: -1
+Att02
+  rotate: false
+  xy: 452, 19
+  size: 65, 60
+  orig: 128, 128
+  offset: 25, 34
+  index: -1
+Att03
+  rotate: true
+  xy: 362, 6
+  size: 69, 88
+  orig: 128, 128
+  offset: 20, 15
+  index: -1
+Att04
+  rotate: false
+  xy: 334, 77
+  size: 72, 100
+  orig: 128, 128
+  offset: 19, 11
+  index: -1
+Att05
+  rotate: false
+  xy: 259, 71
+  size: 73, 106
+  orig: 128, 128
+  offset: 18, 9
+  index: -1
+Att06
+  rotate: true
+  xy: 259, 2
+  size: 67, 101
+  orig: 128, 128
+  offset: 22, 9
+  index: -1
+Att07
+  rotate: false
+  xy: 408, 81
+  size: 59, 96
+  orig: 128, 128
+  offset: 23, 8
+  index: -1
+Att08
+  rotate: false
+  xy: 469, 86
+  size: 42, 91
+  orig: 128, 128
+  offset: 25, 7
+  index: -1
+diancicichuandilie_15
+  rotate: false
+  xy: 2, 881
+  size: 256, 154
+  orig: 256, 256
+  offset: 0, 34
+  index: -1
+diancicichuandilie_16
+  rotate: false
+  xy: 260, 881
+  size: 256, 154
+  orig: 256, 256
+  offset: 0, 34
+  index: -1
+diancicichuandilie_17
+  rotate: false
+  xy: 2, 725
+  size: 256, 154
+  orig: 256, 256
+  offset: 0, 34
+  index: -1
+diancicichuandilie_18
+  rotate: false
+  xy: 260, 725
+  size: 256, 154
+  orig: 256, 256
+  offset: 0, 34
+  index: -1
+diancicichuandilie_19
+  rotate: false
+  xy: 2, 571
+  size: 256, 152
+  orig: 256, 256
+  offset: 0, 35
+  index: -1
+diancicichuandilie_20
+  rotate: false
+  xy: 260, 572
+  size: 256, 151
+  orig: 256, 256
+  offset: 0, 36
+  index: -1
+diancicichuandilie_21
+  rotate: false
+  xy: 2, 421
+  size: 256, 148
+  orig: 256, 256
+  offset: 0, 43
+  index: -1
+diancicichuandilie_22
+  rotate: false
+  xy: 260, 420
+  size: 256, 150
+  orig: 256, 256
+  offset: 0, 45
+  index: -1
+diancicichuandilie_23
+  rotate: false
+  xy: 2, 271
+  size: 256, 148
+  orig: 256, 256
+  offset: 0, 50
+  index: -1
+diancicichuandilie_24
+  rotate: false
+  xy: 260, 276
+  size: 253, 142
+  orig: 256, 256
+  offset: 3, 57
+  index: -1
+diancicichuandilie_25
+  rotate: false
+  xy: 260, 179
+  size: 232, 95
+  orig: 256, 256
+  offset: 15, 65
+  index: -1
+diancicichuandilie_26
+  rotate: false
+  xy: 2, 181
+  size: 223, 88
+  orig: 256, 256
+  offset: 19, 67
+  index: -1
+diancicichuandilie_27
+  rotate: false
+  xy: 2, 103
+  size: 178, 76
+  orig: 256, 256
+  offset: 39, 74
+  index: -1
+diancicichuandilie_28
+  rotate: true
+  xy: 182, 11
+  size: 168, 75
+  orig: 256, 256
+  offset: 46, 75
+  index: -1
+diancicichuandilie_29
+  rotate: false
+  xy: 2, 26
+  size: 167, 75
+  orig: 256, 256
+  offset: 47, 75
+  index: -1

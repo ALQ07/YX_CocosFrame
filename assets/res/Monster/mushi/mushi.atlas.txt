@@ -1,0 +1,13 @@
+
+mushi.png
+size: 256, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+mushi
+  rotate: false
+  xy: 2, 2
+  size: 201, 193
+  orig: 256, 256
+  offset: 52, 41
+  index: -1

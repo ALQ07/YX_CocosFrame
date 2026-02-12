@@ -1,0 +1,77 @@
+{
+"skeleton": {
+	"hash": "BiJ4AIHlnS3nx0Z3y6KIVVguvr4",
+	"spine": "3.8.75",
+	"x": -17.88,
+	"y": -58,
+	"width": 36.44,
+	"height": 90.76,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "y": 66.5, "color": "90ffeeff" },
+	{ "name": "ice", "parent": "zongkong", "y": -67, "color": "ffffffff" },
+	{ "name": "ice2", "parent": "ice", "length": 132, "rotation": -90.43, "y": 1, "color": "ffffffff" },
+	{ "name": "guadian", "parent": "zongkong", "x": -0.57, "y": -74.85, "color": "90ffeeff" }
+],
+"slots": [
+	{ "name": "icetw01", "bone": "ice2", "attachment": "icetw01" },
+	{ "name": "licemini01", "bone": "ice", "attachment": "licemini01" },
+	{ "name": "bluett01", "bone": "guadian", "attachment": "bluett01", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"icetw01": {
+				"icetw01": {
+					"x": 27.42,
+					"y": 1.58,
+					"scaleX": 0.1617,
+					"scaleY": 0.1384,
+					"rotation": 90.43,
+					"width": 103,
+					"height": 449
+				}
+			},
+			"bluett01": {
+				"bluett01": { "x": 0.91, "y": -2.74, "scaleX": 0.2013, "scaleY": 0.2013, "width": 181, "height": 181 }
+			},
+			"licemini01": {
+				"licemini01": { "x": 1, "y": 10, "rotation": 1.92, "width": 16, "height": 46 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"bluett01": {
+				"color": [
+					{ "color": "a9e8ff9b" }
+				]
+			}
+		},
+		"bones": {
+			"zongkong": {
+				"translate": [
+					{ "y": 52.95 }
+				],
+				"scale": [
+					{ "x": 1.618, "y": 1.618 }
+				]
+			},
+			"guadian": {
+				"translate": [
+					{ "x": 1.04, "y": 19 }
+				],
+				"scale": [
+					{ "x": 0.748, "y": 1.964 }
+				]
+			}
+		}
+	}
+}
+}

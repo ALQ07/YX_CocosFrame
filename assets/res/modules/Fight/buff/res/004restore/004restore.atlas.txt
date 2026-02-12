@@ -1,0 +1,13 @@
+
+004restore.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+jiahao
+  rotate: false
+  xy: 2, 2
+  size: 339, 340
+  orig: 340, 340
+  offset: 1, 0
+  index: -1

@@ -1,0 +1,160 @@
+
+xiejing.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+jiao1
+  rotate: true
+  xy: 2, 42
+  size: 84, 50
+  orig: 85, 50
+  offset: 0, 0
+  index: -1
+jiao2
+  rotate: false
+  xy: 103, 82
+  size: 43, 44
+  orig: 58, 44
+  offset: 15, 0
+  index: -1
+jiao3
+  rotate: false
+  xy: 51, 10
+  size: 13, 30
+  orig: 13, 30
+  offset: 0, 0
+  index: -1
+jiao4
+  rotate: false
+  xy: 116, 31
+  size: 13, 30
+  orig: 13, 30
+  offset: 0, 0
+  index: -1
+jiao5
+  rotate: false
+  xy: 142, 2
+  size: 10, 28
+  orig: 10, 29
+  offset: 0, 1
+  index: -1
+jiao6
+  rotate: false
+  xy: 131, 51
+  size: 10, 29
+  orig: 10, 29
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 54, 42
+  size: 29, 15
+  orig: 29, 15
+  offset: 0, 0
+  index: -1
+shen ti1
+  rotate: true
+  xy: 54, 59
+  size: 67, 47
+  orig: 67, 48
+  offset: 0, 1
+  index: -1
+shen ti2
+  rotate: true
+  xy: 85, 4
+  size: 53, 29
+  orig: 56, 29
+  offset: 0, 0
+  index: -1
+shen ti3
+  rotate: true
+  xy: 24, 8
+  size: 32, 25
+  orig: 32, 25
+  offset: 0, 0
+  index: -1
+shen ti4
+  rotate: false
+  xy: 2, 7
+  size: 20, 33
+  orig: 20, 33
+  offset: 0, 0
+  index: -1
+shen ti5
+  rotate: false
+  xy: 154, 7
+  size: 22, 26
+  orig: 22, 26
+  offset: 0, 0
+  index: -1
+tui1
+  rotate: false
+  xy: 66, 13
+  size: 17, 27
+  orig: 17, 27
+  offset: 0, 0
+  index: -1
+tui2
+  rotate: true
+  xy: 103, 63
+  size: 17, 26
+  orig: 17, 26
+  offset: 0, 0
+  index: -1
+tui3
+  rotate: true
+  xy: 131, 32
+  size: 17, 12
+  orig: 17, 12
+  offset: 0, 0
+  index: -1
+tui4
+  rotate: true
+  xy: 145, 35
+  size: 16, 13
+  orig: 16, 13
+  offset: 0, 0
+  index: -1
+tui5
+  rotate: false
+  xy: 160, 37
+  size: 13, 14
+  orig: 13, 14
+  offset: 0, 0
+  index: -1
+tui6
+  rotate: true
+  xy: 148, 112
+  size: 14, 13
+  orig: 14, 13
+  offset: 0, 0
+  index: -1
+xi gai1
+  rotate: false
+  xy: 116, 2
+  size: 24, 27
+  orig: 24, 27
+  offset: 0, 0
+  index: -1
+xi gai2
+  rotate: false
+  xy: 143, 53
+  size: 24, 27
+  orig: 24, 27
+  offset: 0, 0
+  index: -1
+ya chi1
+  rotate: true
+  xy: 66, 4
+  size: 7, 12
+  orig: 8, 12
+  offset: 0, 0
+  index: -1
+ya chi2
+  rotate: false
+  xy: 148, 99
+  size: 7, 11
+  orig: 7, 12
+  offset: 0, 0
+  index: -1

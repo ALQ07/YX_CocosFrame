@@ -1,0 +1,139 @@
+
+002twohead.png
+size: 512, 128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+shadow
+  rotate: false
+  xy: 2, 7
+  size: 50, 16
+  orig: 50, 16
+  offset: 0, 0
+  index: -1
+st_armL_01
+  rotate: false
+  xy: 299, 77
+  size: 55, 49
+  orig: 55, 49
+  offset: 0, 0
+  index: -1
+st_armR_01
+  rotate: false
+  xy: 411, 83
+  size: 44, 43
+  orig: 44, 43
+  offset: 0, 0
+  index: -1
+st_body_01
+  rotate: false
+  xy: 2, 25
+  size: 69, 101
+  orig: 69, 101
+  offset: 0, 0
+  index: -1
+st_footL_01
+  rotate: false
+  xy: 72, 6
+  size: 17, 17
+  orig: 17, 17
+  offset: 0, 0
+  index: -1
+st_footR_01
+  rotate: true
+  xy: 54, 2
+  size: 21, 16
+  orig: 21, 16
+  offset: 0, 0
+  index: -1
+st_fz_01
+  rotate: false
+  xy: 191, 2
+  size: 17, 32
+  orig: 17, 32
+  offset: 0, 0
+  index: -1
+st_fz_02
+  rotate: false
+  xy: 225, 38
+  size: 23, 35
+  orig: 23, 35
+  offset: 0, 0
+  index: -1
+st_handL_01
+  rotate: false
+  xy: 149, 27
+  size: 35, 39
+  orig: 35, 39
+  offset: 0, 0
+  index: -1
+st_handR_01
+  rotate: true
+  xy: 210, 5
+  size: 29, 28
+  orig: 29, 28
+  offset: 0, 0
+  index: -1
+st_head01_01
+  rotate: true
+  xy: 181, 76
+  size: 50, 59
+  orig: 50, 59
+  offset: 0, 0
+  index: -1
+st_head02_01
+  rotate: true
+  xy: 242, 75
+  size: 51, 55
+  orig: 51, 55
+  offset: 0, 0
+  index: -1
+st_legL_01
+  rotate: true
+  xy: 457, 69
+  size: 24, 45
+  orig: 24, 45
+  offset: 0, 0
+  index: -1
+st_legR_01
+  rotate: true
+  xy: 457, 95
+  size: 31, 46
+  orig: 31, 46
+  offset: 0, 0
+  index: -1
+st_lrbz_01
+  rotate: false
+  xy: 73, 68
+  size: 106, 58
+  orig: 106, 58
+  offset: 0, 0
+  index: -1
+st_mz01_01
+  rotate: false
+  xy: 356, 78
+  size: 53, 48
+  orig: 53, 48
+  offset: 0, 0
+  index: -1
+st_mz02_01
+  rotate: false
+  xy: 73, 25
+  size: 74, 41
+  orig: 74, 41
+  offset: 0, 0
+  index: -1
+st_xzL_01
+  rotate: false
+  xy: 186, 36
+  size: 37, 38
+  orig: 37, 38
+  offset: 0, 0
+  index: -1
+st_xzR_01
+  rotate: false
+  xy: 149, 2
+  size: 40, 23
+  orig: 40, 23
+  offset: 0, 0
+  index: -1

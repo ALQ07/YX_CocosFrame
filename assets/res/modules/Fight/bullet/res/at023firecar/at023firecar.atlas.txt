@@ -1,0 +1,216 @@
+
+at023firecar.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+car01/car01_firecar0_00000
+  rotate: true
+  xy: 2, 615
+  size: 200, 246
+  orig: 396, 532
+  offset: 99, 120
+  index: -1
+car01/car01_firecar0_00015
+  rotate: true
+  xy: 2, 615
+  size: 200, 246
+  orig: 396, 532
+  offset: 99, 120
+  index: -1
+car01/car01_firecar0_00001
+  rotate: true
+  xy: 250, 615
+  size: 200, 246
+  orig: 396, 532
+  offset: 99, 120
+  index: -1
+car01/car01_firecar0_00002
+  rotate: true
+  xy: 748, 614
+  size: 201, 245
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00003
+  rotate: true
+  xy: 995, 614
+  size: 201, 244
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00004
+  rotate: true
+  xy: 1241, 614
+  size: 201, 244
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00005
+  rotate: true
+  xy: 1487, 614
+  size: 201, 244
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00006
+  rotate: true
+  xy: 2, 208
+  size: 202, 243
+  orig: 396, 532
+  offset: 97, 121
+  index: -1
+car01/car01_firecar0_00007
+  rotate: true
+  xy: 1733, 614
+  size: 201, 244
+  orig: 396, 532
+  offset: 97, 121
+  index: -1
+car01/car01_firecar0_00008
+  rotate: true
+  xy: 2, 412
+  size: 201, 244
+  orig: 396, 532
+  offset: 97, 122
+  index: -1
+car01/car01_firecar0_00009
+  rotate: true
+  xy: 248, 412
+  size: 201, 247
+  orig: 396, 532
+  offset: 98, 121
+  index: -1
+car01/car01_firecar0_00010
+  rotate: true
+  xy: 247, 208
+  size: 202, 247
+  orig: 396, 532
+  offset: 97, 121
+  index: -1
+car01/car01_firecar0_00011
+  rotate: true
+  xy: 496, 208
+  size: 202, 247
+  orig: 396, 532
+  offset: 97, 121
+  index: -1
+car01/car01_firecar0_00012
+  rotate: true
+  xy: 745, 207
+  size: 202, 247
+  orig: 396, 532
+  offset: 97, 121
+  index: -1
+car01/car01_firecar0_00013
+  rotate: true
+  xy: 497, 412
+  size: 201, 246
+  orig: 396, 532
+  offset: 98, 121
+  index: -1
+car01/car01_firecar0_00014
+  rotate: true
+  xy: 745, 411
+  size: 201, 245
+  orig: 396, 532
+  offset: 98, 121
+  index: -1
+car01/car01_firecar0_00016
+  rotate: true
+  xy: 498, 615
+  size: 200, 248
+  orig: 396, 532
+  offset: 99, 119
+  index: -1
+car01/car01_firecar0_00017
+  rotate: true
+  xy: 992, 411
+  size: 201, 248
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00018
+  rotate: true
+  xy: 1242, 411
+  size: 201, 248
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00019
+  rotate: true
+  xy: 1492, 411
+  size: 201, 249
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00020
+  rotate: true
+  xy: 994, 207
+  size: 202, 249
+  orig: 396, 532
+  offset: 97, 120
+  index: -1
+car01/car01_firecar0_00021
+  rotate: true
+  xy: 1245, 207
+  size: 202, 249
+  orig: 396, 532
+  offset: 97, 120
+  index: -1
+car01/car01_firecar0_00022
+  rotate: true
+  xy: 251, 3
+  size: 203, 250
+  orig: 396, 532
+  offset: 97, 120
+  index: -1
+car01/car01_firecar0_00023
+  rotate: true
+  xy: 503, 2
+  size: 203, 250
+  orig: 396, 532
+  offset: 97, 120
+  index: -1
+car01/car01_firecar0_00024
+  rotate: true
+  xy: 1743, 206
+  size: 202, 249
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00025
+  rotate: true
+  xy: 755, 2
+  size: 203, 249
+  orig: 396, 532
+  offset: 97, 120
+  index: -1
+car01/car01_firecar0_00026
+  rotate: true
+  xy: 1006, 2
+  size: 203, 247
+  orig: 396, 532
+  offset: 97, 121
+  index: -1
+car01/car01_firecar0_00027
+  rotate: true
+  xy: 2, 4
+  size: 202, 247
+  orig: 396, 532
+  offset: 98, 120
+  index: -1
+car01/car01_firecar0_00028
+  rotate: true
+  xy: 1496, 207
+  size: 202, 245
+  orig: 396, 532
+  offset: 98, 121
+  index: -1
+car01/car01_firecar0_00029
+  rotate: true
+  xy: 1743, 410
+  size: 202, 246
+  orig: 396, 532
+  offset: 98, 120
+  index: -1

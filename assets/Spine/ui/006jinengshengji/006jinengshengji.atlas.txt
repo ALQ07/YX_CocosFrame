@@ -1,0 +1,34 @@
+
+006jinengshengji.png
+size: 512, 512
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+fuzhou01
+  rotate: false
+  xy: 304, 57
+  size: 150, 381
+  orig: 152, 381
+  offset: 0, 0
+  index: -1
+guangqiu01
+  rotate: false
+  xy: 2, 121
+  size: 300, 317
+  orig: 300, 318
+  offset: 0, 1
+  index: -1
+sytljyhqz_bjhb_01
+  rotate: false
+  xy: 456, 349
+  size: 50, 89
+  orig: 50, 89
+  offset: 0, 0
+  index: -1
+tetlsjdhm_hsgq_01
+  rotate: false
+  xy: 2, 2
+  size: 117, 117
+  orig: 403, 403
+  offset: 143, 143
+  index: -1

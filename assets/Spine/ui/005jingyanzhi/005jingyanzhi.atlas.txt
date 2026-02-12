@@ -1,0 +1,27 @@
+
+005jingyanzhi.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+tetlsjdhm_hsgq_01
+  rotate: false
+  xy: 867, 2
+  size: 117, 117
+  orig: 403, 403
+  offset: 143, 143
+  index: -1
+xuetiaoman01
+  rotate: false
+  xy: 2, 41
+  size: 844, 30
+  orig: 844, 30
+  offset: 0, 0
+  index: -1
+xuetiaoman02
+  rotate: false
+  xy: 2, 73
+  size: 863, 46
+  orig: 867, 50
+  offset: 2, 1
+  index: -1

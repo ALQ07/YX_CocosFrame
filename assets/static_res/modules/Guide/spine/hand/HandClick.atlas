@@ -1,0 +1,27 @@
+
+HandClick.png
+size: 293, 195
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Hand
+  rotate: false
+  xy: 195, 5
+  size: 91, 97
+  orig: 96, 98
+  offset: 2, 1
+  index: -1
+LightRing01
+  rotate: false
+  xy: 2, 2
+  size: 191, 191
+  orig: 191, 191
+  offset: 0, 0
+  index: -1
+hit_gun_flare
+  rotate: false
+  xy: 195, 104
+  size: 96, 89
+  orig: 128, 128
+  offset: 16, 20
+  index: -1

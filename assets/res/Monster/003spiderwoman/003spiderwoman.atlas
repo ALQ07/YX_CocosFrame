@@ -1,0 +1,139 @@
+
+003spiderwoman.png
+size: 512, 128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+shadow
+  rotate: false
+  xy: 79, 57
+  size: 59, 19
+  orig: 59, 19
+  offset: 0, 0
+  index: -1
+spider_ass_01
+  rotate: false
+  xy: 2, 44
+  size: 75, 82
+  orig: 75, 82
+  offset: 0, 0
+  index: -1
+spider_body_01
+  rotate: false
+  xy: 79, 78
+  size: 68, 48
+  orig: 68, 48
+  offset: 0, 0
+  index: -1
+spider_head_01
+  rotate: false
+  xy: 89, 23
+  size: 30, 32
+  orig: 30, 32
+  offset: 0, 0
+  index: -1
+spider_huabian_01
+  rotate: false
+  xy: 149, 83
+  size: 71, 43
+  orig: 71, 43
+  offset: 0, 0
+  index: -1
+spider_legL_01
+  rotate: false
+  xy: 365, 89
+  size: 39, 37
+  orig: 39, 37
+  offset: 0, 0
+  index: -1
+spider_legL_02
+  rotate: true
+  xy: 222, 90
+  size: 36, 50
+  orig: 36, 50
+  offset: 0, 0
+  index: -1
+spider_legL_021
+  rotate: false
+  xy: 89, 2
+  size: 35, 16
+  orig: 35, 16
+  offset: 0, 0
+  index: -1
+spider_legL_022
+  rotate: true
+  xy: 121, 20
+  size: 35, 20
+  orig: 35, 20
+  offset: 0, 0
+  index: -1
+spider_legL_023
+  rotate: false
+  xy: 55, 8
+  size: 32, 34
+  orig: 32, 34
+  offset: 0, 0
+  index: -1
+spider_legL_03
+  rotate: true
+  xy: 447, 100
+  size: 26, 46
+  orig: 26, 46
+  offset: 0, 0
+  index: -1
+spider_legR_01
+  rotate: false
+  xy: 274, 93
+  size: 44, 33
+  orig: 44, 33
+  offset: 0, 0
+  index: -1
+spider_legR_02
+  rotate: true
+  xy: 2, 6
+  size: 36, 51
+  orig: 36, 51
+  offset: 0, 0
+  index: -1
+spider_legR_021
+  rotate: false
+  xy: 126, 2
+  size: 32, 16
+  orig: 32, 16
+  offset: 0, 0
+  index: -1
+spider_legR_022
+  rotate: false
+  xy: 447, 78
+  size: 38, 20
+  orig: 38, 20
+  offset: 0, 0
+  index: -1
+spider_legR_023
+  rotate: false
+  xy: 406, 91
+  size: 39, 35
+  orig: 39, 35
+  offset: 0, 0
+  index: -1
+spider_legR_03
+  rotate: true
+  xy: 320, 93
+  size: 33, 43
+  orig: 33, 43
+  offset: 0, 0
+  index: -1
+spider_yaL_01
+  rotate: true
+  xy: 222, 72
+  size: 16, 26
+  orig: 16, 26
+  offset: 0, 0
+  index: -1
+spider_yaR_01
+  rotate: false
+  xy: 495, 102
+  size: 15, 24
+  orig: 15, 24
+  offset: 0, 0
+  index: -1

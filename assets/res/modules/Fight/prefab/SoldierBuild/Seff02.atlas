@@ -1,0 +1,13 @@
+
+Seff02.png
+size: 64, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Light01
+  rotate: false
+  xy: 2, 2
+  size: 50, 241
+  orig: 50, 241
+  offset: 0, 0
+  index: -1

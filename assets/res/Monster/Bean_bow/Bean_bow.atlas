@@ -1,0 +1,76 @@
+
+Bean_bow.png
+size: 128, 128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Bean_Body
+  rotate: false
+  xy: 2, 30
+  size: 50, 52
+  orig: 50, 52
+  offset: 0, 0
+  index: -1
+Bean_HandL
+  rotate: true
+  xy: 108, 31
+  size: 22, 16
+  orig: 22, 16
+  offset: 0, 0
+  index: -1
+Bean_HandR
+  rotate: false
+  xy: 108, 55
+  size: 18, 19
+  orig: 18, 19
+  offset: 0, 0
+  index: -1
+Bean_Hat01
+  rotate: true
+  xy: 54, 13
+  size: 69, 33
+  orig: 69, 33
+  offset: 0, 0
+  index: -1
+Bean_Hat02
+  rotate: true
+  xy: 89, 2
+  size: 17, 14
+  orig: 17, 14
+  offset: 0, 0
+  index: -1
+Bean_arrow
+  rotate: false
+  xy: 92, 76
+  size: 31, 50
+  orig: 31, 50
+  offset: 0, 0
+  index: -1
+Bean_arrows
+  rotate: false
+  xy: 2, 4
+  size: 35, 24
+  orig: 35, 24
+  offset: 0, 0
+  index: -1
+Bean_bow01
+  rotate: false
+  xy: 2, 84
+  size: 88, 42
+  orig: 88, 42
+  offset: 0, 0
+  index: -1
+Light02
+  rotate: false
+  xy: 108, 13
+  size: 16, 16
+  orig: 22, 22
+  offset: 3, 3
+  index: -1
+shadow
+  rotate: true
+  xy: 89, 21
+  size: 53, 17
+  orig: 53, 17
+  offset: 0, 0
+  index: -1

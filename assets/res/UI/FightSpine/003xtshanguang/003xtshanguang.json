@@ -1,0 +1,57 @@
+{
+"skeleton": {
+	"hash": "UuLChfwG/Tw3hNdd9FQlr/lcy9Y",
+	"spine": "3.8.75",
+	"x": -21.33,
+	"y": -35.62,
+	"width": 39,
+	"height": 79.69,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "y": -52, "color": "fffc00ff" },
+	{ "name": "zongkong2", "parent": "zongkong", "y": 52, "color": "ffffffff" },
+	{
+		"name": "zongkong3",
+		"parent": "zongkong",
+		"rotation": -89.56,
+		"x": 0.15,
+		"y": 54.95,
+		"scaleX": 0.2922,
+		"scaleY": 0.2489,
+		"color": "0018ffff"
+	}
+],
+"slots": [
+	{ "name": "tetlsjdcx_sbhg_03", "bone": "zongkong3", "attachment": "tetlsjdcx_sbhg_03", "blend": "additive" },
+	{ "name": "xuetiaofu", "bone": "zongkong2", "attachment": "xuetiaofu" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"tetlsjdcx_sbhg_03": {
+				"tetlsjdcx_sbhg_03": { "x": -4.36, "y": -0.79, "width": 272, "height": 116 }
+			},
+			"xuetiaofu": {
+				"xuetiaofu": { "x": -1.83, "y": 1.76, "width": 39, "height": 48 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"tetlsjdcx_sbhg_03": {
+				"color": [
+					{ "color": "ffffffff" },
+					{ "time": 0.0667, "color": "ffffff22" },
+					{ "time": 0.1667, "color": "ffffffff" }
+				]
+			}
+		}
+	}
+}
+}

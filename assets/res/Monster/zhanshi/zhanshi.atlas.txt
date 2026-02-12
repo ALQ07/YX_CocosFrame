@@ -1,0 +1,13 @@
+
+zhanshi.png
+size: 256, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+zhanshi
+  rotate: false
+  xy: 2, 2
+  size: 209, 132
+  orig: 256, 256
+  offset: 25, 28
+  index: -1

@@ -1,0 +1,87 @@
+{
+"skeleton": {
+	"hash": "t3W6IbNGXWLsFXlzU2uV/XvAVxA",
+	"spine": "3.8.75",
+	"x": -192.3,
+	"y": -20.02,
+	"width": 384.59,
+	"height": 2207.74,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "y": 4.1, "color": "bc3fa8ff" },
+	{ "name": "heixian", "parent": "zongkong", "y": 1077.85, "scaleX": 2.7869, "scaleY": 3.7869 }
+],
+"slots": [
+	{ "name": "heixian", "bone": "heixian", "attachment": "heixian01/heixian01_blackline0_00023" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"heixian": {
+				"heixian01/heixian01_blackline0_00000": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00001": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00002": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00003": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00004": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00005": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00006": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00007": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00008": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00009": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00010": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00011": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00012": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00013": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00014": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00015": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00016": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00017": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00018": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00019": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00020": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00021": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00022": { "y": 0.5, "width": 138, "height": 583 },
+				"heixian01/heixian01_blackline0_00023": { "y": 0.5, "width": 138, "height": 583 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"heixian": {
+				"attachment": [
+					{ "name": "heixian01/heixian01_blackline0_00000" },
+					{ "time": 0.0333, "name": "heixian01/heixian01_blackline0_00001" },
+					{ "time": 0.0667, "name": "heixian01/heixian01_blackline0_00002" },
+					{ "time": 0.1, "name": "heixian01/heixian01_blackline0_00003" },
+					{ "time": 0.1333, "name": "heixian01/heixian01_blackline0_00004" },
+					{ "time": 0.1667, "name": "heixian01/heixian01_blackline0_00005" },
+					{ "time": 0.2, "name": "heixian01/heixian01_blackline0_00006" },
+					{ "time": 0.2333, "name": "heixian01/heixian01_blackline0_00007" },
+					{ "time": 0.2667, "name": "heixian01/heixian01_blackline0_00008" },
+					{ "time": 0.3, "name": "heixian01/heixian01_blackline0_00009" },
+					{ "time": 0.3333, "name": "heixian01/heixian01_blackline0_00010" },
+					{ "time": 0.3667, "name": "heixian01/heixian01_blackline0_00011" },
+					{ "time": 0.4, "name": "heixian01/heixian01_blackline0_00012" },
+					{ "time": 0.4333, "name": "heixian01/heixian01_blackline0_00013" },
+					{ "time": 0.4667, "name": "heixian01/heixian01_blackline0_00014" },
+					{ "time": 0.5, "name": "heixian01/heixian01_blackline0_00015" },
+					{ "time": 0.5333, "name": "heixian01/heixian01_blackline0_00016" },
+					{ "time": 0.5667, "name": "heixian01/heixian01_blackline0_00017" },
+					{ "time": 0.6, "name": "heixian01/heixian01_blackline0_00018" },
+					{ "time": 0.6333, "name": "heixian01/heixian01_blackline0_00019" },
+					{ "time": 0.6667, "name": "heixian01/heixian01_blackline0_00020" },
+					{ "time": 0.7, "name": "heixian01/heixian01_blackline0_00021" },
+					{ "time": 0.7333, "name": "heixian01/heixian01_blackline0_00022" },
+					{ "time": 0.7667, "name": "heixian01/heixian01_blackline0_00023" }
+				]
+			}
+		}
+	}
+}
+}

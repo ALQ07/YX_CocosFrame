@@ -1,0 +1,104 @@
+
+at004fireboom.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boomwd
+  rotate: false
+  xy: 2, 12
+  size: 148, 144
+  orig: 202, 214
+  offset: 26, 36
+  index: -1
+flameboom/flameboom_flameboon0_00000
+  rotate: false
+  xy: 325, 70
+  size: 85, 86
+  orig: 640, 640
+  offset: 277, 265
+  index: -1
+flameboom/flameboom_flameboon0_00001
+  rotate: true
+  xy: 1710, 249
+  size: 303, 299
+  orig: 640, 640
+  offset: 149, 166
+  index: -1
+flameboom/flameboom_flameboon0_00002
+  rotate: true
+  xy: 2, 158
+  size: 383, 346
+  orig: 640, 640
+  offset: 126, 142
+  index: -1
+flameboom/flameboom_flameboon0_00003
+  rotate: true
+  xy: 1367, 554
+  size: 424, 408
+  orig: 640, 640
+  offset: 97, 114
+  index: -1
+flameboom/flameboom_flameboon0_00004
+  rotate: false
+  xy: 926, 558
+  size: 439, 420
+  orig: 640, 640
+  offset: 90, 108
+  index: -1
+flameboom/flameboom_flameboon0_00005
+  rotate: false
+  xy: 460, 548
+  size: 464, 430
+  orig: 640, 640
+  offset: 80, 99
+  index: -1
+flameboom/flameboom_flameboon0_00006
+  rotate: false
+  xy: 2, 543
+  size: 456, 435
+  orig: 640, 640
+  offset: 91, 94
+  index: -1
+flameboom/flameboom_flameboon0_00007
+  rotate: false
+  xy: 926, 141
+  size: 408, 415
+  orig: 640, 640
+  offset: 125, 102
+  index: -1
+flameboom/flameboom_flameboon0_00008
+  rotate: false
+  xy: 460, 152
+  size: 381, 394
+  orig: 640, 640
+  offset: 146, 108
+  index: -1
+flameboom/flameboom_flameboon0_00009
+  rotate: true
+  xy: 1336, 212
+  size: 340, 372
+  orig: 640, 640
+  offset: 175, 123
+  index: -1
+flameboom/flameboom_flameboon0_00010
+  rotate: false
+  xy: 1710, 5
+  size: 293, 242
+  orig: 640, 640
+  offset: 187, 178
+  index: -1
+flameboom/flameboom_flameboon0_00011
+  rotate: false
+  xy: 1336, 2
+  size: 208, 208
+  orig: 640, 640
+  offset: 217, 191
+  index: -1
+flameboom/flameboom_flameboon0_00012
+  rotate: true
+  xy: 152, 14
+  size: 142, 171
+  orig: 640, 640
+  offset: 227, 218
+  index: -1

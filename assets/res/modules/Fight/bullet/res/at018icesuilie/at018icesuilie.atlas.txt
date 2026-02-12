@@ -1,0 +1,62 @@
+
+at018icesuilie.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+icebbb01/icebbb01_00000
+  rotate: false
+  xy: 443, 15
+  size: 385, 379
+  orig: 650, 621
+  offset: 81, 169
+  index: -1
+icebbb01/icebbb01_00001
+  rotate: false
+  xy: 2, 2
+  size: 439, 413
+  orig: 650, 621
+  offset: 41, 156
+  index: -1
+icebbb01/icebbb01_00002
+  rotate: false
+  xy: 2, 417
+  size: 495, 443
+  orig: 650, 621
+  offset: 13, 140
+  index: -1
+icebbb01/icebbb01_00003
+  rotate: false
+  xy: 606, 396
+  size: 548, 485
+  orig: 650, 621
+  offset: 0, 108
+  index: -1
+icebbb01/icebbb01_00004
+  rotate: false
+  xy: 1183, 912
+  size: 571, 506
+  orig: 650, 621
+  offset: 0, 87
+  index: -1
+icebbb01/icebbb01_00005
+  rotate: false
+  xy: 1183, 395
+  size: 546, 515
+  orig: 650, 621
+  offset: 45, 68
+  index: -1
+icebbb01/icebbb01_00006
+  rotate: false
+  xy: 606, 883
+  size: 575, 535
+  orig: 650, 621
+  offset: 33, 53
+  index: -1
+icebbb01/icebbb01_00007
+  rotate: false
+  xy: 2, 862
+  size: 602, 556
+  orig: 650, 621
+  offset: 21, 41
+  index: -1

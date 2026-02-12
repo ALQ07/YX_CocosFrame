@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+     <!--微信支付appid-->
+<!--    <string name="bill_plugin_net_WEIXIN_APP_ID">wxc9ca4f69bcd12538</string>-->
+    <!--奥1支付appid-->
+    <string name="bill_plugin_net_WEIXIN_APP_ID">wxeeb4a59f32fcb10f</string>
+    <!--禁用支付列表, 默认禁用支付宝wap支付, 天下游戏点卡支付-->
+    <integer-array name="bill_plugin_net_DISABLED_PAY_LIST">
+        <item>1102</item>
+        <item>1200</item>
+        <item>1300</item>
+        <item>1400</item>
+        <item>1500</item>
+        <item>1600</item>
+    </integer-array>
+</resources>

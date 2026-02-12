@@ -1,0 +1,69 @@
+
+Bean_soward.png
+size: 256, 64
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Bean_Body
+  rotate: true
+  xy: 70, 2
+  size: 59, 55
+  orig: 59, 55
+  offset: 0, 0
+  index: -1
+Bean_Hat01
+  rotate: false
+  xy: 176, 29
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+Bean_Hat02
+  rotate: false
+  xy: 210, 29
+  size: 20, 32
+  orig: 20, 32
+  offset: 0, 0
+  index: -1
+Bean_handL
+  rotate: false
+  xy: 232, 46
+  size: 20, 15
+  orig: 20, 15
+  offset: 0, 0
+  index: -1
+Bean_handR
+  rotate: false
+  xy: 232, 31
+  size: 21, 13
+  orig: 21, 13
+  offset: 0, 0
+  index: -1
+Bean_shield
+  rotate: true
+  xy: 127, 11
+  size: 50, 47
+  orig: 50, 47
+  offset: 0, 0
+  index: -1
+Bean_soward
+  rotate: true
+  xy: 176, 4
+  size: 23, 42
+  orig: 23, 42
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 220, 10
+  size: 33, 17
+  orig: 33, 17
+  offset: 0, 0
+  index: -1
+swordEff
+  rotate: false
+  xy: 2, 10
+  size: 66, 51
+  orig: 68, 53
+  offset: 2, 2
+  index: -1

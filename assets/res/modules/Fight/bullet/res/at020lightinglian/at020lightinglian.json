@@ -1,0 +1,66 @@
+{
+"skeleton": {
+	"hash": "B4fpB3SDhrIp3gu9/Hf2ul096bg",
+	"spine": "3.8.75",
+	"x": -64.88,
+	"y": -228.5,
+	"width": 129.76,
+	"height": 1690.55,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "x": -1.78, "y": -53.83, "color": "66adffff" },
+	{
+		"name": "shandian",
+		"parent": "zongkong",
+		"rotation": 180,
+		"x": 1.78,
+		"y": 670.6,
+		"scaleX": 0.3244,
+		"scaleY": 3.3019,
+		"color": "66adffff"
+	}
+],
+"slots": [
+	{ "name": "dian", "bone": "shandian", "attachment": "lightinglianzi01/lightinglianzi01_lightinglz0_00000", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"dian": {
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00000": { "width": 400, "height": 512 },
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00001": { "width": 400, "height": 512 },
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00002": { "width": 400, "height": 512 },
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00003": { "width": 400, "height": 512 },
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00004": { "width": 400, "height": 512 },
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00005": { "width": 400, "height": 512 },
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00006": { "width": 400, "height": 512 },
+				"lightinglianzi01/lightinglianzi01_lightinglz0_00007": { "width": 400, "height": 512 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"dian": {
+				"color": [
+					{ "color": "96b5feff" }
+				],
+				"attachment": [
+					{ "time": 0.0333, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00001" },
+					{ "time": 0.0667, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00002" },
+					{ "time": 0.1, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00003" },
+					{ "time": 0.1333, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00004" },
+					{ "time": 0.1667, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00005" },
+					{ "time": 0.2, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00006" },
+					{ "time": 0.2333, "name": "lightinglianzi01/lightinglianzi01_lightinglz0_00007" }
+				]
+			}
+		}
+	}
+}
+}

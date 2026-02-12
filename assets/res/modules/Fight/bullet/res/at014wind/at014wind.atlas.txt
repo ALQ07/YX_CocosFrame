@@ -1,0 +1,62 @@
+
+at014wind.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+pinkxf01/pinkxf01_xuanfengpk0_00000
+  rotate: true
+  xy: 2, 2
+  size: 643, 691
+  orig: 1000, 1000
+  offset: 196, 143
+  index: -1
+pinkxf01/pinkxf01_xuanfengpk0_00001
+  rotate: true
+  xy: 695, 17
+  size: 643, 691
+  orig: 1000, 1000
+  offset: 196, 143
+  index: -1
+pinkxf01/pinkxf01_xuanfengpk0_00002
+  rotate: false
+  xy: 1318, 1366
+  size: 643, 665
+  orig: 1000, 1000
+  offset: 196, 169
+  index: -1
+pinkxf01/pinkxf01_xuanfengpk0_00003
+  rotate: false
+  xy: 664, 1373
+  size: 652, 658
+  orig: 1000, 1000
+  offset: 187, 176
+  index: -1
+pinkxf01/pinkxf01_xuanfengpk0_00004
+  rotate: false
+  xy: 2, 647
+  size: 653, 691
+  orig: 1000, 1000
+  offset: 186, 143
+  index: -1
+pinkxf01/pinkxf01_xuanfengpk0_00005
+  rotate: false
+  xy: 2, 1340
+  size: 660, 691
+  orig: 1000, 1000
+  offset: 179, 143
+  index: -1
+pinkxf01/pinkxf01_xuanfengpk0_00006
+  rotate: false
+  xy: 657, 662
+  size: 663, 676
+  orig: 1000, 1000
+  offset: 176, 157
+  index: -1
+pinkxf01/pinkxf01_xuanfengpk0_00007
+  rotate: false
+  xy: 1322, 711
+  size: 642, 653
+  orig: 1000, 1000
+  offset: 196, 180
+  index: -1

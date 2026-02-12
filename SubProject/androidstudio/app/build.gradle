@@ -1,0 +1,104 @@
+apply plugin: 'com.android.application'
+
+dependencies {
+
+    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'com.android.support:support-v4:28.0.0'
+    implementation "com.android.support:appcompat-v7:28.0.0"
+    implementation 'com.android.support.constraint:constraint-layout:2.0.4'
+
+    implementation 'com.github.tbruyelle:rxpermissions:0.10.2'
+    implementation 'io.reactivex.rxjava2:rxjava:2.1.16'
+    implementation 'io.reactivex.rxjava2:rxandroid:2.0.1'
+    implementation 'com.jakewharton.rxbinding2:rxbinding:2.0.0'
+    implementation 'com.theartofdev.edmodo:android-image-cropper:2.7.0'
+    implementation 'com.alipay.sdk:alipaysdk-android:15.8.10@aar'
+    implementation 'com.tencent.mm.opensdk:wechat-sdk-android:6.8.11'
+    // Applog 上报组件（必须）
+    implementation 'com.bytedance.applog:RangersAppLog-Lite-cn:6.15.4'
+    // 商业化转化组件（必须）
+    implementation 'com.bytedance.ads:AppConvert:2.0.0'
+    //轮子哥工具
+    implementation 'com.blankj:utilcodex:1.31.0'
+    implementation 'androidx.test.ext:junit:1.2.1'
+    implementation 'junit:junit:4.12'
+    //海量调试悬浮窗
+    debugImplementation 'com.bytedance.applog:RangersAppLog-DevTools:3.3.5'
+
+    //gson库
+    implementation 'com.google.code.gson:gson:2.8.9'
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+    //秒验相关
+    implementation "cn.fly:FlyVerify:+@aar"
+    implementation "cn.fly.plugins:FlyPlugins-Cmcc:+@aar"
+    implementation "cn.fly.plugins:FlyPlugins-Cucc:+@aar"
+    implementation "cn.fly.plugins:FlyPlugins-XW:+@aar"
+    implementation "cn.fly.plugins:FlyPlugins-Ctcc:+@aar"
+
+
+}
+
+
+android {
+
+    compileSdkVersion 31
+
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        applicationId "com.metek.bmonster"
+        minSdkVersion 21
+        targetSdkVersion 31
+        multiDexEnabled true
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+        versionCode 2
+        versionName '1.0.0.0'
+    }
+
+//    lintOptions {
+//        abortOnError false
+//    }
+
+    aaptOptions {
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
+
+    packagingOptions {
+        doNotStrip '*/armeabi-v7a/*.so'
+        doNotStrip '*/arm64-v8a/*.so'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('..\\keystore\\keystore.jks')
+            storePassword 'yx654321'
+            keyAlias 'keydefense'
+            keyPassword 'yx654321'
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+        debug {
+            storeFile file('..\\keystore\\keystore.jks')
+            storePassword 'yx654321'
+            keyAlias 'keydefense'
+            keyPassword 'yx654321'
+        }
+    }
+
+//    dexOptions { javaMaxHeapSize "4g" }
+
+    apply plugin: 'com.mob.sdk'
+    MobSDK {
+        appKey "3b4da0fe4709f"
+        appSecret "120367e83becc594744ce44077349b1b"
+        SMSSDK {}
+    }
+
+}

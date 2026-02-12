@@ -1,0 +1,42 @@
+{
+  "name": "Knight",
+  "platform": "web-mobile",
+  "buildPath": "project://build",
+  "debug": false,
+  "md5Cache": true,
+  "skipCompressTexture": false,
+  "sourceMaps": false,
+  "polyfills": {
+    "asyncFunctions": true
+  },
+  "experimentalEraseModules": false,
+  "useBuiltinServer": false,
+  "mainBundleIsRemote": false,
+  "mainBundleCompressionType": "merge_dep",
+  "useSplashScreen": false,
+  "packAutoAtlas": true,
+  "startScene": "2a6d74e5-9d41-44d2-88d1-61b15a44c981",
+  "outputName": "android_web-mobile",
+  "scenes": [
+    {
+      "url": "db://assets/Scene/Main.scene",
+      "uuid": "2a6d74e5-9d41-44d2-88d1-61b15a44c981",
+      "inBundle": false
+    }
+  ],
+  "web-desktop": [],
+  "packages": {
+    "web-mobile": {
+      "orientation": "portrait",
+      "embedWebDebugger": false,
+      "__version__": "1.0.1"
+    },
+    "cocos-service": {
+      "configID": "710dfe",
+      "services": [],
+      "__version__": "3.0.6"
+    }
+  },
+  "__version__": "1.3.4",
+  "web-mobile": []
+}

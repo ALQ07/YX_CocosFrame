@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "fe71b672-7e4d-44e8-b892-1690885a11ca",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "fe71b672-7e4d-44e8-b892-1690885a11ca@6c48a",
+      "displayName": "分割线",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "fe71b672-7e4d-44e8-b892-1690885a11ca",
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "fe71b672-7e4d-44e8-b892-1690885a11ca@f9941",
+      "displayName": "分割线",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0,
+        "trimX": 3,
+        "trimY": 1,
+        "width": 210,
+        "height": 2,
+        "rawWidth": 216,
+        "rawHeight": 4,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -105,
+            -1,
+            0,
+            105,
+            -1,
+            0,
+            -105,
+            1,
+            0,
+            105,
+            1,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            3,
+            3,
+            213,
+            3,
+            3,
+            1,
+            213,
+            1
+          ],
+          "nuv": [
+            0.013888888888888888,
+            0.25,
+            0.9861111111111112,
+            0.25,
+            0.013888888888888888,
+            0.75,
+            0.9861111111111112,
+            0.75
+          ],
+          "minPos": [
+            -105,
+            -1,
+            0
+          ],
+          "maxPos": [
+            105,
+            1,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "fe71b672-7e4d-44e8-b892-1690885a11ca@6c48a",
+        "atlasUuid": ""
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "hasAlpha": true,
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "fe71b672-7e4d-44e8-b892-1690885a11ca@6c48a"
+  }
+}

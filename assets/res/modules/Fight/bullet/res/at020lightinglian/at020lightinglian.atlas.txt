@@ -1,0 +1,62 @@
+
+at020lightinglian.png
+size: 2048,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lightinglianzi01/lightinglianzi01_lightinglz0_00000
+  rotate: false
+  xy: 1259, 30
+  size: 124, 369
+  orig: 400, 512
+  offset: 137, 88
+  index: -1
+lightinglianzi01/lightinglianzi01_lightinglz0_00001
+  rotate: false
+  xy: 806, 16
+  size: 167, 383
+  orig: 400, 512
+  offset: 117, 74
+  index: -1
+lightinglianzi01/lightinglianzi01_lightinglz0_00002
+  rotate: false
+  xy: 1133, 15
+  size: 124, 384
+  orig: 400, 512
+  offset: 137, 72
+  index: -1
+lightinglianzi01/lightinglianzi01_lightinglz0_00003
+  rotate: false
+  xy: 440, 2
+  size: 182, 397
+  orig: 400, 512
+  offset: 109, 78
+  index: -1
+lightinglianzi01/lightinglianzi01_lightinglz0_00004
+  rotate: false
+  xy: 975, 11
+  size: 156, 388
+  orig: 400, 512
+  offset: 131, 69
+  index: -1
+lightinglianzi01/lightinglianzi01_lightinglz0_00005
+  rotate: false
+  xy: 624, 11
+  size: 180, 388
+  orig: 400, 512
+  offset: 111, 69
+  index: -1
+lightinglianzi01/lightinglianzi01_lightinglz0_00006
+  rotate: false
+  xy: 224, 11
+  size: 214, 388
+  orig: 400, 512
+  offset: 106, 69
+  index: -1
+lightinglianzi01/lightinglianzi01_lightinglz0_00007
+  rotate: false
+  xy: 2, 11
+  size: 220, 388
+  orig: 400, 512
+  offset: 100, 69
+  index: -1

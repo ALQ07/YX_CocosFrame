@@ -1,0 +1,195 @@
+
+at003flames.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+images/firball/firball_fireball0_00000
+  rotate: true
+  xy: 541, 7
+  size: 107, 106
+  orig: 186, 186
+  offset: 40, 40
+  index: -1
+images/firball/firball_fireball0_00001
+  rotate: true
+  xy: 431, 7
+  size: 107, 108
+  orig: 186, 186
+  offset: 40, 38
+  index: -1
+images/firball/firball_fireball0_00002
+  rotate: true
+  xy: 758, 3
+  size: 106, 108
+  orig: 186, 186
+  offset: 40, 38
+  index: -1
+images/firball/firball_fireball0_00003
+  rotate: false
+  xy: 649, 11
+  size: 107, 108
+  orig: 186, 186
+  offset: 40, 38
+  index: -1
+images/firball/firball_fireball0_00004
+  rotate: false
+  xy: 868, 2
+  size: 108, 107
+  orig: 186, 186
+  offset: 39, 39
+  index: -1
+images/firball/firball_fireball0_00005
+  rotate: false
+  xy: 978, 2
+  size: 107, 106
+  orig: 186, 186
+  offset: 41, 39
+  index: -1
+images/firball/firball_fireball0_00006
+  rotate: false
+  xy: 1087, 2
+  size: 107, 106
+  orig: 186, 186
+  offset: 40, 39
+  index: -1
+images/firball/firball_fireball0_00007
+  rotate: false
+  xy: 1414, 3
+  size: 106, 106
+  orig: 186, 186
+  offset: 41, 39
+  index: -1
+images/firball/firball_fireball0_00008
+  rotate: true
+  xy: 1305, 4
+  size: 105, 107
+  orig: 186, 186
+  offset: 41, 39
+  index: -1
+images/firball/firball_fireball0_00009
+  rotate: false
+  xy: 1522, 3
+  size: 106, 107
+  orig: 186, 186
+  offset: 40, 39
+  index: -1
+images/firball/firball_fireball0_00010
+  rotate: false
+  xy: 1739, 4
+  size: 105, 106
+  orig: 186, 186
+  offset: 41, 40
+  index: -1
+images/firball/firball_fireball0_00011
+  rotate: false
+  xy: 1846, 7
+  size: 107, 105
+  orig: 186, 186
+  offset: 40, 40
+  index: -1
+images/firball/firball_fireball0_00012
+  rotate: false
+  xy: 1630, 4
+  size: 107, 106
+  orig: 186, 186
+  offset: 40, 39
+  index: -1
+images/firball/firball_fireball0_00013
+  rotate: false
+  xy: 1196, 6
+  size: 107, 107
+  orig: 186, 186
+  offset: 40, 38
+  index: -1
+images/flame01/flame01_flame10_00000
+  rotate: true
+  xy: 1163, 115
+  size: 105, 175
+  orig: 203, 203
+  offset: 49, 28
+  index: -1
+images/flame01/flame01_flame10_00001
+  rotate: true
+  xy: 1835, 114
+  size: 106, 158
+  orig: 203, 203
+  offset: 49, 45
+  index: -1
+images/flame01/flame01_flame10_00002
+  rotate: true
+  xy: 1674, 112
+  size: 108, 159
+  orig: 203, 203
+  offset: 47, 44
+  index: -1
+images/flame01/flame01_flame10_00003
+  rotate: true
+  xy: 1510, 112
+  size: 108, 162
+  orig: 203, 203
+  offset: 48, 41
+  index: -1
+images/flame01/flame01_flame10_00004
+  rotate: true
+  xy: 1340, 111
+  size: 109, 168
+  orig: 203, 203
+  offset: 48, 35
+  index: -1
+images/flame01/flame01_flame10_00005
+  rotate: true
+  xy: 988, 110
+  size: 110, 173
+  orig: 203, 203
+  offset: 48, 29
+  index: -1
+images/flame01/flame01_flame10_00006
+  rotate: true
+  xy: 809, 111
+  size: 109, 177
+  orig: 203, 203
+  offset: 49, 24
+  index: -1
+images/flame01/flame01_flame10_00007
+  rotate: false
+  xy: 321, 39
+  size: 108, 181
+  orig: 203, 203
+  offset: 49, 20
+  index: -1
+images/flame01/flame01_flame10_00008
+  rotate: true
+  xy: 431, 116
+  size: 104, 185
+  orig: 203, 203
+  offset: 50, 16
+  index: -1
+images/flame01/flame01_flame10_00009
+  rotate: false
+  xy: 215, 34
+  size: 104, 186
+  orig: 203, 203
+  offset: 50, 15
+  index: -1
+images/flame01/flame01_flame10_00010
+  rotate: false
+  xy: 2, 31
+  size: 105, 189
+  orig: 203, 203
+  offset: 50, 12
+  index: -1
+images/flame01/flame01_flame10_00011
+  rotate: false
+  xy: 109, 32
+  size: 104, 188
+  orig: 203, 203
+  offset: 51, 14
+  index: -1
+images/flame01/flame01_flame10_00012
+  rotate: true
+  xy: 618, 121
+  size: 99, 189
+  orig: 203, 203
+  offset: 52, 13
+  index: -1

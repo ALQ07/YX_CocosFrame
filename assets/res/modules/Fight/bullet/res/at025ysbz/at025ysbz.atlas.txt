@@ -1,0 +1,229 @@
+
+at025ysbz.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dankengbaoz01/dankengbaoz01_dkbz0_00000
+  rotate: true
+  xy: 93, 1878
+  size: 135, 138
+  orig: 749, 650
+  offset: 292, 205
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00001
+  rotate: true
+  xy: 93, 1878
+  size: 135, 138
+  orig: 749, 650
+  offset: 292, 205
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00002
+  rotate: true
+  xy: 93, 1878
+  size: 135, 138
+  orig: 749, 650
+  offset: 292, 205
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00003
+  rotate: true
+  xy: 911, 1744
+  size: 269, 273
+  orig: 749, 650
+  offset: 232, 125
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00007
+  rotate: false
+  xy: 860, 466
+  size: 595, 422
+  orig: 749, 650
+  offset: 86, 97
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00008
+  rotate: false
+  xy: 1023, 2
+  size: 613, 454
+  orig: 749, 650
+  offset: 77, 77
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00010
+  rotate: false
+  xy: 460, 15
+  size: 561, 449
+  orig: 749, 650
+  offset: 88, 38
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00012
+  rotate: false
+  xy: 783, 1344
+  size: 589, 368
+  orig: 749, 650
+  offset: 76, 116
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00013
+  rotate: false
+  xy: 1374, 1300
+  size: 597, 371
+  orig: 749, 650
+  offset: 72, 116
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00014
+  rotate: false
+  xy: 2, 1009
+  size: 609, 377
+  orig: 749, 650
+  offset: 68, 114
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00015
+  rotate: false
+  xy: 613, 962
+  size: 617, 380
+  orig: 749, 650
+  offset: 64, 114
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00017
+  rotate: false
+  xy: 2, 2012
+  size: 1, 1
+  orig: 1, 1
+  offset: 0, 0
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00016
+  rotate: false
+  xy: 2, 2012
+  size: 1, 1
+  orig: 1, 1
+  offset: 0, 0
+  index: -1
+flameboom/flameboom_flameboon0_00000
+  rotate: true
+  xy: 5, 1928
+  size: 85, 86
+  orig: 640, 640
+  offset: 277, 265
+  index: -1
+flameboom/flameboom_flameboon0_00001
+  rotate: false
+  xy: 1186, 1714
+  size: 303, 299
+  orig: 640, 640
+  offset: 149, 166
+  index: -1
+flameboom/flameboom_flameboon0_00002
+  rotate: false
+  xy: 2, 1523
+  size: 383, 346
+  orig: 640, 640
+  offset: 126, 142
+  index: -1
+flameboom/flameboom_flameboon0_00003
+  rotate: false
+  xy: 1232, 890
+  size: 424, 408
+  orig: 640, 640
+  offset: 97, 114
+  index: -1
+flameboom/flameboom_flameboon0_00004
+  rotate: false
+  xy: 419, 540
+  size: 439, 420
+  orig: 640, 640
+  offset: 90, 108
+  index: -1
+flameboom/flameboom_flameboon0_00005
+  rotate: false
+  xy: 1457, 458
+  size: 464, 430
+  orig: 640, 640
+  offset: 80, 99
+  index: -1
+flameboom/flameboom_flameboon0_00006
+  rotate: false
+  xy: 2, 103
+  size: 456, 435
+  orig: 640, 640
+  offset: 91, 94
+  index: -1
+flameboom/flameboom_flameboon0_00007
+  rotate: true
+  xy: 2, 599
+  size: 408, 415
+  orig: 640, 640
+  offset: 125, 102
+  index: -1
+flameboom/flameboom_flameboon0_00008
+  rotate: true
+  xy: 387, 1388
+  size: 381, 394
+  orig: 640, 640
+  offset: 146, 108
+  index: -1
+flameboom/flameboom_flameboon0_00009
+  rotate: true
+  xy: 1491, 1673
+  size: 340, 372
+  orig: 640, 640
+  offset: 175, 123
+  index: -1
+flameboom/flameboom_flameboon0_00010
+  rotate: false
+  xy: 616, 1771
+  size: 293, 242
+  orig: 640, 640
+  offset: 187, 178
+  index: -1
+flameboom/flameboom_flameboon0_00011
+  rotate: false
+  xy: 406, 1805
+  size: 208, 208
+  orig: 640, 640
+  offset: 217, 191
+  index: -1
+flameboom/flameboom_flameboon0_00012
+  rotate: true
+  xy: 233, 1871
+  size: 142, 171
+  orig: 640, 640
+  offset: 227, 218
+  index: -1
+
+at025ysbz2.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dankengbaoz01/dankengbaoz01_dkbz0_00004
+  rotate: true
+  xy: 2, 10
+  size: 525, 526
+  orig: 749, 650
+  offset: 88, 22
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00005
+  rotate: false
+  xy: 530, 2
+  size: 563, 525
+  orig: 749, 650
+  offset: 88, 22
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00006
+  rotate: false
+  xy: 581, 529
+  size: 568, 477
+  orig: 749, 650
+  offset: 97, 45
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00009
+  rotate: false
+  xy: 1151, 527
+  size: 643, 479
+  orig: 749, 650
+  offset: 54, 60
+  index: -1
+dankengbaoz01/dankengbaoz01_dkbz0_00011
+  rotate: false
+  xy: 2, 537
+  size: 577, 469
+  orig: 749, 650
+  offset: 80, 20
+  index: -1

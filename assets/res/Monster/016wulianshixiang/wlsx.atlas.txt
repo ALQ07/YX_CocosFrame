@@ -1,0 +1,83 @@
+
+wlsx.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+armL_L_01
+  rotate: false
+  xy: 300, 18
+  size: 28, 44
+  orig: 28, 44
+  offset: 0, 0
+  index: -1
+body_01
+  rotate: false
+  xy: 123, 4
+  size: 64, 58
+  orig: 64, 58
+  offset: 0, 0
+  index: -1
+forearm_L_01
+  rotate: false
+  xy: 330, 19
+  size: 42, 43
+  orig: 42, 43
+  offset: 0, 0
+  index: -1
+handL_shadow_01
+  rotate: true
+  xy: 300, 2
+  size: 14, 15
+  orig: 14, 15
+  offset: 0, 0
+  index: -1
+hand_L_01
+  rotate: true
+  xy: 394, 28
+  size: 34, 29
+  orig: 34, 29
+  offset: 0, 0
+  index: -1
+hand_R_01
+  rotate: false
+  xy: 76, 2
+  size: 45, 60
+  orig: 45, 60
+  offset: 0, 0
+  index: -1
+head_01
+  rotate: true
+  xy: 2, 2
+  size: 60, 72
+  orig: 60, 72
+  offset: 0, 0
+  index: -1
+hf_01
+  rotate: false
+  xy: 259, 15
+  size: 39, 47
+  orig: 39, 47
+  offset: 0, 0
+  index: -1
+lower body_01
+  rotate: true
+  xy: 189, 13
+  size: 49, 68
+  orig: 49, 68
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 330, 2
+  size: 29, 15
+  orig: 29, 15
+  offset: 0, 0
+  index: -1
+yaodai_01
+  rotate: true
+  xy: 374, 20
+  size: 42, 18
+  orig: 42, 18
+  offset: 0, 0
+  index: -1

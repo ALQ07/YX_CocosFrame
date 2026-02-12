@@ -1,0 +1,125 @@
+
+wtjs.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+abdomen
+  rotate: true
+  xy: 133, 58
+  size: 68, 58
+  orig: 68, 60
+  offset: 0, 2
+  index: -1
+arm_L
+  rotate: false
+  xy: 193, 80
+  size: 37, 46
+  orig: 38, 46
+  offset: 1, 0
+  index: -1
+body
+  rotate: true
+  xy: 79, 38
+  size: 88, 52
+  orig: 88, 52
+  offset: 0, 0
+  index: -1
+feet_L
+  rotate: true
+  xy: 227, 6
+  size: 28, 41
+  orig: 31, 41
+  offset: 3, 0
+  index: -1
+feet_R
+  rotate: true
+  xy: 59, 3
+  size: 24, 45
+  orig: 27, 45
+  offset: 3, 0
+  index: -1
+hand_L
+  rotate: true
+  xy: 193, 59
+  size: 19, 30
+  orig: 19, 30
+  offset: 0, 0
+  index: -1
+hongsheng_L
+  rotate: true
+  xy: 133, 38
+  size: 18, 29
+  orig: 18, 29
+  offset: 0, 0
+  index: -1
+hongsheng_R
+  rotate: true
+  xy: 164, 39
+  size: 17, 23
+  orig: 17, 23
+  offset: 0, 0
+  index: -1
+leg_L
+  rotate: false
+  xy: 149, 4
+  size: 38, 32
+  orig: 38, 32
+  offset: 0, 0
+  index: -1
+leg_R
+  rotate: false
+  xy: 227, 36
+  size: 37, 42
+  orig: 37, 42
+  offset: 0, 0
+  index: -1
+neck
+  rotate: false
+  xy: 270, 92
+  size: 31, 34
+  orig: 60, 38
+  offset: 0, 4
+  index: -1
+qunjia_01
+  rotate: true
+  xy: 266, 48
+  size: 38, 28
+  orig: 38, 28
+  offset: 0, 0
+  index: -1
+qunjia_02
+  rotate: true
+  xy: 106, 2
+  size: 34, 41
+  orig: 34, 41
+  offset: 0, 0
+  index: -1
+shield
+  rotate: false
+  xy: 2, 29
+  size: 75, 97
+  orig: 75, 99
+  offset: 0, 0
+  index: -1
+shoulder_L
+  rotate: false
+  xy: 232, 88
+  size: 36, 38
+  orig: 36, 38
+  offset: 0, 0
+  index: -1
+shoulder_R
+  rotate: true
+  xy: 189, 6
+  size: 50, 36
+  orig: 50, 37
+  offset: 0, 1
+  index: -1
+yaodai
+  rotate: false
+  xy: 2, 6
+  size: 55, 21
+  orig: 55, 21
+  offset: 0, 0
+  index: -1

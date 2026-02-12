@@ -1,0 +1,27 @@
+
+at012baguaxf.png
+size: 2048,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bagua
+  rotate: false
+  xy: 236, 88
+  size: 375, 375
+  orig: 375, 375
+  offset: 0, 0
+  index: -1
+shuimohuan
+  rotate: true
+  xy: 613, 2
+  size: 461, 496
+  orig: 463, 499
+  offset: 1, 1
+  index: -1
+taiji
+  rotate: true
+  xy: 2, 233
+  size: 230, 232
+  orig: 234, 236
+  offset: 2, 2
+  index: -1

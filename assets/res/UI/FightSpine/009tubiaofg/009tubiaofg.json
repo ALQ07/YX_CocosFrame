@@ -1,0 +1,113 @@
+{
+"skeleton": {
+	"hash": "vTNlUUp2K2DqVfNg3hGtMNQWG18",
+	"spine": "3.8.75",
+	"x": -30.37,
+	"y": -30.37,
+	"width": 60.74,
+	"height": 60.74,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "light", "parent": "root", "scaleX": 0.2154, "scaleY": 0.2154 },
+	{ "name": "tubiao", "parent": "root" }
+],
+"slots": [
+	{ "name": "tubiao01", "bone": "tubiao", "attachment": "tubiao01", "blend": "additive" },
+	{ "name": "light", "bone": "light", "attachment": "yellowgq01/yellowgq01_hgq0_00000", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"light": {
+				"yellowgq01/yellowgq01_hgq0_00000": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00001": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00002": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00003": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00004": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00005": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00006": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00007": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00008": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00009": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00010": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00011": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00012": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00013": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00014": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00015": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00016": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00017": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00018": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00019": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00020": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00021": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00022": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00023": { "width": 282, "height": 282 },
+				"yellowgq01/yellowgq01_hgq0_00024": { "width": 282, "height": 282 }
+			},
+			"tubiao01": {
+				"tubiao01": { "x": 0.17, "y": 1.44, "width": 56, "height": 56 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"tubiao01": {
+				"color": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff" },
+					{ "time": 0.3667, "color": "ffffff00" }
+				]
+			},
+			"light": {
+				"color": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1, "color": "ffffffff" },
+					{ "time": 0.5, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0333, "name": "yellowgq01/yellowgq01_hgq0_00001" },
+					{ "time": 0.0667, "name": "yellowgq01/yellowgq01_hgq0_00003" },
+					{ "time": 0.1, "name": "yellowgq01/yellowgq01_hgq0_00004" },
+					{ "time": 0.1333, "name": "yellowgq01/yellowgq01_hgq0_00005" },
+					{ "time": 0.1667, "name": "yellowgq01/yellowgq01_hgq0_00006" },
+					{ "time": 0.2, "name": "yellowgq01/yellowgq01_hgq0_00008" },
+					{ "time": 0.2333, "name": "yellowgq01/yellowgq01_hgq0_00009" },
+					{ "time": 0.2667, "name": "yellowgq01/yellowgq01_hgq0_00010" },
+					{ "time": 0.3, "name": "yellowgq01/yellowgq01_hgq0_00011" },
+					{ "time": 0.3333, "name": "yellowgq01/yellowgq01_hgq0_00012" },
+					{ "time": 0.3667, "name": "yellowgq01/yellowgq01_hgq0_00014" },
+					{ "time": 0.4, "name": "yellowgq01/yellowgq01_hgq0_00015" },
+					{ "time": 0.4333, "name": "yellowgq01/yellowgq01_hgq0_00016" },
+					{ "time": 0.4667, "name": "yellowgq01/yellowgq01_hgq0_00017" },
+					{ "time": 0.5, "name": "yellowgq01/yellowgq01_hgq0_00018" }
+				]
+			}
+		},
+		"bones": {
+			"light": {
+				"scale": [
+					{ "x": 0.694, "y": 0.694 },
+					{ "time": 0.5, "x": 1.805, "y": 1.805 }
+				]
+			},
+			"tubiao": {
+				"translate": [
+					{ "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.3667, "y": -1.44 }
+				],
+				"scale": [
+					{ "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.3667, "x": 1.364, "y": 1.364 }
+				]
+			}
+		}
+	}
+}
+}

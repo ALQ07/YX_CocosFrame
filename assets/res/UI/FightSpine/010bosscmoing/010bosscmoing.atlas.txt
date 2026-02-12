@@ -1,0 +1,174 @@
+
+010bosscmoing.png
+size: 2048, 1024
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+bosscg/bosscoming000
+  rotate: false
+  xy: 952, 415
+  size: 1, 1
+  orig: 188, 407
+  offset: 187, 406
+  index: -1
+bosscg/bosscoming001
+  rotate: false
+  xy: 2, 2
+  size: 19, 7
+  orig: 188, 407
+  offset: 169, 400
+  index: -1
+bosscg/bosscoming002
+  rotate: true
+  xy: 732, 143
+  size: 56, 26
+  orig: 188, 407
+  offset: 132, 381
+  index: -1
+bosscg/bosscoming003
+  rotate: false
+  xy: 762, 212
+  size: 108, 54
+  orig: 188, 407
+  offset: 80, 353
+  index: -1
+bosscg/bosscoming004
+  rotate: false
+  xy: 1522, 774
+  size: 188, 243
+  orig: 188, 407
+  offset: 0, 164
+  index: -1
+bosscg/bosscoming005
+  rotate: false
+  xy: 1522, 529
+  size: 188, 243
+  orig: 188, 407
+  offset: 0, 164
+  index: -1
+bosscg/bosscoming006
+  rotate: false
+  xy: 1332, 772
+  size: 188, 245
+  orig: 188, 407
+  offset: 0, 162
+  index: -1
+bosscg/bosscoming007
+  rotate: false
+  xy: 1332, 526
+  size: 188, 244
+  orig: 188, 407
+  offset: 0, 163
+  index: -1
+bosscg/bosscoming008
+  rotate: false
+  xy: 1142, 487
+  size: 188, 250
+  orig: 188, 407
+  offset: 0, 157
+  index: -1
+bosscg/bosscoming009
+  rotate: false
+  xy: 1142, 739
+  size: 188, 278
+  orig: 188, 407
+  offset: 0, 129
+  index: -1
+bosscg/bosscoming010
+  rotate: false
+  xy: 952, 418
+  size: 188, 291
+  orig: 188, 407
+  offset: 0, 116
+  index: -1
+bosscg/bosscoming011
+  rotate: false
+  xy: 952, 711
+  size: 188, 306
+  orig: 188, 407
+  offset: 0, 101
+  index: -1
+bosscg/bosscoming012
+  rotate: true
+  xy: 411, 11
+  size: 188, 319
+  orig: 188, 407
+  offset: 0, 88
+  index: -1
+bosscg/bosscoming013
+  rotate: false
+  xy: 762, 268
+  size: 188, 363
+  orig: 188, 407
+  offset: 0, 44
+  index: -1
+bosscg/bosscoming014
+  rotate: false
+  xy: 762, 633
+  size: 188, 384
+  orig: 188, 407
+  offset: 0, 23
+  index: -1
+bosscg/bosscoming015
+  rotate: false
+  xy: 2, 610
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming016
+  rotate: false
+  xy: 2, 201
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming017
+  rotate: false
+  xy: 192, 610
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming018
+  rotate: false
+  xy: 192, 201
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming019
+  rotate: false
+  xy: 382, 610
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming020
+  rotate: false
+  xy: 382, 201
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming021
+  rotate: true
+  xy: 2, 11
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming022
+  rotate: false
+  xy: 572, 610
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1
+bosscg/bosscoming023
+  rotate: false
+  xy: 572, 201
+  size: 188, 407
+  orig: 188, 407
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,146 @@
+
+ncg.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ncg_Lower body_01
+  rotate: true
+  xy: 199, 54
+  size: 72, 60
+  orig: 72, 60
+  offset: 0, 0
+  index: -1
+ncg_beizi_01
+  rotate: false
+  xy: 130, 53
+  size: 67, 73
+  orig: 67, 73
+  offset: 0, 0
+  index: -1
+ncg_bing
+  rotate: false
+  xy: 315, 39
+  size: 25, 30
+  orig: 25, 30
+  offset: 0, 0
+  index: -1
+ncg_chest_01
+  rotate: false
+  xy: 249, 20
+  size: 64, 32
+  orig: 64, 32
+  offset: 0, 0
+  index: -1
+ncg_eye_L_01
+  rotate: true
+  xy: 249, 7
+  size: 11, 18
+  orig: 11, 18
+  offset: 0, 0
+  index: -1
+ncg_eye_R_01
+  rotate: true
+  xy: 269, 7
+  size: 11, 18
+  orig: 11, 18
+  offset: 0, 0
+  index: -1
+ncg_finger_01
+  rotate: false
+  xy: 48, 4
+  size: 16, 13
+  orig: 16, 13
+  offset: 0, 0
+  index: -1
+ncg_gun_01
+  rotate: false
+  xy: 223, 9
+  size: 24, 43
+  orig: 24, 43
+  offset: 0, 0
+  index: -1
+ncg_gun_02
+  rotate: false
+  xy: 130, 42
+  size: 12, 9
+  orig: 12, 9
+  offset: 0, 0
+  index: -1
+ncg_gun_03
+  rotate: false
+  xy: 109, 42
+  size: 19, 84
+  orig: 19, 84
+  offset: 0, 0
+  index: -1
+ncg_hand_L_01
+  rotate: false
+  xy: 109, 6
+  size: 49, 34
+  orig: 49, 34
+  offset: 0, 0
+  index: -1
+ncg_hand_R_01
+  rotate: true
+  xy: 2, 4
+  size: 13, 44
+  orig: 13, 44
+  offset: 0, 0
+  index: -1
+ncg_mouth_01
+  rotate: true
+  xy: 315, 14
+  size: 23, 18
+  orig: 23, 18
+  offset: 0, 0
+  index: -1
+ncg_naozi_01
+  rotate: true
+  xy: 289, 71
+  size: 55, 31
+  orig: 55, 31
+  offset: 0, 0
+  index: -1
+ncg_plate_01
+  rotate: true
+  xy: 2, 19
+  size: 107, 58
+  orig: 107, 58
+  offset: 0, 0
+  index: -1
+ncg_scarf_01
+  rotate: true
+  xy: 261, 70
+  size: 56, 26
+  orig: 56, 26
+  offset: 0, 0
+  index: -1
+ncg_straw_01
+  rotate: false
+  xy: 66, 2
+  size: 41, 25
+  orig: 41, 25
+  offset: 0, 0
+  index: -1
+ncg_thumb_01
+  rotate: true
+  xy: 144, 43
+  size: 8, 11
+  orig: 8, 11
+  offset: 0, 0
+  index: -1
+ncg_weiqun_01
+  rotate: true
+  xy: 62, 29
+  size: 97, 45
+  orig: 97, 45
+  offset: 0, 0
+  index: -1
+ncg_zhaozi_01
+  rotate: false
+  xy: 160, 8
+  size: 61, 43
+  orig: 61, 43
+  offset: 0, 0
+  index: -1

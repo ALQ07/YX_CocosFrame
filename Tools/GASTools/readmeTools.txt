@@ -1,0 +1,1 @@
+执行update.cmd生成GAS配置

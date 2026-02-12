@@ -1,0 +1,125 @@
+{
+"skeleton": {
+	"hash": "eXUsSM9WO48N2hETygjy739Rs8U",
+	"spine": "3.8.75",
+	"x": -101.1,
+	"y": -169.95,
+	"width": 203,
+	"height": 252.82,
+	"images": "",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "x": -1.41, "y": 78.12 },
+	{ "name": "flame01", "parent": "zongkong", "x": 1.31, "y": -147.07 },
+	{ "name": "flame02", "parent": "zongkong", "x": 1.37, "y": -88.25 }
+],
+"slots": [
+	{ "name": "flame01", "bone": "flame01", "attachment": "images/flame01/flame01_flame10_00012" },
+	{ "name": "flame02", "bone": "flame02", "attachment": "images/firball/firball_fireball0_00013", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"flame01": {
+				"images/flame01/flame01_flame10_00000": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00001": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00002": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00003": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00004": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00005": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00006": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00007": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00008": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00009": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00010": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00011": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 },
+				"images/flame01/flame01_flame10_00012": { "x": 0.5, "y": 0.5, "width": 203, "height": 203 }
+			},
+			"flame02": {
+				"images/firball/firball_fireball0_00000": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00001": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00002": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00003": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00004": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00005": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00006": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00007": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00008": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00009": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00010": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00011": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00012": { "width": 186, "height": 186 },
+				"images/firball/firball_fireball0_00013": { "width": 186, "height": 186 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"flame01": {
+				"color": [
+					{ "color": "ffffffe4" }
+				],
+				"attachment": [
+					{ "name": "images/flame01/flame01_flame10_00000" },
+					{ "time": 0.0333, "name": "images/flame01/flame01_flame10_00001" },
+					{ "time": 0.0667, "name": "images/flame01/flame01_flame10_00002" },
+					{ "time": 0.1, "name": "images/flame01/flame01_flame10_00003" },
+					{ "time": 0.1333, "name": "images/flame01/flame01_flame10_00004" },
+					{ "time": 0.1667, "name": "images/flame01/flame01_flame10_00005" },
+					{ "time": 0.2, "name": "images/flame01/flame01_flame10_00006" },
+					{ "time": 0.2333, "name": "images/flame01/flame01_flame10_00007" },
+					{ "time": 0.2667, "name": "images/flame01/flame01_flame10_00008" },
+					{ "time": 0.3, "name": "images/flame01/flame01_flame10_00009" },
+					{ "time": 0.3333, "name": "images/flame01/flame01_flame10_00010" },
+					{ "time": 0.3667, "name": "images/flame01/flame01_flame10_00011" },
+					{ "time": 0.4, "name": "images/flame01/flame01_flame10_00012" }
+				]
+			},
+			"flame02": {
+				"color": [
+					{ "color": "ffc6b4ff" }
+				],
+				"attachment": [
+					{ "name": "images/firball/firball_fireball0_00000" },
+					{ "time": 0.0333, "name": "images/firball/firball_fireball0_00001" },
+					{ "time": 0.0667, "name": "images/firball/firball_fireball0_00002" },
+					{ "time": 0.1, "name": "images/firball/firball_fireball0_00003" },
+					{ "time": 0.1333, "name": "images/firball/firball_fireball0_00004" },
+					{ "time": 0.1667, "name": "images/firball/firball_fireball0_00005" },
+					{ "time": 0.2, "name": "images/firball/firball_fireball0_00006" },
+					{ "time": 0.2333, "name": "images/firball/firball_fireball0_00007" },
+					{ "time": 0.2667, "name": "images/firball/firball_fireball0_00008" },
+					{ "time": 0.3, "name": "images/firball/firball_fireball0_00009" },
+					{ "time": 0.3333, "name": "images/firball/firball_fireball0_00010" },
+					{ "time": 0.3667, "name": "images/firball/firball_fireball0_00011" },
+					{ "time": 0.4, "name": "images/firball/firball_fireball0_00012" },
+					{ "time": 0.4333, "name": "images/firball/firball_fireball0_00013" }
+				]
+			}
+		},
+		"bones": {
+			"flame01": {
+				"translate": [
+					{ "y": -115.58 }
+				],
+				"scale": [
+					{ "x": 1.334, "y": 2.564 }
+				]
+			},
+			"flame02": {
+				"translate": [
+					{ "y": 9.33 }
+				],
+				"scale": [
+					{ "x": 1.468, "y": 1.468 }
+				]
+			}
+		}
+	}
+}
+}

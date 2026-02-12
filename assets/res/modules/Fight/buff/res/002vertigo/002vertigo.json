@@ -1,0 +1,86 @@
+{
+"skeleton": {
+	"hash": "6Nd5NRnNTuMo+w2FSq/oWuRVm9s",
+	"spine": "3.8.75",
+	"x": -107.66,
+	"y": -77.26,
+	"width": 214.86,
+	"height": 207.93,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "ring", "parent": "root", "x": -3.06, "y": 84.29, "scaleX": 0.6301, "scaleY": 0.6301 }
+],
+"slots": [
+	{ "name": "dengbijiangshi", "bone": "root" },
+	{ "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00000", "bone": "ring", "attachment": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00000", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00000": {
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00000": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00001": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00002": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00003": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00004": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00005": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00006": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00007": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00008": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00009": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00010": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00011": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00012": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00013": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00014": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00015": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00016": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00017": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00018": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00019": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00020": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00021": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00022": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 },
+				"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00023": { "x": 4.51, "y": -91.39, "width": 341, "height": 330 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00000": {
+				"attachment": [
+					{ "time": 0.0333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00001" },
+					{ "time": 0.0667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00002" },
+					{ "time": 0.1, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00003" },
+					{ "time": 0.1333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00004" },
+					{ "time": 0.1667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00005" },
+					{ "time": 0.2, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00006" },
+					{ "time": 0.2333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00007" },
+					{ "time": 0.2667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00008" },
+					{ "time": 0.3, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00009" },
+					{ "time": 0.3333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00010" },
+					{ "time": 0.3667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00011" },
+					{ "time": 0.4, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00012" },
+					{ "time": 0.4333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00013" },
+					{ "time": 0.4667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00014" },
+					{ "time": 0.5, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00015" },
+					{ "time": 0.5333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00016" },
+					{ "time": 0.5667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00017" },
+					{ "time": 0.6, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00018" },
+					{ "time": 0.6333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00019" },
+					{ "time": 0.6667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00020" },
+					{ "time": 0.7, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00021" },
+					{ "time": 0.7333, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00022" },
+					{ "time": 0.7667, "name": "xuanyun/002st_ver_ring/002st_ver_ring_vertigo0_00023" }
+				]
+			}
+		}
+	}
+}
+}

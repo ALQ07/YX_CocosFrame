@@ -1,0 +1,216 @@
+
+005frost.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bingdong/dengbijiangshi_frost0_00000
+  rotate: false
+  xy: 438, 3
+  size: 1, 1
+  orig: 1, 1
+  offset: 0, 0
+  index: -1
+bingdong/dengbijiangshi_frost0_00001
+  rotate: false
+  xy: 914, 3
+  size: 80, 42
+  orig: 161, 202
+  offset: 52, 92
+  index: -1
+bingdong/dengbijiangshi_frost0_00002
+  rotate: true
+  xy: 1097, 171
+  size: 83, 48
+  orig: 161, 202
+  offset: 51, 86
+  index: -1
+bingdong/dengbijiangshi_frost0_00003
+  rotate: true
+  xy: 1091, 81
+  size: 85, 51
+  orig: 161, 202
+  offset: 51, 82
+  index: -1
+bingdong/dengbijiangshi_frost0_00004
+  rotate: true
+  xy: 1043, 168
+  size: 86, 52
+  orig: 161, 202
+  offset: 50, 79
+  index: -1
+bingdong/dengbijiangshi_frost0_00005
+  rotate: false
+  xy: 1008, 13
+  size: 87, 52
+  orig: 161, 202
+  offset: 49, 76
+  index: -1
+bingdong/dengbijiangshi_frost0_00006
+  rotate: true
+  xy: 1008, 67
+  size: 87, 81
+  orig: 161, 202
+  offset: 49, 74
+  index: -1
+bingdong/dengbijiangshi_frost0_00007
+  rotate: true
+  xy: 171, 2
+  size: 125, 81
+  orig: 161, 202
+  offset: 11, 71
+  index: -1
+bingdong/dengbijiangshi_frost0_00008
+  rotate: true
+  xy: 87, 2
+  size: 125, 82
+  orig: 161, 202
+  offset: 11, 68
+  index: -1
+bingdong/dengbijiangshi_frost0_00009
+  rotate: true
+  xy: 2, 129
+  size: 125, 83
+  orig: 161, 202
+  offset: 11, 65
+  index: -1
+bingdong/dengbijiangshi_frost0_00010
+  rotate: true
+  xy: 2, 2
+  size: 125, 83
+  orig: 161, 202
+  offset: 11, 62
+  index: -1
+bingdong/dengbijiangshi_frost0_00011
+  rotate: true
+  xy: 352, 4
+  size: 124, 84
+  orig: 161, 202
+  offset: 11, 59
+  index: -1
+bingdong/dengbijiangshi_frost0_00012
+  rotate: true
+  xy: 87, 129
+  size: 125, 83
+  orig: 161, 202
+  offset: 11, 57
+  index: -1
+bingdong/dengbijiangshi_frost0_00013
+  rotate: true
+  xy: 172, 130
+  size: 124, 96
+  orig: 161, 202
+  offset: 11, 54
+  index: -1
+bingdong/dengbijiangshi_frost0_00014
+  rotate: true
+  xy: 254, 4
+  size: 124, 96
+  orig: 161, 202
+  offset: 11, 51
+  index: -1
+bingdong/dengbijiangshi_frost0_00015
+  rotate: true
+  xy: 270, 130
+  size: 124, 96
+  orig: 161, 202
+  offset: 11, 49
+  index: -1
+bingdong/dengbijiangshi_frost0_00016
+  rotate: true
+  xy: 567, 131
+  size: 123, 96
+  orig: 161, 202
+  offset: 12, 46
+  index: -1
+bingdong/dengbijiangshi_frost0_00017
+  rotate: true
+  xy: 468, 131
+  size: 123, 97
+  orig: 161, 202
+  offset: 12, 43
+  index: -1
+bingdong/dengbijiangshi_frost0_00018
+  rotate: true
+  xy: 538, 6
+  size: 123, 97
+  orig: 161, 202
+  offset: 12, 40
+  index: -1
+bingdong/dengbijiangshi_frost0_00019
+  rotate: true
+  xy: 368, 131
+  size: 123, 98
+  orig: 161, 202
+  offset: 12, 37
+  index: -1
+bingdong/dengbijiangshi_frost0_00020
+  rotate: true
+  xy: 637, 7
+  size: 122, 98
+  orig: 161, 202
+  offset: 12, 34
+  index: -1
+bingdong/dengbijiangshi_frost0_00021
+  rotate: true
+  xy: 438, 6
+  size: 123, 98
+  orig: 161, 202
+  offset: 12, 32
+  index: -1
+bingdong/dengbijiangshi_frost0_00022
+  rotate: true
+  xy: 770, 150
+  size: 104, 86
+  orig: 161, 202
+  offset: 12, 41
+  index: -1
+bingdong/dengbijiangshi_frost0_00023
+  rotate: true
+  xy: 826, 44
+  size: 104, 86
+  orig: 161, 202
+  offset: 12, 39
+  index: -1
+bingdong/dengbijiangshi_frost0_00024
+  rotate: true
+  xy: 737, 43
+  size: 104, 87
+  orig: 161, 202
+  offset: 12, 36
+  index: -1
+bingdong/dengbijiangshi_frost0_00025
+  rotate: false
+  xy: 665, 149
+  size: 103, 105
+  orig: 161, 202
+  offset: 13, 34
+  index: -1
+bingdong/dengbijiangshi_frost0_00026
+  rotate: false
+  xy: 858, 151
+  size: 96, 103
+  orig: 161, 202
+  offset: 14, 33
+  index: -1
+bingdong/dengbijiangshi_frost0_00027
+  rotate: false
+  xy: 914, 47
+  size: 92, 102
+  orig: 161, 202
+  offset: 16, 32
+  index: -1
+bingdong/dengbijiangshi_frost0_00028
+  rotate: false
+  xy: 956, 156
+  size: 85, 98
+  orig: 161, 202
+  offset: 19, 33
+  index: -1
+bingdong/dengbijiangshi_frost0_00029
+  rotate: true
+  xy: 737, 4
+  size: 37, 80
+  orig: 161, 202
+  offset: 62, 48
+  index: -1

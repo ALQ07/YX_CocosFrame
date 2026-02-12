@@ -1,0 +1,2450 @@
+syntax = "proto3";
+//协议文件书写规范
+//保留关键字CS，SC，PID:
+package pb;
+option go_package = "pb";
+//option optimize_for = LITE_RUNTIME;
+
+//数据协议范围 101~1000
+//业务协议范围 1001~8000
+//战斗协议范围 8001~9000
+
+/*
+  golang的内存对齐未做优化
+  字段顺序应按照字段大小从大到小排列
+*/
+
+/*
+同步player数据约定：
+1.  静态数据(例如 金币，钻石，货币等等):  登录时通过104协议下发
+    1.1 基础养成卡牌，装备, 主界面数据:  登录时通过104协议下发
+    1.2 等级解锁数据，未达到等级: 不同步数据（前端构造默认数据） 等级达到后通过其他协议的player同步
+        等级解锁数据，达到等级:  登录时通过104协议下发
+        *** 策划修改表导致解锁等级变化，需104协议修复数据后下发(会增加104协议延迟, 如需知道进度需拆分协议)
+2. 动态数据(例如 划船参与的玩家, 排行榜, 当前关卡玩家, 当前积分, 参与玩家 等等):  定义新的同步数据协议，进入模块页面时同步
+
+数据覆盖规则：
+    t_ 开头的数组或者字典: 增量覆盖      删除: id填负数
+    字典结构:            增量覆盖      删除: key填负数
+
+
+领奖状态结构约定：
+    1. 进度模式     一个数字   顺序领取  非常好
+    2. 位图模式     几个数字   乱序领取 （策划确定大小） 也不错
+    3. 位图自动扩容  动态数组   乱序领取  容易乱用不建议
+    4. 字典模式     浪费内存   乱序领取  仅用于复杂并发状态无法想清楚时
+*/
+
+//////////////////////////////定义通用枚举/////////////////////////////////////////////////////
+
+// 错误码
+enum BoatEventType {
+  EErrCodeUnknownBegin = 0;
+  EErrCodeUnknown = 1;
+  EErrCodeIncompleteData = 2;
+  // 道具不足
+  EErrCodeNotEnough = 3;
+  // 等级不足
+  EErrCodeLvNotEnough = 4;
+  // token无效
+  EErrCodeInvalidToken = 5;
+  // 解码失败
+  EErrCodeUnmarshal = 6;
+  EErrCodeLoadError = 100;
+  EErrCodeRpcError = 101;
+  // 禁止注册
+  EErrCodeForbiddenRegister = 102;
+  // 数据竞争
+  EErrCodeDataRace = 301;
+  EErrCodeBan = 400;
+  // 重复领取
+  EErrCodeRepeatedReceive = 401;
+  EErrCodeRepeatedLogin = 402;
+  EErrCodeMultipleAccount = 403;
+  // 未解锁功能
+  EErrCodeUnlock = 404;
+  // 名字超长
+  ErrCodeNameTooLong = 405;
+  // 名字不符合规则
+  EErrCodeNameVariance = 407;
+  // 重名
+  ErrCodeNameSame = 406;
+  // 未找到用户;
+  EErrCodeNotFoundUser = 408;
+}
+
+
+/* int32、int64、string、数组 map[int]int  直接覆盖 必须全量更新
+        不能使用bool类型
+
+*/
+///////////////////////////////////////////////////
+
+//////////////////////////////定义通用结构体///////////////////////////////////////////////////
+/****************************************************************************缓存协议结构************************************************************************************/
+
+// 玩家账号
+message t_Player {
+  t_ServerInfo serverInfo = 1;                          // 服务器相关信息
+  t_PlayerInfo playerInfo = 2;                          // 人物信息
+  map<int32, t_Bag> bagMap = 3;                         // 背包 key:道具id key:道具数量
+  t_ShopSystem shopSystem = 4;                          // 商店系统
+  map<int64, t_MailInfo> mailSystem = 5;                // 邮件系统
+  map<int64, t_ChatInfo> chatSystem = 6;                // 邮件私聊(移植过来的咸鱼私聊系统，本游戏用不到，私聊在t_ChatChannel)
+  t_ChatChannel chatChannel = 7;                        // 聊天频道
+  t_TaskSystem taskSystem = 8;                          // 任务系统
+  t_EquipSystem equipSystem = 9;                        // 装备系统
+  map<int32, t_FunctionInfo> functionMap = 10;          // 功能列表 map[功能id]是否解锁
+  t_DailySignSystem dailySignSystem = 11;               // 签到系统
+  map<int32, t_BattlePassInfo> battlePassMap = 12;      // 赛季通行证系统 map[赛季通行证种类Id]赛季通行证信息
+  map<int32, t_MonthCard> monthCardMap = 13;            // 月卡系统
+  map<int32, int32> privilegeMap = 14;                  // 特权系统  key:特权id value:特权值
+  t_MallSystem mallSystem = 15;                         // 商城系统
+  map<int32, int32> spearTrainingList = 16;              // 枪械养成系统 [0] = tekLv [1]=dressSkinId [2...] = skinId
+  t_GuildSystem guildSystem = 17;                       // 公会系统
+  t_OfflineAward offlineAwardSystem = 18;               // 离线奖励系统
+  t_GuideSystem guideSystem = 19;                       // 引导系统
+  t_FriendSystem friendSystem = 20;                     // 好友系统
+  map<int32, t_UnLoopActivity> unLoopActivityMap = 21;   // 非循环活动的一些信息 key: 活动id
+  map<int32, t_LoopActivity> loopActivityMap = 22;       // 非循环活动的一些信息 key: 活动id
+  t_FightCore coreInfo = 23;                            // 核心
+  map<int32, int32> firstCharge = 24;                   // 首充 key:首充的id，value:0:未购买， 1可领取；2已领取
+  t_AdSystem adSystem = 25;                             // 广告系统
+  t_CheckPoint checkPoint = 26;                         // 关卡数据
+  map<int32, int32> pictureBook = 27;                   // 图鉴
+  map<int32, t_Int64Message> attrMap = 28;              // 属性系统
+  t_RedPointInfo redPoint = 29;                         // 红点相关信息
+  Rewards reward = 30;                                  // 奖励发放
+  t_MercenarySystem mercenarySystem = 31;               // 佣兵系统
+  t_Power powerInfo = 32;                               // 战斗力
+  t_WallSystem wallSystem = 33;                         // 防线
+  t_RoleDressSystem roleDressSystem = 34;               // 装扮
+  t_CharacterSkin characterSkin = 35;                   // 角色皮肤
+  t_MechaSystem mechaSystem = 36;                       // 机甲系统
+  t_fightGroup fightGroup = 37;                         // 战斗状态
+  t_RechargeSystem rechargeSystem = 38;                 // 充值系统
+  map<int32, t_PopupSystem> PopupSystem = 39;           // 弹窗礼包  //5001
+  t_myEnvelope redEnvelope = 40;                        // 红包
+  t_ChapterRewardSystem chapterRewardSystem = 41;       // 章节奖励
+  t_SevenDaysSystem sevenDaysSystem = 42;               // 七日好礼
+  map<int32, t_int32List> upBag = 43;                   // 升级宝箱
+  t_AbyssChallenge  abyss = 44 ;                        // 深渊基础数据
+}
+
+message LocalServerPlayerBaseInfo
+{
+  int32 errCode = 1; // 错误码全局唯一 成功:0 失败:!=0 登录协议, 错误码!=0 也可能成功
+  t_PlayerInfo playerInfo = 2;
+}
+
+
+message t_myEnvelope {
+  map<int64, t_redEnvelope> myEnvelope = 1; // 自己可以发的
+  map<int64, t_redEnvelope> EnvelopeList = 2; // 能领取的
+}
+
+message t_int32List{
+  repeated int32  value = 2;
+}
+
+message t_redEnvelope {
+  int32  typeId = 1;   // 红包类型
+  int64  endTime = 2;   // 结束时间
+}
+
+
+message t_fightGroup {
+  int32  fightState = 1 ; // 当前战斗状态 =0 未组队；=1已组队；=2战斗中
+  t_partnerPush partnerInfo = 2;
+}
+
+// 奖励发放
+message Rewards {
+  int32 flag = 1;                     // 服务器临时标志，用于控制是否存放进Rewards
+  repeated LootInfo normal = 2;       // 普通奖励
+  repeated t_EquipInfo equip = 3;     // 装备
+  repeated t_GemInfo gem = 4;         // 宝石
+  repeated t_ChipInfo chip = 5;       // 芯片
+}
+
+message t_RedPointInfo {
+  int32 eatery = 1;       // 有多少可以领取的
+  int64 EateryTime = 2;   // 最后的刷新时间
+  int32 rankRed = 3;      // 排行榜红点
+}
+
+// 服务器相关信息
+message t_ServerInfo {
+  int64 openingTime = 1;                      // 开服时间
+  int64 syncTime = 2;                         // 服务器时间戳
+  int64 lastLoginTime = 3;                    // 上次登录时间戳
+  int64 uuidSegment = 4;                      // 服务器分配的全局唯一id区间，当本地创造物品时，则物品id = ++uuidSegment;
+}
+
+//人物信息
+message t_PlayerInfo {
+  int64 uid = 1;                     // 玩家id
+  string name = 2;                   // 玩家名称
+  string icon = 3;                   // 玩家头像
+  int64 gold = 4;                    // 玩家金钱
+  int64 diamond = 5;                 // 玩家钻石
+  int64 energy = 6;                  // 玩家体力
+  int64 energyLimit = 7;             // 玩家体力上限
+  int32 level = 8;                   // 玩家等级
+  int32 stepLv = 9;                  // 阶级
+  int32 battleIndex = 10;            // 最高关卡进度
+  int32 isRobot = 11;                // 是否是机器人 1：是机器人
+  int64 Exp = 12;                    // 经验
+  int32 isRename = 13;               // 是否已改名
+  int32 vip = 14;                    // VIP等级
+  int64 logoutTime = 15;             // 最近登出时间
+  int32 isFirstLogin = 16;           // 首次登录标记
+  int32 position = 17;               // 职位 0无 1首领 2副首领 3成员
+  int64 energyTime = 18;             // 下次体力恢复时间
+  int32 chatBox = 19;                // 聊天框
+  int32 headBox = 20;                // 头像框
+  int32 title = 21;                  // 称号
+  repeated randomEvent randomEvent = 22 ;  // 随机事件
+  int32 eliteBattleIndex = 23;      // 精英关卡进度
+  int32 fireCoin = 24;              // 薪火币
+  int32 firstClick = 25;            // 是否首次点击
+}
+
+message randomEvent{
+  int32 id = 1; // 
+  int64 endTime = 2; // 
+}
+
+message t_Power {
+  int64 power = 14;                  // 战力
+}
+
+message t_PlayerBaseInfo {
+  int32 uid = 1;                              // uid
+  int32 lv = 2;                               // lv
+  int64 power = 3;                            // 战斗力
+  string name = 4;                            // 姓名
+  string icon = 5;                            // 头像
+  int32 titleId = 6;                          // 称号
+  int32 isRobot = 7;                          // 是否是机器人
+  int32 petId = 8;                            // 灵兽id
+  int32 headBox = 9;                          // 头像框
+  int32 sex = 10;                             // 性别 0女 1男
+  int32  zoneId = 11;                         // 服务器ID
+}
+
+message t_CharacterSkin{
+  int32 dressId = 1; // 皮肤穿戴id
+  int32 skillId = 2; // 技能是哪一套
+  map<int32, int32> skin = 3; // key = skinId, value=skinLv
+  map<int32, int32> skill = 4; // key=pos,value=skillId
+}
+
+// 背包
+message t_Bag {
+  int64 itemNum = 1;                          // 数量
+  int64 itemTime = 2;                         // 获取时间
+}
+
+// 商店系统
+message t_ShopSystem {
+  map<int32, t_Int32Message> ShopBuyTimesMap = 1;  // 商品购买次数
+}
+
+// 邮件系统
+message t_MailInfo {
+  int64 mailUuid = 1;                              // 邮件唯一id
+  int64 beginTime = 2;                             // 开始时间
+  int64 endTime = 3;                               // 结束时间
+  string title = 4;                                // 标题
+  string content = 5;                              // 内容
+  repeated LootInfo lootInfoList = 6;              // 附件信息
+  int32 state = 7;                                 // 0 未读 1 已读 2 已领取
+  int32 index = 8;                                 // 邮件配置表索引
+  int32 mailType = 9;                              // 邮件类型 0公告消息 1系统消息
+  repeated string args = 10;                       // content参数列表
+  string sender = 11;                              // 发送者
+}
+
+// 私聊系统
+message t_ChatInfo {
+  int64 mailUuid = 1;                              // 邮件唯一id
+  int64 beginTime = 2;                             // 开始时间
+  int64 endTime = 3;                               // 结束时间
+  string sender = 4;                               // 发送者
+  int32 sendUid = 5;                               // 发送者uid
+  string sendHead = 6;                             // 发送者头像
+  string content = 7;                              // 内容
+  int32 state = 8;                                 // 0 未读 1 已读
+}
+
+message t_ChatClub {
+  int32  guildID = 1;       // 工会ID
+  string guildName = 2;     // 公会名称
+  string guildContent = 3;  // 公会内容
+  int32  guildLevel = 4;   // 公会等级
+  int32  memberNum = 5;    // 当前人数
+  int32  maxMemberNum = 6; // 最大人数
+}
+
+// 聊天频道
+message t_Chat {
+  int32  id = 1;
+  int64  time = 2;                        // 发送时间
+  string content = 3;                     // 信息
+  int32  checkKind = 4;                   // 类型
+  t_PlayerBaseInfo playerBaseInfo = 5;    // 玩家信息
+  t_ChatClub club = 6;                    // 公会信息
+  t_ChatShareInfo chatShareInfo = 7;      // 分享的信息
+}
+
+// 聊天频道
+message t_ChatMap {
+  map<int32, t_Chat> chatMap = 1; // 聊天信息
+}
+
+message t_PrivateChat {
+  int32 targetUid = 1;  // 私聊目标uid
+  map<int32, t_Chat> chatMap = 2; // 聊天信息
+  t_PlayerBaseInfo playerBaseInfo = 3;  // 玩家信息
+  int32 isNew = 4;    // 是否有新消息（红点显示）
+}
+
+message t_BlockList {
+  repeated int32 blockList = 2;      // 屏蔽列表
+  int32 blockMark = 3;               // 是否禁言 使用位运算判断
+}
+
+message t_ChatChannel {
+  map<int32, t_ChatMap> chatMap = 1;             // key:频道id, value:聊天信息
+  t_BlockList blockList = 2;                     // 屏蔽列表
+  map<int32, t_PrivateChat> privateChatMap = 3;  // 私聊信息
+}
+
+
+message t_ChatShareInfo {
+  int64 power = 1;                                // 战斗力
+  int32 roleSkinId = 2;                           // 角色皮肤
+}
+
+message chatPlayerShare {
+  chatRoleInfo roleInfo = 1;                  // 分享的角色信息
+  chatCoreInfo coreInfo = 2;                  // 分享的核心信息
+  repeated chatGemInfo gemInfoList = 3;       // 分享的宝石信息
+  t_PlayerBaseInfo playerBaseInfo = 4;        // 玩家信息
+}
+
+// 分享 角色信息
+message chatRoleInfo {
+  t_CharacterSkin characterSkin = 1;          // 角色皮肤信息
+}
+
+// 分享 核心信息
+message chatCoreInfo {
+  map<int32, int32> coreAttr = 1;                     // 核心
+  map<int32, int32> coreSkin = 2;                     // 核心皮肤
+  map<int32, int32> coreSkill = 3;                     // 1|1|1,
+  map<int32, int32> soldiers = 4;
+}
+
+// 分享 宝石信息
+message chatGemInfo {
+  int32 gemId = 1;                                // 宝石id (关联宝石表)
+  int32 qualityId = 2;                            // 品质id (关联item表)
+  int32 position = 3;                             // 部位
+}
+
+// 任务
+message t_TasksInfo {
+  int32 id = 1;                                // 任务Id
+  int32 state = 2;                             // 任务情况 0是未完成 1是可领取 2是已领取
+  int32 value = 3;                             // 完成次数
+}
+
+// 任务系统
+message t_TaskSystem {
+  int32 dailyActiveProgress = 1;                          // 日活跃进度
+  int32 weeklyActiveProgress = 2;                         // 周活跃进度
+  int32 rewardDayProgress = 3;                            // 日领取进度
+  int32 rewardWeekProgress = 4;                           // 周领取进度
+  map<int32, t_TasksInfo> taskInfoMap = 5;                // 任务模块信息 <key:任务id, value:任务信息>
+  map<int32, t_TasksInfo> achievementsInfoMap = 6;        // 成就模块信息 <key:成就id, value:成就信息>
+  t_TasksInfo mainTaskInfo = 7;                           // 主线任务信息
+  t_TasksInfo starterTask = 8;                           // 新手任务
+}
+
+// 装备系统
+message t_EquipSystem {
+  t_Equip equip = 1;
+  map<int32, int32> equipLvMap = 2;         // key:部位 value:强化等级
+  map<int32, int64> equipIdMap = 3;         // key:部位 value:穿戴的装备联合id
+  map<int64, t_EquipInfo> equipInfoMap = 4; // key:装备联合id value:info
+  map<int32, t_OptionMap> optionMap = 5;    // key:方案 value:方案宝石
+  map<int64, t_GemInfo> gemInfo = 6;        // key:宝石联合id value:info
+}
+
+message t_Equip {
+  int32 optionId = 1;    // 当前选定的宝石套装
+}
+
+// 装备info
+message t_EquipInfo {
+  int64 equipId = 1;                    // 装备联合id
+  int32 initCsvId = 2;                  // 装备初始CsvId
+  int32 equipCsvId = 3;                 // 装备当前CsvId
+  map<int32, t_ArrayAttr> refine = 4;   // 装备附加属性
+  int32 isUp = 5;                       // 装备是否穿戴中 		// 0否 1是
+}
+
+// 宝石
+message t_OptionMap {
+  map<int32, t_GemMap> gemMap = 1;    // key:装备位置 1-6  value:宝石数组 0-4
+}
+
+message t_GemMap {
+  repeated int64 uniteId = 1;    // 联合id 0-4
+}
+
+// 宝石info
+message t_GemInfo {
+  int64 uniteId = 1;    // 联合id
+  int32 gemId = 2;      // 宝石id (关联宝石表)
+  int32 qualityId = 3;  // 品质id (关联item表)
+  int32 position = 4;   // 部位
+  int32 num = 5;        // 数量
+  int32 lock = 6;       // 是否上锁 		// 0否 1是
+  int32 ifUp = 7;       // 是否装备 		// 0否 1是
+  int32 ifNew = 8;      // 是否新获 		// 0否 1是
+}
+
+message Example {
+  repeated Example2 unite = 1;    // 联合id
+}
+
+message Example2 {
+  int64 id = 1;
+  int32 num = 2;
+}
+
+// 功能状态
+message t_FunctionInfo {
+  int32 isLock = 1;            // 是否解锁
+  int32 isPop = 2;             // 0:未弹窗 1:已经弹了
+}
+
+// 签到系统
+message t_DailySignSystem  {
+  int32 SignDay = 1;  // 签到天数
+  int32 AwardDay = 2; // 已领取奖励的签到天数
+  int32 State = 3;    // 今日签到状态 0 未签到 1 已签到
+}
+
+// 赛季通行证系统
+message t_BattlePassInfo {
+  int32 lv = 1;          // 通行证等级
+  int32 exp = 2;         // 通行证经验
+  int32 isPay = 3;       // 支付状态 0:未支付；1已购买星级通行证；2已购买至尊通行证；3已购买全部通行证
+  map<int32, t_Int32Message> base = 4;        // 基础奖励领取进度 key:level
+  map<int32, t_Int32Message> super = 5;       // 超级奖励领取进度
+  map<int32, t_Int32Message> ultra = 6;       // 至尊奖励领取进度
+}
+
+// 月卡系统
+message t_MonthCard {
+  int32 id = 1;         // 月卡id
+  int32 day = 2;        // 剩余天数
+}
+
+// 充值
+message t_RechargeSystem {
+  map<int32, int32> recharge = 1;        // key:档位 value:是否首购 0否 1是
+}
+
+// 弹窗礼包
+message t_PopupSystem{
+  int64 startTime = 1;                              // 开始时间
+  map<int32, int32> popupInfo = 2;                  // k 500101  v 剩余次数
+}
+
+// 七日好礼
+message t_SevenDaysSystem{
+  int32 nowDay = 1;                     // 当前天数
+  int32 schedule = 2;                   // 总进度
+  int32 acquire = 3;                    // 领取总进度
+  map<int32, t_SevenDInfo> content = 4; // 内容  key:任务id value
+}
+
+message t_SevenDInfo{
+  int32 taskSc = 1;     // 进度
+  int32 result = 2;     // 结果{0否 1是
+}
+
+// 商城系统
+message t_MallSystem {
+  t_Chest chest = 1;                    // 宝箱
+  map<int32, int32> checkpoint = 2;      // key:关卡 value:是否已购 0否 1是
+  map<int32, t_MallInfo> mallInfo = 3;  // 商城
+}
+
+message t_Chest {
+  int32 normalFree = 1;     // 普通免费 0无 1有
+  int32 normalTotal = 2;    // 普通累计
+  int32 brightFree = 3;     // 璀璨免费 0无 1有
+  int32 brightTotal = 4;    // 璀璨累计
+}
+
+message t_MallInfo {
+  int32 ProductId = 1;  // 商品id
+  int32 Purchased = 2;  // 已购次数
+  int64 BuyTime = 3;    // 购买时间
+}
+
+// 公会信息
+message t_GuildSystem
+{
+  t_GuildBase guildBaseInfo = 1;                    // 联盟基础信息              公会共有数据
+  t_GuildBaseString guildBaseString = 2;            // string类型的基础信息      公会共有数据
+  t_GuildBoss guildBossBattle = 3;                  // 联盟妖兽挑战              公会共有数据
+  t_GuildPlayerSelfInfo guildPlayerSelfInfo = 4;    // 自己信息                 公会私有数据
+  t_GuildGemInfo guildGemInfo = 5;                  // 珍宝阁信息                公会共有数据
+  t_GuildApplyMap applyMap = 6;                     // 申请列表 不是所有人可见的    公会共有数据
+  t_GuildFlagMap flagMap = 7;                       // 旗帜列表                  公会共有数据
+  t_GuildMemberMap guildMemberMap = 8;              // 成员列表 登录时不同步       公会共有数据
+  map<int64, t_GuildExchangeInfo> exchangeMap = 9;  // 集市交换信息              公会共有数据
+}
+
+message t_GuildApplyMap {
+  map<int32, t_PlayerBaseInfo> guildApplyMap = 1;                      // 申请列表  key:uid
+}
+
+message t_GuildMemberMap {
+  map<int32, t_GuildPlayerInfo> guildMemberMap = 2;                     // 成员列表
+}
+
+message t_GuildFlagMap {
+  map<int32, t_Int64Message> guildFlagMap = 1;                  // 已拥有的旗帜 key:旗帜id
+}
+
+// 珍宝阁信息
+message t_GuildGemInfo {
+  int32 goodsID = 1;    // 当前商品ID
+  int32 nowPrice = 2;   // 当前价格
+  int64 gemEndTime = 3; // 本轮珍宝阁结束时间
+  map<int32, int32> hagglingMap = 4; // 议价列表 key:商品id value:砍价金额
+}
+
+// 个人工会Boss挑战数据
+message t_GuildBossInfo {
+  int32 challengeTimes = 1;   // 剩余挑战次数
+  int32 addTimes = 2;         // 剩余加成次数
+  int64 damage = 3;           // 造成伤害
+  int32 individualReward = 4; // 个人奖励领取
+  int32 totalReward = 5;      // 总伤害奖励领取
+  int64 historyDamage = 6;    // 历史最高伤害
+}
+
+message t_GuildBoss
+{
+  int32 bossID = 1;             // BossID
+  int32 damageAddTimes = 2;     // 攻击加成次数
+  int64 addCountDown = 3;     // 加成倒计时 时间戳
+  int64 totalDamage = 4;        // 总伤害
+}
+
+// 公会基础信息
+message t_GuildBase
+{
+  int32 guildId = 1 ;             // 公会id
+  int32 icon = 2 ;                // 头像
+  int32 lv = 3;                   // 等级 获取那一刻等级，不会同步, 仅用于界面临时显示
+  int32 memberNum = 4;            // 公会成员数量， 仅工会列表的时候存在 自己工会数量通过memberList以及推送计算
+  int32 canRandJoin = 5;          // 是否能随机加入 直接加入
+  int32 minTitleId = 6;           // 最小称号id
+  int32 flag = 7;                 // 联盟旗帜
+  int64 power = 9;                // 联盟总战力
+  int32 nowExp = 10;              // 联盟当前经验
+  int64 PKTime = 12;              // 联盟对决报名剩余时间
+  int32 lastWeekActivation = 13;  // 联盟上周总活跃度
+  int32 weekActivation = 14;      // 近七日联盟总活跃度
+  int32 isPowerRank = 15;         // 是否需要按战斗力排序 0为false 1为true
+  int32 assistantNum = 16;        // 副盟主数量
+  int32 eliteNum = 17;            // 精英数量
+  int32 todayJoinNum = 18;        // 今日入盟数量
+  int32 todayActivation = 19;     // 今日活跃度
+  int32 rank = 20;                // 联盟排名
+}
+
+// string类型的基础信息
+message t_GuildBaseString {
+  string name = 1;                // 联盟名字
+  string notice = 2;              // 公告
+  string declaration = 3;         // 宣言 仅工会列表是存在
+  string weChatID = 4;            // 微信号
+  string leaderName = 5;          // 盟主名称
+}
+
+// 我的公会信息
+message t_MyGuildBaseInfo {
+  int64 loginTime = 1;              // 玩家登录时间
+  int32 nowContribution = 2;        // 玩家今天贡献值
+  int32 maxContribution = 3;        // 玩家历史贡献值
+  int64 onLine = 4;                 // 玩家在线状态 0:离线 1:在线
+  int32 pos = 5;                    // 公会中的职位 没有加入公会 这里是0  1：盟主  2：副盟主  3：精英玩家  4：普通玩家
+  int32 requestHelp = 6;            // 是否可以请求协助 0:未求助 1:已求助
+  int32 nowHelp = 7;                // 玩家今天协助次数(帮助他人)
+  int32 activeRV = 8;               // 活跃度领取进度 已领取的最大进度
+  int64 frontExitGuildTime = 9;     // 上次退出公会时间
+  int64 joinTime = 10;              // 加入公会的时间
+  int32 DonateTimes = 11;           // 今日捐献次数
+  int32 ExchangeTimes = 12;         // 今日集市发布次数
+  int32 DonateAdTimes = 13;         // 今日捐献广告次数
+  int32 HonorBattlefieldTimes = 14; // 今日荣耀战场次数
+}
+
+// 我的珍宝阁信息
+message t_MyGuildGemInfo {
+  int32 bargain = 1;               // 玩家议价数量 默认是0
+  int32 isBuyGem = 2;              // 是否购买了珍宝
+}
+
+// 交换道具当前信息
+message t_GuildExchangeItem {
+  int32 itemId = 1;                // 物品id
+  int32 itemNum = 2;               // 物品数量
+  int32 status = 3;                // 0-未交换 1-已交换
+}
+
+// 集市交换信息
+message t_GuildExchangeInfo {
+  map<int32, t_GuildExchangeItem> wantItemMap = 1;  // 想要的物品 key:物品id value:数量
+  map<int32, t_GuildExchangeItem> offerItemMap = 2;  // 交换的物品 key:物品id value:数量
+  int32 uid = 3;                              // 发布的玩家uid
+}
+
+// 个人交换记录
+message t_MyGuildExchangeInfo {
+  map<int32, t_GuildExchangeItem> wantItemMap = 1;  // 想要的物品 key:物品id value:数量
+  map<int32, t_GuildExchangeItem> offerItemMap = 2;  // 交换的物品 key:物品id value:数量
+}
+
+// 妖盟玩家信息
+message t_GuildPlayerInfo {
+  t_PlayerBaseInfo playerBaseInfo = 1;     // 玩家基础信息
+  t_MyGuildBaseInfo myGuildBaseInfo = 2;   // 我的公会信息
+  map<int32, t_Int32Message> myHelpMp = 3; // 我帮助了这些条  key:协助的唯一id
+  t_MyGuildGemInfo myGuildGemInfo = 4;       // 我的珍宝阁信息
+  t_MyGuildExchangeInfo myGuildExchangeInfo = 5; // 个人交换记录 (用于登录时弹框显示）
+}
+
+// 公会任务
+message t_GuildTask {
+  map<int32, t_Int32Message> guildTaskMap = 1;                // 公会任务 key为任务类型，value为玩家进度
+  map<int32, t_Int32Message> guileReceiveMap = 2;             // key 任务id，value状态 0-没完成 1-完成未领取 2-已领取
+  int32 adSkipTimes = 3;                                      // 广告跳过次数
+}
+
+// 玩家妖盟自身
+message t_GuildPlayerSelfInfo {
+  t_GuildPlayerInfo guildPlayerInfo = 1;          // 玩家基础信息
+  t_GuildBossInfo myGuildBossInfo = 2;            // boss挑战
+  map<int32, t_Int32Message> rewardsMap = 3;      // 公会挑战奖励 已经领取的奖励
+  t_GuildTask guildTask = 4;                      // 公会任务
+}
+
+// 佣兵系统
+message t_MercenarySystem {
+  map<int32, t_MercenaryInfo> mercenaryInfo = 1;  // key 联合id
+}
+
+message t_MercenaryInfo {
+  int32 uniteId = 1;    // 联合id
+  int32 lv = 2;         // 等级
+  int32 Rank = 3;       // 品级
+  int32 IsOn = 4;       // O为未上阵 1为左 2为右
+}
+
+// 机甲系统
+message t_MechaSystem {
+  map<int32, t_MechaInfo> mechaInfo = 1;  // key 机甲id
+  map<int64, t_ChipInfo> chipInfo = 2;    // key:芯片联合id value:info
+}
+
+// 机甲info
+message t_MechaInfo {
+  int32 mechaId = 1;            // 机甲id
+  int32 lv = 2;                 // 等级
+  int32 quality = 3;            // 品级
+  int32 star = 4;               // 星级
+  map<int32, int32> kill = 5;   // 技能 key技能 value等级
+  map<int32, int64> chip = 6;   // 芯片 key芯片槽位 value芯片id
+  int32 isOn = 7;               // O为未上阵 1 2 3 位
+}
+
+// 芯片info
+message t_ChipInfo {
+  int64 uniteId = 1;                        // 芯片联合id
+  int32 csvId = 2;                          // 芯片CsvId
+  int32 lv = 3;                             // 芯片等级
+  int32 exp = 4;                            // 芯片当前经验值
+  map<int32, int32> basicsAttr = 5;         // 芯片基础属性
+  map<int32, t_ArrayAttr> extraAttr = 6;     // 芯片附加属性
+  int32 lock = 7;                           // 芯片是否上锁 		  // 0否 1是
+  int32 isUp = 8;                           // 芯片是否穿戴中 		// 0否 1是
+}
+
+message t_ArrayAttr {
+  int32 AttrId = 1;
+  int32 AttrNum = 2;
+}
+
+// 离线挂机
+message t_OfflineAward
+{
+  t_OffLineBaseInfo offLineBaseInfo = 1;        // 挂机系统基础信息
+  repeated LootInfo reward = 2;                 // 道具展示
+}
+message t_OffLineBaseInfo {
+  int64 startTime = 1;                          // 开始时间
+  int32 rounds = 2;                             // 当日扫荡次数			累加
+  int32 additional = 3;                         // 当日额外扫荡次数		累加
+}
+
+// 引导
+message t_GuideSystem {
+  map<int32, t_GuideInfo> guideMap = 1; // 引导信息 只会发已经完成的
+}
+message t_GuideInfo {
+  int32 guideState = 1; // 引导状态 已经完成的
+}
+
+// 好友列表
+message t_FriendSystem {
+  t_GiftNum Gift = 1;
+  map<int32, t_FriendNormal> friendInfo = 2;          // 好友map
+  map<int32, t_FriendNormal> friendApply = 3;         // 好友申请map
+  map<int32, t_FriendNormal> recommended = 4;         // 好友推荐map
+  map<int32, t_FriendNormal> bribe = 5;               // 收到的体力
+  map<int32, t_FriendNormal> block = 6;               // 拉黑
+  map<int32, int32> triggerList = 7;                  // 发出好友申请map
+}
+
+message t_GiftNum {
+  int32 giftNum = 1;                // 当日赠送体力次数
+  int32 harvestNum = 2;             // 当日领取体力次数
+  map<int32, int32> giftList = 3;   // 当日赠送体力对象列表
+}
+
+// 好友
+message t_FriendNormal {
+  int32 fUid = 1;                              // 好友id
+  string fName = 2;                            // 好友name
+  int32 sex = 3;                               // 性别  0女 1男
+  int32 area = 4;                              // 区服
+  int32 lv = 5;                                // 等级
+  string head = 6;                             // 头像
+  int32 headFrame = 7;                         // 头像框
+  int32 titleId = 8;                           // 称号
+  int64 power = 9;                             // 战力
+  int64 online = 10;                           // 在线状态
+  int64 energy = 11;                           // 体力
+}
+
+// 非循环活动
+message t_UnLoopActivity {
+  int64 openTime = 1;  // 开启时间
+  int64 closeTime = 2; // 关闭时间
+  int64 rewardTime = 3; // 领奖的结束时间
+}
+
+// 循环活动
+message t_LoopActivity {
+  int64 openTime = 1;  // 开启时间
+  int64 closeTime = 2; // 关闭时间
+  int64 rewardTime = 3; // 领奖的结束时间
+}
+
+// 查询玩家基础信息
+message t_OtherPlayerInfo {
+  string name = 1;                   // 玩家名称
+  string icon = 2;                   // 玩家头像
+  int32 level = 3;                   // 玩家等级
+  int32 battleIndex = 4;             // 最高关卡进度
+  int64 Power = 5;                   // 战斗力
+  int32 isRobot = 6;                 // 是否是机器人 1：是机器人
+  int32 isRename = 7;                // 是否已改名
+  int32 quenchingNum = 8;            //淬炼
+  int32 IsLaBlack = 9;               // 拉黑
+  int32 IsFriend = 10;               // 是否为好友 0不是好友, 1是好友 -1 是自己
+}
+
+message t_OtherGuildInfo {
+  int32  guildId = 1;   // 警备队uid
+  string guildName = 2; // 警备队名
+  int32  guildLv = 3;   // 职位
+  string guildIcon = 4; // 警备队头像
+}
+
+message t_OtherSystemInfo {
+  int64  logout = 1;     // 离线时间
+  string serverName = 2; // 服务器名
+  int32  zoneId = 3;     // 服务器id
+}
+
+// 其他人的信息 用于查询
+message t_OtherPlayer {
+  int32 uid = 1;                                 // uid
+  t_OtherPlayerInfo playerInfo = 2;              // 基本信息
+  int32 titleID = 3;                             // 玩家称号
+  t_EquipSystem equipInfo = 4;                   // 装备列表
+  t_OtherGuildInfo guildInfo = 5;                // 俱乐部信息
+  t_OtherSystemInfo systemInfo = 6;              // 系统信息
+  //TODO: 枪械皮肤/角色皮肤/城墙皮肤
+}
+
+// 广告系统
+message t_AdSystem {
+  map<int32, AdInfo> adMap = 1;                // 广告观看次数  [广告id]观看次数
+}
+
+message AdInfo {
+  int32 num = 1;                              // 次数
+}
+
+message t_FightCore{
+  map<int32, int32> coreAttr = 1;                     // 核心
+  map<int32, int32> coreSkin = 2;                     // 核心皮肤
+  map<int32, int32> coreSkill = 3;                     // 1|1|1,
+  map<int32, int32> soldiers = 4;
+}
+message t_CheckPointInfo{
+  int32 id = 1;
+  int32 progress = 2;     // 通关进度 剩余血量
+  int32 deadSoldiers = 3; // 已死亡士兵数
+  int32 reward = 4;       // 奖励领取情况：=0 未领取；=1 领取第一个；=2领取了2个；=3领取了全部
+  int32 time = 5;         //
+  int32 count = 6;        // 累计挑战次数
+  int32 failCount = 7;    // 累计失败次数
+}
+
+message t_CheckPoint{
+  map<int32, t_CheckPointInfo> ordinary = 1; // 普通关卡 key=关卡id，value通关进度
+  map<int32, t_CheckPointInfo> elite = 2; // 精英关卡 key=关卡id，value通关进度
+  int32 nowLv = 3;
+  int32 isOnlyFire = 4; // 薪火之证标识
+}
+
+// 排行榜通用数据
+message t_RankPlayerInfo {
+  int32 uid = 1;                              // uid
+  string name = 2;                            // 名字
+  string icon = 3;                            // 头像
+  int32 title = 4;                            // 称号
+  int64 value = 5;                            // 排行值
+  int32 rank = 6;                             // 排名
+  int32 lv = 7;                               // 等级
+  int64 power = 8;                            // 战力
+  int32 roleSkin = 9;                         // 人物皮肤
+  int32 gunSkin = 10;                         // 枪械皮肤
+  int32 petSkin = 11;                         // 宠物皮肤
+  int64 duration = 12;                        // 耗时
+}
+
+// 公会排行榜
+message t_GuildRankInfo {
+  int32 rank = 1;         // 排名
+  int32 lv = 2;           // 等级
+  int32 exp = 3;          // 公会经验
+  int32 flag = 4;         // 旗帜
+  int32 guildId = 5;      // 公会id
+  string leaderName = 6;  // 首领名称
+  int64 totalPower = 7;   // 总战斗力
+  string name = 8;        // 公会名称
+  int32 icon = 9;         // 头像
+  int32 memberNum = 10;   // 成员数量
+  int32 isApply = 11;     // 是否在申请列表
+  int32 mainLv = 12;      // 公会主等级
+}
+
+message t_WallSystem {
+  t_WallInfo wallInfo = 1;                         // 防线信息
+  map<int32, t_WallSkinInfo> wallSkinMap = 2;      // 拥有的皮肤
+  map<int32, t_WallSuitInfo> wallEffectMap = 3;    // 装备的城墙技能
+}
+
+message t_WallInfo {
+  int32 skinId = 1;                 // 当前用的皮肤id 没有皮肤这里是0
+  int32 lv = 2;                     // 等级
+  int32 Suit = 3;                   // 当前使用套装
+  map<int32, int32> skillMap = 4;   // 自身技能等级
+}
+
+message t_WallSuitInfo {
+  map<int32, int32> suitMap = 1;    // 序号 技能
+}
+
+message t_WallSkinInfo {
+  int32 star = 1;           // 星级
+  int32 starId = 2;         // 星级id
+}
+
+// 角色 装扮
+message t_RoleDressSystem {
+  t_UseRoleDressInfo nowUseRoleDress = 1;          // 当前使用的装扮
+  map<int32, t_RoleDress> headMap = 2;             // 头像
+  map<int32, t_RoleDress> headFrameMap = 3;        // 头像框
+  map<int32, t_RoleDress> chatFrameMap = 4;        // 聊天框
+  map<int32, t_RoleDress> titleMap = 5;            // 拥有的称号
+}
+
+message t_UseRoleDressInfo {
+  int32 head = 1;                                 // 头像
+  int32 headFrame = 2;                            // 头像框
+  int32 chatFrame = 3;                            // 聊天框
+  int32 title = 4;                                // 称号id
+}
+
+// 装扮使用信息
+message t_RoleDress {
+  int64 duration = 1;                             // 持续时间 等于-1时 表示永久使用
+  int64 useTime = 2;                              // 使用时间
+}
+
+// 章节星级奖励系统
+message t_ChapterRewardSystem {
+  map<int32, t_Int32Message> chapterRewardMap = 1;  // 章节奖励领取进度 key:章节id value:0未领取 1已领取
+  map<int32, t_Int32Message> starRewardMap = 2;     // 星级奖励领取进度 key:星级奖励id
+  t_Int32Message nowChapter = 3;                    // 当前章节
+  map<int32, t_Int32Message> nowStarMap = 4;        // 章节收集星级
+  t_Int32Message LastOpenChapter = 5;               // 上次开启章节
+  map<int32, t_Int32Message> specialRewardMap = 6;  // 特殊奖励领取进度 key:关卡ID value:0未领取 1已领取
+  map<int32, t_Int32Message> specialPassMap = 7;    // 特殊奖励关卡通关次数 key:关卡ID value:次数
+}
+
+/////////////////////////////通用结构体结束/////////////////////////////////////////////////////////////////////////////
+// 通用int32结构  一般用于map是int32-int32类型时的value
+message t_Int32Message {
+  int32 value = 1;                  // 值
+}
+
+message LootInfo {
+  int32 itemId = 1;                   // 道具id
+  int64 itemNum = 2;                  // 道具数量
+}
+
+// 通用引用类型int64
+message t_Int64Message {
+  int64 value = 1;  // 值
+}
+
+// 通用引用类型string
+message t_StringMessage {
+  string value = 1;  // 值
+}
+
+//////////////////////////////通用结构体结束/////////////////////////////////////////////////////////////////////////////
+
+
+/****************************************************************************************特殊业务协议 1开头5位数**********************************************************************************************/
+
+message SCResult {
+  int32 code = 1;
+  string msg = 2;
+  t_Player player = 3;
+}
+
+// PID: 98
+// 账号封禁 无请求
+message SC_ACCOUNT_DISABLE {
+  int32 roleId = 1;           // 账号封禁推送
+}
+
+// PID: 99
+// 服务器主动断开连接推送
+message SC_FORCED_OFFLINE {
+  int32 code = 1; // 原因： 1: 账号在其他设备登录   2: 账号正在被调试   3: 检测到非法请求  4: 服务器准备维护  5: 服务器逻辑崩溃 6:强制下线
+}
+
+// ping
+// PID: 100
+message CSPING {
+  int64 ping = 1; //当前服务器时间
+}
+message SCPING {
+  int64 pong = 1; //当前服务器时间
+}
+
+// 登录
+// PID: 101
+message CSLOGIN {
+  string uin = 1;               // 玩家的uin
+  string platform = 2;          // 平台（ios/android/web）
+  string version = 3;           // 客户端版本
+  string token = 4;              // 令牌
+  string channel = 5;           // 渠道号
+  int32 serverId = 6;           // 服务器id
+  int32 isReconnect = 7;        // 是否是重连
+  repeated string extra = 8;    // 不同渠道附加參數
+}
+message SCLOGIN {
+  string uin = 1;                        // sdk的uin，部分sdk需要在支付时使用。
+  string logSession = 2;                 // 登录平台交换后的token（部分渠道会验证返回新的凭据，如果没有，客户端用sdk的token）
+  string extra = 3;                      // sdk的额外信息，部分sdk需要回传信息，在支付时使用。
+  repeated string returnExtra = 4;       // 返回参数 如客户端需要的渠道account
+  t_Player player = 5;                     // 玩家信息
+  int32 errCode = 6;                     // 错误码全局唯一 成功:0 失败:!=0
+}
+
+// 同步玩家数据
+// PID: 102
+message CSSyncPlayer
+{
+  int64 uid = 1;
+}
+// include SCResult {}
+
+
+// 资源状态推送协议
+// PID: 103
+message CSResourceDirty {
+  int64 uid = 1;
+}
+message SCResourceDirty {
+  int32 errCode = 1;  // 错误码全局唯一 成功:0 失败:!=0
+  int64 time = 2;     // 当前时间戳
+  int32 state = 3;    // 0:所有数据(拉102全量)
+}
+
+// 注销账号
+// PID: 104
+message CSResetPlayer {
+  int64 uid = 1; // 无意义
+}
+message SCResetPlayer {
+  int32 errCode = 1; // 错误码全局唯一 成功:0 失败:!=0
+}
+
+// 同步玩家数据
+// PID: 105
+message CSResourcePush {
+  int64 uid = 1; // 无意义
+}
+message SCResourcePush {
+  t_Player player = 1;        // 玩家信息
+}
+
+//////////////////////////////定义功能协议结构体///////////////////////////////////////////////////
+// 通用商店
+// PID:10100
+message CSCommonShopBuy {
+  int32 goodsId = 1;  // 商品id
+  int32 num = 2;      // 数量
+}
+// include SCResult{}
+
+
+// PID: 10200
+// 邮件领取附件
+message CSGetLoots {
+  repeated int64 eUuids = 1;
+}
+// include SCResult{}
+
+// PID: 10201
+// 一键删除已经领取的邮件
+
+message CSDeleteALLMail {
+  int32 uid = 1;            // 无意义
+}
+// include SCResult{}
+
+// PID: 10202
+// 读邮件
+message CSReadMail {
+  int64 eUuid = 1;         //邮件id
+}
+// include SCResult{}
+
+// PID: 10203
+// 刷新邮件列表
+message CSRefreshMailList {
+
+  int64 i = 1;              //无意义
+}
+// include SCResult{}
+
+// PID: 10204
+// 删除单个邮件
+message CSDeleteMail {
+  int64 eUuid = 1;            //邮件id
+}
+// include SCResult{}
+
+// PID: 10300
+// 私聊发邮件
+message CSSendChat {
+  int32 sendUid = 1;         //发送给这个uid
+  string content = 2;         //内容
+}
+// include SCResult{}
+
+// PID: 10301
+// 读私聊邮件
+message CSReadChat {
+  repeated int64 eUuids = 1;        //邮件id
+}
+// include SCResult{}
+
+// PID: 10302
+// 删除单个私聊
+message CSDeleteChat {
+  int64 eUuid = 1;          //邮件id
+}
+// include SCResult{}
+
+// PID: 10303
+// 删除全部已读私聊
+message CSDeleteALLChat {
+  int32 uid = 1;             //无意义
+}
+// include SCResult{}
+
+// PID: 10304
+// 私聊发邮件
+message CSSendLoots {
+  int32 sendUid = 1;         //发送给这个uid
+  string args = 2;           //内容
+  int32 itemId = 3;
+  int64 itemNum = 4;
+  int32 mailT = 5;            //0:公告消息 1:是 系统消息
+}
+// include SCResult{}
+
+
+// 发送聊天
+// PID 10400
+message CSSendMessage{
+  int32 kind = 1;          // 类型:0聊天公告 1招募 2跨服 3世界 4私聊 5军团 6组队
+  string content = 2;      // 聊天信息
+  int32 chatKind = 3;      // 聊天类型 1文字 2招募 3 图片 4分享
+  int32 targetUid = 4;     // 私聊目标uid
+}
+
+message SCSendMessage{
+  int32 errCode = 1;
+  int32 kind = 2; // 通知频道
+  t_Chat chat = 3; // 聊天
+  t_Player player = 4; // 道具消耗
+}
+
+// 获取聊天记录
+// PID 10401
+message CSHistoryMessage{
+  int32 n = 1;
+}
+// include SCResult{}
+
+// 跨服聊天玩家信息
+// PID 11102 （对网关通信）
+message CSCrossServerChat{
+  t_Chat chat = 1;
+}
+
+message SCCrossServerChat{
+  int32 errCode = 1;
+}
+
+// 删除私聊记录
+// PID 10403
+message CSDeletePrivateChat{
+  int32 targetUid = 1;
+}
+// include SCResult{}
+
+// 私聊消息已读
+// PID 10404
+message CSReadPrivateChat{
+  int32 targetUid = 1;
+}
+// include SCResult{}
+
+// PID: 10500
+// 领取每日奖励
+message CSGetDailyReward {
+  int32 uid = 1;             //无意义
+}
+// include SCResult{}
+
+// PID: 10501
+// 领取每周奖励
+message CSGetWeeklyReward {
+  int32 uid = 1;             // 无意义
+}
+// include SCResult{}
+
+// PID: 10502
+// 完成活跃任务
+message CSTaskId {
+  int32 TaskID = 1;                  //任务ID
+}
+// include SCResult{}
+
+// PID: 10503
+// 完成成就任务
+message CSAchievementID {
+  int32 AchievementID = 1;           //成就ID
+}
+// include SCResult{}
+
+// PID: 10504
+// 完成主线任务
+message CSMainTaskID {
+  int32 MainTaskID = 1;               //主线任务ID
+}
+// include SCResult{}
+
+// 跑马灯
+// PID 10600
+message CSFlowAnnouncement{
+  int32 i = 1;//无意义
+}
+
+message SCFlowAnnouncement{
+  int32 msgId = 1;//文本信息ID
+  repeated string args = 2; //参数列表
+  int32 eventType = 3; //事件类型
+  repeated int32 qualityArgs = 4; //品质参数 用于quality表取颜色
+}
+
+
+// PID: 10700
+// 替换装备
+message CSReplaceEquip {
+  int32 pos = 1;          // 替换装备的部位
+  int64 equipId = 2;      // 要替换装备联合id
+}
+// include SCResult {}
+
+
+// PID: 10701
+// 分解装备
+message CSResolveEquip {
+  repeated int64 equipIds = 1;      // 装备联合id
+}
+// include SCResult {}
+
+// PID: 10702
+// 升品装备
+message CSUpgradeEquip {
+  int32 pos = 1;          // 升品装备的部位
+  int64 equipId = 2;      // 装备联合id
+}
+// include SCResult {}
+
+// PID: 10703
+// 强化装备
+message CSEnhanceEquip {
+  int32 pos = 1;  // 强化装备的部位
+}
+// include SCResult {}
+
+// PID: 10704
+// 一键强化装备
+message CSEnhanceAllEquip {
+}
+// include SCResult {}
+
+// PID: 10705
+// 装备或替换宝石
+message CSWearOrReplaceGem {
+  int32 pos = 1;          // 替换宝石的孔位 装备传-1，替换传对应的孔位号 0-4
+  int64 uniteId = 2;      // 要装备或替换联合id
+}
+// include SCResult {}
+
+// PID: 10706
+// 洗练宝石
+message CSRefineGem {
+  int64 uniteId = 1;      // 联合id
+}
+message SCRefineGem {
+  int32 code = 1;
+  string msg = 2;
+  t_Player player = 3;
+  t_GemInfo gemInfo = 4;
+}
+
+// PID: 10707
+// 锁定解锁宝石
+message CSLockGem {
+  int64 uniteId = 1;    // 联合id
+}
+// include SCResult {}
+
+// PID: 10708
+// 合成宝石
+message CSMergeGem {
+  repeated Example example = 1;    // 联合id
+}
+message SCMergeGem {
+  int32 code = 1;
+  string msg = 2;
+  t_Player player = 3;
+  repeated t_GemInfo gemInfo = 4;
+}
+
+// PID: 10709
+// 卸下宝石
+message CSTakeUnGem {
+  int64 uniteId = 1;    // 联合id
+  int32 pos = 2;        // 镶嵌的位置 0-4
+}
+// include SCResult {}
+
+// PID: 10710
+// 切换方案
+message CSChangeOption {
+  int32 optionId = 1;    // 方案id 1-3 如果要同时切换皮肤和核心，传对应方案的负数
+}
+// include SCResult {}
+
+// PID: 10711
+// 刷新新获取宝石
+message CSRefreshNewGem {
+  int64 uniteId = 1;    // 宝石联合id
+}
+// include SCResult {}
+
+// PID: 10712
+// 洗炼装备
+message CSRefineEquip {
+  int64 equipId = 1;    // 装备联合id
+}
+message SCRefineEquip {
+  int32 code = 1;
+  string msg = 2;
+  t_Player player = 3;
+  map<int32, t_ArrayAttr> tempAttr = 4;
+}
+
+// PID: 10713
+// 确认洗炼
+message CSVerifyRefine {
+  int64 equipId = 1;    // 装备联合id
+  int32 status = 2;     // 是否替换 0否 1是
+}
+// include SCResult {}
+
+// PID: 10797
+// 增加宝石 （临时）
+message CSAddGem {
+  int32 gemId = 1;
+  int32 qualityId = 2;
+  int32 position = 3;
+}
+// include SCResult {}
+
+// PID: 10798
+// 添加道具 （临时
+message CSAddItem {
+  int32 item = 1;         // 道具id
+  int64 num = 2;         // 道具数量
+}
+// include SCResult {}
+
+// PID: 10799
+// 增加装备 （临时）
+message CSAddEquipment {
+  int32 csvId = 1;
+  int32 equipIfUse = 2;
+}
+// include SCResult {}
+
+// PID: 10750
+// 枪械科技升级
+message CSSpearTraining {
+  int32 Id = 1;          // 技能id或者skinId
+  int32 Op = 2;          // 操作类型：=0 升级科技；=1 解锁皮肤或者升星；=2 升星使用替代方案； = 3 装备皮肤； = 4 卸下皮肤
+}
+// include SCResult {}
+
+// 签到
+// PID:10800
+message CSDailySign {
+  int32 N = 1;        // 无意义
+}
+// include SCResult{}
+
+// 赛季通行证/战令领取奖励
+// PID:10900
+message CSBattlePassAward {
+  int32 id = 1;       // 活动id
+  int32 level = 2;    // 领取的等级
+}
+// include SCResult{}
+
+// 赛季通行证/战令购买（测试协议）
+// PID:10901
+message CSBattlePassBuy {
+  int32 id = 1;       // 通行证购买id
+}
+// include SCResult{}
+
+// 月卡购买（测试协议）
+// PID:11000
+message CSBuyMonthCard {
+  int32 id = 1;       // 月卡种类
+}
+// include SCResult{}
+
+// 抽宝箱
+// PID:11100
+message CSExtractChest {
+  int32 quality = 1;        // 品质
+  int32 extractNum = 2;     // 次数
+  int32 isFree = 3;         // 是否免费
+}
+message SCExtractChest {
+  int32 code = 1;
+  t_Player player = 2;
+  map<int64, t_GemInfo> gemInfo = 3;        // key:联合id value:info
+  map<int32, int32>  prop = 4; // key: 物品id；value:数量
+  repeated RecruitPlayerInfo rewardInfo = 5; // 酒馆奖励信息详情
+}
+
+// 买关卡礼包
+// PID:11101
+message CSBuyCheckpoint {
+  int32 id = 1;       // 第几关
+}
+// include SCResult{}
+
+
+// 买商品
+// PID:11102
+message CSBuyMall {
+  int32 productId = 1;       // 商品id
+  int32 num = 2;             // 购买数量
+}
+// include SCResult{}
+
+// 公会-创建
+// PID 11200
+message CSCreateGuild {
+  string name = 1;            // 公会名称
+  string notice = 2;          // 公告
+  string declaration = 3;     // 宣言
+  int32 icon = 4;             // 旗帜id
+  int32 canRandJoin = 5;      // 是否能随机加入/直接加入
+}
+// include SCResult {}
+
+// 公会-申请加入
+// PID 11201
+message CSJoinGuild {
+  int32 guildId = 1;                                      // 目标公会id
+}
+// include SCResult {}
+
+// 公会-随机加入
+// PID 11202
+message CSRandJoinGuild {
+  int32 uid = 1;                                       // 无意义
+}
+// include SCResult {}
+
+// 公会-公会配置
+// PID 11203
+message CSUpdateGuildConfig {
+  int32 canRangJoin = 1;              // 是否能随机加入/直接加入
+  int32 minTitleId = 2;               // 允许加入的最小称号id
+  int32 isPowerRank = 4;              // 是否需要按战斗力排序
+}
+// include SCResult {}
+
+// 公会-处理申请
+// PID 11204
+message CSProApply {
+  repeated int32 uidList = 1;   // uid
+  int32 isAgree = 2;            // 是否同意 1:同意加入
+}
+// include SCResult {}
+
+// 公会-获取申请列表
+// PID 11205
+message CSGetGuildApplyList {
+  int32 uid = 1;            // 无意义
+}
+// include SCResult {}
+
+// 公会-获取公会排行
+// PID 11206
+message CSGuildRank {
+  int32 uid = 1;            // 无意义
+}
+
+message SCGuildRank {
+  repeated t_GuildRankInfo guildRankInfoList = 1;       // 排行
+  t_GuildRankInfo myGuildRankInfo = 2;                  // 我的公会排行榜
+  int32 code = 3;                                       // 错误码
+}
+
+// 公会系统的一些常量
+enum GuildConstant {
+  GuildConstant0 = 0;
+  UpdateNotice = 1;           // 11207 协议 修改公告
+  UpdateDeclaration = 2;      // 11207 协议 修改宣言
+  UpdateWeChatID = 3;         // 11207 协议 修改微信
+  UpdateFlag = 4;             // 11207 协议 修改旗帜
+}
+
+// 公会-修改信息
+// PID 11207
+message CSFreeUpdateGuildInfo {
+  GuildConstant updateType = 1;   // 修改类型
+  int32  numValue = 2;                 // 数值内容
+  string content = 3;             // 文本内容
+
+}
+// include SCResult {}
+
+// 公会-修改名字
+// PID 11208
+message CSUpdateGuildName {
+  string name = 1;              // 修改公会名称
+}
+// include SCResult {}
+
+// 公会-查找公会
+// PID 11209
+message CSSearchGuildByGuildId {
+  int32 guildId = 1;          // 妖盟id
+}
+
+message SCSearchGuildByGuildId{
+  t_GuildRankInfo guildRankInfo = 1;      // 妖盟信息
+  int32 code = 2;                       // 错误码
+}
+
+// 公会-任命职位
+// PID 11210
+message CSAppointmentPosition {
+  int32 otherUid = 1;          // 要帮助人的uid
+  int32 positionId = 2;        // 职位id
+}
+// include SCResult {}
+
+// 公会-踢出公会
+// PID 11211
+message CSKickOut {
+  int32 otherUid = 1;          // 被踢的人的uid
+}
+// include SCResult {}
+
+// 公会-解散公会
+// PID 11212
+message CSDissolution {
+  int32 uid = 1;          // 无意义
+}
+// include SCResult {}
+
+// 公会-主动退出公会
+// PID 11213
+message CSExitGuild {
+  int32 uid = 1;          // 无意义
+}
+// include SCResult {}
+
+// 公会-成员与公告
+// PID 11214
+message CSGetGuildMemberListAndNotice {
+  int32 guildId = 1;          // 公会id
+}
+
+message SCGetGuildMemberListAndNotice {
+  repeated PlayerBaseInfoAndGuildPos guildPlayerInfoList = 1;        // 成员列表
+  string notice = 2;                                                 // 公告
+  int32 code = 3;                                                    // 错误码
+}
+
+// 在返回时仅仅只需要职位的时候用
+message PlayerBaseInfoAndGuildPos {
+  t_PlayerBaseInfo playerBaseInfo = 1;
+  int32 pos = 2;      // 公会中的职位 没有加入公会 这里是0  1：盟主  2：副盟主  3：精英玩家  4：普通玩家
+}
+
+// 公会动态
+// PID 11215
+message CSTrendsInfo {
+  int32 uid = 1;          // 无意义
+}
+
+message SCTrendsInfo {
+  repeated t_TrendsInfo trendsInfoList = 1;      // 动态信息
+  int32 code = 2;                              // 错误码
+}
+
+// 妖盟动态信息
+message t_TrendsInfo {
+  repeated string names = 1;
+  int32 guildEventId = 2;     // 事件类型
+  int64 eventTime = 3;        // 事件发生的时间
+}
+
+// 11216
+enum Guild11216Const {
+  Guild11216Const0 = 0;
+  ActivationReward = 1;     // 任务活跃度奖励
+  GuildTaskReward = 2;      // 任务奖励
+  GuildBossReward = 3;      // 公会boss奖励
+  GuildBossTotalReward = 4; // 公会boss总伤害奖励
+}
+
+// 公会-任务/活跃度奖励
+// PID 11216
+message CSGuildReceive {
+  Guild11216Const RewardType = 1; // 无意义
+  int32 value = 2; // 参数1  任务id
+}
+
+message SCGuildReceive {
+  t_Player player = 1;                          // player
+  int32 code = 2;                               // 错误码
+  repeated LootInfo lootInfoList = 3;           // 奖励
+}
+
+// 公会-当日活跃度
+// PID 11217
+message CSGetGuildAllActivation {
+  int32 i = 1;                           // 无意义
+}
+
+message SCGetGuildAllActivation {
+  repeated t_RoleNameActivation dataList = 1;     // 名称和活跃度
+  int32 code = 2;                                 // 错误码
+}
+
+// 玩家名称以及活跃度
+message t_RoleNameActivation {
+  string name = 1;
+  int32 Activation = 2;
+}
+
+// 公会-公会列表
+// PID 11218
+message CSGetGuildList {
+  int32 uid = 1;                // 无意义
+}
+
+message SCGetGuildList {
+  repeated t_GuildRankInfo guildRankInfoList = 1;       // 公会列表
+  int32 code = 2;                                     // 错误码
+}
+
+// 公会-公会信息 公会公共信息变化，一般用于服务器推送
+// PID 11219
+message CSGuildPublicUpdate {
+  int32 uid = 1;                // 无意义
+}
+// include SCResult {}
+
+// 公会-成员列表
+// PID 11220
+message CSMyGuildMemberList {
+  int32 uid = 1;                // 无意义
+}
+// include SCResult {}
+
+// 公会-公会升级（经验满的时候自动请求）
+// PID 11221
+message CSUpGuildLv {
+  int32 uid = 1;                // 无意义
+}
+// include SCResult {}
+
+// 公会Boss强化加成
+// PID:11222
+message CSGuildBossEnhance
+{
+  int32 n = 1; // 无意义
+}
+// include SCResult{}
+
+// 公会Boss排行
+// PID:11223
+message CSGuildBossRank
+{
+  int32 n = 1; // 无意义
+}
+message SCGuildBossRank
+{
+  int32 errCode = 1; // 错误码全局唯一 成功:0 失败:!=0
+  repeated t_RankPlayerInfo rankList = 2; // 排行榜
+  int32 myRank = 3;
+  int64 myValue = 4;
+}
+
+// 公会Boss挑战（测试用）
+// PID:11224
+message CSGuildBossChallenge
+{
+  int64 damage = 1; // 造成伤害
+}
+// include SCResult{}
+
+// 公会-砍价
+// PID:11225
+message CSGuildBargain
+{
+  int32 n = 1; // 无意义
+}
+// include SCResult{}
+
+// 公会-集市-发布
+// PID:11226
+message CSGuildExchangeOffer {
+  map<int32, t_Int32Message> wantItemMap = 1;  // 想要的物品
+  map<int32, t_Int32Message> offerItemMap = 2; // 提供的物品
+}
+// include SCResult{}
+
+// 公会-集市-购买
+// PID:11227
+message CSGuildExchange {
+  int64 uuid = 1;   // 交易uuid
+  int32 itemId = 2; // 选择交换的物品
+}
+// include SCResult{}
+
+// 公会-捐献
+// PID:11228
+message CSGuildDonate {
+  int32 type = 1; // 捐献类型 (1 广告，2 钻石）
+}
+// include SCResult{}
+
+// 公会-看广告跳过任务
+// PID:11229
+message CSAdSkipTask {
+  int32 taskId = 1; // 任务id
+}
+// include SCResult{}
+
+// 公会-公会Boss扫荡
+// PID:11230
+message CSGuildBossSweep {
+  int32 n = 1; // 无意义
+}
+// include SCResult{}
+
+// 虚拟充值(测试用)
+// PID:11300
+message CSRecharge {
+  int32 id = 1;       // 商品id
+}
+// include SCResult{}
+
+// 正常领取离线挂机奖励
+// PID: 11400
+message CSOfflineAward {
+}
+// include SCResult{}
+
+// 快速领取离线挂机奖励
+// PID: 11401
+message CSFastOfflineAward {
+}
+// include SCResult{}
+
+// 更新离线挂机奖励
+// PID: 11402
+message CSRequestOffline {
+}
+// include SCResult{}
+
+// 同步引导
+// PID:11600
+message CSSyncGuide {
+  int32 guideId = 1;          // 引导id
+}
+// include SCResult{}
+
+// 通用领奖模块
+// PID:11700
+message CSGetReward {
+  int32 function = 1;          // 哪个功能的领奖 1
+  int32 id = 2;          // 领取哪个奖励
+  int32 num = 3;          // 额外信息
+  int64 op1 = 4;          // 额外信息
+}
+// include SCResult{}
+
+// 通用激活协议
+// PID:11705
+message CSActivate {
+  int32 function = 1;          // 哪个功能的激活 1
+  int32 id = 2;          //
+  int64 op1 = 3;          // 额外信息
+  int64 op2 = 4;          // 额外信息
+}
+// include SCResult{}
+
+// 首充充值测试，
+// PID:11709
+message CSFirstChargeTest {
+  int32   op = 1;  // =1001,2001,3001；=0重置充值;=-1 增加一天的登录
+}
+// include SCResult{}
+
+
+// 购买体力界面
+// PID:11710
+message CSEnergy {
+  int32 op = 1; // =0 领取食堂食物（num=0全部领取，=timeStamp 领取某一个）；=1 获得免费的体力；=2 购买体力；=3用未及时购买的次数购买体力；=4；查看体力购买界面的数据；=5查看食堂的数据
+  int32 num = 2; // 购买数量
+}
+message SCEnergy {
+  int32 errCode = 1;  // 错误码
+  map<int32, int32> timesMap = 2; // key = 0 食堂未领取的次数；key=1 免费次数；kye=2 可购买次数；key=3 未及时购买的次数
+  repeated int64 timeStamp = 3 ; // 未领取的时间戳
+  t_Player player = 4;
+}
+
+// 关卡战斗
+// PID:11720
+message CSCheckPoint {
+  int32 stageId = 1;          // 关卡id
+  int32 partner = 2;          //
+  int32 progress = 3;         // 进度
+  int32 lv = 4;               // 等级
+  int32 useTime = 5;          // 耗时
+  int32 deadSoldiers = 6;     // 阵亡小兵数量
+  int32 killMonsterNum = 7;   // 击杀怪物数量
+}
+// include SCResult{}
+
+// 关卡暂停奖励推演
+// PID:11722
+message CSDeduceRewards {
+  int32 stageId = 1;        // 关卡id
+  int32 lv = 2;     // 等级
+}
+message SCDeduceRewards {
+  int32 errCode = 1;  // 错误码
+  map<int32, int32> rewards = 2;
+}
+
+message t_partnerPush{
+  int32 stageId = 1;
+  t_FriendNormal partner = 2;  // 邀请人id
+  int32 isOk = 3; // 是否同意
+  int32 time = 4; // 次数
+}
+
+// 通用push
+// PID:110
+message CSCommonPush {
+}
+
+message SCCommonPush{
+  int32 op = 1 ;        // op=0 关卡邀请功能请求; op=1 推送房间信息
+  t_partnerPush partnerInfo = 2;
+  t_Player player = 3;
+  string roomId = 4;
+  string ip = 5;
+  int32 levelId = 6;
+}
+
+// 邀请功能
+// PID:11721
+message CSPartner {
+  int32 op = 1; // 操作， =1，查看推荐列表 ；=2 好友列表； = 3 邀请（需填写partner）;=4(lv 有值表示同意，没值表示拒绝);=5 请求每一关薪火证获得信息；6 剔除；7催促;8退出
+  int32 lv = 2; // 关卡id
+  repeated int32 partner = 3; //
+}
+message SCPartner {
+  int32 code = 1;
+  string msg = 2;
+  t_Player player = 3;
+  repeated t_FriendNormal partnerList = 4; // 可邀请的人
+  int32 time = 5;   // 已获得的次数
+  map<int32, int32> checkPoint = 6; // 关卡获得薪火之证的数据，key=关卡；value=获得的个数
+  int32 total = 7; // 今天获得的总数
+}
+
+// CheckoutRoom
+// PID:11723
+message CSCheckoutRoom {
+  int32 objuid = 1;              // 玩家id
+  int32 stageId = 2;             // 关卡id
+}
+message SCCheckoutRoom {
+  int32 code = 1;
+  string ip = 2;
+}
+
+// PushRoomId
+// PID:11724
+message CSPushRoomId {
+  int32 objuid = 1;             // 玩家id
+  string roomId = 2;            // roomId
+  string ip = 3;
+  int32 levelId = 4;
+}
+// include SCResult {}
+
+// 绝对退出房间
+// PID:11725
+message CSAbsoluteLeaveRoom {
+  int32 lv = 1;              // 无意义
+}
+// include SCResult {}
+
+
+
+// 历练大厅
+// PID:11740
+message CSTrainingHall {
+  int32  function = 1; // =0 历练大厅; =101 深渊
+  int32  op = 2;  //=0查数据; =1 战斗；=2 购买次数； =3 领取奖励 ; = 4 扫荡; = 5 跳关; = 6 开始游戏
+  int32  value = 3; // 值
+}
+message t_AbyssChallenge {
+  int32 times = 1; // 次数
+  int32 nowLv = 2; // 当前层数
+  repeated t_FriendNormal rank = 3; // 排行
+  int32 reward = 4; // 奖励领取情况
+  int32 buyTimes = 5; // 可购买次数
+}
+message SCTrainingHall{
+  int32           code = 1;
+  string          msg = 2;
+  t_Player        player = 3;
+  t_AbyssChallenge  abyss = 4 ; // 基础信息，先保留着吧
+}
+
+
+// 红包
+// PID:11760
+message CSRedEnvelope {
+  int64  id = 1;
+}
+
+message t_redEnvelopeReward{
+  t_FriendNormal  partner = 1;
+  Rewards reward = 2;
+}
+
+message SCRedEnvelope{
+  int32           code = 1;
+  string          msg = 2;
+  t_Player        player = 3;
+  repeated t_redEnvelopeReward rewardList = 4;
+}
+
+
+message RecruitPlayerInfo{
+  string name = 1   ; // 昵称
+  int32  itemId = 2 ; // 获得的物品id
+  int32  num = 3    ; // 数量
+}
+
+// 使用道具
+// PID:11770
+message CSUseItems{
+  int32 itemId = 1;               // 道具id
+  int32 num = 2;                  //使用数量
+  map<int32, int32> choseId = 3;   // 选择的道具1和数量
+  int32 isUpgrade = 4;            // 是否升级
+}
+// include SCResult{}
+
+// 酒馆中奖名单
+// PID:11730
+message CSRecruitReward{
+}
+message SCRecruitReward{
+  repeated RecruitPlayerInfo rewardInfo = 1; // 奖励信息详情
+}
+
+// 使用兑换码
+// PID: 11800
+message CSUseCDK {
+  string CDKey = 1;                  // CDKey
+}
+message SCUseCDK {
+  int32 code = 1;
+  int32 cdkId = 2;
+  t_Player player = 3;
+}
+
+// PID: 11900
+// 查询玩家信息
+message CSSearchPlayer {
+  int32 uid = 1;      // 被查询玩家uid
+}
+message SCSearchPlayer {
+  t_OtherPlayer otherPlayer = 1; // 其他玩家信息
+  int32 code = 2; //错误码
+}
+
+// PID 11901
+// 修改玩家信息
+message CSChangePlayerInfo {
+  int32 operator = 1;   // 1:修改头像 2:修改名字
+  string icon = 2;
+  string name = 3;
+}
+// include SCResult{}
+
+// 将目标玩家拖入/拖出屏蔽列表
+// PID 11902
+message CSBlockPlayer{
+  int32 uid = 1;
+  int32 operator = 2;   // 1:拖入 2:拖出
+}
+// include SCResult{}
+
+// PID: 11500
+// 加好友
+message CSAddFriend {
+  int32 fUid = 1;                   //目标uid
+}
+// include SCResult{}
+
+// PID: 11501
+// 同意申请
+message CSAgreeApply {
+  repeated int32 fUid = 1;                   //目标uid
+}
+// include SCResult{}
+
+// PID: 11502
+// 拒绝申请
+message CSRefuseApply {
+  repeated int32 fUid = 1;                   //目标uid
+}
+// include SCResult{}
+
+// PID: 11503
+// 刷新推荐
+message CSRefreshRec {
+}
+// include SCResult{}
+
+// PID: 11504
+// 赠送体力
+message CSGoldStamina {
+  repeated int32 fUid = 1;                   //目标uid
+}
+// include SCResult{}
+
+// PID: 11505
+// 领取体力
+message CSClaimStamina {
+  repeated int32 fUid = 1;                   //目标uid
+}
+message SCClaimStamina {
+  t_Player player = 1;                         // 玩家信息
+  repeated LootInfo reward = 2;                 // 道具展示
+  int32 code = 3;                              // 错误码
+}
+
+// PID: 11506
+// 删除好友
+message CSDeleteFriend {
+  repeated int32 fUid = 1;                   //目标uid
+}
+// include SCResult{}
+
+// PID: 11507
+// 搜索好友
+message CSSearchFriend {
+  string text = 1;                   //目标名称
+}
+message SCSearchFriend {
+  t_FriendNormal roleInfo = 1;       //目标信息
+  int32 code = 2;                    //错误码
+}
+
+// PID: 11508
+// 刷新好友列表
+message CSRefreshFList {
+  int32 uid = 1;
+}
+// include SCResult{}
+
+
+// PID: 12000
+// 广告奖励
+message CSAdRewards {
+  int32 adId = 1;             // 配置表第一列id
+  string adUnId = 2;          // 广告唯一id（微信）
+  int32 isComplete = 3;       // 是否观看完成
+  int32 value = 4;            // 额外参数
+}
+
+message SCAdRewards {
+  int32 code = 1;                               // 错误码
+  string msg = 2;                               // 错误信息
+  t_Player player = 3;                          // 玩家信息
+  //  repeated SpriteChip spriteChips = 4;          // 精怪
+  //  repeated GodPowerInLuck GodPowerInLuck = 5;   // 神通
+  //  repeated ArtifactInLuck ArtifactList = 6;     //抽到的法宝列表
+}
+
+// 12100
+enum RankType12100Const {
+  RankType12100Const0 = 0;
+  RankTypeBattleIndex = 1;      // 主线关卡
+  RankTypeAbyssChallenge = 2;   // 深渊挑战
+  RankTypeTerminalCrisis = 3;   // 终末危机
+  RankTypeGlobalRescue = 4;     // 寰球救援
+  RankTypeGuildBoss = 5;        // 公会boss
+}
+// PID: 12100
+// 排行榜
+message CSRankInfo {
+  RankType12100Const rankType = 1;  // 排行榜类型
+  int32 beginRank = 2; // 起始排名
+  int32 endRank = 3;   // 结束排名
+}
+
+message SCRankInfo {
+  RankType12100Const rankType = 1;  // 排行榜类型
+  repeated t_RankPlayerInfo rankList = 2; // 排行榜
+  int32 myRank = 3;
+  int64 myValue = 4;
+  t_RankPlayerInfo myRankDate = 5;
+  int32 code = 6;
+}
+
+// 排行榜-进度查询
+// PID: 12101
+message CSRankProgress {
+  RankType12100Const rankType = 1;  // 排行榜类型
+}
+
+message t_SpeedRunRecord {
+  repeated RecordInfo recordList = 1;
+}
+
+message RecordInfo {
+  int32 rank = 1;    // 排名
+  int64 time = 2;    // 时间戳
+  string name = 3;   // 姓名
+  string head = 4;   // 头像
+  int32 headBox = 5; // 头像框
+  int32 battleIndex = 6; // 通关关卡
+  int32 level = 7; // 等级
+  int32 uid = 8;   // uid
+}
+
+message SCRankProgress {
+  RankType12100Const rankType = 1;                // 排行榜类型
+  int32 awardProgress = 2;                        // 奖励领取进度  小于等于此值的ID已领取
+  map<int32, t_SpeedRunRecord> speedRunMap = 3;   // 速通Map key：排名 value：信息
+  int32 code = 4;
+}
+
+// 排行榜-进度奖励领取
+// PID: 12102
+message CSRankProgressAward {
+  RankType12100Const rankType = 1;  // 排行榜类型
+}
+
+message SCRankProgressAward {
+  RankType12100Const rankType = 1;  // 排行榜类型
+  int32 code = 2;                   // 错误码
+  int32 awardProgress = 3;          // 奖励领取进度  小于等于此值的ID已领取
+  t_Player player = 4;              // 玩家信息
+}
+
+// 荣耀战场-信息查询
+// PID: 12200
+message CSHonorBattleInfo {
+  int32 n = 1;            // 无意义
+}
+
+message SCHonorBattleInfo {
+  int32 code = 1;           // 错误码
+  int32 stage = 2;          // 当前阶段
+  int32 stageEndTime = 3;   // 当前阶段结束时间
+  map<int32, t_Int32Message> skillMap = 4; // 备战技能等级Map
+  int32 score = 5;          // 积分
+  int32 rank = 6;           // 当前公会排名 如果为0，则表示被淘汰或者未参加
+}
+
+// 荣耀战场-报名
+// PID: 12201
+message CSHonorBattleSignUp {
+  int32 n = 1;            // 无意义
+}
+
+message SCHonorBattleSignUp {
+  int32 code = 1;           // 错误码
+}
+
+// 荣耀战场-备战
+// PID: 12202
+message CSHonorBattlePrepare {
+  int32 skillId = 1;       // 技能id
+}
+
+message SCHonorBattlePrepare {
+  int32 code = 1;           // 错误码
+  map<int32, t_Int32Message> skillMap = 2; // 备战技能等级Map
+}
+
+// 荣耀战场-战斗（测试协议）
+// PID: 12203
+message CSHonorBattleFight {
+  int32 score = 1;            // 获得积分
+}
+
+message SCHonorBattleFight {
+  int32 code = 1;           // 错误码
+  int32 score = 2;          // 积分
+}
+
+// 荣耀战场-排名(个人排名/军团排名/传奇榜)
+// PID: 12204
+message CSHonorBattleRank {
+  int32 rankType = 1;            // 排行榜类型 1:个人排名 2:军团排名 3:传奇榜
+}
+
+message SCHonorBattleRank {
+  int32 code = 1;           // 错误码
+  repeated t_RankPlayerInfo rankList = 2; // 排行榜
+  int32 myRank = 3;
+  int64 myValue = 4;
+}
+
+// PID: 12500
+// 招募
+message CSRecruit {
+  int32 num = 1;
+}
+message SCRecruit {
+  t_Player player = 1;                         // 玩家信息
+  repeated LootInfo reward = 2;                // 道具展示
+  int32 code = 3;                              // 错误码
+}
+
+// PID: 12600
+// 升级佣兵
+message CSUpLvMercenary {
+  int32 uniteId = 1;  // 佣兵id
+}
+// include SCResult {}
+
+// PID: 12601
+// 升品佣兵
+message CSUpRankMercenary {
+  int32 uniteId = 1;  // 佣兵id
+}
+// include SCResult {}
+
+// PID: 12602
+// 编辑佣兵
+message CSEDITORMercenary {
+  repeated int32 uniteIds = 1;  // 佣兵id
+}
+// include SCResult {}
+
+// PID: 12603
+// 解锁佣兵
+message CSUnlockMercenary {
+  int32 uniteId = 1;  // 佣兵id
+}
+// include SCResult {}
+
+// PID: 12700
+// 升级防线
+message CSUpWallLv {
+  int32 i = 1;  // 无意义
+}
+// include SCResult {}
+
+// PID: 12701
+// 防线技能升级
+message CSWallSkill {
+  int32 id = 1;  // WallEffect-建设效果表-cs 表第一列id
+}
+// include SCResult {}
+
+// PID: 12702
+// 解锁防线皮肤
+message CSUpSkin {
+  int32 skinId = 1;  // 皮肤
+}
+// include SCResult {}
+
+// PID: 12703
+// 防线皮肤替换
+message CSSkinChange {
+  int32 skinId = 1;  // 现在要替换上来的皮肤id 卸下皮肤这里传0
+}
+// include SCResult {}
+
+
+// PID: 12800
+// 切换角色装扮
+message CSChangeRoleDress{
+  int32 roleDressType = 1;      // 切换的角色装扮类型，1:头像，2:头像框，3:聊天框 4:称号
+  int32 roleDressId = 2;        // 要换上的装扮id
+}
+// include SCResult {}
+
+
+// PID: 12801
+// 激活角色装扮
+message CSUnlockRoleDress{
+  int32 roleDressType = 1;      // 切换的角色装扮类型，1:头像，2:头像框，3:聊天框 4:称号
+  int32 roleDressId = 2;        // 要换上的装扮id
+}
+// include SCResult {}
+
+// PID: 12900
+// 机甲升级
+message CSUpLvMecha {
+  int32 mechaId = 1;  // 机甲id
+}
+// include SCResult {}
+
+// PID: 12901
+// 机甲升星
+message CSUpStarMecha {
+  int32 mechaId = 1;  // 机甲id
+  int32 itemId = 2;   // 消耗道具id
+}
+// include SCResult {}
+
+// PID: 12902
+// 编辑机甲
+message CSEDITORMecha {
+  repeated int32 mechaIds = 1;  // 机甲id
+}
+// include SCResult {}
+
+// PID: 12903
+// 机甲解锁
+message CSUnlockMecha {
+  int32 mechaId = 1;  // 机甲id
+}
+// include SCResult {}
+
+// PID: 12904
+// 机甲升级
+message CSUpKillMecha {
+  int32 mechaId = 1;  // 机甲id
+  int32 killId = 2;   // 机甲技能id
+}
+// include SCResult {}
+
+// PID: 12905
+// 芯片装备
+message CSDeployChip {
+  int32 mechaId = 1;    // 机甲id
+  int64 uniteId = 2;    // 芯片联合id
+  int32 pos = 3;        // 槽数
+}
+// include SCResult {}
+
+// PID: 12906
+// 芯片卸下
+message CSUnloadChip {
+  int32 mechaId = 1;    // 机甲id
+  int64 uniteId = 2;    // 芯片联合id
+}
+// include SCResult {}
+
+// PID: 12907
+// 芯片打造
+message CSForgeChip {
+  int64 uniteId = 1;                // 芯片联合id
+  repeated LootInfo itemList = 2;   // 消耗道具数组
+}
+// include SCResult {}
+
+// PID: 12908
+// 芯片分解
+message CSSalvageChip {
+  repeated int64 uniteId = 1;    // 芯片联合id
+}
+// include SCResult {}
+
+// PID: 12909
+// 芯片上锁
+message CSLockChip {
+  int64 uniteId = 1;    // 芯片联合id
+}
+// include SCResult {}
+
+// PID: 13000
+// 查看分享的详细信息
+message CSViewShareInfo {
+  int32 uid = 1;         // 这个分享的人的uid
+}
+message SCViewShareInfo {
+  chatPlayerShare shareInfo = 1;          // 分享信息
+  int32 code = 2;                           // 错误码
+}
+
+// PID: 13100
+// 购买弹窗礼包
+message CSBuyPopup {
+  int32 popupId = 1;    // 弹窗礼包id
+}
+// include SCResult {}
+
+// PID: 13200
+// 领取章节星级奖励
+message CSGetChapterStarReward {
+  int32 rewardType = 1;   // 奖励类型: 1:章节奖励 2:章节星级奖励
+  repeated int32 rewardId = 2;     // 奖励ID 对应章节奖励表ID字段
+}
+// include SCResult {}
+
+// PID: 13201
+// 记录上次打开章节
+message CSRecordChapterStar {
+  int32 chapterId = 1;    // 章节id
+}
+// include SCResult {}
+
+// PID: 13202
+// 领取关卡特殊奖励
+message CSChapterSpecialReward {
+  int32 sceneId = 1;    // 关卡ID
+}
+// include SCResult {}
+
+// PID: 13300
+// 领取单个
+message CSGetSevenSingle {
+  int32 id = 1;    // 任务id
+}
+// include SCResult {}
+
+// PID: 13301
+// 领取累计
+message CSGetSevenTotal {
+  int32 uid = 1;    // 无意义
+}
+// include SCResult {}
+
+
+// PID: 13400
+//
+message CSReplaceSoldiers {
+  int32 pos = 1;
+  int32 soldierId = 2;
+}
+// include SCResult {}
+
+// PID: 13600
+// 首次点击
+message CSFirstClick {
+  int32 uid = 1; // 无意义
+}
+// include SCResult {}

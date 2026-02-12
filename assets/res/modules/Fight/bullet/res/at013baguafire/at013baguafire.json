@@ -1,0 +1,170 @@
+{
+"skeleton": {
+	"hash": "RLm4xKoxVio8T0yBXhXaZ8q8wrQ",
+	"spine": "3.8.75",
+	"x": -292.23,
+	"y": -295.79,
+	"width": 584.73,
+	"height": 584.73,
+	"images": "../at012baguaxf/images/",
+	"audio": "H:/道士小游戏/4月测试版本需求/attack/at012baguaxf"
+},
+"bones": [
+	{ "name": "root" },
+	{
+		"name": "zongkong",
+		"parent": "root",
+		"x": 2.84,
+		"y": -140.52,
+		"scaleX": 0.6752,
+		"scaleY": 0.6752,
+		"color": "ffda00ff"
+	},
+	{
+		"name": "bagua",
+		"parent": "zongkong",
+		"x": -4.59,
+		"y": 204.02,
+		"scaleX": 0.8474,
+		"scaleY": 0.8474,
+		"shearX": -179.83,
+		"color": "ffffffff"
+	},
+	{ "name": "bagua2", "parent": "zongkong", "x": -4.19, "y": 204.12, "color": "ffffffff" },
+	{ "name": "bagua3", "parent": "zongkong", "rotation": 0.13, "x": -4, "y": 203.04, "color": "ffffffff" },
+	{
+		"name": "bagua4",
+		"parent": "zongkong",
+		"rotation": 83.72,
+		"x": 5.1,
+		"y": 213.96,
+		"scaleX": 0.6624,
+		"scaleY": 0.6624,
+		"color": "ffffffff"
+	}
+],
+"slots": [
+	{ "name": "fire01", "bone": "bagua3", "attachment": "firebg01/firebg01_flamebg0_00000" },
+	{ "name": "fire1", "bone": "bagua4", "attachment": "firebg01/firebg01_flamebg0_00000" },
+	{ "name": "taiji", "bone": "bagua", "color": "e9bc20ff", "attachment": "taiji", "blend": "additive" },
+	{ "name": "bagua", "bone": "bagua2", "color": "fff2a8ff", "attachment": "bagua", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"bagua": {
+				"bagua": { "x": -0.32, "y": 1.66, "width": 375, "height": 375 }
+			},
+			"taiji": {
+				"taiji": { "y": 1.23, "rotation": -0.29, "width": 234, "height": 236 }
+			},
+			"fire01": {
+				"firebg01/firebg01_flamebg0_00000": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00001": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00002": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00003": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00004": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00005": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00006": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00007": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00008": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00009": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00010": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00011": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00012": { "width": 864, "height": 864 }
+			},
+			"fire1": {
+				"firebg01/firebg01_flamebg0_00000": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00001": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00002": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00003": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00004": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00005": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00006": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00007": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00008": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00009": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00010": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00011": { "width": 864, "height": 864 },
+				"firebg01/firebg01_flamebg0_00012": { "width": 864, "height": 864 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"fire01": {
+				"attachment": [
+					{ "time": 0.0667, "name": "firebg01/firebg01_flamebg0_00001" },
+					{ "time": 0.1667, "name": "firebg01/firebg01_flamebg0_00002" },
+					{ "time": 0.2667, "name": "firebg01/firebg01_flamebg0_00003" },
+					{ "time": 0.4, "name": "firebg01/firebg01_flamebg0_00004" },
+					{ "time": 0.5, "name": "firebg01/firebg01_flamebg0_00005" },
+					{ "time": 0.6333, "name": "firebg01/firebg01_flamebg0_00006" },
+					{ "time": 0.7333, "name": "firebg01/firebg01_flamebg0_00007" },
+					{ "time": 0.8667, "name": "firebg01/firebg01_flamebg0_00008" },
+					{ "time": 0.9667, "name": "firebg01/firebg01_flamebg0_00009" },
+					{ "time": 1.1, "name": "firebg01/firebg01_flamebg0_00010" },
+					{ "time": 1.2, "name": "firebg01/firebg01_flamebg0_00011" },
+					{ "time": 1.3333, "name": "firebg01/firebg01_flamebg0_00012" }
+				]
+			},
+			"fire1": {
+				"color": [
+					{ "color": "ffffffbc" }
+				],
+				"attachment": [
+					{ "time": 0.0667, "name": "firebg01/firebg01_flamebg0_00001" },
+					{ "time": 0.1667, "name": "firebg01/firebg01_flamebg0_00002" },
+					{ "time": 0.2667, "name": "firebg01/firebg01_flamebg0_00003" },
+					{ "time": 0.4, "name": "firebg01/firebg01_flamebg0_00004" },
+					{ "time": 0.5, "name": "firebg01/firebg01_flamebg0_00005" },
+					{ "time": 0.6333, "name": "firebg01/firebg01_flamebg0_00006" },
+					{ "time": 0.7333, "name": "firebg01/firebg01_flamebg0_00007" },
+					{ "time": 0.8667, "name": "firebg01/firebg01_flamebg0_00008" },
+					{ "time": 0.9667, "name": "firebg01/firebg01_flamebg0_00009" },
+					{ "time": 1.1, "name": "firebg01/firebg01_flamebg0_00010" },
+					{ "time": 1.2, "name": "firebg01/firebg01_flamebg0_00011" },
+					{ "time": 1.3333, "name": "firebg01/firebg01_flamebg0_00012" }
+				]
+			}
+		},
+		"bones": {
+			"bagua": {
+				"rotate": [
+					{},
+					{ "time": 0.2, "angle": -45.2 },
+					{ "time": 0.4333, "angle": -93.42 },
+					{ "time": 0.5667, "angle": -135.02 },
+					{ "time": 0.7, "angle": -175.27 },
+					{ "time": 0.8333, "angle": 137.2 },
+					{ "time": 1.0667, "angle": 69.94 },
+					{ "time": 1.2, "angle": 37.3 },
+					{ "time": 1.3333, "angle": -7.65 }
+				]
+			},
+			"bagua2": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "angle": 44.67 },
+					{ "time": 0.6333, "angle": 88.26 },
+					{ "time": 1, "angle": 134.53 },
+					{ "time": 1.3333, "angle": 179.52 }
+				]
+			},
+			"bagua3": {
+				"scale": [
+					{ "x": 0.982, "y": 0.982 }
+				]
+			},
+			"bagua4": {
+				"scale": [
+					{ "x": 0.982, "y": 0.982 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,20 @@
+
+at026yunshikeng.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+liefeng01
+  rotate: false
+  xy: 2, 242
+  size: 253, 255
+  orig: 256, 256
+  offset: 1, 1
+  index: -1
+tukeng01
+  rotate: true
+  xy: 2, 2
+  size: 238, 242
+  orig: 256, 256
+  offset: 8, 8
+  index: -1

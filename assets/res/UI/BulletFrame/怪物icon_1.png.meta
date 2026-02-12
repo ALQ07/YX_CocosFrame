@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "af26b352-006e-42f3-8536-27074a253b02",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "af26b352-006e-42f3-8536-27074a253b02@6c48a",
+      "displayName": "怪物icon_1",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "af26b352-006e-42f3-8536-27074a253b02",
+        "visible": false
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "af26b352-006e-42f3-8536-27074a253b02@f9941",
+      "displayName": "怪物icon_1",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 5,
+        "offsetY": 24.5,
+        "trimX": 44,
+        "trimY": 26,
+        "width": 150,
+        "height": 179,
+        "rawWidth": 228,
+        "rawHeight": 280,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -75,
+            -89.5,
+            0,
+            75,
+            -89.5,
+            0,
+            -75,
+            89.5,
+            0,
+            75,
+            89.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            44,
+            254,
+            194,
+            254,
+            44,
+            75,
+            194,
+            75
+          ],
+          "nuv": [
+            0.19298245614035087,
+            0.26785714285714285,
+            0.8508771929824561,
+            0.26785714285714285,
+            0.19298245614035087,
+            0.9071428571428571,
+            0.8508771929824561,
+            0.9071428571428571
+          ],
+          "minPos": [
+            -75,
+            -89.5,
+            0
+          ],
+          "maxPos": [
+            75,
+            89.5,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "af26b352-006e-42f3-8536-27074a253b02@6c48a",
+        "atlasUuid": ""
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "hasAlpha": true,
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "af26b352-006e-42f3-8536-27074a253b02@6c48a"
+  }
+}

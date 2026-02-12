@@ -1,0 +1,27 @@
+
+HandClick.png
+size: 512, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Boom
+  rotate: true
+  xy: 374, 68
+  size: 140, 115
+  orig: 142, 116
+  offset: 1, 0
+  index: -1
+hand01
+  rotate: false
+  xy: 184, 16
+  size: 188, 192
+  orig: 210, 210
+  offset: 22, 4
+  index: -1
+hand02
+  rotate: true
+  xy: 2, 2
+  size: 206, 180
+  orig: 210, 210
+  offset: 4, 4
+  index: -1

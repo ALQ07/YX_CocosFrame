@@ -1,0 +1,244 @@
+
+002guangmu.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dimianfu01
+  rotate: false
+  xy: 2, 1003
+  size: 2000, 187
+  orig: 2000, 227
+  offset: 0, 0
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00000
+  rotate: false
+  xy: 2, 860
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00015
+  rotate: false
+  xy: 2, 860
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00001
+  rotate: false
+  xy: 920, 288
+  size: 455, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00002
+  rotate: false
+  xy: 461, 2
+  size: 453, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00003
+  rotate: false
+  xy: 1377, 288
+  size: 449, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00004
+  rotate: false
+  xy: 916, 2
+  size: 446, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00005
+  rotate: false
+  xy: 1371, 145
+  size: 446, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00006
+  rotate: false
+  xy: 919, 145
+  size: 450, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00007
+  rotate: false
+  xy: 461, 145
+  size: 456, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00008
+  rotate: false
+  xy: 2, 717
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00009
+  rotate: false
+  xy: 461, 860
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00010
+  rotate: false
+  xy: 2, 574
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00011
+  rotate: false
+  xy: 461, 717
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00012
+  rotate: false
+  xy: 920, 860
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00013
+  rotate: false
+  xy: 2, 431
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00014
+  rotate: false
+  xy: 461, 574
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00016
+  rotate: false
+  xy: 1379, 431
+  size: 455, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00017
+  rotate: false
+  xy: 920, 717
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00018
+  rotate: true
+  xy: 1838, 560
+  size: 441, 141
+  orig: 457, 204
+  offset: 12, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00019
+  rotate: false
+  xy: 1364, 2
+  size: 444, 141
+  orig: 457, 204
+  offset: 12, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00020
+  rotate: false
+  xy: 1379, 860
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00021
+  rotate: false
+  xy: 2, 288
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00022
+  rotate: false
+  xy: 461, 431
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00023
+  rotate: false
+  xy: 920, 574
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00024
+  rotate: false
+  xy: 1379, 717
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00025
+  rotate: false
+  xy: 2, 145
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00026
+  rotate: false
+  xy: 461, 288
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00027
+  rotate: false
+  xy: 920, 431
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00028
+  rotate: false
+  xy: 1379, 574
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+dimianfu01/dimianfu01_guangmu0_00029
+  rotate: false
+  xy: 2, 2
+  size: 457, 141
+  orig: 457, 204
+  offset: 0, 10
+  index: -1
+liehen01
+  rotate: false
+  xy: 2, 1720
+  size: 2000, 263
+  orig: 2000, 263
+  offset: 0, 0
+  index: -1
+liehen02
+  rotate: false
+  xy: 2, 1192
+  size: 2000, 261
+  orig: 2000, 263
+  offset: 0, 0
+  index: -1
+liehen03
+  rotate: false
+  xy: 2, 1455
+  size: 2000, 263
+  orig: 2000, 263
+  offset: 0, 0
+  index: -1

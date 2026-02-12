@@ -1,0 +1,20 @@
+
+003xtshanguang.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+tetlsjdcx_sbhg_03
+  rotate: false
+  xy: 2, 2
+  size: 248, 116
+  orig: 272, 116
+  offset: 17, 0
+  index: -1
+xuetiaofu
+  rotate: false
+  xy: 252, 73
+  size: 36, 45
+  orig: 39, 48
+  offset: 1, 1
+  index: -1

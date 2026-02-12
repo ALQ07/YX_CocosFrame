@@ -1,0 +1,92 @@
+{
+    "$schema": "./@types/schema/package/index.json",
+    "package_version": 2,
+    "name": "metek-minigame",
+    "version": "0.0.1",
+    "author": "metek",
+    "editor": ">=3.8.2",
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc -w"
+    },
+    "description": "i18n:metek-minigame.description",
+    "main": "./dist/main.js",
+    "devDependencies": {
+        "@cocos/creator-types": "^3.8.2",
+        "@types/node": "^18.17.1"
+    },
+    "contributions": {
+        "menu": [
+            {
+                "path": "metek/svn",
+                "label": "update",
+                "message": "svn update"
+            },
+            {
+                "path": "metek/svn/commit",
+                "label": "all",
+                "message": "svn commit"
+            },
+            {
+                "path": "metek/svn/commit",
+                "label": "assets",
+                "message": "svn commit",
+                "params": [
+                    "assets"
+                ]
+            },
+            {
+                "path": "metek/svn",
+                "label": "log",
+                "message": "svn log"
+            },
+            {
+                "path": "metek",
+                "label": "update excel",
+                "message": "update excel"
+            },
+            {
+                "path": "metek",
+                "label": "update proto",
+                "message": "update proto"
+            },
+            {
+                "path": "metek",
+                "label": "update fight server",
+                "message": "update fight server"
+            }
+        ],
+        "messages": {
+            "svn update": {
+                "methods": [
+                    "svnUpdate"
+                ]
+            },
+            "svn commit": {
+                "methods": [
+                    "svnCommit"
+                ]
+            },
+            "svn log": {
+                "methods": [
+                    "svnLog"
+                ]
+            },
+            "update excel": {
+                "methods": [
+                    "updateExcel"
+                ]
+            },
+            "update proto": {
+                "methods": [
+                    "updateProto"
+                ]
+            },
+            "update fight server": {
+                "methods": [
+                    "updateFightServer"
+                ]
+            }
+        }
+    }
+}

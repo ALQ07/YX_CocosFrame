@@ -1,0 +1,86 @@
+{
+"skeleton": {
+	"hash": "zztBBcOCdMA",
+	"spine": "3.8-from-4.0-from-4.1-from-4.2.40",
+	"x": -128,
+	"y": -45.9,
+	"width": 256,
+	"height": 256,
+	"fps": 60,
+	"images": "./images/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "boneBase", "parent": "root", "scaleX": 0.5, "scaleY": 0.5 }
+],
+"slots": [
+	{ "name": "Back", "bone": "root" },
+	{ "name": "gongjianshou", "bone": "boneBase", "attachment": "mofashi" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"gongjianshou": {
+				"mofashi": { "y": 164.19, "width": 512, "height": 512 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"bones": {
+			"boneBase": {
+				"rotate": [
+					{ "angle": 3, "curve": "stepped" },
+					{ "time": 0.3667, "angle": 3 },
+					{ "time": 0.5333 },
+					{ "time": 0.7, "angle": -3.32 },
+					{ "time": 1.0333, "angle": 3 },
+					{ "time": 1.2 },
+					{ "time": 1.3667, "angle": -3.32 },
+					{ "time": 1.7, "angle": 3 }
+				],
+				"translate": [
+					{},
+					{ "time": 0.2333 }
+				],
+				"scale": [
+					{ "x": 0.9 },
+					{ "time": 0.1167, "x": 0.8, "y": 1.1 },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "y": 0.8 },
+					{ "time": 0.3667 },
+					{ "time": 0.7, "y": 0.912 },
+					{ "time": 1.0333 },
+					{ "time": 1.3667, "y": 0.912 },
+					{ "time": 1.7 },
+					{ "time": 1.8, "x": 1.06, "y": 0.8 },
+					{ "time": 1.9, "x": 0.9 }
+				],
+				"shear": [
+					{ "time": 0.3667 },
+					{ "time": 0.7, "x": 2 },
+					{ "time": 1.0333 },
+					{ "time": 1.3667, "x": 2 },
+					{ "time": 1.7 }
+				]
+			}
+		}
+	},
+	"Stand": {
+		"bones": {
+			"boneBase": {
+				"scale": [
+					{ "y": 1.047 },
+					{ "time": 0.2667 },
+					{ "time": 0.6, "y": 0.96 },
+					{ "time": 0.9333, "y": 1.04 },
+					{ "time": 1, "y": 1.047 }
+				]
+			}
+		}
+	}
+}
+}

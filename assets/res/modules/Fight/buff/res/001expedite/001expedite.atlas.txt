@@ -1,0 +1,181 @@
+
+001expedite.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+jiasu/dengbijiangshi_expedite0_00000
+  rotate: false
+  xy: 987, 85
+  size: 93, 169
+  orig: 236, 270
+  offset: 72, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00001
+  rotate: true
+  xy: 2, 5
+  size: 65, 179
+  orig: 236, 270
+  offset: 71, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00002
+  rotate: true
+  xy: 183, 6
+  size: 65, 178
+  orig: 236, 270
+  offset: 71, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00003
+  rotate: false
+  xy: 363, 75
+  size: 83, 179
+  orig: 236, 270
+  offset: 70, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00004
+  rotate: false
+  xy: 712, 77
+  size: 87, 177
+  orig: 236, 270
+  offset: 68, 58
+  index: -1
+jiasu/dengbijiangshi_expedite0_00005
+  rotate: false
+  xy: 527, 76
+  size: 88, 178
+  orig: 236, 270
+  offset: 68, 54
+  index: -1
+jiasu/dengbijiangshi_expedite0_00006
+  rotate: false
+  xy: 99, 73
+  size: 89, 181
+  orig: 236, 270
+  offset: 68, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00007
+  rotate: false
+  xy: 617, 77
+  size: 93, 177
+  orig: 236, 270
+  offset: 65, 58
+  index: -1
+jiasu/dengbijiangshi_expedite0_00008
+  rotate: false
+  xy: 2, 72
+  size: 95, 182
+  orig: 236, 270
+  offset: 63, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00009
+  rotate: false
+  xy: 801, 80
+  size: 98, 174
+  orig: 236, 270
+  offset: 59, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00010
+  rotate: true
+  xy: 1371, 2
+  size: 98, 150
+  orig: 236, 270
+  offset: 59, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00011
+  rotate: false
+  xy: 1355, 102
+  size: 97, 152
+  orig: 236, 270
+  offset: 60, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00012
+  rotate: true
+  xy: 1226, 2
+  size: 84, 143
+  orig: 236, 270
+  offset: 67, 56
+  index: -1
+jiasu/dengbijiangshi_expedite0_00013
+  rotate: false
+  xy: 1454, 111
+  size: 83, 143
+  orig: 236, 270
+  offset: 69, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00014
+  rotate: true
+  xy: 901, 2
+  size: 80, 155
+  orig: 236, 270
+  offset: 72, 55
+  index: -1
+jiasu/dengbijiangshi_expedite0_00015
+  rotate: true
+  xy: 1058, 2
+  size: 81, 166
+  orig: 236, 270
+  offset: 72, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00016
+  rotate: false
+  xy: 1173, 88
+  size: 89, 166
+  orig: 236, 270
+  offset: 72, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00017
+  rotate: false
+  xy: 1264, 90
+  size: 89, 164
+  orig: 236, 270
+  offset: 72, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00018
+  rotate: false
+  xy: 1082, 86
+  size: 89, 168
+  orig: 236, 270
+  offset: 72, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00019
+  rotate: true
+  xy: 540, 14
+  size: 60, 177
+  orig: 236, 270
+  offset: 102, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00020
+  rotate: false
+  xy: 448, 75
+  size: 77, 179
+  orig: 236, 270
+  offset: 84, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00021
+  rotate: false
+  xy: 190, 74
+  size: 85, 180
+  orig: 236, 270
+  offset: 77, 53
+  index: -1
+jiasu/dengbijiangshi_expedite0_00022
+  rotate: false
+  xy: 277, 74
+  size: 84, 180
+  orig: 236, 270
+  offset: 77, 55
+  index: -1
+jiasu/dengbijiangshi_expedite0_00023
+  rotate: false
+  xy: 901, 84
+  size: 84, 170
+  orig: 236, 270
+  offset: 77, 56
+  index: -1
+jiasu/dengbijiangshi_expedite0_00024
+  rotate: true
+  xy: 363, 2
+  size: 71, 175
+  orig: 236, 270
+  offset: 84, 55
+  index: -1

@@ -1,0 +1,62 @@
+
+at016windblade.png
+size: 2048,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+pinkblade01/pinkblade01_fr0_00000
+  rotate: true
+  xy: 197, 2
+  size: 209, 187
+  orig: 335, 248
+  offset: 63, 38
+  index: -1
+pinkblade01/pinkblade01_fr0_00001
+  rotate: true
+  xy: 1105, 2
+  size: 209, 171
+  orig: 335, 248
+  offset: 63, 54
+  index: -1
+pinkblade01/pinkblade01_fr0_00002
+  rotate: true
+  xy: 928, 2
+  size: 209, 175
+  orig: 335, 248
+  offset: 63, 50
+  index: -1
+pinkblade01/pinkblade01_fr0_00003
+  rotate: true
+  xy: 386, 2
+  size: 209, 185
+  orig: 335, 248
+  offset: 63, 40
+  index: -1
+pinkblade01/pinkblade01_fr0_00004
+  rotate: true
+  xy: 2, 2
+  size: 209, 193
+  orig: 335, 248
+  offset: 63, 32
+  index: -1
+pinkblade01/pinkblade01_fr0_00005
+  rotate: true
+  xy: 573, 2
+  size: 209, 176
+  orig: 335, 248
+  offset: 63, 49
+  index: -1
+pinkblade01/pinkblade01_fr0_00006
+  rotate: true
+  xy: 1278, 2
+  size: 209, 161
+  orig: 335, 248
+  offset: 63, 64
+  index: -1
+pinkblade01/pinkblade01_fr0_00007
+  rotate: true
+  xy: 751, 2
+  size: 209, 175
+  orig: 335, 248
+  offset: 63, 50
+  index: -1

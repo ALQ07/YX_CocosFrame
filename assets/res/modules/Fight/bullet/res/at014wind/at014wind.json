@@ -1,0 +1,62 @@
+{
+"skeleton": {
+	"hash": "LJ8IP3C7eD1S9AIyMtxvOhbgB7E",
+	"spine": "3.8.75",
+	"x": -749.68,
+	"y": -479.45,
+	"width": 1440.29,
+	"height": 1440.29,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "zongkong", "parent": "root", "x": -9.7, "y": -99.7, "color": "fe62ffff" },
+	{
+		"name": "zongkong2",
+		"parent": "zongkong",
+		"x": -19.83,
+		"y": 340.39,
+		"scaleX": 1.4403,
+		"scaleY": 1.4403,
+		"color": "feb4ffff"
+	}
+],
+"slots": [
+	{ "name": "dafeng", "bone": "zongkong2", "attachment": "pinkxf01/pinkxf01_xuanfengpk0_00000" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"dafeng": {
+				"pinkxf01/pinkxf01_xuanfengpk0_00000": { "width": 1000, "height": 1000 },
+				"pinkxf01/pinkxf01_xuanfengpk0_00001": { "width": 1000, "height": 1000 },
+				"pinkxf01/pinkxf01_xuanfengpk0_00002": { "width": 1000, "height": 1000 },
+				"pinkxf01/pinkxf01_xuanfengpk0_00003": { "width": 1000, "height": 1000 },
+				"pinkxf01/pinkxf01_xuanfengpk0_00004": { "width": 1000, "height": 1000 },
+				"pinkxf01/pinkxf01_xuanfengpk0_00005": { "width": 1000, "height": 1000 },
+				"pinkxf01/pinkxf01_xuanfengpk0_00006": { "width": 1000, "height": 1000 },
+				"pinkxf01/pinkxf01_xuanfengpk0_00007": { "width": 1000, "height": 1000 }
+			}
+		}
+	}
+],
+"animations": {
+	"animation": {
+		"slots": {
+			"dafeng": {
+				"attachment": [
+					{ "time": 0.0333, "name": "pinkxf01/pinkxf01_xuanfengpk0_00001" },
+					{ "time": 0.1, "name": "pinkxf01/pinkxf01_xuanfengpk0_00002" },
+					{ "time": 0.1333, "name": "pinkxf01/pinkxf01_xuanfengpk0_00003" },
+					{ "time": 0.1667, "name": "pinkxf01/pinkxf01_xuanfengpk0_00004" },
+					{ "time": 0.2333, "name": "pinkxf01/pinkxf01_xuanfengpk0_00005" },
+					{ "time": 0.2667, "name": "pinkxf01/pinkxf01_xuanfengpk0_00006" },
+					{ "time": 0.3333, "name": "pinkxf01/pinkxf01_xuanfengpk0_00007" }
+				]
+			}
+		}
+	}
+}
+}

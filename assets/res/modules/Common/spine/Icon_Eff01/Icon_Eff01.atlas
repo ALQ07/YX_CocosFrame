@@ -1,0 +1,496 @@
+
+Icon_Eff01.png
+size: 1024, 1024
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+01
+  rotate: false
+  xy: 2, 627
+  size: 146, 192
+  orig: 146, 192
+  offset: 0, 0
+  index: -1
+Effect_Fire_Buff_Up_1
+  rotate: false
+  xy: 2, 114
+  size: 139, 123
+  orig: 205, 246
+  offset: 33, 29
+  index: -1
+Effect_Fire_Buff_Up_10
+  rotate: false
+  xy: 201, 781
+  size: 144, 107
+  orig: 205, 246
+  offset: 29, 29
+  index: -1
+Effect_Fire_Buff_Up_11
+  rotate: false
+  xy: 347, 781
+  size: 144, 109
+  orig: 205, 246
+  offset: 29, 29
+  index: -1
+Effect_Fire_Buff_Up_12
+  rotate: false
+  xy: 2, 2
+  size: 143, 110
+  orig: 205, 246
+  offset: 30, 29
+  index: -1
+Effect_Fire_Buff_Up_13
+  rotate: false
+  xy: 780, 903
+  size: 143, 114
+  orig: 205, 246
+  offset: 30, 29
+  index: -1
+Effect_Fire_Buff_Up_14
+  rotate: false
+  xy: 635, 900
+  size: 143, 117
+  orig: 205, 246
+  offset: 30, 29
+  index: -1
+Effect_Fire_Buff_Up_15
+  rotate: false
+  xy: 493, 777
+  size: 140, 118
+  orig: 205, 246
+  offset: 32, 30
+  index: -1
+Effect_Fire_Buff_Up_2
+  rotate: false
+  xy: 635, 775
+  size: 138, 123
+  orig: 205, 246
+  offset: 34, 29
+  index: -1
+Effect_Fire_Buff_Up_3
+  rotate: false
+  xy: 150, 655
+  size: 137, 124
+  orig: 205, 246
+  offset: 34, 29
+  index: -1
+Effect_Fire_Buff_Up_4
+  rotate: false
+  xy: 201, 890
+  size: 141, 127
+  orig: 205, 246
+  offset: 30, 29
+  index: -1
+Effect_Fire_Buff_Up_5
+  rotate: false
+  xy: 2, 368
+  size: 139, 127
+  orig: 205, 246
+  offset: 29, 29
+  index: -1
+Effect_Fire_Buff_Up_6
+  rotate: false
+  xy: 2, 239
+  size: 139, 127
+  orig: 205, 246
+  offset: 29, 29
+  index: -1
+Effect_Fire_Buff_Up_7
+  rotate: false
+  xy: 2, 497
+  size: 140, 128
+  orig: 205, 246
+  offset: 29, 29
+  index: -1
+Effect_Fire_Buff_Up_8
+  rotate: false
+  xy: 344, 892
+  size: 143, 125
+  orig: 205, 246
+  offset: 29, 29
+  index: -1
+Effect_Fire_Buff_Up_9
+  rotate: false
+  xy: 489, 897
+  size: 144, 120
+  orig: 205, 246
+  offset: 29, 29
+  index: -1
+Light02
+  rotate: false
+  xy: 150, 783
+  size: 35, 36
+  orig: 51, 51
+  offset: 8, 8
+  index: -1
+LightLine
+  rotate: false
+  xy: 150, 634
+  size: 130, 19
+  orig: 130, 19
+  offset: 0, 0
+  index: -1
+Light橙色
+  rotate: false
+  xy: 393, 762
+  size: 91, 17
+  orig: 91, 17
+  offset: 0, 0
+  index: -1
+Light红色
+  rotate: true
+  xy: 254, 541
+  size: 91, 17
+  orig: 91, 17
+  offset: 0, 0
+  index: -1
+Ramp01
+  rotate: false
+  xy: 925, 921
+  size: 90, 96
+  orig: 102, 102
+  offset: 6, 3
+  index: -1
+ui_darkgoldItem_000
+  rotate: false
+  xy: 289, 573
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_000 - 副本
+  rotate: false
+  xy: 289, 677
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_001
+  rotate: false
+  xy: 497, 673
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_001 - 副本
+  rotate: false
+  xy: 393, 658
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_002
+  rotate: false
+  xy: 497, 569
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_002 - 副本
+  rotate: false
+  xy: 393, 554
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_003
+  rotate: false
+  xy: 601, 567
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_003 - 副本
+  rotate: false
+  xy: 601, 671
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_004
+  rotate: false
+  xy: 705, 567
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_004 - 副本
+  rotate: false
+  xy: 705, 671
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_005
+  rotate: false
+  xy: 601, 463
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_005 - 副本
+  rotate: false
+  xy: 497, 465
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_006
+  rotate: false
+  xy: 150, 530
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_006 - 副本
+  rotate: false
+  xy: 705, 463
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_007
+  rotate: false
+  xy: 143, 322
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_007 - 副本
+  rotate: false
+  xy: 144, 426
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_008
+  rotate: false
+  xy: 143, 114
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_008 - 副本
+  rotate: false
+  xy: 143, 218
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_009
+  rotate: false
+  xy: 273, 469
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_009 - 副本
+  rotate: false
+  xy: 147, 10
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_010
+  rotate: false
+  xy: 248, 365
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_010 - 副本
+  rotate: false
+  xy: 377, 450
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_011
+  rotate: false
+  xy: 247, 157
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_011 - 副本
+  rotate: false
+  xy: 247, 261
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_012
+  rotate: false
+  xy: 351, 242
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_012 - 副本
+  rotate: false
+  xy: 352, 346
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_013
+  rotate: false
+  xy: 456, 346
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_013 - 副本
+  rotate: false
+  xy: 351, 138
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_014
+  rotate: false
+  xy: 455, 138
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_014 - 副本
+  rotate: false
+  xy: 455, 242
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_015
+  rotate: false
+  xy: 664, 359
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_darkgoldItem_015 - 副本
+  rotate: false
+  xy: 560, 359
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_000
+  rotate: false
+  xy: 768, 359
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_001
+  rotate: false
+  xy: 560, 255
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_002
+  rotate: false
+  xy: 664, 255
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_003
+  rotate: false
+  xy: 768, 255
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_004
+  rotate: false
+  xy: 559, 151
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_005
+  rotate: false
+  xy: 663, 151
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_006
+  rotate: false
+  xy: 559, 48
+  size: 102, 101
+  orig: 102, 102
+  offset: 0, 1
+  index: -1
+ui_goldItem_007
+  rotate: false
+  xy: 767, 151
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_008
+  rotate: false
+  xy: 663, 47
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_009
+  rotate: false
+  xy: 767, 47
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_010
+  rotate: false
+  xy: 775, 796
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_011
+  rotate: false
+  xy: 809, 692
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_012
+  rotate: false
+  xy: 809, 588
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_013
+  rotate: false
+  xy: 809, 484
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_014
+  rotate: false
+  xy: 879, 799
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+ui_goldItem_015
+  rotate: false
+  xy: 913, 695
+  size: 102, 102
+  orig: 102, 102
+  offset: 0, 0
+  index: -1
+wave01
+  rotate: false
+  xy: 2, 821
+  size: 197, 196
+  orig: 205, 205
+  offset: 3, 4
+  index: -1

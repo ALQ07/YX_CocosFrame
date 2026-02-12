@@ -1,0 +1,90 @@
+
+Bean_wand.png
+size: 256, 64
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Bean_Body
+  rotate: true
+  xy: 2, 19
+  size: 43, 64
+  orig: 43, 64
+  offset: 0, 0
+  index: -1
+Bean_handL
+  rotate: false
+  xy: 94, 2
+  size: 17, 18
+  orig: 17, 18
+  offset: 0, 0
+  index: -1
+Bean_handR
+  rotate: false
+  xy: 113, 2
+  size: 17, 18
+  orig: 17, 18
+  offset: 0, 0
+  index: -1
+Bean_hat01
+  rotate: false
+  xy: 103, 22
+  size: 26, 17
+  orig: 26, 17
+  offset: 0, 0
+  index: -1
+Bean_hat02
+  rotate: false
+  xy: 115, 41
+  size: 26, 21
+  orig: 26, 21
+  offset: 0, 0
+  index: -1
+Bean_hat03
+  rotate: false
+  xy: 131, 26
+  size: 10, 13
+  orig: 10, 13
+  offset: 0, 0
+  index: -1
+Bean_hatleaf01
+  rotate: false
+  xy: 2, 3
+  size: 10, 14
+  orig: 10, 14
+  offset: 0, 0
+  index: -1
+Bean_hatleaf02
+  rotate: true
+  xy: 68, 2
+  size: 18, 24
+  orig: 18, 24
+  offset: 0, 0
+  index: -1
+Bean_wand01
+  rotate: true
+  xy: 68, 41
+  size: 21, 45
+  orig: 21, 45
+  offset: 0, 0
+  index: -1
+Bean_wandball
+  rotate: false
+  xy: 143, 33
+  size: 11, 11
+  orig: 11, 11
+  offset: 0, 0
+  index: -1
+Light02
+  rotate: false
+  xy: 143, 46
+  size: 16, 16
+  orig: 22, 22
+  offset: 3, 3
+  index: -1
+shadow
+  rotate: false
+  xy: 68, 22
+  size: 33, 17
+  orig: 33, 17
+  offset: 0, 0
+  index: -1

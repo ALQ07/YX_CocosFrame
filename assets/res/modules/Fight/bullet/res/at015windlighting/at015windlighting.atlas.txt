@@ -1,0 +1,62 @@
+
+at015windlighting.png
+size: 2048,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bluexf01/bluexf01_lightingxf0_00000
+  rotate: false
+  xy: 2, 1347
+  size: 671, 698
+  orig: 1000, 1000
+  offset: 181, 149
+  index: -1
+bluexf01/bluexf01_lightingxf0_00001
+  rotate: false
+  xy: 686, 673
+  size: 671, 697
+  orig: 1000, 1000
+  offset: 181, 150
+  index: -1
+bluexf01/bluexf01_lightingxf0_00002
+  rotate: false
+  xy: 1374, 1374
+  size: 671, 671
+  orig: 1000, 1000
+  offset: 181, 176
+  index: -1
+bluexf01/bluexf01_lightingxf0_00003
+  rotate: false
+  xy: 1359, 2
+  size: 671, 669
+  orig: 1000, 1000
+  offset: 181, 178
+  index: -1
+bluexf01/bluexf01_lightingxf0_00004
+  rotate: false
+  xy: 1359, 673
+  size: 671, 697
+  orig: 1000, 1000
+  offset: 181, 150
+  index: -1
+bluexf01/bluexf01_lightingxf0_00005
+  rotate: true
+  xy: 675, 1372
+  size: 673, 697
+  orig: 1000, 1000
+  offset: 179, 150
+  index: -1
+bluexf01/bluexf01_lightingxf0_00006
+  rotate: true
+  xy: 2, 668
+  size: 677, 682
+  orig: 1000, 1000
+  offset: 175, 165
+  index: -1
+bluexf01/bluexf01_lightingxf0_00007
+  rotate: false
+  xy: 686, 2
+  size: 671, 669
+  orig: 1000, 1000
+  offset: 181, 178
+  index: -1

@@ -1,0 +1,13 @@
+
+mofashi.png
+size: 256, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+mofashi
+  rotate: false
+  xy: 2, 2
+  size: 209, 153
+  orig: 256, 256
+  offset: 4, 44
+  index: -1

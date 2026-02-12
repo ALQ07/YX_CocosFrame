@@ -1,0 +1,125 @@
+
+Taoist.png
+size: 512, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Body
+  rotate: true
+  xy: 2, 10
+  size: 85, 102
+  orig: 85, 102
+  offset: 0, 0
+  index: -1
+HandL
+  rotate: false
+  xy: 471, 210
+  size: 25, 43
+  orig: 25, 43
+  offset: 0, 0
+  index: -1
+LINE
+  rotate: true
+  xy: 2, 2
+  size: 6, 58
+  orig: 6, 58
+  offset: 0, 0
+  index: -1
+Sword
+  rotate: true
+  xy: 358, 206
+  size: 47, 111
+  orig: 47, 111
+  offset: 0, 0
+  index: -1
+Sword02
+  rotate: true
+  xy: 358, 153
+  size: 51, 95
+  orig: 51, 116
+  offset: 0, 21
+  index: -1
+armL
+  rotate: true
+  xy: 455, 154
+  size: 50, 55
+  orig: 50, 55
+  offset: 0, 0
+  index: -1
+armR
+  rotate: true
+  xy: 106, 18
+  size: 77, 62
+  orig: 77, 62
+  offset: 0, 0
+  index: -1
+boomL
+  rotate: false
+  xy: 305, 50
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1
+boomR
+  rotate: true
+  xy: 363, 23
+  size: 41, 65
+  orig: 41, 65
+  offset: 0, 0
+  index: -1
+footL
+  rotate: true
+  xy: 259, 108
+  size: 35, 102
+  orig: 35, 102
+  offset: 0, 0
+  index: -1
+footR
+  rotate: true
+  xy: 363, 117
+  size: 34, 88
+  orig: 34, 88
+  offset: 0, 0
+  index: -1
+hat01
+  rotate: false
+  xy: 170, 42
+  size: 61, 64
+  orig: 61, 64
+  offset: 0, 0
+  index: -1
+hat02
+  rotate: false
+  xy: 259, 145
+  size: 97, 108
+  orig: 97, 108
+  offset: 0, 0
+  index: -1
+shangyi
+  rotate: false
+  xy: 2, 97
+  size: 128, 156
+  orig: 128, 156
+  offset: 0, 0
+  index: -1
+shoulderL
+  rotate: false
+  xy: 233, 54
+  size: 70, 52
+  orig: 70, 52
+  offset: 0, 0
+  index: -1
+shoulderR
+  rotate: true
+  xy: 363, 66
+  size: 49, 71
+  orig: 49, 71
+  offset: 0, 0
+  index: -1
+xiabai
+  rotate: false
+  xy: 132, 108
+  size: 125, 145
+  orig: 125, 145
+  offset: 0, 0
+  index: -1

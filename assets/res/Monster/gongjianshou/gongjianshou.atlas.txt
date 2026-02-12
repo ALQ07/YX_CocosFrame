@@ -1,0 +1,13 @@
+
+gongjianshou.png
+size: 256, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+gongjianshou
+  rotate: false
+  xy: 2, 2
+  size: 194, 144
+  orig: 256, 256
+  offset: 40, 40
+  index: -1

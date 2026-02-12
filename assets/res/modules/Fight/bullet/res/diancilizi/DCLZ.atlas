@@ -1,0 +1,111 @@
+
+DCLZ.png
+size: 1776, 481
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+images/lizi/diancilizi_00
+  rotate: true
+  xy: 448, 2
+  size: 219, 217
+  orig: 256, 256
+  offset: 19, 18
+  index: -1
+images/lizi/diancilizi_01
+  rotate: false
+  xy: 2, 2
+  size: 221, 219
+  orig: 256, 256
+  offset: 19, 17
+  index: -1
+images/lizi/diancilizi_02
+  rotate: false
+  xy: 225, 2
+  size: 221, 219
+  orig: 256, 256
+  offset: 19, 17
+  index: -1
+images/lizi/diancilizi_03
+  rotate: false
+  xy: 518, 237
+  size: 243, 242
+  orig: 256, 256
+  offset: 8, 5
+  index: -1
+images/lizi/diancilizi_04
+  rotate: false
+  xy: 2, 223
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+images/lizi/diancilizi_05
+  rotate: false
+  xy: 763, 237
+  size: 243, 242
+  orig: 256, 256
+  offset: 8, 5
+  index: -1
+images/lizi/diancilizi_06
+  rotate: false
+  xy: 667, 16
+  size: 221, 219
+  orig: 256, 256
+  offset: 19, 17
+  index: -1
+images/lizi/diancilizi_07
+  rotate: false
+  xy: 890, 16
+  size: 221, 219
+  orig: 256, 256
+  offset: 19, 17
+  index: -1
+images/lizi/diancilizi_08
+  rotate: false
+  xy: 1557, 33
+  size: 217, 217
+  orig: 256, 256
+  offset: 21, 18
+  index: -1
+images/lizi/diancilizi_09
+  rotate: false
+  xy: 1113, 16
+  size: 221, 219
+  orig: 256, 256
+  offset: 19, 17
+  index: -1
+images/lizi/diancilizi_10
+  rotate: true
+  xy: 1336, 21
+  size: 221, 219
+  orig: 256, 256
+  offset: 19, 17
+  index: -1
+images/lizi/diancilizi_11
+  rotate: false
+  xy: 1008, 237
+  size: 243, 242
+  orig: 256, 256
+  offset: 8, 5
+  index: -1
+images/lizi/diancilizi_12
+  rotate: false
+  xy: 260, 223
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+images/lizi/diancilizi_13
+  rotate: false
+  xy: 1253, 244
+  size: 237, 235
+  orig: 256, 256
+  offset: 11, 9
+  index: -1
+images/lizi/diancilizi_14
+  rotate: false
+  xy: 1492, 252
+  size: 229, 227
+  orig: 256, 256
+  offset: 15, 13
+  index: -1

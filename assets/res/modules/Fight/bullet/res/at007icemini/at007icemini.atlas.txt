@@ -1,0 +1,27 @@
+
+at007icemini.png
+size: 1024,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bluett01
+  rotate: false
+  xy: 430, 2
+  size: 167, 167
+  orig: 181, 181
+  offset: 7, 7
+  index: -1
+icetw01
+  rotate: true
+  xy: 2, 70
+  size: 99, 426
+  orig: 103, 449
+  offset: 2, 20
+  index: -1
+licemini01
+  rotate: false
+  xy: 2, 22
+  size: 15, 46
+  orig: 16, 46
+  offset: 1, 0
+  index: -1

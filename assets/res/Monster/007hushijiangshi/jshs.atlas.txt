@@ -1,0 +1,118 @@
+
+jshs.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+armL_L_01
+  rotate: false
+  xy: 106, 92
+  size: 19, 34
+  orig: 19, 34
+  offset: 0, 0
+  index: -1
+arm_R_01
+  rotate: false
+  xy: 125, 28
+  size: 24, 26
+  orig: 24, 26
+  offset: 0, 0
+  index: -1
+body_01
+  rotate: true
+  xy: 29, 77
+  size: 49, 48
+  orig: 49, 48
+  offset: 0, 0
+  index: -1
+forearm_L_01
+  rotate: false
+  xy: 46, 5
+  size: 28, 14
+  orig: 28, 14
+  offset: 0, 0
+  index: -1
+hand_L_01
+  rotate: false
+  xy: 2, 2
+  size: 11, 17
+  orig: 11, 17
+  offset: 0, 0
+  index: -1
+hand_R_01
+  rotate: false
+  xy: 133, 2
+  size: 19, 24
+  orig: 19, 24
+  offset: 0, 0
+  index: -1
+head_01
+  rotate: false
+  xy: 49, 26
+  size: 45, 49
+  orig: 45, 49
+  offset: 0, 0
+  index: -1
+left_L-01
+  rotate: false
+  xy: 121, 56
+  size: 19, 34
+  orig: 19, 34
+  offset: 0, 0
+  index: -1
+left_L_01
+  rotate: false
+  xy: 96, 50
+  size: 23, 37
+  orig: 23, 37
+  offset: 0, 0
+  index: -1
+left_R_01
+  rotate: false
+  xy: 79, 89
+  size: 25, 37
+  orig: 25, 37
+  offset: 0, 0
+  index: -1
+left_R_02
+  rotate: true
+  xy: 102, 2
+  size: 24, 29
+  orig: 24, 29
+  offset: 0, 0
+  index: -1
+lower body_01
+  rotate: false
+  xy: 2, 21
+  size: 45, 51
+  orig: 45, 51
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: false
+  xy: 15, 4
+  size: 29, 15
+  orig: 29, 15
+  offset: 0, 0
+  index: -1
+shoulder_L_01
+  rotate: true
+  xy: 76, 3
+  size: 21, 24
+  orig: 21, 24
+  offset: 0, 0
+  index: -1
+shoulder_R_01
+  rotate: true
+  xy: 96, 28
+  size: 20, 27
+  orig: 20, 27
+  offset: 0, 0
+  index: -1
+zhengtong_01
+  rotate: false
+  xy: 2, 74
+  size: 25, 52
+  orig: 25, 52
+  offset: 0, 0
+  index: -1
